@@ -9,6 +9,7 @@ from time import perf_counter
 from starlette.concurrency import run_in_threadpool
 
 from ..errors import InputError
+from ..jobs.progress import progress
 from ..ml.lifecycle import get_active_model
 from ..ml.routes import capacity
 from ..models import Context, Dependency, Ecosystem, Strategy
@@ -60,9 +61,11 @@ class ProjectPipeline:
     ):
         async with self.reserved() if reserved else self.admission():
             started = perf_counter()
+            await progress("extracting_dependencies")
             graph = await run_in_threadpool(
                 parse_project, files, options.get("aliases", []), self.settings
             )
+            await progress("dependency_graph_constructed", total=len(graph["nodes"]))
             nodes = [n for n in graph["nodes"] if n["kind"] == "package"]
             unique = {}
             index_for = {}
@@ -137,6 +140,7 @@ class ProjectPipeline:
             report.scan_name = options.get("scan_name")
             report.schema_version = 2
             if report.strategy == Strategy.hybrid:
+                await progress("ml_inference", total=len(report.results))
                 if not capacity.locked():
                     async with capacity:
 
@@ -162,6 +166,7 @@ class ProjectPipeline:
                             "state": "unavailable",
                             "reason": "Naming inference capacity reached.",
                         }
+            await progress("generating_recommendations")
             token = scan_budget.set(ScanBudget(self.settings.max_scan_upstream_bytes))
             try:
                 intelligence = (

@@ -1,0 +1,31 @@
+{
+  "phase": 8,
+  "status": "in progress",
+  "baseline_commit": "cdaaf2b",
+  "starting_archive": "before-phase8.zip",
+  "implemented": [
+    "durable PostgreSQL jobs/attempts/events",
+    "trusted account access and admin RPCs",
+    "private bounded temporary inputs",
+    "native worker and lease-fenced transactional report publication",
+    "Celery UUID-only delivery/outbox relay",
+    "shared Redis public cache and PG-backed rate limits",
+    "authenticated fetch-SSE endpoints",
+    "low-cardinality process metrics"
+  ],
+  "verification_pending": [
+    "new lifecycle/cache/security tests",
+    "real native worker/Supabase integration",
+    "frontend job management and admin views",
+    "Docker/monitoring provisioning",
+    "load tests",
+    "full regression suites",
+    "documentation/final checkpoint"
+  ],
+  "external_blockers": [
+    "Docker Desktop/Engine/Compose absent",
+    "WSL2 default but no Linux distribution",
+    "no Redis server; real Celery/Redis/Grafana container runs unavailable"
+  ],
+  "preserved_active_model": "synthetic-naming-v1"
+}

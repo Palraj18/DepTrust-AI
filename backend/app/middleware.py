@@ -28,7 +28,7 @@ class LocalBoundary:
         headers = dict(scope["headers"])
         peer = (scope.get("client") or ("", 0))[0]
         try:
-            local = ipaddress.ip_address(peer).is_loopback
+            local = ipaddress.ip_address(peer).is_loopback or any(ipaddress.ip_address(peer) in ipaddress.ip_network(net) for net in self.settings.trusted_proxy_networks)
         except ValueError:
             local = False
         try:
@@ -36,7 +36,7 @@ class LocalBoundary:
             host = urlsplit("//" + host_header).hostname
         except (ValueError, UnicodeError):
             host = None
-        if not local or host not in {"localhost", "127.0.0.1", "::1"}:
+        if not local or host not in self.settings.internal_hosts:
             return await JSONResponse(
                 error_body(
                     "local_only",
@@ -87,7 +87,7 @@ class RequestLimits:
             )(scope, receive, send)
         byte_limit = (
             self.settings.project_request_bytes
-            if scope["path"].startswith("/api/v1/project/")
+            if scope["path"].startswith(("/api/v1/project/", "/api/v1/jobs/"))
             else self.settings.max_request_bytes
         )
         if declared > byte_limit:
@@ -160,8 +160,9 @@ class RequestLimits:
 
 class JSONFormatter(logging.Formatter):
     def format(self, record):
-        fields = {"level": record.levelname, "event": record.getMessage()}
+        fields = {"level": record.levelname, "event": record.getMessage(), "service": __import__("os").getenv("DEPTRUST_SERVICE","api"), "timestamp": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
         for name in (
+            "job_id",
             "request_id",
             "method",
             "status",

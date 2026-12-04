@@ -1,0 +1,119 @@
+"""One registry per process; API and worker are separately scraped services."""
+
+import os
+from time import perf_counter
+
+import psutil
+from prometheus_client import (
+    CollectorRegistry,
+    Counter,
+    Gauge,
+    Histogram,
+    generate_latest,
+)
+
+registry = CollectorRegistry()
+HTTP_COUNT = Counter(
+    "deptrust_http_requests_total",
+    "HTTP responses",
+    ["service", "route", "method", "status"],
+    registry=registry,
+)
+HTTP_TIME = Histogram(
+    "deptrust_http_duration_seconds",
+    "HTTP duration",
+    ["service", "route"],
+    registry=registry,
+)
+CACHE = Counter(
+    "deptrust_cache_total",
+    "Public cache operations",
+    ["service", "outcome"],
+    registry=registry,
+)
+EXTERNAL = Histogram(
+    "deptrust_external_duration_seconds",
+    "External JSON request duration",
+    ["service", "origin"],
+    registry=registry,
+)
+EXTERNAL_ERRORS = Counter(
+    "deptrust_external_errors_total",
+    "External failures",
+    ["service", "origin", "reason"],
+    registry=registry,
+)
+JOBS = Counter(
+    "deptrust_job_transitions_total",
+    "Worker outcomes",
+    ["service", "state"],
+    registry=registry,
+)
+JOB_TIME = Histogram(
+    "deptrust_job_duration_seconds",
+    "Worker attempt duration",
+    ["service"],
+    registry=registry,
+)
+ML_TIME = Histogram(
+    "deptrust_ml_duration_seconds",
+    "ML or SHAP wall time",
+    ["service", "operation"],
+    registry=registry,
+)
+RSS = Gauge(
+    "deptrust_process_memory_bytes",
+    "Actual process RSS",
+    ["service"],
+    registry=registry,
+)
+CPU = Gauge(
+    "deptrust_process_cpu_percent",
+    "Process CPU percent since prior sample",
+    ["service"],
+    registry=registry,
+)
+QUEUE = Gauge(
+    "deptrust_jobs", "Authoritative jobs by state", ["state"], registry=registry
+)
+WORKERS = Gauge(
+    "deptrust_workers_available", "Workers with recent heartbeat", registry=registry
+)
+WAIT = Histogram(
+    "deptrust_queue_wait_seconds",
+    "Time from queued creation to worker claim",
+    ["service"],
+    registry=registry,
+)
+SERVICE = os.getenv("DEPTRUST_SERVICE", "api")
+
+
+def scrape():
+    process = psutil.Process()
+    RSS.labels(SERVICE).set(process.memory_info().rss)
+    CPU.labels(SERVICE).set(process.cpu_percent())
+    return generate_latest(registry)
+
+
+class MetricsMiddleware:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        start = perf_counter()
+        status = 500
+
+        async def capture(message):
+            nonlocal status
+            if message["type"] == "http.response.start":
+                status = message["status"]
+            await send(message)
+
+        try:
+            return await self.app(scope, receive, capture)
+        finally:
+            route = getattr(scope.get("route"), "path", "unmatched")
+            HTTP_COUNT.labels(SERVICE, route, scope["method"], str(status)).inc()
+            HTTP_TIME.labels(SERVICE, route).observe(perf_counter() - start)

@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="60" time="65.191" timestamp="2026-12-04T19:47:40.666463+05:30" hostname="Gautam"><testcase classname="backend.tests.test_scans" name="test_valid_packages[npm-react-18.2.0]" time="8.341"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002114181A520&gt;
+ecosystem = 'npm', name = 'react', version = '18.2.0'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_valid_packages[npm-@scope/pkg-1.0.0]" time="1.447"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002114181BC40&gt;
+ecosystem = 'npm', name = '@scope/pkg', version = '1.0.0'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_valid_packages[PyPI-Requests-2.19.1]" time="1.191"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000211067454E0&gt;
+ecosystem = 'PyPI', name = 'Requests', version = '2.19.1'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_missing_requires_confirmation[npm]" time="1.348" /><testcase classname="backend.tests.test_scans" name="test_missing_requires_confirmation[PyPI]" time="1.300" /><testcase classname="backend.tests.test_scans" name="test_inconsistent_absence_is_unknown" time="1.272" /><testcase classname="backend.tests.test_scans" name="test_missing_version_distinct_from_missing_package[npm]" time="1.328" /><testcase classname="backend.tests.test_scans" name="test_missing_version_distinct_from_missing_package[PyPI]" time="1.150" /><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[None]" time="1.135"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002110925C9A0&gt;
+version = None
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[&gt;=2.0]" time="1.009"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021109091580&gt;
+version = '&gt;=2.0'
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[==2.*]" time="1.164"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108D92480&gt;
+version = '==2.*'
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_exact_advisory_evidence_severity_and_fixed_versions" time="1.069"><failure message="assert 0 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108D90F40&gt;
+
+    def test_exact_advisory_evidence_severity_and_fixed_versions(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory()]})
+            return default_handler(request)
+        body = scan(client_factory(handler)).json()
+        result = body["results"][0]
+&gt;       assert body["summary"]["vulnerable_dependencies"] == 1
+E       assert 0 == 1
+
+backend\tests\test_scans.py:72: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_advisory_alias_deduplication_withdrawal_and_pagination" time="0.852"><failure message="assert 0 == 1&#10; +  where 0 = len([])">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108C753A0&gt;
+
+    def test_advisory_alias_deduplication_withdrawal_and_pagination(client_factory):
+        queries = []
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                queries.append(json.loads(request.content))
+                if len(queries) == 1:
+                    return httpx.Response(200, json={"vulns": [advisory(identity="TEST-A", aliases=["TEST-SHARED"])], "next_page_token": "next"})
+                removed = advisory(identity="TEST-WITHDRAWN")
+                removed["withdrawn"] = "2020-01-01T00:00:00Z"
+                return httpx.Response(200, json={"vulns": [advisory(identity="TEST-B", aliases=["TEST-SHARED"]), removed]})
+            return default_handler(request)
+        result = scan(client_factory(handler)).json()["results"][0]
+&gt;       assert len(result["vulnerabilities"]["advisories"]) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+backend\tests\test_scans.py:92: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_reported_malicious_requires_provenance_not_only_prefix" time="0.959"><failure message="assert 0 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108D93920&gt;
+
+    def test_reported_malicious_requires_provenance_not_only_prefix(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory(identity="MAL-TEST-1"), advisory(identity="MAL-TEST-2", malicious=True)]})
+            return default_handler(request)
+        body = scan(client_factory(handler)).json()
+&gt;       assert body["summary"]["reported_malicious_dependencies"] == 1
+E       assert 0 == 1
+
+backend\tests\test_scans.py:103: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[timeout-timeout]" time="0.931" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[429-rate_limited]" time="0.727" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[503-upstream_failure]" time="1.077" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[302-redirect_blocked]" time="0.817" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[html-invalid_response]" time="0.932" /><testcase classname="backend.tests.test_scans" name="test_osv_failure_keeps_registry_evidence" time="0.758" /><testcase classname="backend.tests.test_scans" name="test_partial_scan_keeps_other_packages" time="0.838"><failure message="assert 2 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108D91940&gt;
+
+    def test_partial_scan_keeps_other_packages(client_factory):
+        def handler(request):
+            if request.url.host == "registry.npmjs.org":
+                raise httpx.ConnectError("offline", request=request)
+            return default_handler(request)
+        response = client_factory(handler).post("/api/v1/scans/packages", json={"packages": [
+            {"ecosystem": "npm", "name": "react", "version": "18.2.0"},
+            {"ecosystem": "PyPI", "name": "requests", "version": "2.19.1"}]})
+        body = response.json()
+        assert body["summary"]["registry"] == {"unknown": 1, "exists": 1}
+&gt;       assert body["summary"]["partial_failures"] == 1
+E       assert 2 == 1
+
+backend\tests\test_scans.py:151: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[registry_only-0-False]" time="0.869" /><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[registry_osv-1-False]" time="0.824" /><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[hybrid-1-True]" time="0.766" /><testcase classname="backend.tests.test_scans" name="test_configurable_risk_score_and_missing_metadata" time="1.327" /><testcase classname="backend.tests.test_scans" name="test_missing_age_does_not_become_zero_score" time="0.985" /><testcase classname="backend.tests.test_scans" name="test_evidence_fields_and_empty_advisory_explanation" time="0.901"><failure message="StopIteration">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000211093BF380&gt;
+
+    def test_evidence_fields_and_empty_advisory_explanation(client_factory):
+        result = scan(client_factory()).json()["results"][0]
+        for finding in result["findings"]:
+            assert finding["evidence"] and finding["confidence_limitations"] and finding["recommended_action"]
+            assert finding["evidence"][0]["verified_at"]
+&gt;       finding = next(f for f in result["findings"] if f["finding_type"] == "no_known_advisories")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+backend\tests\test_scans.py:196: StopIteration</failure></testcase><testcase classname="backend.tests.test_scans" name="test_package_mismatch_is_not_a_valid_advisory_match" time="1.148" /><testcase classname="backend.tests.test_scans" name="test_removed_package_and_reported_malicious_are_simultaneous_facts" time="0.887"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in method issubset of set object at 0x0000021108A8C660&gt;({'insufficient_evidence', 'package_not_found'})&#10; +    where &lt;built-in method issubset of set object at 0x0000021108A8C660&gt; = {'package_not_found', 'reported_malicious'}.issubset">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000211093BE020&gt;
+
+    def test_removed_package_and_reported_malicious_are_simultaneous_facts(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory(name="missing-fixture", ecosystem="npm", malicious=True)]})
+            return default_handler(request)
+        result = scan(client_factory(handler), "missing-fixture", "1.0.0", "npm").json()["results"][0]
+        assert result["registry"]["state"] == "not_found_public"
+&gt;       assert {"package_not_found", "reported_malicious"}.issubset({f["finding_type"] for f in result["findings"]})
+E       AssertionError: assert False
+E        +  where False = &lt;built-in method issubset of set object at 0x0000021108A8C660&gt;({'insufficient_evidence', 'package_not_found'})
+E        +    where &lt;built-in method issubset of set object at 0x0000021108A8C660&gt; = {'package_not_found', 'reported_malicious'}.issubset
+
+backend\tests\test_scans.py:217: AssertionError</failure></testcase><testcase classname="backend.tests.test_transport" name="test_fixed_origins_reject_arbitrary_urls" time="0.004" /><testcase classname="backend.tests.test_transport" name="test_success_cache_preserves_original_evidence_time" time="0.794" /><testcase classname="backend.tests.test_transport" name="test_disabled_cache_refetches" time="1.152" /><testcase classname="backend.tests.test_transport" name="test_transient_retry[429]" time="0.971" /><testcase classname="backend.tests.test_transport" name="test_transient_retry[503]" time="1.235" /><testcase classname="backend.tests.test_transport" name="test_long_retry_after_not_retried_early" time="0.879" /><testcase classname="backend.tests.test_transport" name="test_upstream_response_byte_limit" time="0.743" /><testcase classname="backend.tests.test_transport" name="test_scan_io_budget" time="0.922" /><testcase classname="backend.tests.test_transport" name="test_overall_scan_deadline_preserves_completed_registry" time="0.968" /><testcase classname="backend.tests.test_transport" name="test_bounded_global_concurrency" time="1.116"><failure message="assert not True">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002110902B9C0&gt;
+
+    def test_bounded_global_concurrency(client_factory):
+        active = 0
+        peak = 0
+        async def handler(request):
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0.01)
+            active -= 1
+            return default_handler(request)
+        response = client_factory(handler, max_concurrency=2).post("/api/v1/scans/packages", json={"packages": [
+            {"ecosystem": "npm", "name": f"fixture-{i}", "version": "1.0.0"} for i in range(6)]})
+        assert response.status_code == 200 and peak == 2
+&gt;       assert not response.json()["partial_failure"]
+E       assert not True
+
+backend\tests\test_transport.py:117: AssertionError</failure></testcase><testcase classname="backend.tests.test_transport" name="test_advisory_pagination_error_keeps_prior_matches" time="0.885"><failure message="AssertionError: assert 'unknown' == 'matched'&#10;  &#10;  - matched&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108E2A2A0&gt;
+
+    def test_advisory_pagination_error_keeps_prior_matches(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                if "page_token" in json.loads(request.content):
+                    return httpx.Response(503, json={})
+                return httpx.Response(200, json={"vulns": [advisory()], "next_page_token": "next"})
+            return default_handler(request)
+        result = scan(client_factory(handler)).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "matched"
+E       AssertionError: assert 'unknown' == 'matched'
+E         
+E         - matched
+E         + unknown
+
+backend\tests\test_transport.py:128: AssertionError</failure></testcase><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[1.0.0-exists]" time="0.648" /><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[999.0.0-not_found]" time="0.638" /><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[None-unresolved]" time="0.737" /><testcase classname="backend.tests.test_project_integration" name="test_source_scan_persists_evidence_without_source_and_keeps_versions_unknown" time="1.613"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108D92980&gt;
+
+    def test_source_scan_persists_evidence_without_source_and_keeps_versions_unknown(
+        client_factory,
+    ):
+        client = client_factory()
+        response = project(client)
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert body["schema_version"] == 2 and body["persistence"]["status"] == "saved"
+&gt;       assert body["results"][0]["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_project_integration.py:38: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_exact_transitive_advisory_path_upgrade_and_valid_sbom" time="1.210"><failure message="AssertionError: assert (2 == 2 and 3 == 3 and 'uncertain' == 'vulnerable'&#10; +  where 3 = len(['project:npm:.', '48fd75be66ba9d47b99230f9', 'a77d51b4f87966b37efad7f9'])&#10;  &#10;  - vulnerable&#10;  + uncertain)">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000211099CF4C0&gt;
+
+    def test_exact_transitive_advisory_path_upgrade_and_valid_sbom(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                query = json.loads(request.content)
+                return httpx.Response(
+                    200,
+                    json={"vulns": [advisory("child", "npm")]}
+                    if query["version"] == "1.0.0" and query["package"]["name"] == "child"
+                    else {},
+                )
+            if request.url.host == "registry.npmjs.org":
+                return httpx.Response(
+                    200, json=npm_doc(request.url.path.lstrip("/"), ["1.0.0", "9.0.0"])
+                )
+            return default_handler(request)
+    
+        lock = {
+            "lockfileVersion": 3,
+            "packages": {
+                "": {"dependencies": {"parent": "1.0.0"}},
+                "node_modules/parent": {
+                    "name": "parent",
+                    "version": "1.0.0",
+                    "dependencies": {"child": "^1.0.0"},
+                },
+                "node_modules/child": {"version": "1.0.0"},
+            },
+        }
+        client = client_factory(handler)
+        response = project(
+            client, [{"path": "package-lock.json", "content": json.dumps(lock)}]
+        )
+        assert response.status_code == 200, response.text
+        body = response.json()
+        graph = body["project"]["graph"]
+        child = next(n for n in graph["nodes"] if n["name"] == "child")
+&gt;       assert (
+            child["depth"] == 2
+            and len(child["path"]) == 3
+            and child["security_state"] == "vulnerable"
+        )
+E       AssertionError: assert (2 == 2 and 3 == 3 and 'uncertain' == 'vulnerable'
+E        +  where 3 = len(['project:npm:.', '48fd75be66ba9d47b99230f9', 'a77d51b4f87966b37efad7f9'])
+E         
+E         - vulnerable
+E         + uncertain)
+
+backend\tests\test_project_integration.py:81: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_similarity_rechecks_current_registry_and_never_replaces_name" time="1.431" /><testcase classname="backend.tests.test_project_integration" name="test_graph_sbom_comparison_and_explanation_are_owner_scoped" time="2.241" /><testcase classname="backend.tests.test_project_integration" name="test_legacy_report_exports_valid_declared_inventory_and_empty_graph" time="0.549" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/files]" time="0.467" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/github]" time="0.588" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/uploads]" time="0.465" /><testcase classname="backend.tests.test_project_integration" name="test_project_limits_and_invalid_paths_fail_without_crash" time="1.323" /><testcase classname="backend.tests.test_project_integration" name="test_github_pins_commit_verifies_blob_and_reports_truncation" time="0.012" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[404-repository_not_found]" time="0.009" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[429-github_rate_limit]" time="0.008" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[302-github_unavailable]" time="0.010" /><testcase classname="backend.tests.test_project_integration" name="test_batch_membership_hydrates_once_and_preserves_evidence" time="0.821"><failure message="IndexError: list index out of range">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000211093A9F80&gt;
+
+    def test_batch_membership_hydrates_once_and_preserves_evidence(client_factory):
+        calls = []
+    
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                calls.append(request.url.path)
+                if request.url.path == "/v1/querybatch":
+                    queries = json.loads(request.content)["queries"]
+                    return httpx.Response(
+                        200,
+                        json={
+                            "results": [
+                                {"vulns": [{"id": "TEST-BATCH"}]}
+                                if q["package"]["name"] == "react"
+                                else {}
+                                for q in queries
+                            ]
+                        },
+                    )
+                if request.method == "GET":
+                    return httpx.Response(
+                        200, json=advisory("react", "npm", identity="TEST-BATCH")
+                    )
+                raise AssertionError("Unexpected individual query")
+            return default_handler(request)
+    
+        client = client_factory(handler)
+        packages = [
+            {"ecosystem": "npm", "name": n, "version": "1.0.0"}
+            for n in [
+                "react",
+                "axios",
+                "zod",
+                "lodash",
+                "express",
+                "chalk",
+                "debug",
+                "commander",
+            ]
+        ]
+        body = client.post("/api/v1/scans/packages", json={"packages": packages}).json()
+        assert len(calls) == 2 and calls[0] == "/v1/querybatch"
+        item = next(r for r in body["results"] if r["dependency"]["name"] == "react")
+&gt;       assert item["vulnerabilities"]["advisories"][0]["advisory_id"] == "TEST-BATCH"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+backend\tests\test_project_integration.py:292: IndexError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_failed_batch_falls_back_to_exact_queries" time="0.776"><failure message="AssertionError: assert (['batch'] == ['batch']&#10;  &#10;  Use -v to get more diff and False)&#10; +  where False = all(&lt;generator object test_failed_batch_falls_back_to_exact_queries.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002110974D2F0&gt;)">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000021108983A60&gt;
+
+    def test_failed_batch_falls_back_to_exact_queries(client_factory):
+        calls = []
+    
+        def handler(request):
+            if request.url.path == "/v1/querybatch":
+                calls.append("batch")
+                return httpx.Response(503, json={})
+            return default_handler(request)
+    
+        client = client_factory(handler)
+        packages = [
+            {"ecosystem": "npm", "name": "fixture" + str(i), "version": "1.0.0"}
+            for i in range(8)
+        ]
+        body = client.post("/api/v1/scans/packages", json={"packages": packages}).json()
+&gt;       assert calls == ["batch"] and all(
+            r["vulnerabilities"]["state"] == "no_known_advisories" for r in body["results"]
+        )
+E       AssertionError: assert (['batch'] == ['batch']
+E         
+E         Use -v to get more diff and False)
+E        +  where False = all(&lt;generator object test_failed_batch_falls_back_to_exact_queries.&lt;locals&gt;.&lt;genexpr&gt; at 0x000002110974D2F0&gt;)
+
+backend\tests\test_project_integration.py:316: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_multipart_unsafe_path_is_validation_error_not_internal_server_error" time="0.469" /><testcase classname="backend.tests.test_project_integration" name="test_nested_manifest_roots_are_detected_without_inventing_workspace_edges" time="1.276" /></testsuite></testsuites>

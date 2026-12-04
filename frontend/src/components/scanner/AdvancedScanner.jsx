@@ -8,7 +8,7 @@ import { Alert } from '@/components/ui/Alert';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 
 const sample = 'import requests\nfrom PIL import Image\nimport os\nfrom .helpers import process\n';
-export function AdvancedScanner({ onSuccessReport }) {
+export function AdvancedScanner({ onSuccessReport, background = false }) {
   const [mode, setMode] = useState('source'); const [name, setName] = useState(''); const [path, setPath] = useState('app.py'); const [content, setContent] = useState(''); const [language, setLanguage] = useState('auto'); const [files, setFiles] = useState([]); const [url, setUrl] = useState(''); const [ref, setRef] = useState(''); const [strategy, setStrategy] = useState('hybrid'); const [aliases, setAliases] = useState(''); const [pending, setPending] = useState(false); const [error, setError] = useState(''); const [dragging, setDragging] = useState(false); const submitting = useRef(false);
   const { addScanReport } = useScanSession(); const queries = useQueryClient(); const { user } = useAuth();
   const submit = async (event) => {
@@ -16,13 +16,14 @@ export function AdvancedScanner({ onSuccessReport }) {
     try {
       let result;
       const options = { scan_name: name.trim() || undefined, strategy };
-      if (mode === 'github') result = await apiRequest('/api/v1/project/github', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, url, ref: ref || null }), timeoutMs: 180000 });
-      else if (mode === 'source' || mode === 'manifest' || mode === 'lockfile') result = await apiRequest('/api/v1/project/files', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, mode, aliases: aliases.split(',').map((x) => x.trim()).filter(Boolean), files: [{ path, content, language: mode === 'source' ? language : 'auto' }] }), timeoutMs: 180000 });
+      if (mode === 'github') result = await apiRequest(background ? '/api/v1/jobs/github' : '/api/v1/project/github', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, url, ref: ref || null }), timeoutMs: 180000 });
+      else if (mode === 'source' || mode === 'manifest' || mode === 'lockfile') result = await apiRequest(background ? '/api/v1/jobs/project' : '/api/v1/project/files', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, mode, aliases: aliases.split(',').map((x) => x.trim()).filter(Boolean), files: [{ path, content, language: mode === 'source' ? language : 'auto' }] }), timeoutMs: 180000 });
       else {
         if (!files.length) throw new Error('Choose supported files or a single project ZIP.');
         const body = new FormData(); files.forEach((file) => body.append('files', file)); body.append('strategy', strategy); if (options.scan_name) body.append('scan_name', options.scan_name); body.append('language', language);
-        result = await apiRequest('/api/v1/project/uploads', { method: 'POST', body, timeoutMs: 180000 });
+        result = await apiRequest(background ? '/api/v1/jobs/uploads' : '/api/v1/project/uploads', { method: 'POST', body, timeoutMs: 180000 });
       }
+      if (background) { queries.invalidateQueries({ queryKey: ['jobs', user?.id] }); onSuccessReport({ ...result.data, job_id: result.data.id }); return; }
       addScanReport(result.data); queries.invalidateQueries({ queryKey: ['history', user?.id] }); queries.invalidateQueries({ queryKey: ['dashboard', user?.id] }); onSuccessReport(result.data);
     } catch (failure) { setError(failure.message); } finally { submitting.current = false; setPending(false); }
   };

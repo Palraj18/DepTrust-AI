@@ -7,6 +7,7 @@ from time import monotonic, perf_counter
 from .config import Settings
 from .engine import explain
 from .errors import InputError
+from .jobs.progress import progress as job_progress
 from .models import (
     AdvisoryResult,
     Dependency,
@@ -100,6 +101,7 @@ class Scanner:
             findings, score = explain(
                 dependency, registry, osv, self.settings, strategy
             )
+            await job_progress("registry_and_advisories", increment=1)
             return PackageResult(
                 dependency=dependency,
                 registry=registry,
@@ -169,6 +171,7 @@ class Scanner:
         advisory_task = None
         progress: dict[int, PackageResult] = {}
         try:
+            await job_progress("registry_and_advisories", total=len(dependencies))
             if (
                 strategy != Strategy.registry_only
                 and sum(

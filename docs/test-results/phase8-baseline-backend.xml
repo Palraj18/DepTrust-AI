@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="270" time="83.808" timestamp="2026-12-04T19:45:58.553687+05:30" hostname="Gautam"><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/scans]" time="0.296" /><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/dashboard]" time="0.173" /><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/account/profile]" time="0.193" /><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/scans/11111111-1111-4111-8111-111111111111]" time="0.201" /><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/scans/11111111-1111-4111-8111-111111111111/report.json]" time="0.185" /><testcase classname="backend.tests.test_auth_database" name="test_private_endpoints_reject_missing_tokens[/api/v1/scans/11111111-1111-4111-8111-111111111111/report.csv]" time="0.295" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims0]" time="0.212" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims1]" time="0.226" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims2]" time="0.212" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims3]" time="0.213" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims4]" time="0.339" /><testcase classname="backend.tests.test_auth_database" name="test_invalid_expired_wrong_project_and_anonymous_tokens[claims5]" time="0.209" /><testcase classname="backend.tests.test_auth_database" name="test_unverified_account_rejected_even_with_valid_signature" time="0.185" /><testcase classname="backend.tests.test_auth_database" name="test_no_unsigned_or_hs256_algorithm_confusion" time="0.195" /><testcase classname="backend.tests.test_auth_database" name="test_real_crypto_subject_owns_reports_across_app_restarts" time="0.461" /><testcase classname="backend.tests.test_auth_database" name="test_database_failure_is_explicit_and_unsaved_fallback_is_owner_scoped" time="0.383" /><testcase classname="backend.tests.test_auth_database" name="test_client_cannot_submit_fabricated_reports_or_privileged_profile_fields" time="0.201" /><testcase classname="backend.tests.test_auth_database" name="test_data_api_reads_never_use_backend_secret" time="0.164" /><testcase classname="backend.tests.test_ml" name="test_synthetic_split_has_no_family_name_or_anchor_leakage" time="0.010" /><testcase classname="backend.tests.test_ml" name="test_generator_and_shared_feature_extraction_are_reproducible" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[PyPI-../key]" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[npm-@bad/..]" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[npm-UpperCase]" time="0.002" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[PyPI-]" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[npm-name4]" time="0.000" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[invalid-thing]" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_inference_identity_validation[PyPI-a\npassword]" time="0.001" /><testcase classname="backend.tests.test_ml" name="test_missing_model_and_untrusted_hash_are_never_loaded" time="0.022" /><testcase classname="backend.tests.test_ml" name="test_shap_matches_actual_model_positive_probability[PyPI-requests]" time="0.025" /><testcase classname="backend.tests.test_ml" name="test_shap_matches_actual_model_positive_probability[PyPI-reqeusts]" time="0.028" /><testcase classname="backend.tests.test_ml" name="test_shap_matches_actual_model_positive_probability[npm-@types/node]" time="0.021" /><testcase classname="backend.tests.test_ml" name="test_shap_matches_actual_model_positive_probability[npm-react]" time="0.011" /><testcase classname="backend.tests.test_ml" name="test_extreme_names_abstain_and_model_is_not_a_security_probability" time="0.015" /><testcase classname="backend.tests.test_ml" name="test_selected_model_reproduces_predictions_using_training_only" time="0.805" /><testcase classname="backend.tests.test_ml" name="test_model_background_is_training_only" time="0.038" /><testcase classname="backend.tests.test_ml" name="test_inference_api_auth_validation_and_public_model_status" time="0.771" /><testcase classname="backend.tests.test_ml" name="test_naming_score_cannot_override_malicious_or_vulnerability_evidence" time="0.008" /><testcase classname="backend.tests.test_ml" name="test_hybrid_stores_actual_ml_and_baselines_stay_unchanged" time="0.898" /><testcase classname="backend.tests.test_ml" name="test_expensive_inference_rejects_when_capacity_is_exhausted" time="0.736" /><testcase classname="backend.tests.test_ml_advanced" name="test_actual_splits_isolate_all_families_and_heldout_transformations" time="0.038" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[insertion]" time="0.002" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[deletion]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[substitution]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[transposition]" time="0.000" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[repetition]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[lookalike]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[separator]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[suffix]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[combination]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[prefix]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_transformations_are_reproducible[token_replacement]" time="0.001" /><testcase classname="backend.tests.test_ml_advanced" name="test_tfidf_vocabulary_fits_only_supplied_training_names" time="0.009" /><testcase classname="backend.tests.test_ml_advanced" name="test_actual_calibrated_function_and_shap_are_consistent[PyPI-requests]" time="0.108" /><testcase classname="backend.tests.test_ml_advanced" name="test_actual_calibrated_function_and_shap_are_consistent[npm-@types/node]" time="0.041" /><testcase classname="backend.tests.test_ml_advanced" name="test_actual_calibrated_function_and_shap_are_consistent[PyPI-name2]" time="0.045" /><testcase classname="backend.tests.test_ml_advanced" name="test_actual_calibrated_function_and_shap_are_consistent[npm-odd-123_name]" time="0.037" /><testcase classname="backend.tests.test_ml_advanced" name="test_untrusted_advanced_bytes_rejected_before_deserialization" time="0.009" /><testcase classname="backend.tests.test_ml_advanced" name="test_failed_candidate_promotion_and_missing_candidate_fallback" time="0.010" /><testcase classname="backend.tests.test_ml_advanced" name="test_candidate_api_is_authenticated_and_never_changes_active_model" time="0.684" /><testcase classname="backend.tests.test_ml_advanced" name="test_project_name_is_saved_with_original_evidence_and_escaped_in_export" time="0.909" /><testcase classname="backend.tests.test_parsers" name="test_npm_all_sections_deduplicate_contexts_and_keep_conflicting_pins" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_npm_alias_uses_registry_target_and_keeps_declared_name" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{}]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[[]]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{&quot;dependencies&quot;:[]}]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{&quot;dependencies&quot;:{&quot;a&quot;:1}}]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{&quot;dependencies&quot;:{&quot;a&quot;:&quot;1&quot;,&quot;a&quot;:&quot;2&quot;}}]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_malformed_or_empty_package_json[{&quot;x&quot;:NaN}]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_python_extras_markers_comments_and_normalization" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_python_duplicate_lines_and_equivalent_names" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_hash_options_and_continuations" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_invalid_requirements[requests=&gt;4]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_invalid_requirements[not a requirement ???]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_invalid_requirements[requests==1 \\]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_invalid_requirements[requests==1 --hash=sha256:bad]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_python_sources_are_diagnostics_and_redacted[-r https://user:secret@example.org/req.txt]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_python_sources_are_diagnostics_and_redacted[--index-url https://secret@example.org/]" time="0.000" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_python_sources_are_diagnostics_and_redacted[-e ./project]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_python_sources_are_diagnostics_and_redacted[requests @ https://user:secret@example.org/r.whl]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_python_sources_are_diagnostics_and_redacted[requests===https://user:secret@example.org/x]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_npm_sources[file:../x]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_npm_sources[workspace:*]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_npm_sources[git+https://user:secret@example.org/x]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_unsupported_npm_sources[https://example.org/x.tgz]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_dependency_and_manifest_limits" time="0.005" /><testcase classname="backend.tests.test_parsers" name="test_declaration_limit_stops_before_parsing_remaining_lines" time="0.004" /><testcase classname="backend.tests.test_parsers" name="test_requirement_line_byte_limit" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_manual_versions_and_no_import_mapping" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[1.2.3-True]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[1.2.3-beta.1+build-True]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[01.2.3-False]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[1.2.3-beta.01-False]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[1.2-False]" time="0.001" /><testcase classname="backend.tests.test_parsers" name="test_exact_npm_version_identification[^1.2.3-False]" time="0.001" /><testcase classname="backend.tests.test_project_integration" name="test_source_scan_persists_evidence_without_source_and_keeps_versions_unknown" time="1.654"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271587E4680&gt;
+
+    def test_source_scan_persists_evidence_without_source_and_keeps_versions_unknown(
+        client_factory,
+    ):
+        client = client_factory()
+        response = project(client)
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert body["schema_version"] == 2 and body["persistence"]["status"] == "saved"
+&gt;       assert body["results"][0]["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_project_integration.py:38: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_exact_transitive_advisory_path_upgrade_and_valid_sbom" time="1.689"><failure message="AssertionError: assert (2 == 2 and 3 == 3 and 'uncertain' == 'vulnerable'&#10; +  where 3 = len(['project:npm:.', '48fd75be66ba9d47b99230f9', 'a77d51b4f87966b37efad7f9'])&#10;  &#10;  - vulnerable&#10;  + uncertain)">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002715851F7E0&gt;
+
+    def test_exact_transitive_advisory_path_upgrade_and_valid_sbom(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                query = json.loads(request.content)
+                return httpx.Response(
+                    200,
+                    json={"vulns": [advisory("child", "npm")]}
+                    if query["version"] == "1.0.0" and query["package"]["name"] == "child"
+                    else {},
+                )
+            if request.url.host == "registry.npmjs.org":
+                return httpx.Response(
+                    200, json=npm_doc(request.url.path.lstrip("/"), ["1.0.0", "9.0.0"])
+                )
+            return default_handler(request)
+    
+        lock = {
+            "lockfileVersion": 3,
+            "packages": {
+                "": {"dependencies": {"parent": "1.0.0"}},
+                "node_modules/parent": {
+                    "name": "parent",
+                    "version": "1.0.0",
+                    "dependencies": {"child": "^1.0.0"},
+                },
+                "node_modules/child": {"version": "1.0.0"},
+            },
+        }
+        client = client_factory(handler)
+        response = project(
+            client, [{"path": "package-lock.json", "content": json.dumps(lock)}]
+        )
+        assert response.status_code == 200, response.text
+        body = response.json()
+        graph = body["project"]["graph"]
+        child = next(n for n in graph["nodes"] if n["name"] == "child")
+&gt;       assert (
+            child["depth"] == 2
+            and len(child["path"]) == 3
+            and child["security_state"] == "vulnerable"
+        )
+E       AssertionError: assert (2 == 2 and 3 == 3 and 'uncertain' == 'vulnerable'
+E        +  where 3 = len(['project:npm:.', '48fd75be66ba9d47b99230f9', 'a77d51b4f87966b37efad7f9'])
+E         
+E         - vulnerable
+E         + uncertain)
+
+backend\tests\test_project_integration.py:81: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_similarity_rechecks_current_registry_and_never_replaces_name" time="1.376" /><testcase classname="backend.tests.test_project_integration" name="test_graph_sbom_comparison_and_explanation_are_owner_scoped" time="2.361" /><testcase classname="backend.tests.test_project_integration" name="test_legacy_report_exports_valid_declared_inventory_and_empty_graph" time="0.568" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/files]" time="0.442" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/github]" time="0.580" /><testcase classname="backend.tests.test_project_integration" name="test_new_scan_routes_require_authentication[/api/v1/project/uploads]" time="0.689" /><testcase classname="backend.tests.test_project_integration" name="test_project_limits_and_invalid_paths_fail_without_crash" time="1.384" /><testcase classname="backend.tests.test_project_integration" name="test_github_pins_commit_verifies_blob_and_reports_truncation" time="0.014" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[404-repository_not_found]" time="0.009" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[429-github_rate_limit]" time="0.009" /><testcase classname="backend.tests.test_project_integration" name="test_github_failure_never_follows_redirect[302-github_unavailable]" time="0.009" /><testcase classname="backend.tests.test_project_integration" name="test_batch_membership_hydrates_once_and_preserves_evidence" time="0.815"><failure message="IndexError: list index out of range">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002715942C7C0&gt;
+
+    def test_batch_membership_hydrates_once_and_preserves_evidence(client_factory):
+        calls = []
+    
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                calls.append(request.url.path)
+                if request.url.path == "/v1/querybatch":
+                    queries = json.loads(request.content)["queries"]
+                    return httpx.Response(
+                        200,
+                        json={
+                            "results": [
+                                {"vulns": [{"id": "TEST-BATCH"}]}
+                                if q["package"]["name"] == "react"
+                                else {}
+                                for q in queries
+                            ]
+                        },
+                    )
+                if request.method == "GET":
+                    return httpx.Response(
+                        200, json=advisory("react", "npm", identity="TEST-BATCH")
+                    )
+                raise AssertionError("Unexpected individual query")
+            return default_handler(request)
+    
+        client = client_factory(handler)
+        packages = [
+            {"ecosystem": "npm", "name": n, "version": "1.0.0"}
+            for n in [
+                "react",
+                "axios",
+                "zod",
+                "lodash",
+                "express",
+                "chalk",
+                "debug",
+                "commander",
+            ]
+        ]
+        body = client.post("/api/v1/scans/packages", json={"packages": packages}).json()
+        assert len(calls) == 2 and calls[0] == "/v1/querybatch"
+        item = next(r for r in body["results"] if r["dependency"]["name"] == "react")
+&gt;       assert item["vulnerabilities"]["advisories"][0]["advisory_id"] == "TEST-BATCH"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+backend\tests\test_project_integration.py:292: IndexError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_failed_batch_falls_back_to_exact_queries" time="0.605"><failure message="AssertionError: assert (['batch'] == ['batch']&#10;  &#10;  Use -v to get more diff and False)&#10; +  where False = all(&lt;generator object test_failed_batch_falls_back_to_exact_queries.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000271598C3C60&gt;)">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271590EF9C0&gt;
+
+    def test_failed_batch_falls_back_to_exact_queries(client_factory):
+        calls = []
+    
+        def handler(request):
+            if request.url.path == "/v1/querybatch":
+                calls.append("batch")
+                return httpx.Response(503, json={})
+            return default_handler(request)
+    
+        client = client_factory(handler)
+        packages = [
+            {"ecosystem": "npm", "name": "fixture" + str(i), "version": "1.0.0"}
+            for i in range(8)
+        ]
+        body = client.post("/api/v1/scans/packages", json={"packages": packages}).json()
+&gt;       assert calls == ["batch"] and all(
+            r["vulnerabilities"]["state"] == "no_known_advisories" for r in body["results"]
+        )
+E       AssertionError: assert (['batch'] == ['batch']
+E         
+E         Use -v to get more diff and False)
+E        +  where False = all(&lt;generator object test_failed_batch_falls_back_to_exact_queries.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000271598C3C60&gt;)
+
+backend\tests\test_project_integration.py:316: AssertionError</failure></testcase><testcase classname="backend.tests.test_project_integration" name="test_multipart_unsafe_path_is_validation_error_not_internal_server_error" time="0.365" /><testcase classname="backend.tests.test_project_integration" name="test_nested_manifest_roots_are_detected_without_inventing_workspace_edges" time="1.205" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[js]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[jsx]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[mjs]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[cjs]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[ts]" time="0.007" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[tsx]" time="0.007" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[mts]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_js_ts_structural_imports_subpaths_builtins_aliases_and_dynamic[cts]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_typescript_type_only_imports_and_shadowed_require_are_not_runtime_claims" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_python_aliases_stdlib_local_mapping_ambiguity_and_static_dynamic" time="0.004" /><testcase classname="backend.tests.test_project_parsers" name="test_malformed_python_is_explicitly_partial[import !not valid]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_malformed_python_is_explicitly_partial[text1]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_npm_lock_versions_and_transitive_paths[1]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_npm_lock_versions_and_transitive_paths[2]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_npm_lock_versions_and_transitive_paths[3]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_npm_multiple_instances_cycles_and_manifest_lock_mismatch" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_npm_workspaces_are_local_project_edges_not_registry_packages" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[yarn.lock-&quot;foo@^1.0.0&quot;:\n  version &quot;1.2.0&quot;\n  dependencies:\n    bar &quot;2.0.0&quot;\n\nbar@2.0.0:\n  version &quot;2.0.0&quot;\n-expected0]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[yarn.lock-text1-expected1]" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[pnpm-lock.yaml-text2-expected2]" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[pnpm-lock.yaml-text3-expected3]" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[pyproject.toml-text4-expected4]" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[Pipfile-[packages]\nrequests=&quot;==2.19.1&quot;\n[dev-packages]\npytest=&quot;*&quot;\n-expected5]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[Pipfile.lock-{&quot;_meta&quot;:{&quot;pipfile-spec&quot;:6},&quot;default&quot;:{&quot;requests&quot;:{&quot;version&quot;:&quot;==2.19.1&quot;}},&quot;develop&quot;:{}}-expected6]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[poetry.lock-text7-expected7]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[uv.lock-text8-expected8]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_supported_manifest_and_lock_subsets[requirements-prod.txt-requests==2.19.1\n-r secrets.txt\nhttpx&gt;=0.20; python_version &gt;= &quot;3.10&quot;\n-expected9]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_poetry_basic_numeric_constraint_translation[^0.0.3-&gt;=0.0.3,&lt;0.0.4]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_poetry_basic_numeric_constraint_translation[^0.2.3-&gt;=0.2.3,&lt;0.3.0]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_poetry_basic_numeric_constraint_translation[^1.2.3-&gt;=1.2.3,&lt;2.0.0]" time="0.000" /><testcase classname="backend.tests.test_project_parsers" name="test_poetry_basic_numeric_constraint_translation[~1.2.3-&gt;=1.2.3,&lt;1.3]" time="0.000" /><testcase classname="backend.tests.test_project_parsers" name="test_poetry_basic_numeric_constraint_translation[*-]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[pnpm-lock.yaml-lockfileVersion: 999\n]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[poetry.lock-[metadata]\nlock-version=&quot;99&quot;]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[uv.lock-version=999]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[package-lock.json-{&quot;lockfileVersion&quot;:99}]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[package.json-{&quot;dependencies&quot;: []}]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[package.json-{&quot;dependencies&quot;:{},&quot;dependencies&quot;:{}}]" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[pyproject.toml-[bad\n]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[pnpm-lock.yaml-x: &amp;a [1]\ny: *a\n]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_unsupported_or_malformed_formats_are_explicit[pnpm-lock.yaml-x: !!python/object/apply:os.system [&quot;should-not-run&quot;]]" time="0.002" /><testcase classname="backend.tests.test_project_parsers" name="test_cycles_shared_dependencies_and_pinned_constraints_are_evidenced" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_incompatible_python_pins_are_distinct_from_marker_compatibility_concerns" time="0.003" /><testcase classname="backend.tests.test_project_parsers" name="test_shadowed_python_dynamic_loader_is_not_assumed_to_import_distribution" time="0.001" /><testcase classname="backend.tests.test_project_parsers" name="test_import_observation_cap_applies_to_dynamic_expressions" time="0.387" /><testcase classname="backend.tests.test_project_parsers" name="test_verified_reference_candidates_support_bounded_affixes_without_unrelated_suffixes" time="0.008" /><testcase classname="backend.tests.test_project_parsers" name="test_project_root_identity_does_not_depend_on_manifest_upload_order" time="0.002" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[../app.py]" time="0.005" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[/app.py]" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[C:/app.py]" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[a/../../app.py]" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[a\\app.py]" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[a/./app.py]" time="0.008" /><testcase classname="backend.tests.test_project_security" name="test_zip_unsafe_paths_and_depth_rejected[a/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/app.py]" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_symlink_duplicates_bomb_nested_and_bad_archives_rejected" time="0.032" /><testcase classname="backend.tests.test_project_security" name="test_zip_ignores_private_binary_generated_and_environment_files" time="0.007" /><testcase classname="backend.tests.test_project_security" name="test_zip_size_file_count_and_decompression_limits" time="0.017" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[http://github.com/a/b]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com.evil/a/b]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://evil@github.com/a/b]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com:443/a/b]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com/a/b?token=secret]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com/a/b#secret]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[http://127.0.0.1]" time="0.000" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com/a/b/tree/main]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[https://github.com/a/..]" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_repository_validation_rejects_ssrf_and_unsupported_urls[file:///etc/passwd]" time="0.000" /><testcase classname="backend.tests.test_project_security" name="test_bounded_subprocess_never_executes_source_and_has_os_memory_limit" time="0.751" /><testcase classname="backend.tests.test_project_security" name="test_worker_deadline_and_large_source_are_explicit" time="0.008" /><testcase classname="backend.tests.test_project_security" name="test_project_graph_redacts_url_credentials_and_nonregistry_yarn_sources" time="0.003" /><testcase classname="backend.tests.test_project_security" name="test_static_python_loader_does_not_retain_url_shaped_module_literals" time="0.001" /><testcase classname="backend.tests.test_project_security" name="test_direct_input_depth_and_project_root_nodes_share_resource_caps" time="0.002" /><testcase classname="backend.tests.test_research" name="test_metrics_keep_unknowns_and_operational_recall_visible" time="0.001" /><testcase classname="backend.tests.test_research" name="test_undefined_metrics_are_null_not_perfect_or_zero" time="0.009" /><testcase classname="backend.tests.test_research" name="test_latency_quantiles_are_interpolated_and_validate_inputs" time="0.001" /><testcase classname="backend.tests.test_research" name="test_name_only_features_are_deterministic_and_exclude_registry_proxies" time="0.002" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[name1]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[foo/bar]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[a\nkey]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[na\xefve]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_invalid_feature_inputs_abstain_by_validation[None]" time="0.001" /><testcase classname="backend.tests.test_research" name="test_dataset_audit_finds_alias_conflicts_and_prompt_leakage" time="0.001" /><testcase classname="backend.tests.test_research" name="test_controlled_ablation_preserves_uncertainty_and_independent_findings" time="0.011" /><testcase classname="backend.tests.test_research" name="test_artifact_reader_is_fixed_path_and_has_honest_missing_fallback" time="0.010" /><testcase classname="backend.tests.test_research" name="test_public_research_excludes_per_name_and_per_scan_evidence" time="0.046" /><testcase classname="backend.tests.test_research" name="test_research_http_is_public_but_history_remains_private" time="0.645" /><testcase classname="backend.tests.test_research" name="test_recorded_metrics_recompute_from_the_raw_prediction_ledger" time="0.001" /><testcase classname="backend.tests.test_research" name="test_manual_boundary_annotations_match_the_frozen_source_ranges" time="0.001" /><testcase classname="backend.tests.test_scans" name="test_valid_packages[npm-react-18.2.0]" time="0.644"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271591368E0&gt;
+ecosystem = 'npm', name = 'react', version = '18.2.0'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_valid_packages[npm-@scope/pkg-1.0.0]" time="0.739"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027159995DA0&gt;
+ecosystem = 'npm', name = '@scope/pkg', version = '1.0.0'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_valid_packages[PyPI-Requests-2.19.1]" time="0.553"><failure message="AssertionError: assert 'unknown' == 'no_known_advisories'&#10;  &#10;  - no_known_advisories&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271593F7880&gt;
+ecosystem = 'PyPI', name = 'Requests', version = '2.19.1'
+
+    @pytest.mark.parametrize("ecosystem,name,version", [("npm", "react", "18.2.0"), ("npm", "@scope/pkg", "1.0.0"), ("PyPI", "Requests", "2.19.1")])
+    def test_valid_packages(client_factory, ecosystem, name, version):
+        response = scan(client_factory(), name, version, ecosystem)
+        assert response.status_code == 200
+        result = response.json()["results"][0]
+        assert result["registry"]["state"] == "exists"
+        assert result["registry"]["version_state"] == "exists"
+&gt;       assert result["vulnerabilities"]["state"] == "no_known_advisories"
+E       AssertionError: assert 'unknown' == 'no_known_advisories'
+E         
+E         - no_known_advisories
+E         + unknown
+
+backend\tests\test_scans.py:16: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_missing_requires_confirmation[npm]" time="0.620" /><testcase classname="backend.tests.test_scans" name="test_missing_requires_confirmation[PyPI]" time="0.546" /><testcase classname="backend.tests.test_scans" name="test_inconsistent_absence_is_unknown" time="0.556" /><testcase classname="backend.tests.test_scans" name="test_missing_version_distinct_from_missing_package[npm]" time="0.593" /><testcase classname="backend.tests.test_scans" name="test_missing_version_distinct_from_missing_package[PyPI]" time="0.840" /><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[None]" time="0.579"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271599CD1C0&gt;
+version = None
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[&gt;=2.0]" time="0.545"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027159782160&gt;
+version = '&gt;=2.0'
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_ranges_and_missing_versions_never_query_osv[==2.*]" time="0.507"><failure message="AssertionError: assert 'unknown' == 'version_unresolved'&#10;  &#10;  - version_unresolved&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027158CB0680&gt;
+version = '==2.*'
+
+    @pytest.mark.parametrize("version", [None, "&gt;=2.0", "==2.*"])
+    def test_ranges_and_missing_versions_never_query_osv(client_factory, version):
+        def handler(request):
+            assert request.url.host != "api.osv.dev"
+            return default_handler(request)
+        result = scan(client_factory(handler), version=version).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "version_unresolved"
+E       AssertionError: assert 'unknown' == 'version_unresolved'
+E         
+E         - version_unresolved
+E         + unknown
+
+backend\tests\test_scans.py:60: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_exact_advisory_evidence_severity_and_fixed_versions" time="0.563"><failure message="assert 0 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027159137920&gt;
+
+    def test_exact_advisory_evidence_severity_and_fixed_versions(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory()]})
+            return default_handler(request)
+        body = scan(client_factory(handler)).json()
+        result = body["results"][0]
+&gt;       assert body["summary"]["vulnerable_dependencies"] == 1
+E       assert 0 == 1
+
+backend\tests\test_scans.py:72: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_advisory_alias_deduplication_withdrawal_and_pagination" time="0.443"><failure message="assert 0 == 1&#10; +  where 0 = len([])">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271590EEDE0&gt;
+
+    def test_advisory_alias_deduplication_withdrawal_and_pagination(client_factory):
+        queries = []
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                queries.append(json.loads(request.content))
+                if len(queries) == 1:
+                    return httpx.Response(200, json={"vulns": [advisory(identity="TEST-A", aliases=["TEST-SHARED"])], "next_page_token": "next"})
+                removed = advisory(identity="TEST-WITHDRAWN")
+                removed["withdrawn"] = "2020-01-01T00:00:00Z"
+                return httpx.Response(200, json={"vulns": [advisory(identity="TEST-B", aliases=["TEST-SHARED"]), removed]})
+            return default_handler(request)
+        result = scan(client_factory(handler)).json()["results"][0]
+&gt;       assert len(result["vulnerabilities"]["advisories"]) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+backend\tests\test_scans.py:92: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_reported_malicious_requires_provenance_not_only_prefix" time="0.689"><failure message="assert 0 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002715905ECA0&gt;
+
+    def test_reported_malicious_requires_provenance_not_only_prefix(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory(identity="MAL-TEST-1"), advisory(identity="MAL-TEST-2", malicious=True)]})
+            return default_handler(request)
+        body = scan(client_factory(handler)).json()
+&gt;       assert body["summary"]["reported_malicious_dependencies"] == 1
+E       assert 0 == 1
+
+backend\tests\test_scans.py:103: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[timeout-timeout]" time="0.504" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[429-rate_limited]" time="0.478" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[503-upstream_failure]" time="0.541" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[302-redirect_blocked]" time="0.557" /><testcase classname="backend.tests.test_scans" name="test_registry_failures_never_become_absence[html-invalid_response]" time="0.641" /><testcase classname="backend.tests.test_scans" name="test_osv_failure_keeps_registry_evidence" time="0.749" /><testcase classname="backend.tests.test_scans" name="test_partial_scan_keeps_other_packages" time="0.606"><failure message="assert 2 == 1">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x00000271599CE480&gt;
+
+    def test_partial_scan_keeps_other_packages(client_factory):
+        def handler(request):
+            if request.url.host == "registry.npmjs.org":
+                raise httpx.ConnectError("offline", request=request)
+            return default_handler(request)
+        response = client_factory(handler).post("/api/v1/scans/packages", json={"packages": [
+            {"ecosystem": "npm", "name": "react", "version": "18.2.0"},
+            {"ecosystem": "PyPI", "name": "requests", "version": "2.19.1"}]})
+        body = response.json()
+        assert body["summary"]["registry"] == {"unknown": 1, "exists": 1}
+&gt;       assert body["summary"]["partial_failures"] == 1
+E       assert 2 == 1
+
+backend\tests\test_scans.py:151: AssertionError</failure></testcase><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[registry_only-0-False]" time="0.487" /><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[registry_osv-1-False]" time="0.599" /><testcase classname="backend.tests.test_scans" name="test_strategy_boundaries[hybrid-1-True]" time="0.615" /><testcase classname="backend.tests.test_scans" name="test_configurable_risk_score_and_missing_metadata" time="0.612" /><testcase classname="backend.tests.test_scans" name="test_missing_age_does_not_become_zero_score" time="0.739" /><testcase classname="backend.tests.test_scans" name="test_evidence_fields_and_empty_advisory_explanation" time="0.914"><failure message="StopIteration">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027159884540&gt;
+
+    def test_evidence_fields_and_empty_advisory_explanation(client_factory):
+        result = scan(client_factory()).json()["results"][0]
+        for finding in result["findings"]:
+            assert finding["evidence"] and finding["confidence_limitations"] and finding["recommended_action"]
+            assert finding["evidence"][0]["verified_at"]
+&gt;       finding = next(f for f in result["findings"] if f["finding_type"] == "no_known_advisories")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+backend\tests\test_scans.py:196: StopIteration</failure></testcase><testcase classname="backend.tests.test_scans" name="test_package_mismatch_is_not_a_valid_advisory_match" time="0.882" /><testcase classname="backend.tests.test_scans" name="test_removed_package_and_reported_malicious_are_simultaneous_facts" time="0.844"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in method issubset of set object at 0x0000027158DA75A0&gt;({'insufficient_evidence', 'package_not_found'})&#10; +    where &lt;built-in method issubset of set object at 0x0000027158DA75A0&gt; = {'package_not_found', 'reported_malicious'}.issubset">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027158CD4360&gt;
+
+    def test_removed_package_and_reported_malicious_are_simultaneous_facts(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                return httpx.Response(200, json={"vulns": [advisory(name="missing-fixture", ecosystem="npm", malicious=True)]})
+            return default_handler(request)
+        result = scan(client_factory(handler), "missing-fixture", "1.0.0", "npm").json()["results"][0]
+        assert result["registry"]["state"] == "not_found_public"
+&gt;       assert {"package_not_found", "reported_malicious"}.issubset({f["finding_type"] for f in result["findings"]})
+E       AssertionError: assert False
+E        +  where False = &lt;built-in method issubset of set object at 0x0000027158DA75A0&gt;({'insufficient_evidence', 'package_not_found'})
+E        +    where &lt;built-in method issubset of set object at 0x0000027158DA75A0&gt; = {'package_not_found', 'reported_malicious'}.issubset
+
+backend\tests\test_scans.py:217: AssertionError</failure></testcase><testcase classname="backend.tests.test_security_reports" name="test_health_swagger_and_openapi_contract" time="1.108" /><testcase classname="backend.tests.test_security_reports" name="test_json_and_csv_export_roundtrip" time="1.275" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[=SUM(1,2)]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[+cmd]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[-cmd]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[@scope/pkg]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[  =1]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[\t=1]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[\rfoo]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_csv_formula_injection[\n=1]" time="0.001" /><testcase classname="backend.tests.test_security_reports" name="test_expired_evicted_and_unknown_reports" time="0.866" /><testcase classname="backend.tests.test_security_reports" name="test_manifest_and_upload_endpoints" time="0.943" /><testcase classname="backend.tests.test_security_reports" name="test_invalid_encoding_and_oversized_upload" time="1.062" /><testcase classname="backend.tests.test_security_reports" name="test_raw_request_limits_with_and_without_content_length" time="0.622" /><testcase classname="backend.tests.test_security_reports" name="test_reject_compressed_body_and_unpaired_unicode" time="0.961" /><testcase classname="backend.tests.test_security_reports" name="test_dependency_limit_before_network" time="0.878" /><testcase classname="backend.tests.test_security_reports" name="test_invalid_and_unsupported_references_never_network[npm-../secret-1.0.0]" time="1.098" /><testcase classname="backend.tests.test_security_reports" name="test_invalid_and_unsupported_references_never_network[PyPI-https://example.org/a-1]" time="0.882" /><testcase classname="backend.tests.test_security_reports" name="test_invalid_and_unsupported_references_never_network[npm-foo-http://user:secret@169.254.169.254/a]" time="0.754" /><testcase classname="backend.tests.test_security_reports" name="test_invalid_and_unsupported_references_never_network[npm-foo-file:../../secret]" time="0.742" /><testcase classname="backend.tests.test_security_reports" name="test_cors_origin_host_and_loopback_boundaries" time="1.572" /><testcase classname="backend.tests.test_security_reports" name="test_configuration_forbids_wildcard_and_remote_origins" time="0.007" /><testcase classname="backend.tests.test_security_reports" name="test_validation_and_error_bodies_do_not_echo_input" time="0.894" /><testcase classname="backend.tests.test_security_reports" name="test_rate_and_active_scan_limits" time="1.649" /><testcase classname="backend.tests.test_security_reports" name="test_security_headers_and_no_scan_listing" time="0.774" /><testcase classname="backend.tests.test_security_reports" name="test_ttl_lru_and_byte_budget" time="0.001" /><testcase classname="backend.tests.test_transport" name="test_fixed_origins_reject_arbitrary_urls" time="0.010" /><testcase classname="backend.tests.test_transport" name="test_success_cache_preserves_original_evidence_time" time="0.990" /><testcase classname="backend.tests.test_transport" name="test_disabled_cache_refetches" time="1.006" /><testcase classname="backend.tests.test_transport" name="test_transient_retry[429]" time="1.162" /><testcase classname="backend.tests.test_transport" name="test_transient_retry[503]" time="1.131" /><testcase classname="backend.tests.test_transport" name="test_long_retry_after_not_retried_early" time="0.898" /><testcase classname="backend.tests.test_transport" name="test_upstream_response_byte_limit" time="1.028" /><testcase classname="backend.tests.test_transport" name="test_scan_io_budget" time="0.853" /><testcase classname="backend.tests.test_transport" name="test_overall_scan_deadline_preserves_completed_registry" time="0.800" /><testcase classname="backend.tests.test_transport" name="test_bounded_global_concurrency" time="1.524"><failure message="assert not True">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x000002715BC39300&gt;
+
+    def test_bounded_global_concurrency(client_factory):
+        active = 0
+        peak = 0
+        async def handler(request):
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0.01)
+            active -= 1
+            return default_handler(request)
+        response = client_factory(handler, max_concurrency=2).post("/api/v1/scans/packages", json={"packages": [
+            {"ecosystem": "npm", "name": f"fixture-{i}", "version": "1.0.0"} for i in range(6)]})
+        assert response.status_code == 200 and peak == 2
+&gt;       assert not response.json()["partial_failure"]
+E       assert not True
+
+backend\tests\test_transport.py:117: AssertionError</failure></testcase><testcase classname="backend.tests.test_transport" name="test_advisory_pagination_error_keeps_prior_matches" time="1.195"><failure message="AssertionError: assert 'unknown' == 'matched'&#10;  &#10;  - matched&#10;  + unknown">client_factory = &lt;function client_factory.&lt;locals&gt;.make at 0x0000027159471BC0&gt;
+
+    def test_advisory_pagination_error_keeps_prior_matches(client_factory):
+        def handler(request):
+            if request.url.host == "api.osv.dev":
+                if "page_token" in json.loads(request.content):
+                    return httpx.Response(503, json={})
+                return httpx.Response(200, json={"vulns": [advisory()], "next_page_token": "next"})
+            return default_handler(request)
+        result = scan(client_factory(handler)).json()["results"][0]
+&gt;       assert result["vulnerabilities"]["state"] == "matched"
+E       AssertionError: assert 'unknown' == 'matched'
+E         
+E         - matched
+E         + unknown
+
+backend\tests\test_transport.py:128: AssertionError</failure></testcase><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[1.0.0-exists]" time="1.258" /><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[999.0.0-not_found]" time="1.206" /><testcase classname="backend.tests.test_transport" name="test_large_npm_document_uses_bounded_version_fallback[None-unresolved]" time="0.821" /></testsuite></testsuites>

@@ -81,3 +81,9 @@ Desktop.ini
 .idea/
 
 # Keep source, lockfiles, small research evidence, provenance, and docs tracked.
+
+# Phase 8 local processes, temporary inputs, test environment and generated secrets
+/.runtime/
+/.load-venv/
+/infra/local-secrets/
+/infra/.env

@@ -1,0 +1,7 @@
+{
+  "private_credential_scan": "passed",
+  "frozen_artifacts_unchanged": 25,
+  "baseline_backend_passed": 270,
+  "baseline_frontend_passed": 51,
+  "real_native_job_groups_passed": 10
+}

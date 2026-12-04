@@ -84,7 +84,7 @@ function defaultStatusMessage(status, fallback) {
   }
 }
 
-export async function apiRequest(path, { method = 'GET', body, headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS, responseType = 'json' } = {}) {
+export async function apiRequest(path, { method = 'GET', body, headers = {}, timeoutMs = DEFAULT_TIMEOUT_MS, responseType = 'json', signal } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const url = `${getApiBaseUrl()}${path}`;
@@ -94,14 +94,14 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
       throw new ApiClientError('The scanner connection is not permitted.', { code: 'invalid_api_target' });
     }
     const token = accessTokenProvider && path !== '/api/v1/health' ? await accessTokenProvider() : null;
-    if (accessTokenProvider && !token && /^\/api\/v1\/(scans|project|account|dashboard|ml\/(predict|explain|candidate))/.test(path)) {
+    if (accessTokenProvider && !token && /^\/api\/v1\/(scans|project|jobs|admin|operations\/(access|health)|account|dashboard|ml\/(predict|explain|candidate))/.test(path)) {
       throw new ApiClientError('Your session is still being verified or has changed. Wait for sign-in to finish, then retry.', { code: 'auth_not_ready' });
     }
     const response = await fetch(url, {
       method,
       body,
       headers: { ...headers, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      signal: controller.signal,
+      signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
       credentials: 'omit',
     });
 
@@ -128,6 +128,7 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
       });
     }
 
+    if (responseType === 'stream') return { data: response.body, requestId };
     if (responseType === 'text') {
       const text = await response.text();
       return { data: text, requestId };

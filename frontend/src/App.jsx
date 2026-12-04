@@ -12,6 +12,7 @@ import { AppShell } from '@/components/layout/AppShell';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { PageLoader } from '@/components/ui/Skeleton';
 
+const AdminPage = lazy(() => import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 // Route-based code splitting for fast initial load
 const LandingPage = lazy(() =>
   import('@/pages/LandingPage').then((m) => ({ default: m.LandingPage }))
@@ -79,6 +80,7 @@ function AppRoutes() {
             <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="/scanner" element={<ScannerPage />} />
               <Route path="/results" element={<ScanResultsPage />} />
               <Route path="/results/:scanId" element={<ScanResultsPage />} />

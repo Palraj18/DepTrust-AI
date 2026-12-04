@@ -1,0 +1,2 @@
+# Isolated .load-venv: does not modify the trained-model environment.
+locust==2.48.0

@@ -1,0 +1,8 @@
+{
+  "commit": "cdaaf2baad7164dff61d6d57ce1577dd3fae8277",
+  "archive_sha256": "b6a83f84744bb92b29694c9e9af8c322986cfc2ea5905207c8727281c06a1b49",
+  "files_checked": 603,
+  "crc": "passed",
+  "disk_matches_archive": true,
+  "starting_checkpoint": ".git\\deptrust-checkpoints\\before-phase8.zip"
+}

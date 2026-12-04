@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AdvancedScanner } from '@/components/scanner/AdvancedScanner';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FileCode2, FileText, HelpCircle, PackagePlus, Upload } from 'lucide-react';
@@ -15,20 +16,22 @@ import {
 const VALID_MODES = ['manual', 'package.json', 'requirements.txt', 'upload'];
 
 export function ScannerPage() {
+  const [background, setBackground] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const rawMode = searchParams.get('mode');
   const mode = VALID_MODES.includes(rawMode) ? rawMode : 'manual';
   const navigate = useNavigate();
 
-  const manualMutation = useManualScanMutation();
-  const manifestMutation = useManifestScanMutation();
-  const uploadMutation = useUploadScanMutation();
+  const manualMutation = useManualScanMutation(background);
+  const manifestMutation = useManifestScanMutation(background);
+  const uploadMutation = useUploadScanMutation(background);
 
   const handleModeChange = (nextMode) => {
     setSearchParams({ mode: nextMode }, { replace: true });
   };
 
   const handleScanSuccess = (report) => {
+    if (report?.job_id) { navigate(`/dashboard?job=${report.job_id}`); return; }
     if (report?.scan_id) {
       navigate(`/results/${report.scan_id}`);
     }
@@ -53,6 +56,7 @@ export function ScannerPage() {
         </Link>
       </div>
 
+      <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-4 text-sm"><input type="checkbox" checked={background} onChange={(event) => setBackground(event.target.checked)} className="mt-1" /><span>Run this scan in the background<span className="mt-1 block text-xs text-[var(--text-secondary)]">Track real progress, return after refresh, or request cancellation from Overview. Your report stays private.</span></span></label>
       <Card className="overflow-hidden">
         <CardContent className="p-4 sm:p-6">
           <Tabs value={mode} onValueChange={handleModeChange}>
@@ -109,7 +113,7 @@ export function ScannerPage() {
           </Tabs>
         </CardContent>
       </Card>
-      <AdvancedScanner onSuccessReport={handleScanSuccess} />
+      <AdvancedScanner background={background} onSuccessReport={handleScanSuccess} />
     </div>
   );
 }

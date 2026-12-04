@@ -1,4 +1,7 @@
+import hashlib
+import os
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -50,6 +53,26 @@ class Settings(BaseSettings):
     project_suggestion_checks: int = Field(12, ge=0, le=30)
     project_upgrade_checks: int = Field(6, ge=0, le=20)
     project_intelligence_seconds: float = Field(20, ge=1, le=40)
+    worker_metrics_host: Literal["127.0.0.1", "0.0.0.0"] = "127.0.0.1"
+    worker_metrics_port: int = Field(9101,ge=1024,le=65535)
+    jobs_enabled: bool = False
+    job_backend: Literal["native", "celery"] = "native"
+    job_input_dir: Path = Field(
+        default_factory=lambda: (
+            Path(os.getenv("LOCALAPPDATA", str(ROOT / ".runtime")))
+            / "DepTrust-AI"
+            / hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]
+            / "inputs"
+        )
+    )
+    job_stop_file: Path = ROOT / ".runtime" / "stop-worker"
+    job_timeout_seconds: int = Field(180, ge=30, le=300)
+    job_poll_seconds: int = Field(10, ge=1, le=30)
+    redis_cache_url: SecretStr = SecretStr("")
+    redis_broker_url: SecretStr = SecretStr("")
+    metrics_token: SecretStr = SecretStr("")
+    trusted_proxy_networks: list[str] = []
+    internal_hosts: list[str] = ["127.0.0.1", "localhost", "::1"]
     rules_enabled: bool = True
     recent_release_days: int = Field(30, ge=1, le=365)
     recent_release_weight: int = Field(10, ge=0, le=100)

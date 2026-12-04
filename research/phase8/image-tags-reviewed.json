@@ -1,0 +1,62 @@
+{
+  "library/python": [
+    "3.11.18-trixie",
+    "3.11.18",
+    "3.11-trixie",
+    "3.11",
+    "3.13.18",
+    "3.13-trixie",
+    "3.13",
+    "3.12.16-trixie"
+  ],
+  "library/node": [
+    "trixie-slim",
+    "trixie",
+    "slim",
+    "lts-trixie-slim",
+    "lts-trixie",
+    "lts-slim",
+    "lts-lithium",
+    "lts-bookworm-slim"
+  ],
+  "library/nginx": [
+    "stable-alpine3.24-perl",
+    "stable-alpine-perl",
+    "mainline-alpine3.24-perl",
+    "mainline-alpine-perl",
+    "alpine3.24-perl",
+    "alpine-perl",
+    "1.31.10-alpine3.24-perl",
+    "1.31.10-alpine-perl"
+  ],
+  "library/redis": [
+    "8.8.4-trixie",
+    "8.8.4",
+    "8.8-trixie",
+    "8.8",
+    "8.6.8-trixie",
+    "8.6.8",
+    "8.6-trixie",
+    "8.6"
+  ],
+  "prom/prometheus": [
+    "main-distroless",
+    "main",
+    "main-busybox",
+    "v3.13.6-distroless",
+    "v3.17.0-rc.0-distroless",
+    "v3.17.0-rc.0",
+    "v3.17.0-rc.0-busybox",
+    "v3-distroless"
+  ],
+  "grafana/grafana": [
+    "nightly-slim",
+    "nightly-distroless-slim",
+    "nightly",
+    "nightly-ubuntu-slim",
+    "nightly-distroless",
+    "nightly-ubuntu",
+    "13.0-slim",
+    "13.0"
+  ]
+}

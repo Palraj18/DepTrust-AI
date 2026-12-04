@@ -1,0 +1,32 @@
+{
+  "python": {
+    "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "metadata_source": "https://hub.docker.com/v2/repositories/library/python/tags/3.11-slim",
+    "last_updated": "2026-11-28T05:06:36.059074Z"
+  },
+  "node": {
+    "image": "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+    "metadata_source": "https://hub.docker.com/v2/repositories/library/node/tags/22-alpine",
+    "last_updated": "2026-11-12T02:38:14.970497Z"
+  },
+  "nginx": {
+    "image": "nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+    "metadata_source": "https://hub.docker.com/v2/repositories/library/nginx/tags/stable-alpine",
+    "last_updated": "2026-11-25T13:52:16.060245Z"
+  },
+  "redis": {
+    "image": "redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894",
+    "metadata_source": "https://hub.docker.com/v2/repositories/library/redis/tags/8.8.4",
+    "last_updated": "2026-11-27T03:06:15.157962Z"
+  },
+  "prometheus": {
+    "image": "prom/prometheus:v3.13.6-distroless@sha256:87693aa00ec4c4460b9ee0d24ae687a456c6c05a3969a6ef094e5252789fd1e7",
+    "metadata_source": "https://hub.docker.com/v2/repositories/prom/prometheus/tags/v3.13.6-distroless",
+    "last_updated": "2026-12-03T08:25:59.676993Z"
+  },
+  "grafana": {
+    "image": "grafana/grafana:13.0@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb",
+    "metadata_source": "https://hub.docker.com/v2/repositories/grafana/grafana/tags/13.0",
+    "last_updated": "2026-11-24T16:30:03.720963Z"
+  }
+}

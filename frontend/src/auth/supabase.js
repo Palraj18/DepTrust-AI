@@ -4,14 +4,17 @@ const PROJECT_URL = 'https://kwkyzvpiuqieoyxiinxe.supabase.co';
 export const AUTH_STORAGE_KEY = 'deptrust.auth.v1';
 let singleton;
 
+function publicConfig() {
+  return window.__DEPTRUST_PUBLIC_CONFIG__ || { url: import.meta.env.VITE_SUPABASE_URL, publishable_key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY };
+}
 export function isAuthConfigured() {
-  return import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '') === PROJECT_URL &&
-    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_');
+  return publicConfig().url?.replace(/\/$/, '') === PROJECT_URL &&
+    publicConfig().publishable_key?.startsWith('sb_publishable_');
 }
 
 export function getSupabaseClient() {
   if (!isAuthConfigured()) return null;
-  singleton ??= createClient(PROJECT_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, {
+  singleton ??= createClient(PROJECT_URL, publicConfig().publishable_key, {
     auth: { storageKey: AUTH_STORAGE_KEY, persistSession: true, autoRefreshToken: true,
       detectSessionInUrl: false, flowType: 'pkce' },
   });

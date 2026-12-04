@@ -13,10 +13,10 @@ export async function checkBackendHealth() {
   };
 }
 
-export async function scanManualPackages({ packages, strategy = 'hybrid', ai_generated_origin = false, scan_name }) {
-  const { data, requestId } = await apiRequest('/api/v1/scans/packages', {
+export async function scanManualPackages({ packages, strategy = 'hybrid', ai_generated_origin = false, scan_name }, { background = false } = {}) {
+  const { data, requestId } = await apiRequest(background ? '/api/v1/jobs/manual' : '/api/v1/scans/packages', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(background ? { 'Idempotency-Key': crypto.randomUUID() } : {}) },
     body: JSON.stringify({
       packages,
       strategy,
@@ -24,13 +24,13 @@ export async function scanManualPackages({ packages, strategy = 'hybrid', ai_gen
       ai_generated_origin: Boolean(ai_generated_origin),
     }),
   });
-  return { report: data, requestId };
+  return { report: background ? { ...data, job_id: data.id } : data, requestId };
 }
 
-export async function scanManifestContent({ manifest_type, content, strategy = 'hybrid', ai_generated_origin = false, scan_name }) {
-  const { data, requestId } = await apiRequest('/api/v1/scans/manifests', {
+export async function scanManifestContent({ manifest_type, content, strategy = 'hybrid', ai_generated_origin = false, scan_name }, { background = false } = {}) {
+  const { data, requestId } = await apiRequest(background ? '/api/v1/jobs/manifest' : '/api/v1/scans/manifests', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(background ? { 'Idempotency-Key': crypto.randomUUID() } : {}) },
     body: JSON.stringify({
       manifest_type,
       content,
@@ -39,10 +39,10 @@ export async function scanManifestContent({ manifest_type, content, strategy = '
       ai_generated_origin: Boolean(ai_generated_origin),
     }),
   });
-  return { report: data, requestId };
+  return { report: background ? { ...data, job_id: data.id } : data, requestId };
 }
 
-export async function scanUploadedManifest({ file, manifest_type, strategy = 'hybrid', ai_generated_origin = false, scan_name }) {
+export async function scanUploadedManifest({ file, manifest_type, strategy = 'hybrid', ai_generated_origin = false, scan_name }, { background = false } = {}) {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('manifest_type', manifest_type);
@@ -50,11 +50,11 @@ export async function scanUploadedManifest({ file, manifest_type, strategy = 'hy
   if (scan_name) formData.append('scan_name', scan_name);
   formData.append('ai_generated_origin', String(Boolean(ai_generated_origin)));
 
-  const { data, requestId } = await apiRequest('/api/v1/scans/uploads', {
+  const { data, requestId } = await apiRequest(background ? '/api/v1/jobs/manifest-upload' : '/api/v1/scans/uploads', {
     method: 'POST',
     body: formData,
   });
-  return { report: data, requestId };
+  return { report: background ? { ...data, job_id: data.id } : data, requestId };
 }
 
 export async function getScanReport(scanId) {

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "redis",
+    "latest": "8.2.0",
+    "requires_python": ">=3.11",
+    "license_expression": "MIT",
+    "license": null
+  },
+  {
+    "name": "celery",
+    "latest": "5.7.0",
+    "requires_python": ">=3.10",
+    "license_expression": null,
+    "license": "BSD-3-Clause",
+    "selected": "5.6.3",
+    "reason": "5.7.0 pins dateutil2.9;5.6.3 accepts installed dateutil4.0 without altering the frozen ML environment. Linux worker integration requires Docker."
+  },
+  {
+    "name": "prometheus-client",
+    "latest": "0.26.0",
+    "requires_python": ">=3.9",
+    "license_expression": "Apache-2.0 AND BSD-2-Clause",
+    "license": null
+  },
+  {
+    "name": "locust",
+    "latest": "2.48.0",
+    "requires_python": ">=3.11",
+    "license_expression": null,
+    "license": "MIT"
+  },
+  {
+    "name": "bcrypt",
+    "latest": "5.1.0",
+    "requires_python": ">=3.9",
+    "license_expression": null,
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "psutil",
+    "latest": "7.2.2",
+    "requires_python": ">=3.6",
+    "license_expression": null,
+    "license": "BSD-3-Clause"
+  }
+]

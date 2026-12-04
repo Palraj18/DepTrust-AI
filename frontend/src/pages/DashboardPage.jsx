@@ -1,3 +1,4 @@
+import { JobManagement } from '@/components/jobs/JobManagement';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -131,6 +132,7 @@ export function DashboardPage() {
             </Link>
           </div>
         </div>
+        <JobManagement />
       </div>
     );
   }
@@ -152,6 +154,7 @@ export function DashboardPage() {
         </Button>
       </div>
 
+      <JobManagement />
       {/* Asymmetric Bento Grid */}
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Hero Metric Tile */}

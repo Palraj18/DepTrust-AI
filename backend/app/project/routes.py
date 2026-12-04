@@ -58,47 +58,7 @@ async def scan_uploads(
     ] = "auto",
 ):
     settings = request.app.state.scanner.settings
-    if len(files) > settings.project_max_files:
-        raise InputError("Too many uploaded files.", status=413)
-    content = []
-    archive_meta = None
-    try:
-        for upload in files:
-            path = upload.filename or "source.txt"
-            limit = (
-                settings.project_zip_bytes
-                if path.lower().endswith(".zip")
-                else settings.project_file_bytes
-            )
-            raw = await upload.read(limit + 1)
-            if len(raw) > limit:
-                raise InputError(
-                    "Upload exceeds configured size limit.",
-                    code="upload_limit",
-                    status=413,
-                )
-            if path.lower().endswith(".zip"):
-                if len(files) != 1:
-                    raise InputError(
-                        "Upload a single project ZIP separately from individual files."
-                    )
-                content, archive_meta = await run_in_threadpool(read_zip, raw, settings)
-            else:
-                try:
-                    content.append(
-                        {
-                            "path": path,
-                            "content": raw.decode("utf-8-sig"),
-                            "language": language,
-                        }
-                    )
-                except UnicodeError:
-                    raise InputError(
-                        "Source/manifests must be UTF8 text.", code="invalid_encoding"
-                    ) from None
-    finally:
-        for upload in files:
-            await upload.close()
+    content, archive_meta = await read_uploads(files, settings, language)
     try:
         payload = ProjectRequest(files=content, strategy=strategy, scan_name=scan_name)
     except ValidationError:
@@ -209,3 +169,56 @@ async def package_explain(
         "original_report_changed": False,
         "note": "On-demand naming explanation for this stored identity. Registry/advisory timestamps retain their original values.",
     }
+
+
+async def read_uploads(files, settings, language="auto"):
+    if len(files) > settings.project_max_files:
+        raise InputError("Too many uploaded files.", status=413)
+    content = []
+    archive_meta = None
+    try:
+        for upload in files:
+            path = upload.filename or "source.txt"
+            limit = (
+                settings.project_zip_bytes
+                if path.lower().endswith(".zip")
+                else settings.project_file_bytes
+            )
+            raw = await upload.read(limit + 1)
+            if len(raw) > limit:
+                raise InputError(
+                    "Upload exceeds configured size limit.",
+                    code="upload_limit",
+                    status=413,
+                )
+            if path.lower().endswith(".zip"):
+                if len(files) != 1:
+                    raise InputError(
+                        "Upload a single project ZIP separately from individual files."
+                    )
+                content, archive_meta = await run_in_threadpool(read_zip, raw, settings)
+            else:
+                try:
+                    content.append(
+                        {
+                            "path": path,
+                            "content": raw.decode("utf-8-sig"),
+                            "language": language,
+                        }
+                    )
+                except UnicodeError:
+                    raise InputError(
+                        "Source/manifests must be UTF8 text.", code="invalid_encoding"
+                    ) from None
+    finally:
+        for upload in files:
+            await upload.close()
+    try:
+        checked = ProjectRequest(files=content)
+    except ValidationError:
+        raise InputError(
+            "Upload contains an unsafe path or invalid fields.",
+            code="invalid_project_input",
+            status=422,
+        ) from None
+    return [f.model_dump() for f in checked.files], archive_meta
