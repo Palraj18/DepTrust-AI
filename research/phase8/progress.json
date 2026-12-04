@@ -19,9 +19,10 @@
     "distributed legacy scan admission"
   ],
   "verification_pending": [
-    "remaining live browser scenarios",
-    "multi-user controlled load after browser releases memory",
-    "final documentation and archive"
+    "new job/admin browser scenarios",
+    "final post-fix full backend regression",
+    "final controlled 1/5/10/25 comparison in progress",
+    "final documentation/archive"
   ],
   "external_blockers": [
     "Docker Desktop/Engine/Compose absent",
@@ -36,6 +37,18 @@
     "10 live durable job groups",
     "3 direct RLS/artifact revocation groups",
     "actual auth and immutable history integration",
-    "Python and npm advisory audits"
+    "Python and npm advisory audits",
+    "21 focused storage/worker/cache/timeout/SHAP protection tests",
+    "51 existing live browser scenarios",
+    "real PostgreSQL request capacity and resource retry backoff",
+    "official Compose JSON schema validation",
+    "25 frozen model/data hashes unchanged"
+  ],
+  "reliability_fixes": [
+    "quota enumeration/deletion race",
+    "bounded Windows cross-process nonblocking file locks",
+    "resource throttles retry after60seconds rather than invalid-input failure",
+    "terminal job completion timestamps",
+    "worker counters reflect actual persisted outcomes"
   ]
 }

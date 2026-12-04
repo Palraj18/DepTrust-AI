@@ -95,6 +95,30 @@ SERVICE = os.getenv("DEPTRUST_SERVICE", "api")
 PROCESS = psutil.Process()
 
 
+def operational_snapshot():
+    """Process-lifetime aggregates only; no user, URL or package data."""
+    values = {
+        "rate_limited_requests": 0,
+        "external_failures": 0,
+        "cache_unavailable": 0,
+    }
+    for family in registry.collect():
+        for sample in family.samples:
+            if (
+                sample.name == "deptrust_http_requests_total"
+                and sample.labels.get("status") == "429"
+            ):
+                values["rate_limited_requests"] += sample.value
+            elif sample.name == "deptrust_external_errors_total":
+                values["external_failures"] += sample.value
+            elif (
+                sample.name == "deptrust_cache_total"
+                and sample.labels.get("outcome") == "unavailable"
+            ):
+                values["cache_unavailable"] += sample.value
+    return {"scope": "current_API_process_since_restart", **values}
+
+
 def scrape():
     from ..ml.lifecycle import get_active_model
 

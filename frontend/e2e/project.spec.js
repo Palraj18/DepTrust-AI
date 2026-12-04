@@ -40,14 +40,14 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     await expect(page.getByText('synthetic-naming-v1', { exact: false }).first()).toBeVisible();
     await page.getByText('Why did the naming model produce this output?', { exact: true }).click();
     await expect(page.locator('[aria-label="SHAP waterfall contributions"]')).toBeVisible();
-    if (width === 1440) await page.locator('[aria-label="SHAP waterfall contributions"]').screenshot({ path: `../docs/test-results/phase7-shap-${theme}.png` });
+    if (width === 1440) await page.locator('[aria-label="SHAP waterfall contributions"]').screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-shap-${theme}.png` });
     await page.getByRole('tab', { name: 'Scan Coverage', exact: true }).click();
     await expect(page.getByRole('table').filter({ has: page.getByText('Source-specific import evidence', { exact: false }) })).toBeVisible();
     await page.getByRole('tab', { name: 'Dependency Graph', exact: true }).click();
     await page.getByLabel('Search graph').scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: `../docs/test-results/phase7-project-${width}-${theme}.png` });
-    await page.locator('[aria-label="Interactive dependency graph"]').screenshot({ path: `../docs/test-results/phase7-graph-${width}-${theme}.png` });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-project-${width}-${theme}.png` });
+    await page.locator('[aria-label="Interactive dependency graph"]').screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-graph-${width}-${theme}.png` });
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(axe.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))).toEqual([]);
     expect(errors).toEqual([]);expect(unauthorized).toEqual([]);

@@ -311,7 +311,12 @@ async def admin_view(
     user: Annotated[Identity, Depends(require_admin)],
     q: str = Query("", max_length=100),
 ):
-    return await service(request).repo.admin(user.user_id, view, data={"query": q})
+    data = await service(request).repo.admin(user.user_id, view, data={"query": q})
+    if view == "overview":
+        from ..operations.metrics import operational_snapshot
+
+        data["telemetry"] = operational_snapshot()
+    return data
 
 
 class AdminAction(BaseModel):

@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "real_postgres": true,
+  "checks": [
+    "per_user_atomic_synchronous_admission_and_release",
+    "resource_throttle_retry_with_at_least_60_second_backoff",
+    "stale_lease_cannot_publish_after_retry",
+    "cancelled_fixture_input_cleaned"
+  ]
+}

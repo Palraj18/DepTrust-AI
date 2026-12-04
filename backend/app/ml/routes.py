@@ -76,7 +76,21 @@ def aggregate(file):
 
 @router.get("/study")
 async def advanced_study():
-    return {file: advanced_aggregate(file + ".json") for file in ["evaluation", "dataset_audit", "ablation", "calibration", "learning_curve", "ensembles", "shap_global", "shap_local_example", "model_metadata", "promotion"]}
+    return {
+        file: advanced_aggregate(file + ".json")
+        for file in [
+            "evaluation",
+            "dataset_audit",
+            "ablation",
+            "calibration",
+            "learning_curve",
+            "ensembles",
+            "shap_global",
+            "shap_local_example",
+            "model_metadata",
+            "promotion",
+        ]
+    }
 
 
 def advanced_aggregate(file):
@@ -133,9 +147,17 @@ async def assess(body, user, explanation, provider=get_model):
         )
     queue.append(now)
     async with capacity:
-        return await run_in_threadpool(
-            lambda: provider().predict(body.ecosystem, body.name, explanation)
-        )
+        from backend.app.operations.metrics import ML_TIME, SERVICE
+
+        started = monotonic()
+        try:
+            return await run_in_threadpool(
+                lambda: provider().predict(body.ecosystem, body.name, explanation)
+            )
+        finally:
+            ML_TIME.labels(SERVICE, "shap" if explanation else "inference").observe(
+                monotonic() - started
+            )
 
 
 @router.post("/predict", response_model=NamingOutput)
@@ -167,6 +189,9 @@ async def enrich_scan(report):
 
 
 @router.post("/candidate/explain", response_model=NamingOutput)
-async def candidate_explain(body: NamingInput, user: Annotated[Identity, Depends(scan_user)]):
+async def candidate_explain(
+    body: NamingInput, user: Annotated[Identity, Depends(scan_user)]
+):
     from .lifecycle import get_candidate_model
+
     return await assess(body, user, True, get_candidate_model)

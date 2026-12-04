@@ -48,7 +48,13 @@ class JobService:
         out["can_retry"] = (
             row["state"] == "failed"
             and row.get("error_code")
-            in {"transient_failure", "worker_shutdown", "scan_timeout", "lease_expired"}
+            in {
+                "transient_failure",
+                "worker_shutdown",
+                "scan_timeout",
+                "lease_expired",
+                "resource_limited",
+            }
             and self.inputs.exists(row["user_id"], row["input_ref"])
         )
         return out

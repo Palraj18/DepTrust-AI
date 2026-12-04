@@ -229,10 +229,12 @@ services:
     - --storage.tsdb.retention.size=256MB
     secrets:
     - metrics_token
+    - prometheus_password
     volumes:
     - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     - ${DEPTRUST_INFRA_SECRET_DIR}/prometheus-web.yml:/etc/prometheus/web.yml:ro
     - prometheus-data:/prometheus
+    - ./infra/prometheus-client.yml:/etc/prometheus/client.yml:ro
     ports:
     - 127.0.0.1:9090:9090
     networks:
@@ -242,8 +244,11 @@ services:
     healthcheck:
       test:
       - CMD
-      - /bin/prometheus
-      - --version
+      - /bin/promtool
+      - check
+      - ready
+      - --url=http://localhost:9090
+      - --http.config.file=/etc/prometheus/client.yml
       interval: 30s
       timeout: 5s
       retries: 3
@@ -284,8 +289,12 @@ services:
     healthcheck:
       test:
       - CMD
-      - /usr/share/grafana/bin/grafana
-      - --version
+      - curl
+      - --fail
+      - --silent
+      - --max-time
+      - '3'
+      - http://localhost:3000/api/health
       interval: 30s
       timeout: 5s
       retries: 3
@@ -304,6 +313,8 @@ secrets:
     file: ${DEPTRUST_INFRA_SECRET_DIR:?Run phase8 setup first}/redis_password
   grafana_password:
     file: ${DEPTRUST_INFRA_SECRET_DIR:?Run phase8 setup first}/grafana_password
+  prometheus_password:
+    file: ${DEPTRUST_INFRA_SECRET_DIR:?Run phase8 setup first}/prometheus_password
 volumes:
   job-inputs: {}
   redis-cache: {}

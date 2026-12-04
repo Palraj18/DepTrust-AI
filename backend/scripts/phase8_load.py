@@ -1,11 +1,13 @@
 """Run bounded Locust scenarios against the explicitly isolated fixture application."""
 
 import csv
+import hashlib
 import json
 import os
 import subprocess
 import time
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 
 import psutil
@@ -16,6 +18,18 @@ from backend.app.config import ROOT
 def main():
     output = ROOT / "docs/test-results/phase8-load"
     output.mkdir(parents=True, exist_ok=True)
+    available = psutil.virtual_memory().available
+    if available < 1_000_000_000:
+        blocked = {
+            "checked_at": datetime.now(UTC).isoformat(),
+            "blocked": "available_RAM_below_1GB",
+            "available_bytes": available,
+            "scenarios_not_run": [1, 5, 10, 25],
+            "existing_results_preserved": True,
+        }
+        (output / "latest-attempt.json").write_text(json.dumps(blocked, indent=2))
+        print(json.dumps(blocked))
+        return
     runtime = ROOT / ".runtime"
     python = ROOT / ".venv/Scripts/python.exe"
     locust = ROOT / ".load-venv/Scripts/locust.exe"
@@ -42,6 +56,13 @@ def main():
                 "--no-access-log",
             ],
             cwd=ROOT,
+            env={
+                **os.environ,
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "NUMEXPR_NUM_THREADS": "1",
+            },
             stdout=log,
             stderr=log,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
@@ -65,8 +86,25 @@ def main():
             measured.cpu_percent()
             rows = []
             for users in (1, 5, 10, 25):
+                # Windows can reclaim exited Locust working sets asynchronously.
+                # Require a sustained shortage, not a single transient sample.
+                for _ in range(15):
+                    if psutil.virtual_memory().available >= 1_000_000_000:
+                        break
+                    time.sleep(1)
                 if psutil.virtual_memory().available < 1_000_000_000:
-                    rows.append({"users": users, "blocked": "available_RAM_below_1GB"})
+                    (output / "latest-attempt.json").write_text(
+                        json.dumps(
+                            {
+                                "checked_at": datetime.now(UTC).isoformat(),
+                                "blocked": "available_RAM_below_1GB",
+                                "users_not_started": users,
+                                "completed_scenarios": len(rows),
+                                "existing_results_preserved": True,
+                            },
+                            indent=2,
+                        )
+                    )
                     break
                 prefix = output / str(users)
                 env = {
@@ -104,6 +142,7 @@ def main():
                             {
                                 "rss": measured.memory_info().rss,
                                 "cpu": measured.cpu_percent(),
+                                "host_available_bytes": psutil.virtual_memory().available,
                             }
                         )
                         time.sleep(1)
@@ -131,14 +170,29 @@ def main():
                         ),
                         "api_peak_rss_bytes": max(r["rss"] for r in samples),
                         "api_peak_cpu_percent": max(r["cpu"] for r in samples),
+                        "host_min_available_bytes": min(
+                            r["host_available_bytes"] for r in samples
+                        ),
                         "actual_fixture_snapshot": snapshot,
                     }
                 )
                 (output / "summary.json").write_text(
                     json.dumps(
                         {
-                            "scope": "Controlled localhost: in-memory transaction fixture and mocked public APIs; real FastAPI, parsers, job engine and frozen Random Forest. No Redis/Celery/Postgres scaling claim.",
+                            "scope": "Controlled localhost: in-memory transaction fixture and mocked public APIs/Auth lookup; real ES256 verification, FastAPI, parsers, job engine and frozen Random Forest. No Redis/Celery/Postgres scaling claim.",
                             "duration_seconds_per_scenario": 35,
+                            "numeric_thread_cap": 1,
+                            "source_sha256": {
+                                name: hashlib.sha256(
+                                    (ROOT / name).read_bytes()
+                                ).hexdigest()
+                                for name in [
+                                    "backend/app/jobs/storage.py",
+                                    "backend/app/jobs/engine.py",
+                                    "backend/tests/load_app.py",
+                                    "backend/tests/locustfile.py",
+                                ]
+                            },
                             "results": rows,
                             "fifty_users": "Not run: conservative laptop resource budget.",
                         },

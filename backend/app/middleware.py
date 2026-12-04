@@ -28,7 +28,10 @@ class LocalBoundary:
         headers = dict(scope["headers"])
         peer = (scope.get("client") or ("", 0))[0]
         try:
-            local = ipaddress.ip_address(peer).is_loopback or any(ipaddress.ip_address(peer) in ipaddress.ip_network(net) for net in self.settings.trusted_proxy_networks)
+            local = ipaddress.ip_address(peer).is_loopback or any(
+                ipaddress.ip_address(peer) in ipaddress.ip_network(net)
+                for net in self.settings.trusted_proxy_networks
+            )
         except ValueError:
             local = False
         try:
@@ -64,7 +67,11 @@ class RequestLimits:
             return await self.app(scope, receive, send)
         if self.admission.locked():
             return await JSONResponse(
-                error_body("request_capacity", "Request capacity reached."), 429
+                error_body(
+                    "request_capacity", "Request capacity reached. Retry shortly."
+                ),
+                429,
+                headers={"Retry-After": "1"},
             )(scope, receive, send)
         async with self.admission:
             return await self._limited_call(scope, receive, send)
@@ -160,7 +167,14 @@ class RequestLimits:
 
 class JSONFormatter(logging.Formatter):
     def format(self, record):
-        fields = {"level": record.levelname, "event": record.getMessage(), "service": __import__("os").getenv("DEPTRUST_SERVICE","api"), "timestamp": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
+        fields = {
+            "level": record.levelname,
+            "event": record.getMessage(),
+            "service": __import__("os").getenv("DEPTRUST_SERVICE", "api"),
+            "timestamp": __import__("datetime")
+            .datetime.now(__import__("datetime").timezone.utc)
+            .isoformat(),
+        }
         for name in (
             "job_id",
             "request_id",

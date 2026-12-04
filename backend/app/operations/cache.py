@@ -46,6 +46,12 @@ class PublicCache:
             if len(raw) > 1_048_576:
                 raise ValueError()
             data = json.loads(raw)
+            if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(
+                data.get("data"), (dict, type(None))
+            ):
+                raise ValueError()
+            if type(data.get("size")) is not int or not 0 <= data["size"] <= 1_048_576:
+                raise ValueError()
             e = Evidence.model_validate(data["evidence"])
             e.cached = True
             e.cache_age_seconds = (utcnow() - e.verified_at).total_seconds()
@@ -70,6 +76,7 @@ class PublicCache:
             return
         raw = json.dumps(
             {
+                "schema_version": 1,
                 "data": result.data,
                 "evidence": result.evidence.model_dump(mode="json"),
                 "error": result.error,

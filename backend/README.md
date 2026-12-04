@@ -8,7 +8,7 @@ Use the existing root Python 3.11 `.venv`; do not create another environment ins
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
-Configure the ignored root `.env` following [Supabase setup](../docs/SUPABASE_SETUP.md). Modern publishable and backend-only secret keys are required for private identity/persistence operations. No registry, OSV, LLM or legacy Supabase key is needed. `requirements.txt` pins eight direct runtime dependencies; the lock includes transitive and test dependencies. No scanned package or ML library is installed.
+Configure the ignored root `.env` following [Supabase setup](../docs/SUPABASE_SETUP.md). Modern publishable and backend-only secret keys are required for private identity/persistence operations. No registry, OSV, LLM or legacy Supabase key is needed. `requirements.txt` pins direct runtime dependencies; the lock includes transitive and test dependencies. No scanned package or ML library is installed.
 
 Use one local worker. Loopback Host, peer and Origin restrictions remain active alongside token authentication. Swagger is at `http://127.0.0.1:8000/docs`; health is public at `/api/v1/health`. Enter a real Supabase access JWT in Swagger's Authorize control to exercise private endpoints. Do not share or record tokens. Browser authentication and all four scanning modes are available at `http://localhost:5173`.
 
@@ -43,3 +43,10 @@ See [Phase6.1 handoff](../docs/PHASE_6_1_HANDOFF.md) for the expanded experiment
 ## Phase 7 (0.7.0)
 
 Advanced bounded static intake and project intelligence reuse the original scanner and private writer. See [architecture](../docs/PHASE_7_SCANNING_ARCHITECTURE.md), [format matrix](../docs/PHASE_7_SUPPORTED_FORMATS.md) and [startup/verification commands](../docs/PHASE_7_HANDOFF.md). Dependencies are pinned in requirements.txt and the full existing-environment requirements.lock.txt. Do not retrain or promote the research candidate.
+
+
+## Phase 8 durable jobs and operations
+
+The configured native checkout can use `./scripts/deptrust.ps1 start` from the project root. The native worker command is `.\.venv\Scripts\python.exe -m backend.app.jobs.worker`; Linux containers run Celery. Enable durable jobs only after confirming the migration history. Redis cache and broker URLs stay empty for native PostgreSQL polling. Preserve existing ML pins; Locust and pip-audit run in the separate `.load-venv` and are not runtime dependencies.
+
+See [Phase 8 architecture](../docs/PHASE_8_ARCHITECTURE.md), [native/container commands](../docs/PHASE_8_DOCKER_GUIDE.md), [safe admin provisioning](../docs/PHASE_8_ADMIN_GUIDE.md) and the updated [API contract](../docs/API_CONTRACT.md). `/api/v1/ready` reports actual critical dependencies; `/metrics` is protected. Default queue/admission limits remain enforced in PostgreSQL when Redis is absent. JSON task messages contain UUIDs only. No new report body supplied by a user is trusted as verified evidence.

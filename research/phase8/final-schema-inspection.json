@@ -1,0 +1,78 @@
+{
+  "attempts": 20,
+  "audit_records": 4,
+  "duplicate_attempts": 0,
+  "events": 78,
+  "job_states": {
+    "cancelled": 9,
+    "completed": 11,
+    "failed": 3
+  },
+  "missing_latest_events": 0,
+  "private_column_readable": false,
+  "public_tables": [
+    {
+      "rls": true,
+      "table": "account_access"
+    },
+    {
+      "rls": true,
+      "table": "job_attempts"
+    },
+    {
+      "rls": true,
+      "table": "job_events"
+    },
+    {
+      "rls": true,
+      "table": "operational_audit"
+    },
+    {
+      "rls": true,
+      "table": "operational_settings"
+    },
+    {
+      "rls": true,
+      "table": "scan_jobs"
+    },
+    {
+      "rls": true,
+      "table": "worker_heartbeats"
+    }
+  ],
+  "rpc_permissions": [
+    {
+      "authenticated_execute": false,
+      "configuration": [
+        "search_path=\"\""
+      ],
+      "name": "deptrust_admin_command",
+      "service_execute": true
+    },
+    {
+      "authenticated_execute": false,
+      "configuration": [
+        "search_path=\"\""
+      ],
+      "name": "deptrust_job_command",
+      "service_execute": true
+    },
+    {
+      "authenticated_execute": false,
+      "configuration": [
+        "search_path=\"\""
+      ],
+      "name": "deptrust_provision_admin",
+      "service_execute": true
+    },
+    {
+      "authenticated_execute": false,
+      "configuration": [
+        "search_path=\"\""
+      ],
+      "name": "deptrust_request_capacity",
+      "service_execute": true
+    }
+  ],
+  "running_without_lease": 0
+}

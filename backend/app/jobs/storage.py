@@ -8,6 +8,7 @@ import stat
 import subprocess
 import time
 from pathlib import Path
+from threading import Lock
 from uuid import UUID, uuid4
 
 from ..errors import InputError
@@ -28,6 +29,7 @@ class InputStore:
         self.root = Path(root)
         self.total_bytes = total_bytes
         self.ttl = ttl
+        self.thread_lock = Lock()
         if is_link(self.root):
             raise InputError("Unsafe temporary storage.", status=503)
         fresh = not self.root.exists()
@@ -74,27 +76,51 @@ class InputStore:
 
     @contextlib.contextmanager
     def lock(self):
-        with open(self.root / "quota.lock", "a+b") as handle:
-            handle.seek(0)
-            handle.write(b"0")
-            handle.flush()
-            handle.seek(0)
-            if os.name == "nt":
-                import msvcrt
+        # CRT blocking locks can hold the GIL while retrying. Serialize local threads,
+        # then use bounded nonblocking OS locks for API/worker process coordination.
+        if not self.thread_lock.acquire(timeout=2):
+            raise InputError(
+                "Temporary storage is busy. Retry shortly.",
+                code="input_busy",
+                status=429,
+            )
+        try:
+            with open(self.root / "quota.lock", "a+b") as handle:
+                handle.seek(0, os.SEEK_END)
+                if handle.tell() == 0:
+                    handle.write(b"0")
+                    handle.flush()
+                deadline = time.monotonic() + 2
+                while True:
+                    handle.seek(0)
+                    try:
+                        if os.name == "nt":
+                            import msvcrt
 
-                msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
-            else:
-                import fcntl
+                            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                        else:
+                            import fcntl
 
-                fcntl.flock(handle, fcntl.LOCK_EX)
-            try:
-                yield
-            finally:
-                handle.seek(0)
-                if os.name == "nt":
-                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-                else:
-                    fcntl.flock(handle, fcntl.LOCK_UN)
+                            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except OSError:
+                        if time.monotonic() >= deadline:
+                            raise InputError(
+                                "Temporary storage is busy. Retry shortly.",
+                                code="input_busy",
+                                status=429,
+                            ) from None
+                        time.sleep(0.01)
+                try:
+                    yield
+                finally:
+                    handle.seek(0)
+                    if os.name == "nt":
+                        msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                    else:
+                        fcntl.flock(handle, fcntl.LOCK_UN)
+        finally:
+            self.thread_lock.release()
 
     def put(self, user, payload):
         raw = json.dumps(
@@ -155,17 +181,21 @@ class InputStore:
 
     def delete(self, user, ref):
         path = self.path(user, ref)
-        if is_link(path):
-            raise InputError("Unsafe temporary storage.", status=503)
-        path.unlink(missing_ok=True)
+        with self.lock():
+            if is_link(path):
+                raise InputError("Unsafe temporary storage.", status=503)
+            path.unlink(missing_ok=True)
 
     def exists(self, user, ref):
         path = self.path(user, ref)
-        return (
-            path.is_file()
-            and not is_link(path)
-            and time.time() - path.stat().st_mtime < self.ttl
-        )
+        try:
+            return (
+                path.is_file()
+                and not is_link(path)
+                and time.time() - path.stat().st_mtime < self.ttl
+            )
+        except OSError:  # A worker may complete between the two bounded metadata reads.
+            return False
 
     def cleanup_expired(self):
         removed = 0

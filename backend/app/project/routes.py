@@ -86,7 +86,10 @@ async def scan_repository(
     pipe = pipeline(request)
     async with pipe.admission():
         files, metadata = await snapshot(
-            payload.url, payload.ref, request.app.state.scanner.settings
+            payload.url,
+            payload.ref,
+            request.app.state.scanner.settings,
+            cache=request.app.state.public_cache,
         )
         return await pipe.run(
             user,

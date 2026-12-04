@@ -1,0 +1,108 @@
+{
+  "unchanged": true,
+  "active": "synthetic-naming-v1",
+  "candidate": "research preview only",
+  "training_performed": false,
+  "files": [
+    {
+      "path": "datasets/phase6/dataset.json",
+      "sha256": "a430a688f5d36cc2e48ef01aab44dfd281bd0e95319ad83e724c151d6e122bd2"
+    },
+    {
+      "path": "datasets/phase6/shap_arrays.npz",
+      "sha256": "4ae3fb56f36f1fb8c63719bafa97262bd16633bd039f950b904e8b1dfb02e294"
+    },
+    {
+      "path": "datasets/phase6/verified_references.json",
+      "sha256": "c693ba835eef021f9a07137fbf71de111e8af963d99d061572c7e01fe2cfb5c1"
+    },
+    {
+      "path": "datasets/phase6_1/dataset.json",
+      "sha256": "eb4e64491b468a79e2e6128f25ccf1a4129e7170afa5a67d0e9c4e6667dabce0"
+    },
+    {
+      "path": "datasets/phase6_1/shap_arrays.npz",
+      "sha256": "09ba5a5b7a1ce1e4b3f5fe7050230947518b33c5e07ff137401af7a68e0b52a6"
+    },
+    {
+      "path": "datasets/phase6_1/verified_references.json",
+      "sha256": "ecbc945b3c51d6929af904e12863ab7debe1a3b8d1001f981d1de67fff40dd81"
+    },
+    {
+      "path": "models/phase6-naming-v1/background.npz",
+      "sha256": "5c6dacf4a5f7a11c946aa30c7932be6e103a3dd5a3a081c2e530adcc1223dacf"
+    },
+    {
+      "path": "models/phase6-naming-v1/candidates/extra-trees.joblib",
+      "sha256": "41663aff249f7b72f4d84f91e0b188b4214bdb8eafed76503e8a9269fda71818"
+    },
+    {
+      "path": "models/phase6-naming-v1/candidates/logistic-regression.joblib",
+      "sha256": "673c66ac104830bb3e10a5cf756ab997e9e8247f08d12a3db99a021c84e4a877"
+    },
+    {
+      "path": "models/phase6-naming-v1/candidates/random-forest.joblib",
+      "sha256": "7992dd4d3c2142346ad071042eae2a647f3b890173c0ed4e03f197325b8530eb"
+    },
+    {
+      "path": "models/phase6-naming-v1/candidates/support-vector-machine.joblib",
+      "sha256": "45c62827cdc94080de007997fdad9cd1a987c0d3ce5049150114cda027f11075"
+    },
+    {
+      "path": "models/phase6-naming-v1/candidates/xgboost.joblib",
+      "sha256": "6097d0dad4f1f5149c27bb6f9d963609b955e2a32e3e301554195c934e2b09af"
+    },
+    {
+      "path": "models/phase6-naming-v1/metadata.json",
+      "sha256": "afa27dd00029c2d03dbee8b307c35e79ba94fe98f5ed84344a1cec1c16bca87b"
+    },
+    {
+      "path": "models/phase6-naming-v1/model.joblib",
+      "sha256": "7992dd4d3c2142346ad071042eae2a647f3b890173c0ed4e03f197325b8530eb"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/background.json",
+      "sha256": "37bc91e204d95aeb9a3365c3d3ec38b1cdcc94d8e76a63c0883ef14a3d2a6f61"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/catboost.joblib",
+      "sha256": "1c88c75c1e8e439f88d0ba8c40f6d4c69682f8804f53bd4a0607854216d8d781"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/extra-trees.joblib",
+      "sha256": "819ac318e006d041c66c577ca5147d9c89d2067c513a2b70468ee857a58b626a"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/lightgbm.joblib",
+      "sha256": "cf4e661cc3663849027248f96406c09af65aa70bb170a95ecb3fc48be954d973"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/linear-svm.joblib",
+      "sha256": "49d68941ae06eb2ec8c584279fd33a51a8a60df56e17f0c1d90752d247ae1476"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/logistic-regression.joblib",
+      "sha256": "d422089aca50e1c5202aaa308ee8f2e1bc90d13b38bfcb15ef901c6701a02c4e"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/metadata.json",
+      "sha256": "7b2cc25b4824e73ab4a040ce1cba833af6386dd9a92f10d7978c168cdb0f4fe6"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/model.joblib",
+      "sha256": "cdefc9765a3acfe3cd9ba69d22bfca4673b0ed27be76f36b61f78e159a0f4414"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/random-forest.joblib",
+      "sha256": "718baf62817d47bfcd6f10cd41c9e9095f5615068d401947620d6cab28888a01"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/svm-rbf.joblib",
+      "sha256": "cd151f9e606bfa6f7dbf217998d34c835a699f92fef5e9d14b48dda93695e787"
+    },
+    {
+      "path": "models/phase6_1-naming-v2/xgboost.joblib",
+      "sha256": "843203d3679b7f9d91610985725bda0e769ba083c83a80ef8339cbd3698caf82"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-04",
+  "platform": "Windows",
+  "python": "3.11.9",
+  "physical_cores": 12,
+  "logical_cores": 16,
+  "total_ram_GiB": 15.68,
+  "available_ram_GiB_now": 0.76,
+  "initial_available_ram_GiB": 3.96,
+  "initial_free_disk_C_GiB": 79.84,
+  "docker_desktop_engine_compose": "not installed",
+  "wsl": "default version2; no installed distribution at audit",
+  "redis_server": "not installed",
+  "hardware_virtualization": "WMI mixed: hypervisor present, firmware virtualization false; no automatic BIOS/feature changes",
+  "system_installations_performed": false
+}

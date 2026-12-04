@@ -1,0 +1,15 @@
+{
+  "official_compose_schema": "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json",
+  "schema_validation": "passed",
+  "services": [
+    "backend",
+    "worker",
+    "frontend",
+    "redis-cache",
+    "redis-broker",
+    "prometheus",
+    "grafana"
+  ],
+  "actual_docker_build_or_runtime_test": false,
+  "blocker": "Docker Desktop/Engine/Compose absent"
+}

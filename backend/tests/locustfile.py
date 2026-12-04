@@ -1,8 +1,9 @@
 """Controlled localhost workload; never point at public registries or hosted services."""
 
 from collections import Counter
-from uuid import uuid4
+from random import uniform
 
+import gevent
 from locust import HttpUser, between, events, task
 
 codes = Counter()
@@ -31,7 +32,24 @@ class ScanUser(HttpUser):
             raise RuntimeError(
                 "Controlled load is restricted to the isolated localhost fixture server"
             )
-        self.client.headers["Authorization"] = "Bearer " + str(uuid4())
+        for _ in range(5):
+            with self.client.post(
+                "/__fixture__/identity",
+                name="POST controlled ES256 identity",
+                catch_response=True,
+            ) as response:
+                if response.status_code == 429:
+                    response.success()  # Expected backpressure, retained in raw status counts.
+                elif response.status_code == 200:
+                    self.client.headers["Authorization"] = (
+                        "Bearer " + response.json()["token"]
+                    )
+                    break
+                else:
+                    raise RuntimeError("Controlled identity creation failed")
+            gevent.sleep(1 + uniform(0, 0.2))
+        else:
+            raise RuntimeError("Controlled identity capacity remained unavailable")
         self.job = None
 
     @task(4)
@@ -47,6 +65,14 @@ class ScanUser(HttpUser):
                     "cancelled",
                     "expired",
                 }:
+                    if response.json().get("report_id"):
+                        with self.client.get(
+                            "/api/v1/scans/" + response.json()["report_id"],
+                            name="GET owned report",
+                            catch_response=True,
+                        ) as report:
+                            if report.status_code == 429:
+                                report.success()
                     self.job = None
                 if response.status_code == 429:
                     response.success()

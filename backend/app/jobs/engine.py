@@ -14,7 +14,7 @@ from ..ml.lifecycle import get_active_model
 from ..ml.routes import NamingInput, assess, capacity
 from ..models import ManifestScanRequest, ManualScanRequest, ScanReport, Strategy
 from ..operations.inference import public_prediction
-from ..operations.metrics import JOB_TIME, JOBS, ML_TIME, SERVICE, WAIT
+from ..operations.metrics import JOB_TIME, JOBS, SERVICE, WAIT
 from ..parsers import parse_manifest, parse_manual
 from ..project.github import snapshot
 from ..project.pipeline import ProjectPipeline
@@ -126,7 +126,9 @@ async def execute_input(app, row, payload):
         if kind == "github":
             body = RepositoryRequest.model_validate(payload)
             await progress("fetching_public_repository")
-            files, repository = await snapshot(body.url, body.ref, settings)
+            files, repository = await snapshot(
+                body.url, body.ref, settings, cache=app.state.public_cache
+            )
             options = body.model_dump()
             source_type = "github"
             archive = None
@@ -166,11 +168,9 @@ async def execute_input(app, row, payload):
         raise InputError("Package index unavailable.", status=422)
     dep = report.results[index].dependency
     await progress("shap_explanation")
-    start = perf_counter()
     result = await assess(
         NamingInput(ecosystem=dep.ecosystem.value, name=dep.name), user, True
     )
-    ML_TIME.labels(SERVICE, "shap").observe(perf_counter() - start)
     return None, {
         "assessment": result,
         "original_report_changed": False,
@@ -249,31 +249,33 @@ async def run_claimed(app, row):
                 )
     except asyncio.CancelledError:
         # Handles cooperative user cancel and process shutdown without killing shared workers.
-        await repo.command(
+        interrupted = await repo.command(
             "error",
             job=job_id,
             data={"lease": lease, "code": "worker_shutdown", "retry": True},
         )
-        JOBS.labels(SERVICE, "interrupted").inc()
+        JOBS.labels(SERVICE, interrupted.get("state", "fenced")).inc()
     except Exception as exc:  # noqa: BLE001 - untrusted/network boundary, log type only
         transient = (
             isinstance(exc, (TimeoutError, httpx.HTTPError))
             or isinstance(exc, InputError)
-            and exc.status >= 500
+            and (exc.status >= 500 or exc.status == 429)
         )
         code = (
             "scan_timeout"
             if isinstance(exc, TimeoutError)
             else "input_expired"
             if isinstance(exc, InputError) and exc.code == "input_expired"
+            else "resource_limited"
+            if isinstance(exc, InputError) and exc.status == 429
             else "transient_failure"
             if transient
             else "invalid_input"
         )
-        await repo.command(
+        failed = await repo.command(
             "error", job=job_id, data={"lease": lease, "code": code, "retry": transient}
         )
-        JOBS.labels(SERVICE, "retrying" if transient else "failed").inc()
+        JOBS.labels(SERVICE, failed.get("state", "fenced")).inc()
         logger.warning(
             "job_attempt_failed",
             extra={"job_id": job_id, "error_type": type(exc).__name__},

@@ -164,3 +164,35 @@ All routes below require the existing verified Supabase identity. Missing owners
 History source filters additionally accept `source_code`, `files`, `project_zip`, `github`, `manifest`, `lockfile`. Old reports default to schema version 1 and need no rewrite. New report.project includes graph, coverage, repository/archive metadata, conflicts and bounded intelligence. The graph retains exact instances and import observations; registry assessment indices deduplicate identities. Unknown versions and unassessed graph components remain explicit.
 
 These are synchronous bounded endpoints. The frontend uses a three-minute request timeout; browser disconnect is not guaranteed server cancellation. Parser, repository/network and input resource failures use sanitized typed errors (400/408/413/422/429/503 as applicable). Malformed supported files can return a saved partial report with file issues. No raw source is retained in a saved report. See the generated OpenAPI schema and [architecture](PHASE_7_SCANNING_ARCHITECTURE.md).
+
+
+## Phase 8 durable jobs and operations (0.8.0)
+
+Existing synchronous routes remain available. New intake routes return202 and safe job metadata, never a premature report. All private routes require the current verified Supabase bearer token; disabled accounts are rejected. An optional UUID `Idempotency-Key` header deduplicates an owner's canonical input. Reusing a key with different input returns409.
+
+| Method/path | Input/result |
+|---|---|
+| POST `/api/v1/jobs/manual`, `/manifest` | Existing manual/manifest schemas, including strategy/name/origin |
+| POST `/api/v1/jobs/project`, `/github` | Existing project/repository schemas |
+| POST `/api/v1/jobs/uploads`, `/manifest-upload` | Existing bounded multipart files/forms |
+| POST `/api/v1/jobs/artifacts/sbom` or `/explain` | Owned `report_id`, bounded `result_index` |
+| GET `/api/v1/jobs` | Owner list, `state`, `q`, `limit=1..100`, `offset=0..10000` |
+| GET `/api/v1/jobs/{id}` | Owner's current persisted stage/count/state/version |
+| POST `/api/v1/jobs/{id}/cancel` | Cooperative cancel; running work enters cancellation_requested |
+| POST `/api/v1/jobs/{id}/retry` |202 new job ID; only eligible failed/unexpired retained input |
+| GET `/api/v1/jobs/{id}/result` | Owner-only completed artifact; original-report deletion revokes access |
+| GET `/api/v1/jobs/{id}/events` | Header-authenticated fetch-SSE, bounded45-second connection, real snapshots/heartbeats |
+| GET `/api/v1/operations/capabilities` | Public fixed feature flags |
+| GET `/api/v1/operations/public-config` | Approved Supabase URL and intentionally public publishable key only |
+| GET `/api/v1/operations/access`, `/health` | Current role/enabled state and sanitized dependency health |
+| GET `/api/v1/live`, `/api/v1/ready` | Liveness; readiness200/503 |
+| GET `/api/v1/admin/{overview|users|jobs|audit}` | Current trusted admin; bounded operational data |
+| POST `/api/v1/admin/actions/{role|disable|enable|cancel|retry}` | Admin-only UUID target, explicit `confirmed=true`, optional validated role |
+| POST `/api/v1/admin/cache/invalidate` | Audited public/ML cache invalidation |
+| GET `/metrics` | Backend-only metrics bearer token; not the user's JWT |
+
+Job states: queued, running, retrying, completed, completed_partial, failed, cancellation_requested, cancelled, expired. `report_id` is available only after atomic verified publication. Leases/input refs/hashes are never public fields. A retry creates a new row and retains the old history; source files are not recreated after expiration.
+
+SSE credentials belong in the Authorization header, never query parameters. The client may provide Last-Event-ID; reconnect returns the latest durable revision rather than replaying an unbounded log. Heartbeats and automatic polling permit refresh/recovery. Ownership is checked before streaming headers and account access is refreshed during the stream. Cancellation and stale-lease checks also run at final transactional publication.
+
+Capacity responses use429 with retry guidance; unconfigured jobs/storage/DB use sanitized503. Cross-owner job/report/result/stream lookup returns404. No API grants arbitrary evidence writes, source execution or self-promotion.

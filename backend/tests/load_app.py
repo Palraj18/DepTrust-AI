@@ -6,25 +6,25 @@ Random Forest run; measurements do not establish Redis/Celery/Postgres capacity.
 
 import asyncio
 from contextlib import asynccontextmanager
+from datetime import datetime
 from tempfile import TemporaryDirectory
-from uuid import UUID
+from uuid import uuid4
 
 import httpx
-from fastapi import Request
 
-from backend.app.auth import Identity, require_user
 from backend.app.config import Settings
-from backend.app.errors import InputError
 from backend.app.jobs.engine import run_claimed
 from backend.app.main import create_app
 from backend.tests.conftest import default_handler
 from backend.tests.fakes import FakeHistory
 from backend.tests.job_fakes import FakeJobs
+from backend.tests.test_auth_database import SignedFixture
 
 temporary = TemporaryDirectory(prefix="deptrust-load-")
 history = FakeHistory()
 repository = FakeJobs(history)
 upstream_requests = 0
+identity = SignedFixture()
 
 
 def upstream(request):
@@ -37,27 +37,25 @@ app = create_app(
     Settings(
         _env_file=None,
         jobs_enabled=True,
+        supabase_publishable_key="sb_publishable_fixture",
+        supabase_secret_key="sb_secret_fixture",
         job_input_dir=temporary.name,
         max_retries=0,
         job_poll_seconds=1,
+        scans_per_minute=300,  # Explicit test profile; native default30 remains intact.
     ),
     history_repository=history,
     job_repository=repository,
     transport=httpx.MockTransport(upstream),
+    identity_transport=httpx.MockTransport(identity.identity_response),
 )
 
 
-async def fixture_user(request: Request):
-    try:
-        user = str(
-            UUID(request.headers.get("Authorization", "").removeprefix("Bearer "))
-        )
-    except ValueError:
-        raise InputError("Synthetic load identity required", status=401) from None
-    return Identity(user, "load@example.test", "")
+@app.post("/__fixture__/identity")
+async def fixture_identity():
+    return {"token": identity.token(str(uuid4()))}
 
 
-app.dependency_overrides[require_user] = fixture_user
 original_lifespan = app.router.lifespan_context
 
 
@@ -90,13 +88,55 @@ app.router.lifespan_context = lifespan
 
 @app.get("/__fixture__/measure")
 async def measure():
+    completed = [
+        r
+        for r in repository.rows.values()
+        if r.get("completed_at") and r.get("started_at")
+    ]
+    waits = sorted(
+        (
+            datetime.fromisoformat(r["started_at"])
+            - datetime.fromisoformat(r["created_at"])
+        ).total_seconds()
+        * 1000
+        for r in completed
+    )
+    durations = sorted(
+        (
+            datetime.fromisoformat(r["completed_at"])
+            - datetime.fromisoformat(r["started_at"])
+        ).total_seconds()
+        * 1000
+        for r in completed
+    )
+    evidence = [
+        e
+        for row in history.rows.values()
+        for item in row["report"].results
+        for e in item.registry.evidence + item.vulnerabilities.evidence
+    ]
+
+    def summary(values):
+        return {
+            "n": len(values),
+            "median_ms": values[len(values) // 2] if values else None,
+            "p95_ms": values[min(len(values) - 1, int(len(values) * 0.95))]
+            if values
+            else None,
+        }
+
     return {
         "upstream_requests": upstream_requests,
+        "verified_auth_lookups": identity.auth_calls,
         "claimed_jobs": repository.claims,
         "saved_reports": len(history.rows),
         "pending_jobs": sum(
             r["state"] in {"queued", "running", "retrying"}
             for r in repository.rows.values()
         ),
-        "scope": "synthetic_db_and_upstream_real_engine_and_frozen_ml",
+        "queue_wait": summary(waits),
+        "scan_completion": summary(durations),
+        "transport_evidence_cached": sum(e.cached for e in evidence),
+        "transport_evidence_total": len(evidence),
+        "scope": "mock_DB_and_public_Auth_lookup_real_ES256_verifier_engine_and_frozen_ML",
     }

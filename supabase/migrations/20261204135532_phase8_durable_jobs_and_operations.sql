@@ -98,6 +98,7 @@ begin
   ) then raise exception 'invalid_job_transition' using errcode='22023';end if;
   if new.total is not null and new.processed>new.total then raise exception 'invalid_job_progress' using errcode='22023';end if;
   if (old.state,old.stage,old.processed,old.total,old.report_id) is distinct from (new.state,new.stage,new.processed,new.total,new.report_id) then new.version:=old.version+1; end if;
+  if new.state in ('completed','completed_partial','failed','cancelled','expired') then new.completed_at:=coalesce(new.completed_at,now());end if;
   new.updated_at:=now();
  end if;
  return new;
@@ -182,7 +183,7 @@ begin
  if p_op='retry' then
   perform pg_advisory_xact_lock(18741608);select * into j from public.scan_jobs where id=p_job and user_id=p_user for update;
   if not found then raise exception 'job_not_found' using errcode='P0002';end if;
-  if j.state<>'failed' or j.expires_at<=now() or j.error_code not in ('transient_failure','worker_shutdown','lease_expired','scan_timeout') then raise exception 'job_not_retryable' using errcode='22023';end if;
+  if j.state<>'failed' or j.expires_at<=now() or j.error_code not in ('transient_failure','worker_shutdown','lease_expired','scan_timeout','resource_limited') then raise exception 'job_not_retryable' using errcode='22023';end if;
   if (select count(*) from public.scan_jobs where state in ('running','queued','retrying','cancellation_requested'))>=(select value from public.operational_settings where key='queue_limit') then raise exception 'queue_full';end if;
   if exists(select 1 from public.scan_jobs where user_id=p_user and state in ('running','queued','retrying','cancellation_requested')) then raise exception 'user_job_limit';end if;
   insert into public.scan_jobs(user_id,idempotency_key,input_sha256,input_ref,kind,scan_name,source_report_id,expires_at) values(j.user_id,gen_random_uuid(),j.input_sha256,j.input_ref,j.kind,j.scan_name,j.source_report_id,j.expires_at) returning * into j;return to_jsonb(j);
@@ -214,8 +215,8 @@ begin
    update public.job_attempts set finished_at=now() where job_id=j.id and attempt=j.attempts;return to_jsonb(j);
   end if;
   update public.scan_jobs set state=case when p_data->>'retry'='true' and attempts<3 and expires_at>now() then 'retrying' else 'failed' end,
-   stage='attempt_failed',error_code=case when p_data->>'code' in ('transient_failure','worker_shutdown','scan_timeout','invalid_input','input_expired') then p_data->>'code' else 'processing_failed' end,
-   available_at=now()+make_interval(secs=>least(60,power(2,j.attempts)::int)+random()*2),lease_token=null,lease_expires_at=null,delivered_at=null where id=j.id returning * into j;
+   stage='attempt_failed',error_code=case when p_data->>'code' in ('transient_failure','worker_shutdown','scan_timeout','invalid_input','input_expired','resource_limited') then p_data->>'code' else 'processing_failed' end,
+   available_at=now()+make_interval(secs=>case when p_data->>'code'='resource_limited' then 60 else least(60,power(2,j.attempts)::int) end+random()*2),lease_token=null,lease_expires_at=null,delivered_at=null where id=j.id returning * into j;
   update public.job_attempts set finished_at=now(),error_code=j.error_code where job_id=j.id and attempt=j.attempts;return to_jsonb(j);
  end if;
  raise exception 'unsupported_job_operation' using errcode='22023';

@@ -1,2 +1,5 @@
 # Isolated .load-venv: does not modify the trained-model environment.
 locust==2.48.0
+
+# Isolated advisory audit tool; never installed in the frozen ML environment.
+pip-audit==2.10.1

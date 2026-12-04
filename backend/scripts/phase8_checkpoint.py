@@ -13,7 +13,7 @@ from backend.app.config import ROOT, Settings
 
 
 def main(checkpoint_name="integration"):
-    if checkpoint_name not in {"integration", "completed"}:
+    if checkpoint_name not in {"integration", "recovery-tested", "completed"}:
         raise ValueError("Choose a known Phase 8 checkpoint name")
     if checkpoint_name == "completed" and subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
         raise RuntimeError(
@@ -127,6 +127,6 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--name", choices=["integration", "completed"], default="integration"
+        "--name", choices=["integration", "recovery-tested", "completed"], default="integration"
     )
     main(parser.parse_args().name)

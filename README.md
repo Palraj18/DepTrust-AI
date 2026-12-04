@@ -1,6 +1,6 @@
 # DepTrust AI
 
-Current application: **0.7.0**. Phase 7 adds static source/project/ZIP/public GitHub scanning, evidenced dependency graphs, registry-rechecked similarity, exact OSV batching, verified upgrade boundaries, constraint observations, validated CycloneDX SBOMs and owner-only comparisons. Existing authentication, scanning modes, research and the active Phase 6 model remain intact. Start with the [Phase 7 report](docs/PHASE_7_REPORT.md), [supported formats/limits](docs/PHASE_7_SUPPORTED_FORMATS.md), [verification](docs/PHASE_7_TESTING.md) and [startup/recovery](docs/PHASE_7_HANDOFF.md).
+Current application: **0.8.0**. Phase 8 adds durable private background jobs, authenticated live progress, cancellation/retry, trusted administration, PostgreSQL resource limits, public Redis caching, Linux Celery/Compose configuration and protected monitoring. The native Windows worker uses the existing Supabase project. Docker/Redis runtime verification remains blocked until the documented local prerequisites are installed. See the [Phase 8 report](docs/PHASE_8_REPORT.md), [architecture](docs/PHASE_8_ARCHITECTURE.md), [startup/Docker guide](docs/PHASE_8_DOCKER_GUIDE.md), [testing](docs/PHASE_8_TESTING.md) and [handoff](docs/PHASE_8_HANDOFF.md). All Phase 7 scanning and frozen ML/research artifacts are preserved.
 
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 
@@ -9,6 +9,15 @@ Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-sele
 ## Run on Windows PowerShell
 
 The configured project is `kwkyzvpiuqieoyxiinxe`. The owner has filled the ignored root `.env` and `frontend/.env.local`. For a fresh checkout, follow [Supabase setup](docs/SUPABASE_SETUP.md), including migrations and modern API keys. Never overwrite configured files with blank examples.
+
+For the configured checkout, no reinstall is needed:
+
+```powershell
+.\scripts\deptrust.ps1 start
+.\scripts\deptrust.ps1 status
+```
+
+The script starts frontend, API and native durable worker. Use `stop` for cooperative shutdown or `restart -Service worker` for an individual service. Keep `.env` and `frontend/.env.local` private. Manual equivalent commands follow; dependency installation is only needed for a fresh environment.
 
 Terminal 1, repository root, using the existing Python 3.11 environment:
 

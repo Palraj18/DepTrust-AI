@@ -6,11 +6,15 @@ import hashlib
 import json
 import re
 from pathlib import PurePosixPath
+from time import perf_counter
 from urllib.parse import quote, urlsplit
 
 import httpx
 
 from ..errors import InputError
+from ..models import Evidence
+from ..operations.metrics import EXTERNAL, EXTERNAL_ERRORS, SERVICE
+from ..upstream import JsonResult
 from .safety import allowed, path_name
 
 
@@ -37,12 +41,13 @@ def repository_identity(url):
     return owner, repo
 
 
-async def snapshot(url, ref, settings, client=None):
+async def snapshot(url, ref, settings, client=None, cache=None):
     owner, repo = repository_identity(url)
     base = f"https://api.github.com/repos/{owner}/{repo}"
     issues = []
+    tree_evidence = {}
 
-    async def get(c, endpoint, max_bytes=2_097_152, params=None):
+    async def fetch(c, endpoint, max_bytes=2_097_152, params=None):
         async with c.stream("GET", endpoint, params=params) as response:
             if response.status_code in {403, 429}:
                 raise InputError(
@@ -78,6 +83,49 @@ async def snapshot(url, ref, settings, client=None):
                         status=413,
                     )
             return json.loads(raw)
+
+    async def get(c, endpoint, max_bytes=2_097_152, params=None):
+        # Only immutable public tree metadata. Branch/commit resolution stays fresh;
+        # raw source blobs are never written to the shared intelligence cache.
+        immutable = endpoint.startswith(base + "/git/trees/")
+        key = "github-tree:" + endpoint + json.dumps(params, sort_keys=True)
+        if cache and immutable:
+            hit = await cache.get(key)
+            if hit and hit.ok and hit.evidence.source_url == endpoint:
+                tree_evidence.update(hit.evidence.model_dump(mode="json"))
+                return hit.data
+        started = perf_counter()
+        try:
+            data = await fetch(c, endpoint, max_bytes, params)
+            if cache and immutable:
+                raw = json.dumps(data).encode()
+                evidence = Evidence(
+                    source="GitHub immutable tree metadata",
+                    source_url=endpoint,
+                    response_sha256=hashlib.sha256(raw).hexdigest(),
+                )
+                tree_evidence.update(evidence.model_dump(mode="json"))
+                await cache.put(
+                    key,
+                    JsonResult(
+                        data,
+                        evidence,
+                        size=len(raw),
+                    ),
+                )
+            return data
+        except InputError as exc:
+            EXTERNAL_ERRORS.labels(
+                SERVICE,
+                "api.github.com",
+                "rate_limited" if exc.code == "github_rate_limit" else "http_error",
+            ).inc()
+            raise
+        except httpx.HTTPError:
+            EXTERNAL_ERRORS.labels(SERVICE, "api.github.com", "network_error").inc()
+            raise
+        finally:
+            EXTERNAL.labels(SERVICE, "api.github.com").observe(perf_counter() - started)
 
     async def collect(c):
         metadata = await get(c, base)
@@ -182,6 +230,7 @@ async def snapshot(url, ref, settings, client=None):
             "ref": branch,
             "commit": sha,
             "tree_sha": tree_sha,
+            "tree_metadata_evidence": tree_evidence or None,
             "public": True,
             "files_fetched": len(files),
             "bytes_fetched": total,
@@ -202,7 +251,7 @@ async def snapshot(url, ref, settings, client=None):
                 headers={
                     "Accept": "application/vnd.github+json",
                     "X-GitHub-Api-Version": "2022-11-28",
-                    "User-Agent": "DepTrust-AI-static-scan/0.7.0",
+                    "User-Agent": "DepTrust-AI-static-scan/0.8.0",
                 },
             ) as owned:
                 return await collect(owned)
