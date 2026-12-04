@@ -29,7 +29,7 @@ async def main():
             job = await repo.command("submit", account["id"], data={"kind": "manual", "key": str(uuid4()), "sha256": digest, "input_ref": ref, "scan_name": "Reserved browser " + purpose + " fixture"})
             output[purpose] = job["id"]
             if purpose == "cancel":
-                response = await client.patch(settings.supabase_url + "/rest/v1/scan_jobs", headers=headers, params={"id": "eq." + job["id"]}, json={"available_at": (utcnow() + timedelta(minutes=5)).isoformat()})
+                response = await client.patch(settings.supabase_url + "/rest/v1/scan_jobs", headers=headers, params={"id": "eq." + job["id"]}, json={"available_at": (utcnow() + timedelta(minutes=30)).isoformat()})
                 response.raise_for_status()
             else:
                 claim = await repo.command("claim", job=job["id"], data={"worker_id": "fixture-browser-setup"})

@@ -75,7 +75,7 @@ create table public.operational_audit (
 );
 create table public.worker_heartbeats(id text primary key,last_seen timestamptz not null default now(),state text not null default 'idle');
 create table public.operational_settings(key text primary key,value integer not null check(value>0));
-insert into public.operational_settings values('queue_limit',100),('per_user_pending',5),('global_running',2),('per_user_running',1);
+insert into public.operational_settings values('queue_limit',100),('per_user_pending',5),('global_running',2),('per_user_running',1),('cache_generation',1);
 alter table public.operational_audit enable row level security;
 alter table public.worker_heartbeats enable row level security;
 alter table public.operational_settings enable row level security;
@@ -118,6 +118,7 @@ language plpgsql security invoker set search_path='' as $$
 declare j public.scan_jobs; item public.scan_jobs; lease uuid;worker text;result jsonb;limit_value integer;count_value integer;
 begin
  if p_user is not null and not deptrust_private.account_allowed(p_user) then raise exception 'account_disabled' using errcode='42501';end if;
+ if p_op='cache_generation' then return jsonb_build_object('generation',(select value from public.operational_settings where key='cache_generation'));end if;
  if p_op='statistics' then return jsonb_build_object('jobs',(select coalesce(jsonb_object_agg(state,n),'{}') from(select state,count(*) n from public.scan_jobs group by state)t),'available_workers',(select count(*) from public.worker_heartbeats where last_seen>now()-interval '45 seconds' and state<>'stopped'));end if;
  if p_op='access' then return jsonb_build_object('role',coalesce((select role from public.account_access where user_id=p_user),'user'),'enabled',true);end if;
  if p_op='rate' then
@@ -226,7 +227,7 @@ grant execute on function public.deptrust_job_command(text,uuid,uuid,jsonb) to s
 
 create function public.deptrust_admin_command(p_actor uuid,p_op text,p_target uuid default null,p_data jsonb default '{}') returns jsonb
 language plpgsql security definer set search_path='' as $$
-declare result jsonb;
+declare result jsonb;generation integer;
 begin
  if not deptrust_private.account_allowed(p_actor) or not exists(select 1 from public.account_access where user_id=p_actor and role='admin' and not disabled) then raise exception 'admin_required' using errcode='42501';end if;
  if p_op='overview' then
@@ -239,14 +240,15 @@ begin
   where coalesce(u.email,'') ilike '%'||left(coalesce(p_data->>'query',''),100)||'%' order by u.created_at desc limit 50)t),'[]');
  elsif p_op='jobs' then return coalesce((select jsonb_agg(t) from(select id,user_id,kind,state,stage,created_at,updated_at,attempts,error_code from public.scan_jobs order by created_at desc limit 100)t),'[]');
  elsif p_op='audit' then return coalesce((select jsonb_agg(t) from(select * from public.operational_audit order by id desc limit 100)t),'[]');
- elsif p_op='cache_invalidate' then null;
+ elsif p_op='retry_preflight' then select to_jsonb(j) into result from public.scan_jobs j where j.id=p_target;if result is null then raise exception 'job_not_found' using errcode='P0002';end if;return result;
+ elsif p_op='cache_invalidate' then update public.operational_settings set value=value+1 where key='cache_generation' returning value into generation;
  elsif p_op in ('role','disable','enable') then
   if p_data->>'confirmed'<>'true' or p_data->>'confirmed' is null then raise exception 'confirmation_required' using errcode='22023';end if;
   if not exists(select 1 from auth.users where id=p_target) then raise exception 'account_not_found' using errcode='P0002';end if;
   perform pg_advisory_xact_lock(18741609);
   if not exists(select 1 from public.account_access where user_id=p_actor and role='admin' and not disabled) then raise exception 'admin_required' using errcode='42501';end if;
   if p_target=p_actor and (p_op='disable' or (p_op='role' and p_data->>'role'<>'admin')) then raise exception 'self_lockout_denied' using errcode='22023';end if;
-  if p_op='role' and p_data->>'role' not in ('user','admin') then raise exception 'invalid_role' using errcode='22023';end if;
+  if p_op='role' and coalesce(p_data->>'role','') not in ('user','admin') then raise exception 'invalid_role' using errcode='22023';end if;
   insert into public.account_access(user_id) values(p_target) on conflict do nothing;
   if p_op='role' then update public.account_access set role=p_data->>'role',updated_at=now() where user_id=p_target;
   else update public.account_access set disabled=(p_op='disable'),updated_at=now() where user_id=p_target;end if;
@@ -257,7 +259,7 @@ begin
   if result is null then raise exception 'job_not_found' using errcode='P0002';end if;
  else raise exception 'unsupported_admin_operation' using errcode='22023';end if;
  insert into public.operational_audit(actor,action,target) values(p_actor,p_op,p_target);
- return jsonb_build_object('ok',true);
+ return jsonb_build_object('ok',true,'cache_generation',generation);
 end;$$;
 revoke all on function public.deptrust_admin_command(uuid,text,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.deptrust_admin_command(uuid,text,uuid,jsonb) to service_role;

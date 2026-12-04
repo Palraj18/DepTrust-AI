@@ -31,6 +31,12 @@ CACHE = Counter(
     ["service", "outcome"],
     registry=registry,
 )
+CACHE_GENERATION = Gauge(
+    "deptrust_cache_generation",
+    "Last observed database cache generation; zero before synchronization",
+    ["service"],
+    registry=registry,
+)
 EXTERNAL = Histogram(
     "deptrust_external_duration_seconds",
     "External JSON request duration",

@@ -1,6 +1,6 @@
 # Phase 8 targeted security audit
 
-Date:4 December2026. Scope is local authenticated application changes and the intended existing Supabase project. No deployment, real-user privilege grant, database reset, training or purchased service occurred.
+Date:4 December 2026. Scope is local authenticated application changes and the intended existing Supabase project. No deployment, real-user privilege grant, database reset, training or purchased service occurred.
 
 ## Verified controls and evidence
 
@@ -8,10 +8,10 @@ Date:4 December2026. Scope is local authenticated application changes and the in
 |---|---|---|
 | Identity | Signature/issuer/audience/expiry/confirmed-account verification; current disable/role checks | Existing auth regressions; real two-account auth/history suite |
 | Ownership | Owner-filtered API operations and RLS/column grants for jobs/attempts/events/reports | `phase8-live.json`, `phase8-security-live.json` |
-| Privilege escalation | Trusted role table, service-only RPCs, no metadata-based grant | Actual direct REST write/RPC denial; fake `user_metadata.role=admin` still gets403 |
+| Privilege escalation | Trusted role table, service-only RPCs, no metadata-based grant | Actual direct REST write/RPC denial; fake `user_metadata.role=admin` still gets 403 |
 | Admin mutations | Explicit confirmation, current-role recheck, self-lockout rejection, atomic audit/provisioning | Live role/disable/audit checks; no real account auto-promoted |
 | Task execution | JSON UUID-only messages; lease fencing and transactional immutable report publication | Stale lease, repeated delivery/finalization, cancellation and retry live checks |
-| Artifact privacy | Owned original report required; original deletion revokes saved artifact access | Actual native SBOM completion then source-report delete/result404 |
+| Artifact privacy | Owned original report required; original deletion revokes saved artifact access | Actual native SBOM completion then source-report delete/result 404 |
 | Temporary files | Private ACL/0700, UUID paths, hashes, size/quota/TTL, no reparse traversal | New storage and threaded quota/deletion regression tests |
 | Resource abuse | Atomic PG queue/admission/rate limits plus optional Redis rate gate | Unit fault tests and live job limits; controlled Locust workload |
 | Public cache | Restricted public data, versioned keys, bounded schema/JSON, original timestamps, failure fallback | Fake-Redis tests; actual Redis execution blocked |

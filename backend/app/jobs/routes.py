@@ -332,6 +332,24 @@ async def admin_action(
     request: Request,
     user: Annotated[Identity, Depends(require_admin)],
 ):
+    if not body.confirmed:
+        raise InputError(
+            "Confirm this administrative change.",
+            code="confirmation_required",
+            status=422,
+        )
+    if action == "role" and body.role is None:
+        raise InputError("Choose a valid role.", code="invalid_role", status=422)
+    if action == "retry":
+        original = await service(request).repo.admin(
+            user.user_id, "retry_preflight", str(body.target)
+        )
+        if not service(request).public(original)["can_retry"]:
+            raise InputError(
+                "Temporary input is unavailable or this job is not retryable. Ask the owner to resubmit.",
+                code="job_not_retryable",
+                status=409,
+            )
     return await service(request).repo.admin(
         user.user_id, action, str(body.target), body.model_dump(mode="json")
     )
@@ -341,9 +359,16 @@ async def admin_action(
 async def invalidate(
     request: Request, user: Annotated[Identity, Depends(require_admin)]
 ):
-    await service(request).repo.admin(user.user_id, "cache_invalidate")
-    await request.app.state.public_cache.invalidate()
-    return {"ok": True}
+    from ..operations.invalidation import set_generation
+
+    changed = await service(request).repo.admin(user.user_id, "cache_invalidate")
+    set_generation(request.app, changed["cache_generation"])
+    cleaned = await request.app.state.public_cache.invalidate()
+    return {
+        "ok": True,
+        "cache_generation": changed["cache_generation"],
+        "redis_physical_cleanup": cleaned,
+    }
 
 
 @router.get("/metrics", include_in_schema=False)

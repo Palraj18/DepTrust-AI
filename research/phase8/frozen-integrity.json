@@ -1,8 +1,10 @@
 {
+  "verified_on": "2026-12-05",
   "unchanged": true,
   "active": "synthetic-naming-v1",
   "candidate": "research preview only",
   "training_performed": false,
+  "phase7_screenshots_unchanged": 54,
   "files": [
     {
       "path": "datasets/phase6/dataset.json",

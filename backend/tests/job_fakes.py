@@ -1,7 +1,7 @@
 """Explicit in-memory fault/load fixtures. Never imported by the runtime application."""
 
 import asyncio
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from backend.app.auth import Identity
@@ -18,6 +18,7 @@ class FakeJobs:
         self.fail = False
         self.slots = {}
         self.claims = 0
+        self.cache_generation = 1
 
     async def access(self, user):
         if self.fail:
@@ -47,6 +48,8 @@ class FakeJobs:
         async with self.lock:
             if op == "access":
                 return {"role": "user", "enabled": True}
+            if op == "cache_generation":
+                return {"generation": self.cache_generation}
             if op == "rate":
                 return {"allowed": True}
             if op == "statistics":
@@ -93,6 +96,15 @@ class FakeJobs:
                     >= 5
                 ):
                     raise InputError("Queue full", status=429)
+                if (
+                    sum(
+                        r["state"]
+                        in {"queued", "running", "retrying", "cancellation_requested"}
+                        for r in self.rows.values()
+                    )
+                    >= 100
+                ):
+                    raise InputError("Global fixture queue full", status=429)
                 now = utcnow().isoformat()
                 row = {
                     "id": str(uuid4()),
@@ -109,6 +121,7 @@ class FakeJobs:
                     "attempts": 0,
                     "version": 1,
                     "created_at": now,
+                    "available_at": now,
                     "updated_at": now,
                     "expires_at": (utcnow() + timedelta(hours=1)).isoformat(),
                     "completed_at": None,
@@ -131,13 +144,14 @@ class FakeJobs:
                 for row in self.rows.values():
                     if (
                         row["state"] in {"queued", "retrying"}
+                        and datetime.fromisoformat(row["available_at"]) <= utcnow()
                         and (job is None or row["id"] == job)
                         and not any(r["user_id"] == row["user_id"] for r in active)
                     ):
                         row.update(
                             state="running",
                             lease_token=str(uuid4()),
-                            started_at=utcnow().isoformat(),
+                            started_at=row.get("started_at") or utcnow().isoformat(),
                             worker_id=data["worker_id"],
                             attempts=row["attempts"] + 1,
                         )
@@ -175,6 +189,14 @@ class FakeJobs:
                         else "failed",
                         error_code=data["code"],
                         lease_token=None,
+                        available_at=(
+                            utcnow()
+                            + timedelta(
+                                seconds=60
+                                if data["code"] == "resource_limited"
+                                else 2 ** row["attempts"]
+                            )
+                        ).isoformat(),
                     )
                 else:
                     if "report" in data:

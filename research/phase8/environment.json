@@ -12,5 +12,8 @@
   "wsl": "default version2; no installed distribution at audit",
   "redis_server": "not installed",
   "hardware_virtualization": "WMI mixed: hypervisor present, firmware virtualization false; no automatic BIOS/feature changes",
-  "system_installations_performed": false
+  "system_installations_performed": false,
+  "finalization_date": "2026-12-05",
+  "docker_rechecked": "No docker command or Docker Desktop executable; WSL list has no distribution",
+  "no_system_installations_or_restarts": true
 }

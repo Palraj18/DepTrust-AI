@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "actual_native_api_and_postgres": true,
+  "checks": [
+    "owned_job_sql_pagination_and_safe_fields",
+    "missing_admin_role_rejected_without_mutation",
+    "administrative_confirmation_required",
+    "administrator_cannot_retry_missing_input",
+    "metadata_role_does_not_authorize",
+    "database_cache_generation_invalidates_without_redis",
+    "independent_native_worker_synchronizes_generation_before_scan",
+    "historical_report_evidence_remains_unchanged_after_invalidation"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "verified_on_local_date": "2026-12-05",
+  "verified_at_utc": "2026-12-04T19:49:29.767436+00:00",
+  "project_ref": "kwkyzvpiuqieoyxiinxe",
+  "removed_fixture_accounts": 2,
+  "removed_fixture_ids": [
+    "1f132c2a-fa00-4028-aa2c-2bdcccd3bf83",
+    "c9d6e986-908e-485a-8efe-1dbb662edc02"
+  ],
+  "global_sessions_signed_out": true,
+  "remote_account_404_verified": true,
+  "fixture_jobs_reports_access_rows_remaining": 0,
+  "fixture_profile_rows_remaining": 0,
+  "profiles_verification": "passed via authorized read-only SQL; existing Data API permission revocation preserved",
+  "fixture_input_files_remaining": 0,
+  "fixture_input_files_removed": 0,
+  "private_fixture_credentials_file_removed": true,
+  "non_fixture_account_set_unchanged": true,
+  "non_fixture_accounts_preserved": 1,
+  "non_fixture_id_set_sha256": "e9ec3b65b56123b3c28a0fa90035fd7b457363d091234a315d5960147e5644ff",
+  "known_credential_scan_source_files": 778,
+  "known_credential_scan_build_files": 66,
+  "credential_scan": "passed; intentionally public build publishable key permitted",
+  "read_only_sql_remaining": {
+    "account_access": 0,
+    "auth_users": 0,
+    "profiles": 0,
+    "scan_jobs": 0,
+    "scan_reports": 0
+  }
+}

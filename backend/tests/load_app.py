@@ -126,9 +126,26 @@ async def measure():
         }
 
     return {
+        "temporary_input_dir": temporary.name,
         "upstream_requests": upstream_requests,
         "verified_auth_lookups": identity.auth_calls,
         "claimed_jobs": repository.claims,
+        "claim_attempts": repository.claims,
+        "job_states": {
+            state: sum(r["state"] == state for r in repository.rows.values())
+            for state in sorted({r["state"] for r in repository.rows.values()})
+        },
+        "failed_job_errors": {
+            code: sum(
+                r["state"] == "failed" and r.get("error_code") == code
+                for r in repository.rows.values()
+            )
+            for code in {
+                r.get("error_code")
+                for r in repository.rows.values()
+                if r["state"] == "failed"
+            }
+        },
         "saved_reports": len(history.rows),
         "pending_jobs": sum(
             r["state"] in {"queued", "running", "retrying"}

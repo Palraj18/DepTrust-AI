@@ -1,0 +1,19 @@
+{
+  "verified_on": "2026-12-05",
+  "ruff_backend": "passed",
+  "compileall_backend": "passed",
+  "runtime_pip_check": "passed",
+  "isolated_tools_pip_check": "passed",
+  "eslint": "passed (retained final run)",
+  "frontend_build": "passed (retained final run)",
+  "backend_full_tests": 292,
+  "public_live_tests": 3,
+  "frontend_tests": 58,
+  "unique_browser_scenarios": 60,
+  "focused_phase8_tests_included_in_full": 22,
+  "native_integration_and_cache_generation": "passed; retained real-service evidence",
+  "docker_runtime": "blocked, not installed",
+  "phase9_started": false,
+  "models_retrained": false,
+  "deployment_performed": false
+}

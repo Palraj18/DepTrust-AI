@@ -1,13 +1,9 @@
 {
-  "attempts": 20,
-  "audit_records": 4,
+  "attempts": 0,
+  "audit_records": 6,
   "duplicate_attempts": 0,
-  "events": 78,
-  "job_states": {
-    "cancelled": 9,
-    "completed": 11,
-    "failed": 3
-  },
+  "events": 0,
+  "job_states": {},
   "missing_latest_events": 0,
   "private_column_readable": false,
   "public_tables": [

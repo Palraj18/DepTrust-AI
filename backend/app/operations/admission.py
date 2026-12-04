@@ -18,6 +18,9 @@ async def scan_user(request: Request, user: Annotated[Identity, Depends(require_
     ):  # Explicit isolated test repository / unconfigured local application.
         yield user
         return
+    from .invalidation import synchronize
+
+    await synchronize(request.app)
     token = str(uuid4())
     payload = {"p_user": user.user_id, "p_token": token, "p_release": False}
     allowed = await repo.rpc("deptrust_request_capacity", payload)

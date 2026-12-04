@@ -40,7 +40,7 @@ export function getApiBaseUrl() {
 
 export function getDisplayBackendTarget() {
   const base = getApiBaseUrl();
-  return base || 'Vite Proxy -> http://127.0.0.1:8000';
+  return base || `Vite Proxy -> ${import.meta.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000'}`;
 }
 
 export class ApiClientError extends Error {

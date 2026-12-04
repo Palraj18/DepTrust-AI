@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST queued hybrid scan,HTTPError('500 Server Error: Internal Server Error for url: POST queued hybrid scan'),2,2026-12-04T15:17:49Z,2026-12-04T15:17:52Z

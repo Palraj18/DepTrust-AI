@@ -4,7 +4,9 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 import subprocess
+import tempfile
 import time
 import urllib.request
 from datetime import UTC, datetime
@@ -67,6 +69,7 @@ def main():
             stderr=log,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
+        temporary_input_dir = None
         try:
             for _ in range(60):
                 try:
@@ -78,6 +81,10 @@ def main():
                     time.sleep(0.5)
             else:
                 raise RuntimeError("Isolated load server did not start")
+            with urllib.request.urlopen(
+                "http://127.0.0.1:8001/__fixture__/measure", timeout=5
+            ) as response:
+                temporary_input_dir = json.load(response)["temporary_input_dir"]
             measured = psutil.Process(server.pid)
             # Python virtualenv launcher can own the real Python child on Windows.
             children = measured.children(recursive=True)
@@ -145,6 +152,23 @@ def main():
                                 "host_available_bytes": psutil.virtual_memory().available,
                             }
                         )
+                        if samples[-1]["host_available_bytes"] < 536_870_912:
+                            owned = psutil.Process(process.pid)
+                            for child in owned.children(recursive=True):
+                                child.terminate()
+                            process.terminate()
+                            process.wait(timeout=15)
+                            (output / "latest-attempt.json").write_text(
+                                json.dumps(
+                                    {
+                                        "blocked": "available_RAM_below_512MiB_during_scenario",
+                                        "users": users,
+                                        "completed_scenarios": len(rows),
+                                    },
+                                    indent=2,
+                                )
+                            )
+                            return
                         time.sleep(1)
                 if process.returncode:
                     raise RuntimeError(
@@ -161,6 +185,7 @@ def main():
                         "http://127.0.0.1:8001/__fixture__/measure", timeout=5
                     )
                 )
+                snapshot.pop("temporary_input_dir", None)
                 rows.append(
                     {
                         "users": users,
@@ -199,6 +224,21 @@ def main():
                         indent=2,
                     )
                 )
+            if len(rows) == 4:
+                (output / "latest-attempt.json").write_text(
+                    json.dumps(
+                        {
+                            "checked_at": datetime.now(UTC).isoformat(),
+                            "completed_scenarios": 4,
+                            "all_requested_completed": True,
+                            "unexpected_http_failures": sum(
+                                int(r["locust"]["Failure Count"]) for r in rows
+                            ),
+                            "fifty_users": "not run under the conservative laptop budget",
+                        },
+                        indent=2,
+                    )
+                )
             print(
                 json.dumps(
                     {
@@ -209,10 +249,20 @@ def main():
             )
         finally:
             # Only the subprocess tree started here is terminated; never unrelated processes.
-            for child in psutil.Process(server.pid).children(recursive=True):
+            children = psutil.Process(server.pid).children(recursive=True)
+            for child in children:
                 child.terminate()
             server.terminate()
             server.wait(timeout=15)
+            psutil.wait_procs(children, timeout=10)
+            if temporary_input_dir:
+                target = Path(temporary_input_dir).resolve()
+                assert (
+                    target.parent == Path(tempfile.gettempdir()).resolve()
+                    and target.name.startswith("deptrust-load-")
+                    and not target.is_symlink()
+                )
+                shutil.rmtree(target, ignore_errors=False) if target.exists() else None
 
 
 if __name__ == "__main__":

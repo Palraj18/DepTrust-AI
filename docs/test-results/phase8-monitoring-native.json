@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "actual_native_processes": {
+    "api": {
+      "protected": true,
+      "parsed_metric_families": 17,
+      "separate_process_service_label": true
+    },
+    "worker": {
+      "protected": true,
+      "parsed_metric_families": 19,
+      "separate_process_service_label": true
+    }
+  },
+  "readiness": {
+    "ready": true,
+    "database": true,
+    "model": true,
+    "worker": true,
+    "cache": false,
+    "cache_optional": true,
+    "broker": null
+  },
+  "prometheus_grafana_container_execution": false
+}

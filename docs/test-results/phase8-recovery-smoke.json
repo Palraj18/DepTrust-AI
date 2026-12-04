@@ -1,0 +1,31 @@
+{
+  "verified_on": "2026-12-05",
+  "all_passed": true,
+  "app_version": "0.8.0",
+  "checks": {
+    "frontend": 200,
+    "frontend_proxy": 200,
+    "readiness": 200,
+    "ready_details": {
+      "ready": true,
+      "database": true,
+      "model": true,
+      "worker": true,
+      "cache": false,
+      "cache_optional": true,
+      "broker": null
+    },
+    "model": 200,
+    "research": 200,
+    "private_history_requires_auth": true,
+    "metrics_requires_auth": true
+  },
+  "frozen_files_unchanged": 25,
+  "phase7_screenshots_unchanged": 54,
+  "migrations_aligned": true,
+  "backend_port": 8010,
+  "frontend_port": 5180,
+  "temporary_account_cleanup_verified": true,
+  "full_test_suites_repeated_during_finalization": false,
+  "docker_runtime_verified": false
+}

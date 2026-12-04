@@ -17,7 +17,10 @@ async def public_prediction(cache, model, item):
     identity = json.dumps(
         [model.metadata, dep.ecosystem.value, dep.name], sort_keys=True
     )
-    key = "deptrust:ml:v1:" + hashlib.sha256(identity.encode()).hexdigest()
+    key = (
+        f"deptrust:ml:v1:{cache.generation if cache else 1}:"
+        + hashlib.sha256(identity.encode()).hexdigest()
+    )
     client = (
         cache.client
         if cache and cache.ttl > 0 and item.registry.state == "exists"

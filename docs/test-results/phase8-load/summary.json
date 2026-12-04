@@ -1,0 +1,254 @@
+{
+  "scope": "Controlled localhost: in-memory transaction fixture and mocked public APIs/Auth lookup; real ES256 verification, FastAPI, parsers, job engine and frozen Random Forest. No Redis/Celery/Postgres scaling claim.",
+  "duration_seconds_per_scenario": 35,
+  "numeric_thread_cap": 1,
+  "source_sha256": {
+    "backend/app/jobs/storage.py": "11c3048a4b8d9ac05e655add54e1e3e9e6068529bca80c883c97ab110c889186",
+    "backend/app/jobs/engine.py": "1c0891d355341e9484a0024aa4f2b3357d7f2c472e79b58134021c26c6331436",
+    "backend/tests/load_app.py": "6a08ce44a4358d893cdb4fe653ab7948f92dc4a8912e3bbdaa315314a1d2d44c",
+    "backend/tests/locustfile.py": "eed45c4975beb591689e0ed23dd21a183a91c26662138bb22c0a5f5c05431e64"
+  },
+  "results": [
+    {
+      "users": 1,
+      "locust": {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "91",
+        "Failure Count": "0",
+        "Median Response Time": "5",
+        "Average Response Time": "22.94513406641372",
+        "Min Response Time": "2.3736999719403684",
+        "Max Response Time": "192.3788000131026",
+        "Average Content Size": "5183.615384615385",
+        "Requests/s": "2.6492976559842853",
+        "Failures/s": "0.0",
+        "50%": "5",
+        "66%": "12",
+        "75%": "37",
+        "80%": "45",
+        "90%": "69",
+        "95%": "87",
+        "98%": "120",
+        "99%": "190",
+        "99.9%": "190",
+        "99.99%": "190",
+        "100%": "190"
+      },
+      "status_codes": {
+        "200": 66,
+        "202": 25
+      },
+      "api_peak_rss_bytes": 271040512,
+      "api_peak_cpu_percent": 103.1,
+      "host_min_available_bytes": 2928529408,
+      "actual_fixture_snapshot": {
+        "upstream_requests": 4,
+        "verified_auth_lookups": 90,
+        "claimed_jobs": 25,
+        "claim_attempts": 25,
+        "job_states": {
+          "completed": 25
+        },
+        "failed_job_errors": {},
+        "saved_reports": 42,
+        "pending_jobs": 0,
+        "queue_wait": {
+          "n": 25,
+          "median_ms": 0.536,
+          "p95_ms": 2.012
+        },
+        "scan_completion": {
+          "n": 25,
+          "median_ms": 9.716000000000001,
+          "p95_ms": 28.676
+        },
+        "transport_evidence_cached": 130,
+        "transport_evidence_total": 134,
+        "scope": "mock_DB_and_public_Auth_lookup_real_ES256_verifier_engine_and_frozen_ML"
+      }
+    },
+    {
+      "users": 5,
+      "locust": {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "419",
+        "Failure Count": "0",
+        "Median Response Time": "5",
+        "Average Response Time": "44.68160811608862",
+        "Min Response Time": "2.4656999739818275",
+        "Max Response Time": "332.9465999850072",
+        "Average Content Size": "4983.0334128878285",
+        "Requests/s": "12.21763693470735",
+        "Failures/s": "0.0",
+        "50%": "5",
+        "66%": "12",
+        "75%": "47",
+        "80%": "100",
+        "90%": "160",
+        "95%": "220",
+        "98%": "270",
+        "99%": "290",
+        "99.9%": "330",
+        "99.99%": "330",
+        "100%": "330"
+      },
+      "status_codes": {
+        "200": 298,
+        "202": 121
+      },
+      "api_peak_rss_bytes": 295059456,
+      "api_peak_cpu_percent": 110.9,
+      "host_min_available_bytes": 2730016768,
+      "actual_fixture_snapshot": {
+        "upstream_requests": 4,
+        "verified_auth_lookups": 504,
+        "claimed_jobs": 146,
+        "claim_attempts": 146,
+        "job_states": {
+          "completed": 146
+        },
+        "failed_job_errors": {},
+        "saved_reports": 220,
+        "pending_jobs": 0,
+        "queue_wait": {
+          "n": 146,
+          "median_ms": 0.0,
+          "p95_ms": 6.592
+        },
+        "scan_completion": {
+          "n": 146,
+          "median_ms": 12.002,
+          "p95_ms": 21.198
+        },
+        "transport_evidence_cached": 728,
+        "transport_evidence_total": 732,
+        "scope": "mock_DB_and_public_Auth_lookup_real_ES256_verifier_engine_and_frozen_ML"
+      }
+    },
+    {
+      "users": 10,
+      "locust": {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "732",
+        "Failure Count": "0",
+        "Median Response Time": "5",
+        "Average Response Time": "24.906569670394695",
+        "Min Response Time": "2.093799994327128",
+        "Max Response Time": "403.55009998893365",
+        "Average Content Size": "2584.5956284153003",
+        "Requests/s": "21.347306522976567",
+        "Failures/s": "0.0",
+        "50%": "5",
+        "66%": "6",
+        "75%": "8",
+        "80%": "11",
+        "90%": "37",
+        "95%": "180",
+        "98%": "310",
+        "99%": "350",
+        "99.9%": "400",
+        "99.99%": "400",
+        "100%": "400"
+      },
+      "status_codes": {
+        "200": 622,
+        "202": 83,
+        "429": 27
+      },
+      "api_peak_rss_bytes": 300511232,
+      "api_peak_cpu_percent": 112.5,
+      "host_min_available_bytes": 2576527360,
+      "actual_fixture_snapshot": {
+        "upstream_requests": 4,
+        "verified_auth_lookups": 1227,
+        "claimed_jobs": 229,
+        "claim_attempts": 229,
+        "job_states": {
+          "completed": 219,
+          "retrying": 10
+        },
+        "failed_job_errors": {},
+        "saved_reports": 373,
+        "pending_jobs": 10,
+        "queue_wait": {
+          "n": 219,
+          "median_ms": 0.9970000000000001,
+          "p95_ms": 20.912
+        },
+        "scan_completion": {
+          "n": 219,
+          "median_ms": 13.148,
+          "p95_ms": 23.718
+        },
+        "transport_evidence_cached": 1180,
+        "transport_evidence_total": 1184,
+        "scope": "mock_DB_and_public_Auth_lookup_real_ES256_verifier_engine_and_frozen_ML"
+      }
+    },
+    {
+      "users": 25,
+      "locust": {
+        "Type": "",
+        "Name": "Aggregated",
+        "Request Count": "1713",
+        "Failure Count": "0",
+        "Median Response Time": "5",
+        "Average Response Time": "18.525155458786355",
+        "Min Response Time": "1.9325000466778874",
+        "Max Response Time": "602.5523999705911",
+        "Average Content Size": "1741.2580268534734",
+        "Requests/s": "49.97342309985341",
+        "Failures/s": "0.0",
+        "50%": "5",
+        "66%": "7",
+        "75%": "9",
+        "80%": "11",
+        "90%": "21",
+        "95%": "42",
+        "98%": "260",
+        "99%": "390",
+        "99.9%": "600",
+        "99.99%": "600",
+        "100%": "600"
+      },
+      "status_codes": {
+        "200": 1521,
+        "202": 57,
+        "429": 135
+      },
+      "api_peak_rss_bytes": 298188800,
+      "api_peak_cpu_percent": 112.5,
+      "host_min_available_bytes": 2592071680,
+      "actual_fixture_snapshot": {
+        "upstream_requests": 4,
+        "verified_auth_lookups": 2911,
+        "claimed_jobs": 293,
+        "claim_attempts": 293,
+        "job_states": {
+          "completed": 257,
+          "retrying": 29
+        },
+        "failed_job_errors": {},
+        "saved_reports": 627,
+        "pending_jobs": 29,
+        "queue_wait": {
+          "n": 257,
+          "median_ms": 1.002,
+          "p95_ms": 244.032
+        },
+        "scan_completion": {
+          "n": 257,
+          "median_ms": 13.825000000000001,
+          "p95_ms": 29.698
+        },
+        "transport_evidence_cached": 1764,
+        "transport_evidence_total": 1768,
+        "scope": "mock_DB_and_public_Auth_lookup_real_ES256_verifier_engine_and_frozen_ML"
+      }
+    }
+  ],
+  "fifty_users": "Not run: conservative laptop resource budget."
+}

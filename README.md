@@ -13,7 +13,7 @@ The configured project is `kwkyzvpiuqieoyxiinxe`. The owner has filled the ignor
 For the configured checkout, no reinstall is needed:
 
 ```powershell
-.\scripts\deptrust.ps1 start
+.\scripts\deptrust.ps1 start -ApiPort 8010 -FrontendPort 5180
 .\scripts\deptrust.ps1 status
 ```
 
@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`, register, verify your email and sign in. Existing confirmed accounts can sign in immediately. [Health](http://127.0.0.1:8000/api/v1/health) is public; scanner/history/report/profile/statistics endpoints require a real access token. Reports are saved to the account and survive refresh or backend restart. Historical evidence keeps its original timestamps; a new scan is needed for fresh verification. Database save failures are shown explicitly with an owner-only recovery/retry window.
+The configured script uses `http://localhost:5180` (API 8010), preserving another project on the default ports. Manual defaults below require free 8000/5173 ports. Open the matching frontend, register, verify your email and sign in. Existing confirmed accounts can sign in immediately. [Health](http://127.0.0.1:8000/api/v1/health) is public; scanner/history/report/profile/statistics endpoints require a real access token. Reports are saved to the account and survive refresh or backend restart. Historical evidence keeps its original timestamps; a new scan is needed for fresh verification. Database save failures are shown explicitly with an owner-only recovery/retry window.
 
 The running backend remains restricted to loopback hosts, peers and frontend origins. No public deployment was performed. Review production and SMTP requirements in [setup](docs/SUPABASE_SETUP.md). The scanner remains a direct-dependency research prototype; registry presence does not establish safety, unknown evidence is not absence, and caller-declared AI origin is not independently proven.
 

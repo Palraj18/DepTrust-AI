@@ -11,7 +11,7 @@ from redis.exceptions import RedisError
 
 from ..models import Evidence, utcnow
 from ..upstream import JsonResult
-from .metrics import CACHE, SERVICE
+from .metrics import CACHE, CACHE_GENERATION, SERVICE
 
 
 class PublicCache:
@@ -28,11 +28,16 @@ class PublicCache:
             else None
         )
         self.ttl = ttl
+        self.generation = 1
+        CACHE_GENERATION.labels(SERVICE).set(0)
         self.local_locks = {}
         self.available = False
 
     def key(self, identity):
-        return "deptrust:public:v1:" + hashlib.sha256(identity.encode()).hexdigest()
+        return (
+            f"deptrust:public:v1:{self.generation}:"
+            + hashlib.sha256(identity.encode()).hexdigest()
+        )
 
     async def get(self, identity):
         if self.client is None or self.ttl <= 0:
@@ -46,8 +51,10 @@ class PublicCache:
             if len(raw) > 1_048_576:
                 raise ValueError()
             data = json.loads(raw)
-            if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(
-                data.get("data"), (dict, type(None))
+            if (
+                not isinstance(data, dict)
+                or data.get("schema_version") != 1
+                or not isinstance(data.get("data"), (dict, type(None)))
             ):
                 raise ValueError()
             if type(data.get("size")) is not int or not 0 <= data["size"] <= 1_048_576:
@@ -148,11 +155,19 @@ class PublicCache:
 
     async def invalidate(self):
         if self.client is None:
-            return
-        async for key in self.client.scan_iter(match="deptrust:public:v1:*", count=100):
-            await self.client.delete(key)
-        async for key in self.client.scan_iter(match="deptrust:ml:v1:*", count=100):
-            await self.client.delete(key)
+            return False
+        try:
+            async for key in self.client.scan_iter(
+                match="deptrust:public:v1:*", count=100
+            ):
+                await self.client.delete(key)
+            async for key in self.client.scan_iter(match="deptrust:ml:v1:*", count=100):
+                await self.client.delete(key)
+            return True
+        except RedisError:
+            self.available = False
+            CACHE.labels(SERVICE, "unavailable").inc()
+            return False
 
     async def ping(self):
         if self.client is None:

@@ -1,6 +1,6 @@
 {
   "phase": 8,
-  "status": "in progress",
+  "status": "native implementation complete; distributed runtime verification blocked by prerequisites",
   "baseline_commit": "cdaaf2b",
   "starting_archive": "before-phase8.zip",
   "implemented": [
@@ -19,10 +19,9 @@
     "distributed legacy scan admission"
   ],
   "verification_pending": [
-    "new job/admin browser scenarios",
-    "final post-fix full backend regression",
-    "final controlled 1/5/10/25 comparison in progress",
-    "final documentation/archive"
+    "real Docker image builds and Linux service networking/volume permissions",
+    "real Redis/Celery broker persistence/outage/restart integration",
+    "real Prometheus/Grafana container scraping/rendering"
   ],
   "external_blockers": [
     "Docker Desktop/Engine/Compose absent",
@@ -31,18 +30,19 @@
   ],
   "preserved_active_model": "synthetic-naming-v1",
   "verification_completed": [
-    "270 original backend regressions",
-    "15 new worker/storage/cache tests",
-    "58 frontend tests and ESLint",
-    "10 live durable job groups",
-    "3 direct RLS/artifact revocation groups",
-    "actual auth and immutable history integration",
-    "Python and npm advisory audits",
-    "21 focused storage/worker/cache/timeout/SHAP protection tests",
-    "51 existing live browser scenarios",
-    "real PostgreSQL request capacity and resource retry backoff",
-    "official Compose JSON schema validation",
-    "25 frozen model/data hashes unchanged"
+    "292 full backend tests; 22 Phase8 cases included",
+    "3 live npm/PyPI/OSV checks",
+    "58 frontend tests; ESLint and build",
+    "51 existing +9 new unique browser scenarios; one additional layout recheck",
+    "real Auth/history/RLS and native job/lease/report/SHAP integration",
+    "real direct RLS, artifact revocation and trusted-role checks",
+    "real PostgreSQL admission/backoff and separate native metrics",
+    "8 final native pagination/admin/cache-generation checks",
+    "controlled 1/5/10/25-user load comparison; HTTP and background states separated",
+    "official Compose schema/static security checks",
+    "Python/npm package audits and dependency consistency",
+    "25 frozen model/data hashes unchanged; 54 baseline screenshots unchanged",
+    "temporary fixture account/input cleanup and final recovery smoke"
   ],
   "reliability_fixes": [
     "quota enumeration/deletion race",
@@ -50,5 +50,22 @@
     "resource throttles retry after60seconds rather than invalid-input failure",
     "terminal job completion timestamps",
     "worker counters reflect actual persisted outcomes"
-  ]
+  ],
+  "finalized_on": "2026-12-05",
+  "load_results": {
+    "http_requests": 2955,
+    "unexpected_http_failures": 0,
+    "http_429_backpressure": 162,
+    "background_accepted": 286,
+    "background_completed": 257,
+    "background_waiting_retry": 29,
+    "scope": "mock DB/Auth lookup/public services; real ES256 verification/application/frozen model"
+  },
+  "final_archive": ".git/deptrust-checkpoints/phase8-completed.zip",
+  "archive_integrity_record": ".git/deptrust-checkpoints/phase8-completed.integrity.json",
+  "current_ports": {
+    "frontend": 5180,
+    "backend": 8010,
+    "worker_metrics": 9101
+  }
 }

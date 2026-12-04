@@ -5,14 +5,17 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const proxyTarget = process.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000';
+const proxyUrl = new URL(proxyTarget);
+if (proxyUrl.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(proxyUrl.hostname) || proxyUrl.username || proxyUrl.password || proxyUrl.pathname !== '/' || proxyUrl.search || proxyUrl.hash) throw new Error('The development API proxy must use an explicit loopback origin.');
 
 const apiProxy = {
   '/api': {
-    target: 'http://127.0.0.1:8000',
+    target: proxyTarget,
     changeOrigin: true,
   },
   '/health': {
-    target: 'http://127.0.0.1:8000',
+    target: proxyTarget,
     changeOrigin: true,
   },
 };

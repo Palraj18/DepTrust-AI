@@ -1,56 +1,63 @@
 # Phase 8 controlled load report
 
-Measured on4 December2026. This is a localhost fixture benchmark, not a production capacity or real distributed-infrastructure claim. The authoritative current results are [summary.json](test-results/phase8-load/summary.json), with source SHA256 fingerprints and raw Locust CSV/status counts.
+Measured on 4 December 2026. This is a localhost fixture benchmark, not a production or real distributed-infrastructure capacity claim. [Raw JSON](test-results/phase8-load/summary.json), CSV/status files and selected source SHA256 fingerprints are retained.
 
-## Workload and isolation
+## Workload and boundaries
 
-Locust2.48.0 runs in a separate locked environment. The real FastAPI application, ES256 token verifier, parsers, durable-job execution engine and frozen Random Forest execute. PostgreSQL transactions and Auth account lookups are explicit in-memory/MockTransport fixtures; npm/PyPI/OSV are also mocked. Real Redis/Celery/PostgreSQL scaling is not exercised. No hosted services receive benchmark load.
+Locust 2.48.0 uses an isolated locked environment. Real FastAPI routing, ES 256 verification, parsers, input storage, job execution and the frozen Random Forest run. PostgreSQL state and Auth account lookups are explicit in-memory/MockTransport fixtures; npm/PyPI/OSV are mocked. No hosted service receives benchmark load. Real PostgreSQL correctness, ownership, leases and retry backoff are tested separately against Supabase; real Redis/Celery capacity remains unverified.
 
-Each synthetic user obtains a locally signed ES256 fixture identity, submits queued two-package hybrid scans, polls owned status, retrieves completed owned reports and mixes synchronous requests. The isolated test profile raises only the existing per-process scan/minute budget from30 to300; normal project settings and PostgreSQL limits are unchanged. Two workers execute concurrently. Requests, input storage and per-owner admission remain bounded. Only the specified localhost fixture port8001 is accepted; an occupied port is refused. The runner owns and stops its subprocess tree.
+Each synthetic user obtains a locally signed fixture identity, submits two-package queued hybrid scans, polls owned status, retrieves completed reports and mixes synchronous scans. The explicit test profile raises only the process-local scan/minute budget from 30 to 300. Global/per-owner pending limits, two-worker concurrency, owner admission, bounded HTTP/input handling and timed retry eligibility remain active in the fixture. Numeric library threads are capped at one. Auth-ramp and scan/status clients honor expected 429 backpressure, which is preserved in raw counts instead of mislabeled as a server failure.
 
-## Current corrected run
+Each level runs for 35 seconds in one persistent fixture server. Later levels inherit its warmed public/model caches, retained history and any pending retry work. This is a staged workload, not four independent cold-start trials. Repeated package identities and mocked services make results unsuitable for estimating unseen/large-project or production throughput.
 
-Each scenario is35seconds. The completed one-user run measured:
+## Actual HTTP results
 
-| Metric | Actual result |
-|---|---|
-| HTTP requests | 85 |
-| Unexpected HTTP failures | 0 |
-| Throughput | 2.45 requests/s |
-| HTTP median | 11 ms |
-| HTTP P95 | 180 ms |
-| Recorded approximate P99 | 1694 ms; only85requests, not a robust tail estimate |
-| HTTP status counts | {"200": 60, "202": 25} |
-| Background jobs claimed/completed | 25 claimed; 25 completed; 0 pending at snapshot |
-| Total saved fixture reports | 36 |
-| Queue wait median / P95 | 0.000 / 4.010 ms |
-| Background completion median / P95 | 21.213 / 127.109 ms |
-| Mock public upstream requests | 4 |
-| Actual ES256-verified Auth lookups | 84 |
-| Evidence items served from local transport cache | 118/122 (96.72%) |
-| API peak RSS | 261.9 MiB |
-| API peak process CPU | 104.7%;100% represents one core |
+| Concurrent users | Requests | Requests/s | Median ms | P 95 ms | Approx. P 99 ms | HTTP 429 | Unexpected HTTP failures | Peak API RSS MiB | Peak process CPU % |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 91 | 2.65 | 5 | 87 | 190 | 0 | 0 | 258.5 | 103.1 |
+| 5 | 419 | 12.22 | 5 | 220 | 290 | 0 | 0 | 281.4 | 110.9 |
+| 10 | 732 | 21.35 | 5 | 180 | 350 | 27 | 0 | 286.6 | 112.5 |
+| 25 | 1713 | 49.97 | 5 | 42 | 390 | 135 | 0 | 284.4 | 112.5 |
 
-Queue waiting time comes from fixture timestamps; a0ms median reflects timestamp resolution and almost-immediate in-memory claiming. It does not establish zero-latency PostgreSQL scheduling. Completion measures actual engine/ML work through fixture report publication; input deletion follows, but public calls/DB transactions are mocked. The evidence-cache share is **local transport evidence reuse**, not a measured Redis hit ratio. CPU/RSS covers the API/fixture workers in that process, not total Windows memory or future containers.
+Total: **2955 HTTP requests, 162 expected HTTP 429 responses, zero unexpected HTTP failures**. P 99 is approximate; the 1-user sample is too small for a strong tail estimate. CPU 100% represents one core and is process utilization, not whole-host utilization. RSS excludes unrelated applications and future containers. Raw CSVs separate intake, synchronous work, status/report retrieval and fixture identity requests.
 
-Raw CSVs distinguish synchronous HTTP work from queued intake and polling. A202 response is acceptance latency, not scan completion. Small repeated package identities warm local/model caches; the first request includes cold effects. No broad sustained-load or unseen-project/large-source capacity claim follows from this35-second workload.
+A 202 response measures acceptance, not completed scanning. At higher levels, a larger share of responses are inexpensive polling/backpressure. The lower mixed HTTP median/P 95 at 25 users therefore does not mean expensive scans became faster.
 
-## Failures found and corrected
+## Background completion and cache evidence
 
-The initial five-user run produced two500s when deletion raced with quota enumeration. [Initial failure CSV](test-results/phase8-load/initial-storage-race-failures.csv) is retained. Deletion now shares the quota lock.
+These are cumulative snapshots at each level's end, not per-level completion counts. Only completed rows enter timing quantiles. Pending/retrying rows are explicitly retained in the snapshot and never counted as completed.
 
-A higher run exposed Windows CRT blocking-lock contention (`Resource deadlock avoided`), producing five500s. [Initial lock failure CSV](test-results/phase8-load/initial-windows-lock-contention-failures.csv) is retained. Storage now serializes local threads and uses bounded nonblocking cross-process lock attempts. Contention returns sanitized429 instead of an unhandled500. A threaded two-store regression covers concurrent put/read/delete operations.
+| End of level | Completed background jobs | Pending/retrying jobs | Failed jobs | Claim attempts | Queue wait median/P 95 ms | Completion wall time median/P 95 ms |
+|---|---|---|---|---|---|---|
+| 1 | 25 | 0 | 0 | 25 | 0.536/2.012 | 9.716/28.676 |
+| 5 | 146 | 0 | 0 | 146 | 0.000/6.592 | 12.002/21.198 |
+| 10 | 219 | 10 | 0 | 229 | 0.997/20.912 | 13.148/23.718 |
+| 25 | 257 | 29 | 0 | 293 | 1.002/244.032 | 13.825/29.698 |
 
-The load run also revealed that background resource throttling was being labeled invalid input. Worker throttles now remain retryable, use at least60seconds of backoff plus jitter and preserve eligible input. This final behavior is verified by targeted tests and an actual PostgreSQL capacity/backoff/fencing test. Worker metrics now record persisted outcomes rather than assuming every transient failure schedules another retry.
+Across all levels, 286 background submissions were accepted: 257 completed and 29 remained in timed retry at the final snapshot; no job was marked failed. Those pending jobs reached the deliberately bounded development scan budget and wait for retry eligibility. The isolated fixture server is then stopped and its synthetic temporary inputs removed; this is not a persistence test or a claim that pending jobs finished. Actual durable recovery is verified separately against PostgreSQL.
 
-## Remaining limits
+The final process performed 4 mocked public upstream requests and 2911 actual ES 256-verified Auth lookups against the mock account provider. 1764/1768 evidence items (99.77%) used the **local transport cache**. This is not a measured Redis hit ratio.
 
-The final corrected one-user run has no unexpected HTTP failures. Higher current-code5/10/25-user scenarios were not started after available RAM fell below the runner's1GB safety threshold; [latest-attempt.json](test-results/phase8-load/latest-attempt.json) records the blocker. Earlier5/10 runs are preserved under `pre-fix/` and are not represented as final passes.50users were deliberately not run on this memory-constrained laptop. Unrelated user applications were not closed.
+Queue timestamps have finite resolution; a 0 ms median means near-immediate in-memory claiming. It does not establish zero PostgreSQL latency. Completion wall time covers real engine/model work through fixture report publication; raw input deletion follows. Retry wait is included where a completed job needed another attempt. Job snapshots and timings exclude work still pending.
 
-Free at least2GiB RAM before the next run, keep native/browser services stopped during the benchmark, then execute:
+## Failures found and fixed
+
+The initial five-user run exposed deletion racing with quota enumeration, producing two 500 s. [Initial CSV](test-results/phase8-load/initial-storage-race-failures.csv) is preserved. Deletion now shares the quota lock; retry eligibility tolerates concurrent completion.
+
+A subsequent higher run exposed Windows blocking CRT lock contention, producing five 500 s. [Initial CSV](test-results/phase8-load/initial-windows-lock-contention-failures.csv) is preserved. Local threads are serialized and cross-process OS locks use bounded nonblocking retries. Genuine contention returns sanitized 429 instead of an unhandled 500. Threaded two-store regression tests pass.
+
+The initial 25-user ramp returned expected request-capacity 429 s; its client aborted instead of backing off. [Initial ramp CSV](test-results/phase8-load/initial-ramp-throttle-failures.csv) is retained. The corrected client retries with bounded delay/jitter; all 25 users participate in the final workload. Raw 429 counts remain visible.
+
+Resource throttles now produce retryable job states with at least 60 seconds of backoff plus jitter in real PostgreSQL. The load fixture also respects timed retry eligibility rather than immediately consuming every attempt. The report includes background state counts so HTTP success cannot hide incomplete work. Worker metrics use persisted outcomes rather than assuming every transient failure schedules another retry.
+
+## Resource safety and reproduction
+
+Initial runs paused when RAM fell below the 1 GB startup threshold. The owner freed memory, and all four levels completed. The runner waits briefly for exited Windows working sets to be reclaimed, checks RAM before levels, records available host RAM and aborts an owned scenario below 512 MiB. Fifty users were deliberately not run under the laptop budget. No unrelated applications were stopped. After other projects took 8000/5173, only DepTrust's own native/browser processes were moved/stopped; the isolated workload uses 8001 and refuses occupied ports.
+
+Keep native/browser services stopped during the benchmark, free adequate RAM, then run from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m backend.scripts.phase8_load
 ```
 
-The runner checks RAM before each scenario and preserves existing evidence if blocked. Larger scenarios and real Redis/Celery container tests remain required before claiming distributed/load verification. No user or public-service load test should be inferred from these controlled fixtures.
+The script limits its target to its own localhost fixture server, owns its subprocess tree and removes only the verified synthetic temporary directory. Existing results are preserved when a run is resource-blocked. Package/source/model bytes are not downloaded or trained. Real Redis/Celery/Linux container performance and production scaling remain unverified until the documented prerequisites are installed.

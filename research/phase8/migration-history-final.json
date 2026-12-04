@@ -1,0 +1,36 @@
+{
+  "migrations": [
+    {
+      "local": "20261203225750",
+      "remote": "20261203225750",
+      "time": "2026-12-03 22:57:50"
+    },
+    {
+      "local": "20261203234500",
+      "remote": "20261203234500",
+      "time": "2026-12-03 23:45:00"
+    },
+    {
+      "local": "20261204121358",
+      "remote": "20261204121358",
+      "time": "2026-12-04 12:13:58"
+    },
+    {
+      "local": "20261204135532",
+      "remote": "20261204135532",
+      "time": "2026-12-04 13:55:32"
+    },
+    {
+      "local": "20261204150000",
+      "remote": "20261204150000",
+      "time": "2026-12-04 15:00:00"
+    }
+  ],
+  "message": "Migrations listed",
+  "target": {
+    "kind": "linked",
+    "project_ref": "kwkyzvpiuqieoyxiinxe",
+    "project_name": "DepTrust-AI",
+    "environment": "production"
+  }
+}

@@ -132,7 +132,9 @@ def test_cache_disabled_malformed_future_and_outage():
         assert await cache.get("fixture") is None
         cache.client.values[cache.key("fixture")] = b"[]"
         assert await cache.get("fixture") is None
-        cache.client.values[cache.key("fixture")] = b'{"schema_version":1,"data":[],"size":1}'
+        cache.client.values[cache.key("fixture")] = (
+            b'{"schema_version":1,"data":[],"size":1}'
+        )
         assert await cache.get("fixture") is None
         result.evidence.verified_at = utcnow() + timedelta(minutes=1)
         await cache.put("fixture", result)
@@ -140,6 +142,45 @@ def test_cache_disabled_malformed_future_and_outage():
         cache.client.fail = True
         assert await cache.get("fixture") is None
         assert await cache.rate("user:submit", 1) is None
+
+    asyncio.run(check())
+
+
+def test_database_generation_clears_each_process_local_cache_even_without_redis(
+    tmp_path,
+):
+    from backend.app.operations.invalidation import synchronize
+
+    async def check():
+        history = FakeHistory()
+        repo = FakeJobs(history)
+        apps = [
+            create_app(
+                Settings(_env_file=None),
+                history_repository=history,
+                job_repository=repo,
+                transport=httpx.MockTransport(default_handler),
+            )
+            for _ in range(2)
+        ]
+        async with (
+            apps[0].router.lifespan_context(apps[0]),
+            apps[1].router.lifespan_context(apps[1]),
+        ):
+            for app in apps:
+                local = app.state.scanner.osv.http.cache
+                local.put("fixture", {"metadata": "old"}, 600, 20)
+            previous_key = apps[0].state.public_cache.key("fixture")
+            repo.cache_generation = 2
+            for app in apps:
+                await synchronize(app)
+                assert app.state.public_cache.generation == 2
+                assert (
+                    not app.state.scanner.osv.http.cache.entries
+                    and app.state.scanner.osv.http.cache.bytes == 0
+                )
+                assert await app.state.public_cache.invalidate() is False
+            assert apps[0].state.public_cache.key("fixture") != previous_key
 
     asyncio.run(check())
 

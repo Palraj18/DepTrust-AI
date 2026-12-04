@@ -197,6 +197,9 @@ async def run_claimed(app, row):
     token = observer.set(state)
 
     async def run():
+        from ..operations.invalidation import synchronize
+
+        await synchronize(app)
         payload = await run_in_threadpool(
             jobs.inputs.read, row["user_id"], row["input_ref"], row["input_sha256"]
         )
