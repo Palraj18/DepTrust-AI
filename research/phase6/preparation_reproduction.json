@@ -1,0 +1,5 @@
+{
+  "frozen_preparation_reproduced": true,
+  "dataset_sha256": "a430a688f5d36cc2e48ef01aab44dfd281bd0e95319ad83e724c151d6e122bd2",
+  "method": "Re-ran preparation against the frozen verified_references.json, without acquisition; exact dataset bytes match."
+}

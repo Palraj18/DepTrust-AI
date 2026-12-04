@@ -1,0 +1,38 @@
+{
+  "local_root": "models\\phase6-naming-v1",
+  "git_ignored": true,
+  "files": {
+    "background.npz": {
+      "sha256": "5c6dacf4a5f7a11c946aa30c7932be6e103a3dd5a3a081c2e530adcc1223dacf",
+      "bytes": 1088
+    },
+    "metadata.json": {
+      "sha256": "afa27dd00029c2d03dbee8b307c35e79ba94fe98f5ed84344a1cec1c16bca87b",
+      "bytes": 3658
+    },
+    "model.joblib": {
+      "sha256": "7992dd4d3c2142346ad071042eae2a647f3b890173c0ed4e03f197325b8530eb",
+      "bytes": 71686
+    },
+    "candidates/extra-trees.joblib": {
+      "sha256": "41663aff249f7b72f4d84f91e0b188b4214bdb8eafed76503e8a9269fda71818",
+      "bytes": 230620
+    },
+    "candidates/logistic-regression.joblib": {
+      "sha256": "673c66ac104830bb3e10a5cf756ab997e9e8247f08d12a3db99a021c84e4a877",
+      "bytes": 1415
+    },
+    "candidates/random-forest.joblib": {
+      "sha256": "7992dd4d3c2142346ad071042eae2a647f3b890173c0ed4e03f197325b8530eb",
+      "bytes": 71686
+    },
+    "candidates/support-vector-machine.joblib": {
+      "sha256": "45c62827cdc94080de007997fdad9cd1a987c0d3ce5049150114cda027f11075",
+      "bytes": 20137
+    },
+    "candidates/xgboost.joblib": {
+      "sha256": "6097d0dad4f1f5149c27bb6f9d963609b955e2a32e3e301554195c934e2b09af",
+      "bytes": 12513
+    }
+  }
+}

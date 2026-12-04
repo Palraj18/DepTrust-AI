@@ -1,0 +1,63 @@
+{
+  "verified_at": "2026-12-03T20:58:26.142884+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "scope": "Live implementation smoke checks; not scientific evaluation. Absence probe is synthetic.",
+  "outcomes": [
+    {
+      "check": "health",
+      "status": 200
+    },
+    {
+      "check": "swagger_html",
+      "status": 200,
+      "browser_assets_tested": false
+    },
+    {
+      "check": "manual_mixed_scan",
+      "status": 200,
+      "summary": {
+        "total_dependencies": 7,
+        "total_declarations": 7,
+        "registry": {
+          "exists": 5,
+          "not_found_public": 1,
+          "unsupported": 1
+        },
+        "versions": {
+          "exists": 3,
+          "unresolved": 1,
+          "not_checked": 2,
+          "not_found": 1
+        },
+        "vulnerable_dependencies": 2,
+        "reported_malicious_dependencies": 0,
+        "unique_advisories": 9,
+        "suspicious_findings": 0,
+        "uncertain_findings": 3,
+        "unsupported_dependencies": 1,
+        "partial_failures": 0
+      },
+      "duration_ms": 1335.325
+    },
+    {
+      "check": "report_retrieval_and_exports",
+      "status": 200,
+      "csv_rows": 26
+    },
+    {
+      "check": "react_manifest_and_bounded_metadata_fallback",
+      "status": 200,
+      "registry_state": "exists",
+      "version_state": "exists",
+      "metadata_incomplete": true,
+      "partial_failure": true,
+      "duration_ms": 1043.153
+    },
+    {
+      "check": "requirements_upload",
+      "status": 200,
+      "duration_ms": 5.85
+    }
+  ],
+  "all_passed": true
+}

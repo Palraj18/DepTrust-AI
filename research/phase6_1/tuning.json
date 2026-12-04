@@ -1,0 +1,250 @@
+[
+  {
+    "algorithm": "Logistic Regression",
+    "representation": "hybrid",
+    "parameters": {
+      "classifier__C": 0.1
+    },
+    "fold_scores": [
+      0.6405263157894736,
+      0.6536842105263159,
+      0.6503164556962026
+    ],
+    "cv_balanced_accuracy": 0.648175660670664,
+    "cv_std": 0.005580907989594717,
+    "cv_training_ms": 4178.287699993234
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "representation": "hybrid",
+    "parameters": {
+      "classifier__C": 1
+    },
+    "fold_scores": [
+      0.6599999999999999,
+      0.6784210526315789,
+      0.6635021097046414
+    ],
+    "cv_balanced_accuracy": 0.6673077207787402,
+    "cv_std": 0.007987315016087605,
+    "cv_training_ms": 4895.689300028607,
+    "training_ms": 1662.7803999581374
+  },
+  {
+    "algorithm": "Random Forest",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 6
+    },
+    "fold_scores": [
+      0.6189473684210527,
+      0.6263157894736842,
+      0.6265822784810127
+    ],
+    "cv_balanced_accuracy": 0.6239484787919165,
+    "cv_std": 0.0035379921616577894,
+    "cv_training_ms": 1825.6484000012279
+  },
+  {
+    "algorithm": "Random Forest",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 12
+    },
+    "fold_scores": [
+      0.6368421052631579,
+      0.6363157894736842,
+      0.6334388185654009
+    ],
+    "cv_balanced_accuracy": 0.6355322377674143,
+    "cv_std": 0.0014957840851498355,
+    "cv_training_ms": 2811.152199981734,
+    "training_ms": 1134.1998999705538
+  },
+  {
+    "algorithm": "Extra Trees",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 8
+    },
+    "fold_scores": [
+      0.621578947368421,
+      0.6252631578947369,
+      0.6186708860759493
+    ],
+    "cv_balanced_accuracy": 0.6218376637797024,
+    "cv_std": 0.0026974942161562673,
+    "cv_training_ms": 1401.0603000060655
+  },
+  {
+    "algorithm": "Extra Trees",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 16
+    },
+    "fold_scores": [
+      0.6442105263157895,
+      0.6357894736842105,
+      0.634493670886076
+    ],
+    "cv_balanced_accuracy": 0.6381645569620252,
+    "cv_std": 0.004307751563008615,
+    "cv_training_ms": 1836.3140000146814,
+    "training_ms": 617.673399974592
+  },
+  {
+    "algorithm": "XGBoost",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 2
+    },
+    "fold_scores": [
+      0.6221052631578947,
+      0.6242105263157894,
+      0.6244725738396624
+    ],
+    "cv_balanced_accuracy": 0.6235961211044488,
+    "cv_std": 0.0010596100819938972,
+    "cv_training_ms": 907.3908000136726
+  },
+  {
+    "algorithm": "XGBoost",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__max_depth": 4
+    },
+    "fold_scores": [
+      0.6436842105263159,
+      0.6321052631578947,
+      0.6281645569620253
+    ],
+    "cv_balanced_accuracy": 0.6346513435487453,
+    "cv_std": 0.006586693945949125,
+    "cv_training_ms": 765.8002999960445,
+    "training_ms": 267.28069997625425
+  },
+  {
+    "algorithm": "SVM RBF",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__estimator__C": 0.5
+    },
+    "fold_scores": [
+      0.6342105263157894,
+      0.6352631578947369,
+      0.623945147679325
+    ],
+    "cv_balanced_accuracy": 0.6311396106299504,
+    "cv_std": 0.00510537175735461,
+    "cv_training_ms": 4524.239699996542
+  },
+  {
+    "algorithm": "SVM RBF",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__estimator__C": 3
+    },
+    "fold_scores": [
+      0.6389473684210527,
+      0.6363157894736842,
+      0.6313291139240507
+    ],
+    "cv_balanced_accuracy": 0.6355307572729292,
+    "cv_std": 0.0031592886395980157,
+    "cv_training_ms": 5158.885300043039,
+    "training_ms": 1585.4293999727815
+  },
+  {
+    "algorithm": "Linear SVM",
+    "representation": "hybrid",
+    "parameters": {
+      "classifier__estimator__C": 0.1
+    },
+    "fold_scores": [
+      0.6594736842105263,
+      0.6747368421052632,
+      0.6698312236286921
+    ],
+    "cv_balanced_accuracy": 0.6680139166481606,
+    "cv_std": 0.006362282123370178,
+    "cv_training_ms": 8723.2252000249
+  },
+  {
+    "algorithm": "Linear SVM",
+    "representation": "hybrid",
+    "parameters": {
+      "classifier__estimator__C": 1
+    },
+    "fold_scores": [
+      0.6736842105263158,
+      0.6763157894736842,
+      0.6714135021097046
+    ],
+    "cv_balanced_accuracy": 0.6738045007032349,
+    "cv_std": 0.0020031571156145607,
+    "cv_training_ms": 12492.062300036196,
+    "training_ms": 3211.382200010121
+  },
+  {
+    "algorithm": "LightGBM",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__num_leaves": 7
+    },
+    "fold_scores": [
+      0.628421052631579,
+      0.6357894736842105,
+      0.6255274261603376
+    ],
+    "cv_balanced_accuracy": 0.6299126508253757,
+    "cv_std": 0.004320189326434611,
+    "cv_training_ms": 471.7841999954544
+  },
+  {
+    "algorithm": "LightGBM",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__num_leaves": 23
+    },
+    "fold_scores": [
+      0.6447368421052632,
+      0.6368421052631579,
+      0.6434599156118144
+    ],
+    "cv_balanced_accuracy": 0.6416796209934118,
+    "cv_std": 0.003460135271706247,
+    "cv_training_ms": 544.9170000501908,
+    "training_ms": 179.4567999895662
+  },
+  {
+    "algorithm": "CatBoost",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__depth": 4
+    },
+    "fold_scores": [
+      0.6210526315789474,
+      0.6236842105263158,
+      0.625
+    ],
+    "cv_balanced_accuracy": 0.6232456140350878,
+    "cv_std": 0.0016410778012166261,
+    "cv_training_ms": 3231.41539999051
+  },
+  {
+    "algorithm": "CatBoost",
+    "representation": "numeric",
+    "parameters": {
+      "classifier__depth": 6
+    },
+    "fold_scores": [
+      0.6342105263157896,
+      0.6263157894736842,
+      0.6323839662447257
+    ],
+    "cv_balanced_accuracy": 0.6309700940113998,
+    "cv_std": 0.0033745116654761123,
+    "cv_training_ms": 4323.801100021228,
+    "training_ms": 1459.470700006932
+  }
+]

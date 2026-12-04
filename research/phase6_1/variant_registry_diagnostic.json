@@ -1,0 +1,173 @@
+{
+  "sample_count": 27,
+  "method": "First3 frozen variants per transformation; small descriptive eligibility check only; bounded metadata, never package download. A null/non200 result cannot establish absence.",
+  "counts": {
+    "listed": 3,
+    "absent_or_unavailable": 24
+  },
+  "target_unchanged": "Registered generated variants remain generator-origin class1, never malicious labels. Status not a model feature.",
+  "rows": [
+    {
+      "ecosystem": "npm",
+      "name": "elecctron",
+      "transformation": "repetition",
+      "state": "listed"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "electrron",
+      "transformation": "insertion",
+      "state": "listed"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "relational-schema-kit",
+      "transformation": "combination",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "relationalc-schema",
+      "transformation": "insertion",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@statoscope/cli-utils",
+      "transformation": "suffix",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@statoscope/ci",
+      "transformation": "deletion",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "la-work-2",
+      "transformation": "deletion",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lab-wuork-2",
+      "transformation": "insertion",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/pg-utils",
+      "transformation": "suffix",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/p-g",
+      "transformation": "separator",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mock-http-servr",
+      "transformation": "deletion",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mock-http-server-tools",
+      "transformation": "combination",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@argos-ci/playwright-utils",
+      "transformation": "suffix",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@argos-ci/pllaywright",
+      "transformation": "repetition",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@ez4/docs-datab-ase",
+      "transformation": "separator",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fordfullkerson-prueba",
+      "transformation": "repetition",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "for-dfulkerson-prueba",
+      "transformation": "separator",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@luigi-project/testinglutilities",
+      "transformation": "lookalike",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@luigi-project/testing-utliities",
+      "transformation": "transposition",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@turbo/darlin-arm64",
+      "transformation": "lookalike",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "date-math-tools",
+      "transformation": "combination",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "doclluck",
+      "transformation": "lookalike",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "docpouck",
+      "transformation": "substitution",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "odoo14-addon-ssi-transaction-date-durationm-ixin",
+      "transformation": "transposition",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydae",
+      "transformation": "transposition",
+      "state": "listed"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript/natfve-preview",
+      "transformation": "substitution",
+      "state": "absent_or_unavailable"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "duclexify",
+      "transformation": "substitution",
+      "state": "absent_or_unavailable"
+    }
+  ]
+}

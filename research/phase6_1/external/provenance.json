@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/ecosyste-ms/typosquatting-dataset",
+  "revision": "ccda8797fd8bdf980a320a7fc2ae06eb1664a845",
+  "license": "CC0-1.0",
+  "rows": 167,
+  "sha256": "130663b917e44b917105bccb444ab085918e3ea631bc5413ecf68c9a175bc039",
+  "use": "Independent descriptive name-pair diagnostic only; never synthetic training labels, maliciousness accuracy or a matched benign cohort."
+}

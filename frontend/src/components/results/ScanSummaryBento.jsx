@@ -1,0 +1,168 @@
+import { AlertTriangle, Clock, Cpu, Download, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/Card';
+import { Badge, NeutralPill } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Alert } from '@/components/ui/Alert';
+import { deriveAggregateMetrics, STRATEGY_META } from '@/utils/classification';
+import { formatDurationMs, formatUtcTimestamp } from '@/utils/formatters';
+
+export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downloadingFormat }) {
+  if (!report) return null;
+  const s = report.summary || {};
+  const singleMetrics = deriveAggregateMetrics([report]);
+  const strategyMeta = STRATEGY_META[report.strategy] || { shortLabel: report.strategy };
+
+  const totalPackages = s.total_dependencies ?? 0;
+  const foundCount = s.registry?.exists ?? 0;
+  const notFoundCount = s.registry?.not_found_public ?? 0;
+  const vulnCount = s.vulnerable_dependencies ?? 0;
+  const maliciousCount = s.reported_malicious_dependencies ?? 0;
+  const reviewCount = singleMetrics.needsReviewPackages;
+
+  const actionParts = [];
+  if (maliciousCount > 0) actionParts.push(`${maliciousCount} reported malicious`);
+  if (vulnCount > 0) actionParts.push(`${vulnCount} with known vulnerabilities`);
+  if (notFoundCount > 0) actionParts.push(`${notFoundCount} not found in public registries`);
+  if (reviewCount > 0) actionParts.push(`${reviewCount} needing manual review`);
+
+  const summarySentence =
+    actionParts.length > 0
+      ? `Checked ${totalPackages} package${totalPackages === 1 ? '' : 's'}: ${actionParts.join(', ')}.`
+      : `Checked ${totalPackages} package${totalPackages === 1 ? '' : 's'}: all found in public registries with no matching known advisories.`;
+
+  const cards = [
+    {
+      label: 'Packages Scanned',
+      value: totalPackages,
+      sub: `${s.total_declarations ?? 0} declarations checked`,
+    },
+    {
+      label: 'Packages Found',
+      value: foundCount,
+      sub: 'Listed on npm or PyPI',
+    },
+    {
+      label: 'Packages Not Found',
+      value: notFoundCount,
+      sub: `${s.versions?.not_found ?? 0} missing exact version`,
+    },
+    {
+      label: 'With Vulnerabilities',
+      value: vulnCount,
+      sub: `${s.unique_advisories ?? 0} known security issues`,
+    },
+    {
+      label: 'Needs Review',
+      value: reviewCount,
+      sub: 'Ranges, unsupported, or partial',
+    },
+  ];
+
+  return (
+    <div className="space-y-4">
+      {/* Actionable Security Summary Banner */}
+      <Card glass>
+        <CardContent className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {maliciousCount > 0 || vulnCount > 0 ? (
+                <Badge tone="vuln">
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  Action Recommended
+                </Badge>
+              ) : notFoundCount > 0 || reviewCount > 0 ? (
+                <Badge tone="uncertain">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                  Review Suggested
+                </Badge>
+              ) : (
+                <Badge tone="exists">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  No Known Issues Matched
+                </Badge>
+              )}
+              <NeutralPill>{strategyMeta.shortLabel}</NeutralPill>
+              <NeutralPill>{report.source_type}</NeutralPill>
+              {report.ai_generated_origin && (
+                <Badge tone="uncertain">Marked AI-Generated</Badge>
+              )}
+            </div>
+
+            <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
+              {summarySentence}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3" aria-hidden="true" />
+                {formatUtcTimestamp(report.scanned_at)}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Cpu className="h-3 w-3" aria-hidden="true" />
+                {formatDurationMs(report.processing_duration_ms)}
+              </span>
+              <span>
+                Note: No matching advisory does not prove a package is 100% safe.
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onDownloadJson}
+              disabled={downloadingFormat !== null}
+            >
+              <Download className="h-3.5 w-3.5" />
+              {downloadingFormat === 'json' ? 'Exporting...' : 'JSON'}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onDownloadCsv}
+              disabled={downloadingFormat !== null}
+            >
+              <Download className="h-3.5 w-3.5" />
+              {downloadingFormat === 'csv' ? 'Exporting...' : 'CSV'}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Partial Failure / Informational Notice */}
+      {(report.partial_failure || (report.warnings && report.warnings.length > 0)) && (
+        <Alert
+          variant={report.partial_failure ? 'warning' : 'info'}
+          title={report.partial_failure ? 'Some Checks Could Not Complete' : 'Session & Scope Notice'}
+        >
+          <ul className="list-disc pl-4 space-y-0.5">
+            {report.partial_failure && (
+              <li>
+                An upstream registry or advisory request timed out or failed. Completed findings are shown below; re-run the scan to retry incomplete items.
+              </li>
+            )}
+            {(report.warnings || []).map((w, idx) => (
+              <li key={idx}>{w}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
+
+      {/* Clean 5-Tile Summary */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {cards.map((card) => (
+          <Card key={card.label}>
+            <CardContent className="p-4 space-y-1">
+              <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
+              <p className="font-display text-2xl font-bold tracking-tight font-mono text-[var(--text-primary)]">
+                {card.value}
+              </p>
+              <p className="text-[11px] text-[var(--text-muted)]">{card.sub}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

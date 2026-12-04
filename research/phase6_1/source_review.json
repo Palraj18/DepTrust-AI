@@ -1,0 +1,31 @@
+{
+  "USENIX": {
+    "repository": "https://github.com/Spracks/PackageHallucination",
+    "detailed_labels": "Detailed hallucinated-name/per-prompt results withheld in current README; existing audits retained.",
+    "zenodo_license": {
+      "id": "cc-by-4.0"
+    },
+    "files": [
+      {
+        "name": "Artifacts_Submission.zip",
+        "bytes": 9934802766
+      }
+    ],
+    "archive_downloaded": false
+  },
+  "TrendMicro": "MIT frozen existing corpus; connected prompt/name group prevents independent historical evaluation. Used only as preserved Phase6 benchmark seed provenance, not new phase6_1 historical truth.",
+  "NamesCanHurt": "Existing464-name supplementary corpus remains unsuitable for joint prompt/name-independent split.",
+  "OpenSSF": {
+    "url": "https://github.com/ossf/malicious-packages",
+    "license": "Apache-2.0",
+    "role": "Independent advisory evidence, not generated-name classification labels; no matched benign cohort."
+  },
+  "external_pairs": {
+    "repository": "https://github.com/ecosyste-ms/typosquatting-dataset",
+    "revision": "ccda8797fd8bdf980a320a7fc2ae06eb1664a845",
+    "license": "CC0-1.0",
+    "quality": "CurrentREADME explicitly includes reported attacks, research demonstrations and synthetic examples. Column malicious_package must not be interpreted as every row is malware.",
+    "use": "119 novel eligible spelling pairs, descriptive only; never training."
+  },
+  "top_pypi": "Explicit license not found; ranked dataset was not used. Official factual index sampled instead."
+}

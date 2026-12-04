@@ -1,0 +1,84 @@
+{
+  "archive_sha256": "77d576c49fc8186ead89e166f3643ec877287cd2520f2c66f6c2b7859d788790",
+  "archive_crc_passed": true,
+  "archived_files_matching_disk": 451,
+  "missing": [],
+  "changed": [],
+  "data_and_shap": {
+    "phase6": {
+      "rows": 1110,
+      "dataset_hash_passed": true,
+      "arrays": {
+        "shap_arrays.npz": {
+          "values": [
+            64,
+            19
+          ],
+          "bases": [
+            64
+          ],
+          "features": [
+            64,
+            19
+          ]
+        }
+      }
+    },
+    "phase6_1": {
+      "rows": 6597,
+      "dataset_hash_passed": true,
+      "arrays": {
+        "shap_arrays.npz": {
+          "values": [
+            64,
+            4033
+          ],
+          "bases": [
+            64
+          ],
+          "outputs": [
+            64
+          ],
+          "features": [
+            64,
+            4033
+          ]
+        }
+      }
+    }
+  },
+  "historical_tests": {
+    "phase6-1-backend.xml": [
+      {
+        "tests": "181",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "phase6-1-final-ml.xml": [
+      {
+        "tests": "42",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "phase6-1-public-live.xml": [
+      {
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ]
+  },
+  "documents": 5,
+  "archived_files_match_after_smoke": true,
+  "original_screenshots_preserved": [
+    {
+      "original": "docs/test-results/phase6-models-390-light.png",
+      "new_smoke": "docs/test-results/shutdown-smoke-phase6-models-390-light.png"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model_version": "synthetic-naming-v2",
+  "files": {
+    "model.joblib": "cdefc9765a3acfe3cd9ba69d22bfca4673b0ed27be76f36b61f78e159a0f4414",
+    "metadata.json": "7b2cc25b4824e73ab4a040ce1cba833af6386dd9a92f10d7978c168cdb0f4fe6",
+    "background.json": "37bc91e204d95aeb9a3365c3d3ec38b1cdcc94d8e76a63c0883ef14a3d2a6f61"
+  }
+}

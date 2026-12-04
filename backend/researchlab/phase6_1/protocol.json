@@ -1,0 +1,13 @@
+{
+  "version": "synthetic-naming-v2",
+  "seed": 6101,
+  "target": "generated naming variant versus unaltered registry-listed reference",
+  "split": "GroupShuffleSplit: 20% final families, remaining 20% validation families; validation halved into calibration and threshold groups",
+  "cv": "3-fold StratifiedGroupKFold within training only",
+  "budget": {"configurations_per_algorithm": 2, "cpu_threads": 1, "max_training_seconds": 1800, "max_features": 4000},
+  "heldout_transformations": ["prefix", "token_replacement"],
+  "selection": "mean grouped CV balanced accuracy; then lower prediction complexity on ties",
+  "promotion": "validation BA improvement >=0.03 against Phase6 on identical validation rows; paired final family-bootstrap improvement lower95 >0; final BA >=0.60; heldout-transform BA >=0.55; exact explanation additivity <=1e-5; median explanation <=1000ms; regression tests pass. Failure retains Phase6, without selecting another model using test results.",
+  "calibration": "fit sigmoid on separate calibration families; choose raw versus sigmoid by Brier on threshold-validation families; choose threshold there only",
+  "test_policy": "Final labels evaluated once after configuration, ensemble, calibration and threshold choices are frozen. Phase6 test is an exploratory known benchmark only."
+}

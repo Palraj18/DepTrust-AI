@@ -1,0 +1,27 @@
+{
+  "source": "Trend Micro Slopsquatting",
+  "revision": "92cc9f6ad9aa77daae858865c1df1edaa67df8ab",
+  "license": "MIT",
+  "acquired_at": "2026-12-04T00:12:29.144422+00:00",
+  "files": [
+    {
+      "path": "slopsquatting.jsonl",
+      "url": "https://raw.githubusercontent.com/trendmicro/slopsquatting/92cc9f6ad9aa77daae858865c1df1edaa67df8ab/slopsquatting.jsonl",
+      "bytes": 1581120,
+      "sha256": "54e487fbe4fea9feffa6b6660c5e23a6ed58fd7b5539db981a545d5347dced74"
+    },
+    {
+      "path": "LICENSE.MD",
+      "url": "https://raw.githubusercontent.com/trendmicro/slopsquatting/92cc9f6ad9aa77daae858865c1df1edaa67df8ab/LICENSE.MD",
+      "bytes": 1072,
+      "sha256": "5e10857703bb9e2c633e789dd7359491b6f17da64846682ba9306c10bcb7cd10"
+    },
+    {
+      "path": "README.MD",
+      "url": "https://raw.githubusercontent.com/trendmicro/slopsquatting/92cc9f6ad9aa77daae858865c1df1edaa67df8ab/README.MD",
+      "bytes": 2233,
+      "sha256": "bca1b53c4ae2e6c374b7a470dd6397aacc28214d8ab109be8a067ec2959594b2"
+    }
+  ],
+  "storage": "Raw text is ignored under datasets/; no package code is acquired or executed."
+}

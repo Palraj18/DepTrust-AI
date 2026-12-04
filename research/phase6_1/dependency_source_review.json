@@ -1,0 +1,22 @@
+{
+  "lightgbm": {
+    "version": "4.7.0",
+    "requires_python": ">=3.10",
+    "windows_cp311_wheels": [
+      "lightgbm-4.7.0-py3-none-win_amd64.whl"
+    ]
+  },
+  "catboost": {
+    "version": "1.2.10",
+    "requires_python": null,
+    "windows_cp311_wheels": [
+      "catboost-1.2.10-cp311-cp311-win_amd64.whl"
+    ]
+  },
+  "pypi_seed_license": {
+    "status": 404,
+    "spdx": null,
+    "url": null
+  },
+  "pypi_license_text": "404: Not Found"
+}

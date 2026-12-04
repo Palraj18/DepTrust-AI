@@ -1,0 +1,82 @@
+{
+  "selected": "Linear SVM",
+  "holdout": {
+    "n": 1299,
+    "accuracy": 0.6320246343341032,
+    "balanced_accuracy": 0.6778290993071594,
+    "precision": 0.8540145985401459,
+    "recall": 0.5404157043879908,
+    "f1": 0.6619519094766619,
+    "false_positive_rate": 0.18475750577367206,
+    "false_negative_rate": 0.45958429561200925,
+    "mcc": 0.3394888154656864,
+    "roc_auc": 0.755100299217554,
+    "pr_auc_average_precision": 0.8566410591806026,
+    "brier_score": 0.18422026469964597,
+    "expected_calibration_error_10_bins": 0.030791651076045135,
+    "confusion_matrix": [
+      [
+        353,
+        80
+      ],
+      [
+        398,
+        468
+      ]
+    ],
+    "balanced_accuracy_CI": {
+      "method": "500 family-cluster bootstrap replicates, paired when comparing models",
+      "lower95": 0.6593111135554374,
+      "upper95": 0.69725364211105,
+      "repetitions": 500
+    },
+    "coverage_outside_abstention_band": 0.6351039260969977
+  },
+  "same_holdout_baseline_BA": 0.5635103926096998,
+  "unseen_BA": 0.4732654188923051,
+  "validation_BA": 0.6926470588235294,
+  "baseline_validation_BA": 0.5661764705882353,
+  "calibration_validation_brier": {
+    "raw_validation": 0.19684583404471853,
+    "calibrated_validation": 0.184047081447187
+  },
+  "ecosystems": {
+    "npm": 0.683411214953271,
+    "PyPI": 0.6723744292237444
+  },
+  "latency": {
+    "phase6_predict_uncached": {
+      "p50_ms": 12.835700006689876,
+      "p95_ms": 14.76429498870857
+    },
+    "phase6_predict_cached": {
+      "p50_ms": 0.01409999094903469,
+      "p95_ms": 0.025250000180676607
+    },
+    "phase6_explain_uncached": {
+      "p50_ms": 15.676100010750815,
+      "p95_ms": 17.801530010183342
+    },
+    "phase6_explain_cached": {
+      "p50_ms": 0.0552500132471323,
+      "p95_ms": 0.10495003953110427
+    },
+    "candidate_predict_uncached": {
+      "p50_ms": 5.136899999342859,
+      "p95_ms": 6.793985023978168
+    },
+    "candidate_predict_cached": {
+      "p50_ms": 0.014950026525184512,
+      "p95_ms": 0.0334400188876316
+    },
+    "candidate_explain_uncached": {
+      "p50_ms": 32.28149999631569,
+      "p95_ms": 39.518529959605125
+    },
+    "candidate_explain_cached": {
+      "p50_ms": 2.175249974243343,
+      "p95_ms": 2.8380149655276914
+    }
+  },
+  "training_seconds": 97.03164080000715
+}

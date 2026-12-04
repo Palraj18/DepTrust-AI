@@ -1,0 +1,84 @@
+{
+  "model_version": "synthetic-naming-v1",
+  "scale": "synthetic-positive probability",
+  "rows": 64,
+  "importance": [
+    {
+      "feature": "adjacent_repeat_count",
+      "mean_abs_shap": 0.02530324918186011
+    },
+    {
+      "feature": "vowel_ratio",
+      "mean_abs_shap": 0.012665716288267959
+    },
+    {
+      "feature": "anchor_jaro_winkler",
+      "mean_abs_shap": 0.01116075207997369
+    },
+    {
+      "feature": "entropy_bits",
+      "mean_abs_shap": 0.005885683188218138
+    },
+    {
+      "feature": "nearest_anchor_distance",
+      "mean_abs_shap": 0.00417341261105264
+    },
+    {
+      "feature": "unique_character_ratio",
+      "mean_abs_shap": 0.004023176876962964
+    },
+    {
+      "feature": "longest_token",
+      "mean_abs_shap": 0.002628524723128578
+    },
+    {
+      "feature": "name_length",
+      "mean_abs_shap": 0.002527142405959637
+    },
+    {
+      "feature": "separator_ratio",
+      "mean_abs_shap": 0.0024475548936777614
+    },
+    {
+      "feature": "digit_ratio",
+      "mean_abs_shap": 0.001712464664279878
+    },
+    {
+      "feature": "starts_py",
+      "mean_abs_shap": 0.0009520495298360743
+    },
+    {
+      "feature": "token_count",
+      "mean_abs_shap": 0.0008309776272170666
+    },
+    {
+      "feature": "hyphen_count",
+      "mean_abs_shap": 0.0007998324225440001
+    },
+    {
+      "feature": "ecosystem_npm",
+      "mean_abs_shap": 0.0003237580734207768
+    },
+    {
+      "feature": "underscore_count",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "triple_repeat",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "ends_utils",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "scope_present",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "scope_length",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "max_additivity_error": 2.6547836151635806e-09
+}

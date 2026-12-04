@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "model_version": "synthetic-naming-v1",
+  "trained_at": "2026-12-04T07:16:02.276659+00:00",
+  "algorithm": "Random Forest",
+  "parameters": {
+    "max_depth": 4
+  },
+  "target": "generated naming variant versus unaltered registry-listed reference",
+  "features": [
+    "name_length",
+    "entropy_bits",
+    "digit_ratio",
+    "separator_ratio",
+    "hyphen_count",
+    "underscore_count",
+    "token_count",
+    "longest_token",
+    "unique_character_ratio",
+    "vowel_ratio",
+    "adjacent_repeat_count",
+    "triple_repeat",
+    "nearest_anchor_distance",
+    "anchor_jaro_winkler",
+    "starts_py",
+    "ends_utils",
+    "scope_present",
+    "scope_length",
+    "ecosystem_npm"
+  ],
+  "feature_version": "naming-features-1",
+  "threshold": 0.5,
+  "abstention_half_width": 0.1,
+  "synthetic": true,
+  "training_feature_bounds": {
+    "name_length": [
+      2.0,
+      41.0
+    ],
+    "entropy_bits": [
+      0.7219280948873623,
+      3.937326145256008
+    ],
+    "digit_ratio": [
+      0.0,
+      0.5
+    ],
+    "separator_ratio": [
+      0.0,
+      0.25
+    ],
+    "hyphen_count": [
+      0.0,
+      4.0
+    ],
+    "underscore_count": [
+      0.0,
+      0.0
+    ],
+    "token_count": [
+      1.0,
+      5.0
+    ],
+    "longest_token": [
+      2.0,
+      29.0
+    ],
+    "unique_character_ratio": [
+      0.3157894736842105,
+      1.0
+    ],
+    "vowel_ratio": [
+      0.0,
+      0.75
+    ],
+    "adjacent_repeat_count": [
+      0.0,
+      3.0
+    ],
+    "triple_repeat": [
+      0.0,
+      1.0
+    ],
+    "nearest_anchor_distance": [
+      2.0,
+      36.0
+    ],
+    "anchor_jaro_winkler": [
+      0.0,
+      0.9
+    ],
+    "starts_py": [
+      0.0,
+      1.0
+    ],
+    "ends_utils": [
+      0.0,
+      1.0
+    ],
+    "scope_present": [
+      0.0,
+      1.0
+    ],
+    "scope_length": [
+      0.0,
+      9.0
+    ],
+    "ecosystem_npm": [
+      0.0,
+      1.0
+    ]
+  },
+  "probability_interpretation": "Uncalibrated model probability of the generator-defined class, NOT security, malware or AI-hallucination probability.",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.1.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0",
+    "shap": "0.51.0",
+    "rapidfuzz": "3.14.7"
+  },
+  "dataset_sha256": "a430a688f5d36cc2e48ef01aab44dfd281bd0e95319ad83e724c151d6e122bd2",
+  "selected_using": "validation balanced accuracy, then F1; test not used for selection",
+  "reproducibility_max_prediction_delta": 0.0,
+  "shap": {
+    "method": "TreeExplainer interventional",
+    "scale": "synthetic-positive probability",
+    "background_rows": 32,
+    "evaluated_rows": 64,
+    "max_additivity_error": 2.6547836151635806e-09,
+    "mean_explanation_ms": 0.8773734380156384
+  },
+  "limitations": [
+    "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+    "A registry-listed reference is not a benign label; generated variants can also be registered.",
+    "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+    "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+    "Family-heldout synthetic evaluation is not independent real-world validation.",
+    "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+    "No case is declared safe or malicious from this model."
+  ]
+}

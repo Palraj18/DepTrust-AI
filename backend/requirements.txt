@@ -1,0 +1,9 @@
+# Direct runtime dependencies; install using the root project's .venv.
+fastapi==0.165.1
+uvicorn==0.55.0
+httpx==0.28.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
+packaging==26.4
+python-multipart==0.0.34
+PyJWT[crypto]==2.15.1

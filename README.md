@@ -1,0 +1,68 @@
+# DepTrust AI
+
+**An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
+
+Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.
+
+## Run on Windows PowerShell
+
+The configured project is `kwkyzvpiuqieoyxiinxe`. The owner has filled the ignored root `.env` and `frontend/.env.local`. For a fresh checkout, follow [Supabase setup](docs/SUPABASE_SETUP.md), including migrations and modern API keys. Never overwrite configured files with blank examples.
+
+Terminal 1, repository root, using the existing Python 3.11 environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r backend/requirements.lock.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+```
+
+Terminal 2, repository root:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`, register, verify your email and sign in. Existing confirmed accounts can sign in immediately. [Health](http://127.0.0.1:8000/api/v1/health) is public; scanner/history/report/profile/statistics endpoints require a real access token. Reports are saved to the account and survive refresh or backend restart. Historical evidence keeps its original timestamps; a new scan is needed for fresh verification. Database save failures are shown explicitly with an owner-only recovery/retry window.
+
+The running backend remains restricted to loopback hosts, peers and frontend origins. No public deployment was performed. Review production and SMTP requirements in [setup](docs/SUPABASE_SETUP.md). The scanner remains a direct-dependency research prototype; registry presence does not establish safety, unknown evidence is not absence, and caller-declared AI origin is not independently proven.
+
+## Verify
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -m live backend/tests/test_live.py -q
+.\.venv\Scripts\python.exe -m pip check
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+Default tests mock external systems. The live registry tests query npm/PyPI/OSV with test identity fixtures. Separate opt-in two-account live Supabase and Edge browser checks are documented in [Phase 4 report](docs/PHASE_4_REPORT.md). No operational statistics are presented as scientific evaluation results.
+
+## Phase 6.1 optimization
+
+Version0.6.1 adds a6,597-row expanded synthetic experiment,8 algorithms, grouped search, calibrated Linear SVM, actual complete-function SHAP, model comparison/curve analytics, named scans and guarded rollback. The candidate improves the new holdout but fails unseen-transformation generalization, so Phase6 remains active. See [technical report](docs/PHASE_6_1_ML_REPORT.md), [dataset audit](docs/PHASE_6_1_DATASET_AUDIT.md), [comparisons](docs/PHASE_6_1_MODEL_COMPARISON.md), [tests/screenshots](docs/PHASE_6_1_TESTING.md) and [commands/recovery](docs/PHASE_6_1_HANDOFF.md).
+
+## Phase 6 ML
+
+See [technical report](docs/PHASE_6_ML_REPORT.md), [model card](docs/PHASE_6_MODEL_CARD.md), [feature definitions](docs/PHASE_6_FEATURES.md), [tests](docs/PHASE_6_TESTING.md) and [reproduction/startup handoff](docs/PHASE_6_HANDOFF.md). The trained artifacts are local and Git-ignored; missing artifacts produce explicit unavailable states.
+
+## Project documents
+
+- [Phase 4.1 responsive audit and screenshots](docs/PHASE_4_1_RESPONSIVE_AUDIT.md)
+- [Consolidated Phase 5 report](docs/PHASE_5_REPORT.md), [dataset audits](docs/DATASET_AUDIT.md), [ML methodology](docs/ML_METHODOLOGY.md), [evaluation](docs/MODEL_EVALUATION.md), [research results](docs/RESEARCH_RESULTS.md), [testing](docs/PHASE_5_TESTING_REPORT.md), and [handoff](docs/PHASE_5_HANDOFF.md)
+
+- [Phase 4 implementation and test report](docs/PHASE_4_REPORT.md), [Supabase setup](docs/SUPABASE_SETUP.md), [database schema](docs/DATABASE_SCHEMA.md), [authentication flow](docs/AUTHENTICATION_FLOW.md), and [security policies](docs/SECURITY_POLICIES.md)
+- [Frontend setup and scripts](frontend/README.md)
+- [Phase 3.5 UI/UX report](docs/PHASE_3_5_REPORT.md), [UI/UX audit](docs/UI_UX_AUDIT.md), [design system](docs/DESIGN_SYSTEM.md), [performance report](docs/PERFORMANCE_REPORT.md), and [responsive testing](docs/RESPONSIVE_TESTING.md)
+- [Frontend implementation](docs/FRONTEND_IMPLEMENTATION.md), [frontend testing report](docs/FRONTEND_TESTING_REPORT.md), and [Phase 3 report](docs/PHASE_3_REPORT.md)
+- [Backend commands and examples](backend/README.md)
+- [Frontend API contract](docs/API_CONTRACT.md) and generated [OpenAPI](docs/openapi.json)
+- [Implementation and scoring rules](docs/BACKEND_IMPLEMENTATION.md)
+- [Security design and boundaries](docs/SECURITY_DESIGN.md)
+- [Actual test results](docs/TESTING_REPORT.md) and [Phase 2 report](docs/PHASE_2_REPORT.md)
+- [Phase 1 research report](docs/PHASE_1_REPORT.md), [research methodology](research/METHODOLOGY.md), and [dataset analysis](research/DATASET_ANALYSIS.md)
+
+Earlier phase documents are historical records. Phase 4 supersedes their unauthenticated and session-only storage descriptions. Phase 6 supersedes earlier blanket statements that no model is trained; historical hallucination classification remains unsupported.

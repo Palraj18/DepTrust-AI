@@ -1,0 +1,44 @@
+{
+  "responsive": {
+    "startTime": "2026-12-04T05:53:53.917Z",
+    "duration": 193236.128,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "accessibility": {
+    "startTime": "2026-12-04T05:45:04.727Z",
+    "duration": 54544.55,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "research": {
+    "startTime": "2026-12-04T06:03:46.575Z",
+    "duration": 12458.594,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "authentication": {
+    "startTime": "2026-12-04T05:52:28.089Z",
+    "duration": 64144.293,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "backend_tests": 139,
+  "frontend_tests": 33,
+  "public_live_tests": 3,
+  "live_supabase_passed": true,
+  "lint": "passed",
+  "production_build": "passed",
+  "version": "0.5.0",
+  "test_account_fixture_removed": true,
+  "supabase_security_warning": "leaked password protection disabled; no new DB changes",
+  "expanded_research_axe": "passed at 390/1440px, both themes"
+}

@@ -1,0 +1,48 @@
+Act as a senior AI/ML researcher, data engineer, cybersecurity researcher and software supply chain security expert.
+
+Our DepTrust AI application is already implemented and functional.
+
+Now implement an advanced research enhancement using the large-scale package hallucination dataset associated with the USENIX Security research paper.
+
+Dataset:
+https://zenodo.org/records/14676377
+
+The archive was previously reported to be approximately 9.9 GB.
+
+Objectives:
+
+1. Audit the existing DepTrust AI codebase, research methodology, datasets and trained models.
+2. Verify the dataset availability, license, structure, actual download size and storage requirements.
+3. Check available disk space before downloading.
+4. Determine whether selected files or subsets can be downloaded instead of the entire archive.
+5. Download the required dataset files only after confirming sufficient storage and reuse permissions.
+6. Process large files using memory-efficient streaming or chunk-based processing.
+7. Clean, normalize, deduplicate and validate dataset labels.
+8. Identify suitable npm and PyPI package hallucination records.
+9. Prevent data leakage, duplicate contamination and invalid training labels.
+10. Preserve the original dataset and maintain dataset provenance.
+11. Train and compare suitable ML models, including Logistic Regression, Random Forest and other justified candidates.
+12. Use SHAP or other appropriate explainability techniques.
+13. Compare the existing baseline models with the enhanced models using consistent evaluation datasets.
+14. Calculate actual accuracy, precision, recall, F1-score, false positive rate, false negative rate, coverage and inference latency.
+15. Generate confusion matrices, comparison charts and research evaluation reports.
+16. Integrate the best-performing model into DepTrust AI only if experimental evidence supports its usefulness.
+17. Update the research analytics dashboard with actual experimental results.
+18. Update research documentation, methodology, citations and limitations.
+19. Run regression tests to ensure existing application features remain functional.
+20. Preserve the existing working application and provide a rollback mechanism.
+
+Important requirements:
+
+- Do not rebuild the entire application.
+- Do not break existing features.
+- Do not execute or install suspicious packages.
+- Do not fabricate experimental results.
+- Do not assume that historical package labels remain accurate today.
+- Do not treat hallucinated, vulnerable and malicious packages as identical categories.
+- Do not claim that a larger dataset automatically improves model performance.
+- Do not commit large datasets or generated model artifacts directly to Git.
+- Prioritize scientific validity and reproducibility.
+- If the full dataset is unsuitable, use a justified representative subset.
+
+Implement the enhancement, run actual experiments, fix errors and provide a complete report of the results, limitations, model comparisons and files modified.

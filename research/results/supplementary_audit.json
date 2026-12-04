@@ -1,0 +1,167 @@
+{
+  "audited_at": "2026-12-04T05:56:29.420147+00:00",
+  "source": "Names Can Hurt companion repository",
+  "revision": "1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28",
+  "license": "Repository MIT; generated outputs have upstream provider terms; no third-party model artifact acquired.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sargamsahu1011/package-hallucination-detector/1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28/LICENSE",
+      "bytes": 1082,
+      "sha256": "9df6de11460436b18812ed0c9dc834ce47143d8ef8c1483736bdbd51f79685ed"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/sargamsahu1011/package-hallucination-detector/1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28/README.md",
+      "bytes": 8577,
+      "sha256": "1acd8a0e66b55d6bce60962db9048776da775ee1def274cfdb15b3ad4aa072ac"
+    },
+    {
+      "path": "docs/SARGAM_METHODS.md",
+      "url": "https://raw.githubusercontent.com/sargamsahu1011/package-hallucination-detector/1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28/docs/SARGAM_METHODS.md",
+      "bytes": 7226,
+      "sha256": "36a9c17a252a35c6f31e3daa23a26503874b5a18076546d534214b794d2f0bbc"
+    },
+    {
+      "path": "data/processed/raw_master_dataset.csv",
+      "url": "https://raw.githubusercontent.com/sargamsahu1011/package-hallucination-detector/1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28/data/processed/raw_master_dataset.csv",
+      "bytes": 13635517,
+      "sha256": "a0253a5de44f1f7accc76d6f9dc48618fc2d7e6c36f2b8afbe45e2853665c927"
+    }
+  ],
+  "rows": 3669,
+  "columns": [
+    "row_id",
+    "prompt_id",
+    "prompt_text",
+    "model_id",
+    "response_text",
+    "package_name",
+    "extraction_source",
+    "label",
+    "pypi_status_code",
+    "pypi_first_release_date",
+    "pypi_maintainers_count",
+    "pypi_age_days",
+    "github_url",
+    "github_stars",
+    "github_last_commit_days",
+    "pypi_snapshot_date",
+    "generation_timestamp",
+    "gen_tokens_in",
+    "gen_tokens_out",
+    "source_file"
+  ],
+  "unique_names": 464,
+  "conflicting_name_labels": 0,
+  "labelled_rows": 3260,
+  "labelled_unique_classes": {
+    "0.0": 363,
+    "1.0": 101
+  },
+  "prompt_package_connected_groups": 11,
+  "component_sizes": [
+    445,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "overlap_with_trendmicro_names": 58,
+  "missing_values": {
+    "row_id": 0,
+    "prompt_id": 0,
+    "prompt_text": 0,
+    "model_id": 0,
+    "response_text": 45,
+    "package_name": 409,
+    "extraction_source": 409,
+    "label": 409,
+    "pypi_status_code": 409,
+    "pypi_first_release_date": 1079,
+    "pypi_maintainers_count": 1121,
+    "pypi_age_days": 1079,
+    "github_url": 1403,
+    "github_stars": 3669,
+    "github_last_commit_days": 3669,
+    "pypi_snapshot_date": 0,
+    "generation_timestamp": 0,
+    "gen_tokens_in": 0,
+    "gen_tokens_out": 0,
+    "source_file": 0
+  },
+  "categorical_counts": {
+    "model_id": {
+      "gpt-5": 332,
+      "gpt-oss-120b": 616,
+      "llama-3.1-8b": 578,
+      "llama-3.3-70b": 541,
+      "llama-4-scout": 562,
+      "qwen3-27b": 463,
+      "qwen3-32b": 577
+    },
+    "label": {
+      "0.0": 2640,
+      "1.0": 620,
+      "": 409
+    },
+    "pypi_status_code": {
+      "200.0": 2640,
+      "404.0": 620,
+      "": 409
+    },
+    "pypi_snapshot_date": {
+      "2026-06-05": 3669
+    }
+  },
+  "label_registry_status_table": [
+    {
+      "label": "0.0",
+      "status_code": "200.0",
+      "rows": 2640
+    },
+    {
+      "label": "1.0",
+      "status_code": "404.0",
+      "rows": 620
+    },
+    {
+      "label": "",
+      "status_code": "",
+      "rows": 409
+    }
+  ],
+  "decision": "Not approved as an independently adjudicated leakage-free production training/holdout corpus.",
+  "reasons": [
+    "The target is a source verification label; registry status and metadata-presence features can reveal the target and must be excluded.",
+    "The largest joint package/prompt component contains 445 of 464 names; only 19 remain outside it, preventing the planned independent development and holdout partitions.",
+    "Shared package/prompt connected components are recorded explicitly; do not relax the prespecified package-and-prompt-disjoint split after seeing data.",
+    "The source documents package/prompt leakage in its original experiments; published correction does not independently adjudicate label meaning or establish temporal generalization.",
+    "Registered lookalikes, import aliases and historical registry absence are different claims; source labels require per-case adjudication before combining datasets.",
+    "A root license and an existing RF model do not establish a validated DepTrust model; no upstream pickle is loaded."
+  ],
+  "other_candidates": [
+    {
+      "source": "DepScope",
+      "url": "https://github.com/cuttalo/depscope-hallucinations-dataset",
+      "license": "CC-BY-NC-SA-4.0",
+      "decision": "Positive candidate reports only, changing snapshots and AI-origin/alias adjudication needed; no independently matched negative class. Not combined with popular-package negatives."
+    },
+    {
+      "source": "OpenSSF malicious-packages",
+      "url": "https://github.com/ossf/malicious-packages",
+      "license": "Apache-2.0",
+      "decision": "Reported-malicious metadata is a different target with no matched benign cohort; not a hallucination-training substitute."
+    },
+    {
+      "source": "USENIX 9.9 GB artifact",
+      "decision": "Explicitly excluded; not downloaded."
+    }
+  ]
+}

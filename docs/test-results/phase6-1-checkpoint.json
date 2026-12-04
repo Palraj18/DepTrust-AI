@@ -1,0 +1,11 @@
+{
+  "path": ".git/deptrust-checkpoints/phase6-1-completed.zip",
+  "files": 451,
+  "bytes": 16619338,
+  "sha256": "77d576c49fc8186ead89e166f3643ec877287cd2520f2c66f6c2b7859d788790",
+  "crc_verified": true,
+  "includes_both_model_generations_and_frozen_datasets": true,
+  "excludes_credentials_private_fixtures_envs_logs_dependencies": true,
+  "active_model": "synthetic-naming-v1",
+  "candidate_not_promoted": true
+}

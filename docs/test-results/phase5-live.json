@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-12-04T06:00:13.072849+00:00",
+  "project_ref": "kwkyzvpiuqieoyxiinxe",
+  "all_passed": true,
+  "outcomes": [
+    {
+      "check": "unverified_email_login_rejected",
+      "passed": true
+    },
+    {
+      "check": "two_confirmed_accounts_can_log_in",
+      "passed": true
+    },
+    {
+      "check": "all_four_scan_modes_persist_real_evidence",
+      "passed": true,
+      "scan_count": 4
+    },
+    {
+      "check": "bidirectional_cross_user_read_download_delete_denied",
+      "passed": true
+    },
+    {
+      "check": "profile_history_search_filters_and_owned_statistics",
+      "passed": true
+    },
+    {
+      "check": "trusted_save_retry_does_not_duplicate_or_rewrite_evidence",
+      "passed": true
+    },
+    {
+      "check": "real_rls_views_no_anonymous_access_no_fabricated_evidence",
+      "passed": true
+    },
+    {
+      "check": "owned_deletion_and_exports",
+      "passed": true
+    },
+    {
+      "check": "persistence_across_backend_restart_preserves_evidence_time",
+      "passed": true
+    },
+    {
+      "check": "real_auth_logout",
+      "passed": true,
+      "limitation": "Already issued access tokens can remain valid until expiry; refresh-token sessions were signed out."
+    }
+  ],
+  "email_delivery_tested": false,
+  "note": "Reserved-domain fixtures were administratively confirmed; no confirmation/reset email was sent. Test accounts are temporary and cleaned up after browser verification.",
+  "temporary_accounts_cleaned_up": true
+}

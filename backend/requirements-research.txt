@@ -1,0 +1,4 @@
+# Optional figures on top of Phase 6 ML dependencies.
+-r requirements-ml.txt
+matplotlib==3.11.2
+seaborn==0.13.2

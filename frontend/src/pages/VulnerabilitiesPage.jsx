@@ -1,0 +1,249 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, ScanSearch, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Badge, NeutralPill } from '@/components/ui/Badge';
+import { Alert, EmptyState } from '@/components/ui/Alert';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { useScanSession } from '@/hooks/useScanSession';
+import { formatSourceLinkLabel, formatUtcTimestamp, isSafeHttpUrl } from '@/utils/formatters';
+
+export function VulnerabilitiesPage() {
+  const { activeReport } = useScanSession();
+  const [search, setSearch] = useState('');
+
+  const { exactMatches, unresolvedPackages, incompletePackages } = useMemo(() => {
+    if (!activeReport?.results) {
+      return { exactMatches: [], unresolvedPackages: [], incompletePackages: [] };
+    }
+    const matches = [];
+    const unresolved = [];
+    const incomplete = [];
+
+    for (const item of activeReport.results) {
+      const dep = item.dependency;
+      const vulns = item.vulnerabilities;
+      if (vulns?.state === 'version_unresolved') {
+        unresolved.push(item);
+      } else if (vulns?.state === 'unknown' || vulns?.error) {
+        incomplete.push(item);
+      }
+      for (const adv of vulns?.advisories || []) {
+        matches.push({
+          ecosystem: dep.ecosystem,
+          packageName: dep.name,
+          assessedVersion: vulns.assessed_version,
+          scope: vulns.scope,
+          advisory: adv,
+        });
+      }
+    }
+    return { exactMatches: matches, unresolvedPackages: unresolved, incompletePackages: incomplete };
+  }, [activeReport]);
+
+  if (!activeReport) {
+    return (
+      <EmptyState
+        icon={ShieldAlert}
+        title="No Active Scan for OSV Vulnerability Analysis"
+        description="Run a dependency scan with Hybrid or Registry + OSV strategy to inspect exact-version OSV advisories, raw CVSS vectors, and fixed version boundaries."
+        action={
+          <Button asChild>
+            <Link to="/scanner">
+              <ScanSearch className="h-4 w-4" />
+              Run a Dependency Scan
+            </Link>
+          </Button>
+        }
+      />
+    );
+  }
+
+  const filteredMatches = exactMatches.filter((m) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      m.packageName.toLowerCase().includes(q) ||
+      m.advisory.advisory_id.toLowerCase().includes(q) ||
+      (m.advisory.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
+      (m.advisory.summary || '').toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">OSV Vulnerability Analysis</h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+            Exact-version OSV matches for scan <code className="font-mono">{activeReport.scan_id}</code>.
+          </p>
+        </div>
+        <NeutralPill>Strategy: {activeReport.strategy}</NeutralPill>
+      </div>
+
+      {activeReport.strategy === 'registry_only' && (
+        <Alert variant="warning" title="OSV Advisory Checks Disabled in registry_only Strategy">
+          This scan used <code className="font-mono">registry_only</code>. Re-scan with{' '}
+          <code className="font-mono">registry_osv</code> or <code className="font-mono">hybrid</code> to
+          query <code className="font-mono">api.osv.dev</code>.
+        </Alert>
+      )}
+
+      {unresolvedPackages.length > 0 && (
+        <Alert variant="info" title={`${unresolvedPackages.length} Dependency Unit(s) Have Unresolved Versions`}>
+          Exact-version OSV queries were intentionally skipped for{' '}
+          <span className="font-mono">
+            {unresolvedPackages.map((u) => `${u.dependency.name} (${u.dependency.requested || '*'})`).join(', ')}
+          </span>
+          . Ranges and unversioned specs are never silently resolved to latest or reported as package-wide CVE matches.
+        </Alert>
+      )}
+
+      {incompletePackages.length > 0 && (
+        <Alert variant="warning" title={`${incompletePackages.length} Dependency Unit(s) Had Incomplete OSV Coverage`}>
+          Upstream OSV errors occurred for{' '}
+          <span className="font-mono">
+            {incompletePackages.map((u) => u.dependency.name).join(', ')}
+          </span>
+          . Any retained partial matches remain visible below.
+        </Alert>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <Input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search advisory ID, CVE alias, package name, or summary..."
+          aria-label="Filter advisories"
+          className="max-w-md"
+        />
+        <span className="text-xs text-[var(--text-muted)]">
+          Showing {filteredMatches.length} of {exactMatches.length} exact-version advisory match(es)
+        </span>
+      </div>
+
+      {filteredMatches.length === 0 ? (
+        <EmptyState
+          icon={ShieldCheck}
+          title="No Matching Exact-Version Advisories"
+          description={
+            exactMatches.length === 0
+              ? 'OSV returned no matching nonwithdrawn advisories for the assessed exact versions in this scan. Note that empty OSV coverage does not prove package safety.'
+              : 'No advisories match your current search filter.'
+          }
+        />
+      ) : (
+        <div className="space-y-4">
+          {filteredMatches.map(({ ecosystem, packageName, assessedVersion, scope, advisory }, idx) => {
+            const firstEv = advisory.evidence?.[0];
+            return (
+              <Card key={`${packageName}-${advisory.advisory_id}-${idx}`}>
+                <CardHeader className="pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-base font-bold text-[var(--text-primary)]">
+                        {advisory.advisory_id}
+                      </span>
+                      {advisory.reported_malicious ? (
+                        <Badge tone="malicious">Reported Malicious</Badge>
+                      ) : (
+                        <Badge tone="vuln">Vulnerability</Badge>
+                      )}
+                      <NeutralPill className="font-mono">
+                        {ecosystem}: {packageName}@{assessedVersion}
+                      </NeutralPill>
+                      <NeutralPill>scope: {scope}</NeutralPill>
+                    </div>
+                    {firstEv && (
+                      <span className="text-[11px] text-[var(--text-muted)]">
+                        Verified {formatUtcTimestamp(firstEv.verified_at)}
+                      </span>
+                    )}
+                  </div>
+                  {advisory.aliases?.length > 0 && (
+                    <CardDescription className="font-mono">
+                      Aliases: {advisory.aliases.join(', ')}
+                    </CardDescription>
+                  )}
+                </CardHeader>
+
+                <CardContent className="space-y-3 text-xs">
+                  <p className="text-sm text-[var(--text-primary)] leading-relaxed">{advisory.summary}</p>
+
+                  {advisory.malicious_evidence && (
+                    <Alert variant="error" title="Malicious Provenance">
+                      {advisory.malicious_evidence}
+                    </Alert>
+                  )}
+
+                  <div className="grid gap-3 md:grid-cols-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3.5">
+                    <div>
+                      <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
+                        Source Severity (Verbatim)
+                      </p>
+                      {advisory.severity?.length > 0 ? (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {advisory.severity.map((sev, sIdx) => (
+                            <span
+                              key={sIdx}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-[11px]"
+                            >
+                              {sev.type}: {sev.score}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="mt-1 text-[var(--text-secondary)]">
+                          No severity vector supplied by upstream source.
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
+                        Fixed Boundaries (Source Supplied)
+                      </p>
+                      <p className="mt-1 font-mono text-[var(--text-primary)]">
+                        {advisory.fixed_versions?.length
+                          ? advisory.fixed_versions.join(', ')
+                          : 'No fixed version boundary supplied by source'}
+                      </p>
+                      <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                        Note: Fixed boundaries are advisory evidence, not guaranteed drop-in compatible upgrades.
+                      </p>
+                    </div>
+                  </div>
+
+                  {advisory.references?.length > 0 && (
+                    <details>
+                      <summary className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400 hover:underline">
+                        View {advisory.references.length} upstream reference link(s)
+                      </summary>
+                      <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+                        {advisory.references.filter(isSafeHttpUrl).slice(0, 14).map((refUrl) => (
+                          <li key={refUrl}>
+                            <a
+                              href={refUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-800 dark:text-cyan-400 hover:underline break-all"
+                            >
+                              {formatSourceLinkLabel(refUrl)}
+                              <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

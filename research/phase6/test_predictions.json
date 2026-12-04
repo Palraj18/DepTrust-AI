@@ -1,0 +1,6617 @@
+[
+  {
+    "algorithm": "Extra Trees",
+    "name": "aioboto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 0,
+    "score": 0.448917682405563,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiocache",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 0,
+    "score": 0.46574940756783517,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiofiles",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 0,
+    "score": 0.45407430140656846,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "anyio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 0,
+    "score": 0.45883152257855003,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "arcgis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 0,
+    "score": 0.47550578076345595,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "asyncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 0,
+    "score": 0.5298125206799297,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "asyncorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 0,
+    "score": 0.499872310597349,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "authlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 0,
+    "score": 0.4455233610801341,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "backpressure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 0,
+    "score": 0.6071096769479442,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chromadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 0,
+    "score": 0.5061384659743199,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "cryptography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 0,
+    "score": 0.5118503742401648,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "ctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 0,
+    "score": 0.49629110339985794,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "elastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 0,
+    "score": 0.43294490349974596,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "faiss-cpu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 0,
+    "score": 0.5276192592677711,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "flair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 0,
+    "score": 0.4316238458371681,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 0,
+    "score": 0.4771629361147139,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphitorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 0,
+    "score": 0.4856434065053577,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 0,
+    "score": 0.49558650020692196,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "hypercorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 0,
+    "score": 0.5004903162042308,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "leafmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 0,
+    "score": 0.4631570053052901,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "motor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 0,
+    "score": 0.49947760046419715,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 0,
+    "score": 0.5318787060304497,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "openai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 0,
+    "score": 0.4470773388476149,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "optimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 0,
+    "score": 0.49797080305088287,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.5071022763531633,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psycopg2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.44678659206163496,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyod",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 0,
+    "score": 0.4294595532853492,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyoidc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 0,
+    "score": 0.43490641558819915,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyoneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 0,
+    "score": 0.6546790744613847,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sentiment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 0,
+    "score": 0.4964423131479982,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sqlmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 0,
+    "score": 0.4952618194972407,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sse-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 0,
+    "score": 0.705099404399159,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "staticmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 0,
+    "score": 0.4772238742475003,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "torchvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 0,
+    "score": 0.4882417956446468,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "tortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.4691594787790358,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "tortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.4580523348990151,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "argon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 0,
+    "score": 0.4446076325088678,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "body-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 0,
+    "score": 0.44274548908082934,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chart.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 0,
+    "score": 0.4997542546201074,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "execa",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 0,
+    "score": 0.4737708846807542,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "got",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 0,
+    "score": 0.5059887113172125,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graceful-fs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 0,
+    "score": 0.4392042727971494,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "jsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 0,
+    "score": 0.5286829928807169,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "koa",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 0,
+    "score": 0.47912681988772704,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 0,
+    "score": 0.461945860587965,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "prompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 0,
+    "score": 0.48427689231747284,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "recharts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 0,
+    "score": 0.46663033023693723,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rimraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 0,
+    "score": 0.4597417677369674,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rxjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 0,
+    "score": 0.5252368359253344,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiobotom",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.46632455127497513,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiocaceh",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.46574940756783517,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiocachu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.46574940756783517,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiofices",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.46537419739181096,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aioflies",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.4648406303852316,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aiooto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.6064561608424475,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "anyia",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.47641424170327296,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "arcgts",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.497762934851461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aregis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.44964232793483544,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "asyncio-mqt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.4347539368393506,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "asyncocm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.4878065277823816,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "asynczrm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.51766672354061,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "autlhib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.4455233610801341,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "ayio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.4912348344942486,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "aysncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.5298125206799297,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "backpresjure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.4819262579398147,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "backpressurp",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6099039273920736,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "cctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.6471878680224803,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chormadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5061384659743199,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chromadc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5000446462343495,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "cryptogrpahy",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.5105894004085054,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "cryptoography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.6360288951499097,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "ctransfozmers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.5060028197985323,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "eastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.44443938164461555,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "elastiz",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.43294490349974596,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "faiss-cpj",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.515280293676539,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "faiss-cpv",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.515280293676539,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "flar",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.49658592328841683,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphdtorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.5133083503870547,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphenne",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.5855944654634545,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphitoqm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.4979802061970053,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graphqlxws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.5264506331250859,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "grphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.48536206118791037,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "hypercon",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5348293403815336,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "hypercoorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5950917068103968,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "laefmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.4631570053052901,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "leafmpa",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.47236896226767605,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "mootor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.5929263047370584,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "motdr",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.5469634307643514,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oepnai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.44753621334434224,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oiic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.6251212935336001,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.5131698937965998,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "olair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.4470262902039911,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "oortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.5732347734524309,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "opehai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.45563369961566536,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "optiimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6147119358033016,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "optjmum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.5226971287812233,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "poyd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.5062787716562843,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psycop2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.44715120120696905,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psycopg2-binard",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.44789303002164205,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psycopgg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.600808069157075,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "psyycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.600808069157075,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "puthlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.4953113990421017,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.6115845823189746,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyoicd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.43490641558819915,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyoids",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.41570737162187194,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyonneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.7041068391987559,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "pyou",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.45414712829119286,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "qortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.46009018833353305,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "raphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.4909287135795737,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "senitment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.4964423131479982,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sentiment-analyzer-lightnin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.49604978542519035,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "ses-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6039249251496844,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sqllmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.5917278881360477,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sqlmodl",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.511839294706511,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "sserstarlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.7158108634621716,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "staricmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.46492437517879376,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "staticmaq",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.4824022213921994,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "toortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.597049230594459,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "torchvisionn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6050077993137097,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "torhvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.49237723702091896,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "toroise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.4662041722415519,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "arrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.5771519678395358,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "bod-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.4550129641740121,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "body-arser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.4552219382378094,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chart.sj",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.4997542546201074,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "chsrt.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.5574475192552202,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "eneca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.48645414585768415,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "exeeca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.5879108238520379,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "goj",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.5068718188705786,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "graceful-ffs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.6241684683560486,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "gracefulf-s",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.43916071048054367,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "jjsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.6166045477001115,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "jsdomm",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.603500926195209,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "kga",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.5068718188705786,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "kof",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.5068718188705786,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "mot",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.5059887113172125,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "ooauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.5780269295362584,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "outh",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.43995946135836655,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "promts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.4881696666451192,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "proompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.5964223184957205,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "recharzs",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.46051626704844917,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rechwrts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.4936235212449145,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rgmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.49121076247698814,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.531273126808287,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rxjj",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6124348214096811,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "rxjjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.5958062758802765,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Extra Trees",
+    "name": "xrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.4909033787414816,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aioboto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 0,
+    "score": 0.39976407876771464,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiocache",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 0,
+    "score": 0.4148315409562489,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiofiles",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 0,
+    "score": 0.40320773174063973,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "anyio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 0,
+    "score": 0.37772331748147575,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "arcgis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 0,
+    "score": 0.47035347305940656,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "asyncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 0,
+    "score": 0.6172623865593342,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "asyncorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 0,
+    "score": 0.48201374236409295,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "authlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 0,
+    "score": 0.4442556576133742,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "backpressure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 0,
+    "score": 0.6601383180219674,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chromadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 0,
+    "score": 0.5399655174754137,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "cryptography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 0,
+    "score": 0.5537829280874378,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "ctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 0,
+    "score": 0.5377773694382008,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "elastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 0,
+    "score": 0.40845555113061927,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "faiss-cpu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 0,
+    "score": 0.5550720644748012,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "flair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 0,
+    "score": 0.36856270290873794,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 0,
+    "score": 0.47753238429069844,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphitorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 0,
+    "score": 0.5000197280446022,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 0,
+    "score": 0.5127512232136073,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "hypercorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 0,
+    "score": 0.5242613752467373,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "leafmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 0,
+    "score": 0.42164054146357616,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "motor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 0,
+    "score": 0.46987050473962305,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 0,
+    "score": 0.47322050271754745,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "openai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 0,
+    "score": 0.3805968669433645,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "optimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 0,
+    "score": 0.4901219997019503,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.4891144615908274,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psycopg2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.4167736363801714,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyod",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 0,
+    "score": 0.4371782107797328,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyoidc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 0,
+    "score": 0.44392993742904396,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyoneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 0,
+    "score": 0.5956108911626463,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sentiment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 0,
+    "score": 0.340262932192814,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sqlmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 0,
+    "score": 0.49402874789019974,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sse-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 0,
+    "score": 0.7496811073876211,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "staticmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 0,
+    "score": 0.424935848336662,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "torchvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 0,
+    "score": 0.49585682193921254,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "tortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.41579347389816584,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "tortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.42110828134439177,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "argon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 0,
+    "score": 0.4358009816197637,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "body-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 0,
+    "score": 0.38269575739870487,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chart.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 0,
+    "score": 0.44055410086986047,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "execa",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 0,
+    "score": 0.35380028321484386,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "got",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 0,
+    "score": 0.49529891244030066,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graceful-fs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 0,
+    "score": 0.44816678380119745,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "jsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 0,
+    "score": 0.5290595323300779,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "koa",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 0,
+    "score": 0.38768470761773316,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 0,
+    "score": 0.3754597818892222,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "prompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 0,
+    "score": 0.4681874097495473,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "recharts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 0,
+    "score": 0.37716470829442456,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rimraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 0,
+    "score": 0.4413076180589515,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rxjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 0,
+    "score": 0.5032941768427683,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiobotom",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.42251375087703225,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiocaceh",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4148315409562489,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiocachu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4148315409562489,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiofices",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.434525692499223,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aioflies",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.42630997654968444,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aiooto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.5423060768913326,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "anyia",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.3479163417234792,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "arcgts",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.49923178490414394,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aregis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.4243993610205292,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "asyncio-mqt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.4572717440309605,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "asyncocm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.46192546169045373,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "asynczrm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.5327166889846366,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "autlhib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.4442556576133742,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "ayio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.3869938251793791,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "aysncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.6172623865593342,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "backpresjure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.5241104403200393,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "backpressurp",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6729893846181562,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "cctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.7159329126870434,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chormadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5399655174754137,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chromadc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.519886095059079,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "cryptogrpahy",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.5549046203173115,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "cryptoography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.7166607529296448,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "ctransfozmers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.5452717666686994,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "eastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.37998370569926554,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "elastiz",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.40845555113061927,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "faiss-cpj",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5740237790869116,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "faiss-cpv",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5740237790869116,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "flar",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.3833030894835647,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphdtorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.5488443565395565,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphenne",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.6580541707390797,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphitoqm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.5161376151533391,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graphqlxws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.556363293073197,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "grphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.4548176710407147,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "hypercon",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5553441342951284,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "hypercoorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.6863244220304598,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "laefmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.42164054146357616,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "leafmpa",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.44253027129420636,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "mootor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.6077274214666846,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "motdr",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.5367105189280104,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oepnai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.3816678143022311,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oiic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.5475381619324922,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.45264272981855064,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "olair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.41222791941752096,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "oortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.5946611405277182,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "opehai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.42142674862463586,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "optiimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.620335977717305,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "optjmum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.5148989826357108,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "poyd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.47177784248328414,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psycop2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.39373390135460623,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psycopg2-binard",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.4272607267264359,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psycopgg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6674612059273127,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "psyycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6674612059273127,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "puthlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.5054168152734679,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.5956454763377422,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyoicd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.44392993742904396,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyoids",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.4024363246734247,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyonneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.7512982825790644,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "pyou",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.44655112948404896,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "qortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.42333071993161664,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "raphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.4964428803878782,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "senitment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.340262932192814,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sentiment-analyzer-lightnin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.34505586363132595,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "ses-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.5920147943202749,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sqllmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.6792959388947903,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sqlmodl",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.5219338452993307,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "sserstarlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.7733112433269679,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "staricmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.44253419753575524,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "staticmaq",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.44372141945210203,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "toortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6088660221645146,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "torchvisionn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6820576860841779,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "torhvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.4972470602960519,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "toroise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.42308628114403074,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "arrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.616753096151125,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "bod-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.38532190586676834,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "body-arser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.36157665708326503,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chart.sj",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.44055410086986047,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "chsrt.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.49250417400204277,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "eneca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.38016406510497763,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "exeeca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.5226187895182163,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "goj",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.5056457845392399,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "graceful-ffs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.6155935917089937,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "gracefulf-s",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.4733820704436672,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "jjsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.697661255521612,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "jsdomm",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.6870833644648972,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "kga",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.5015071196995959,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "kof",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.5056457845392399,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "mot",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.49529891244030066,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "ooauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.5300797494098872,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "outh",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.42539384465677754,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "promts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.4726067337836147,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "proompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.6265010572368633,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "recharzs",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.4369148882313264,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rechwrts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.41080137408137,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rgmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.4699850486115622,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.4473741573286217,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rxjj",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6909564337169988,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "rxjjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6564622645098324,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Logistic Regression",
+    "name": "xrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.4655475640834513,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aioboto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 0,
+    "score": 0.4814564730473621,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiocache",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 0,
+    "score": 0.4918123514264325,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiofiles",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 0,
+    "score": 0.4371960575664012,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "anyio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 0,
+    "score": 0.44177768925325744,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "arcgis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 0,
+    "score": 0.47051998435209175,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "asyncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 0,
+    "score": 0.5431337831301387,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "asyncorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 0,
+    "score": 0.4563684042728695,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "authlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 0,
+    "score": 0.4204798193738779,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "backpressure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 0,
+    "score": 0.600888046641378,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chromadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 0,
+    "score": 0.5027873398149401,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "cryptography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 0,
+    "score": 0.51932713784625,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "ctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 0,
+    "score": 0.48078650385768995,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "elastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 0,
+    "score": 0.42115406905497255,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "faiss-cpu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 0,
+    "score": 0.553033720526105,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "flair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 0,
+    "score": 0.42468801583940496,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 0,
+    "score": 0.47988271251646575,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphitorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 0,
+    "score": 0.4730076086641257,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 0,
+    "score": 0.48189813228081746,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "hypercorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 0,
+    "score": 0.49035994224651974,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "leafmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 0,
+    "score": 0.4522762029820781,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "motor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 0,
+    "score": 0.5086791757300804,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 0,
+    "score": 0.5509321099649412,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "openai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 0,
+    "score": 0.4223695584009847,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "optimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 0,
+    "score": 0.5148330140657302,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.5079517343108313,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psycopg2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.5131824877025019,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyod",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 0,
+    "score": 0.4493756399569868,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyoidc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 0,
+    "score": 0.4498750751475558,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyoneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 0,
+    "score": 0.5927175980775656,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sentiment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 0,
+    "score": 0.4669311370344997,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sqlmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 0,
+    "score": 0.48607353024980626,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sse-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 0,
+    "score": 0.6304874504906136,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "staticmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 0,
+    "score": 0.4728743537883735,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "torchvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 0,
+    "score": 0.4713716733627125,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "tortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.48175849328580744,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "tortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.46368329348733617,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "argon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 0,
+    "score": 0.4461914149577435,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "body-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 0,
+    "score": 0.4423984460075293,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chart.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 0,
+    "score": 0.4715660259588793,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "execa",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 0,
+    "score": 0.47472832489875055,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "got",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 0,
+    "score": 0.4896636587493356,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graceful-fs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 0,
+    "score": 0.4317935282993083,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "jsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 0,
+    "score": 0.5464038888715798,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "koa",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 0,
+    "score": 0.4539603955882991,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 0,
+    "score": 0.4362133937677436,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "prompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 0,
+    "score": 0.500085718448258,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "recharts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 0,
+    "score": 0.4697481733828943,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rimraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 0,
+    "score": 0.46310853598479035,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rxjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 0,
+    "score": 0.5019293732575913,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiobotom",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.4918123514264325,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiocaceh",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4918123514264325,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiocachu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4918123514264325,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiofices",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.48231629700447337,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aioflies",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.462441065475357,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aiooto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.6035104819702883,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "anyia",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.4819721172352419,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "arcgts",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.5084403983928891,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aregis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.4281196519787037,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "asyncio-mqt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.4426841322539869,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "asyncocm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.458186449125486,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "asynczrm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.5027567756259288,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "autlhib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.4204798193738779,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "ayio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.4643788084234883,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "aysncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.5431337831301387,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "backpresjure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.4702789512493811,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "backpressurp",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6037127090274472,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "cctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.640312583346159,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chormadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5027873398149401,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chromadc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5004283933067619,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "cryptogrpahy",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.523442651239107,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "cryptoography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.6234802173065273,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "ctransfozmers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.4665059971956159,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "eastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.42477360701887057,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "elastiz",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.42115406905497255,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "faiss-cpj",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5712244259879291,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "faiss-cpv",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5712244259879291,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "flar",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.48677385125244504,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphdtorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.5064584116699656,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphenne",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.6002937375613727,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphitoqm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.4815021501247074,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graphqlxws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.49784512111286583,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "grphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.49530630700487055,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "hypercon",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5310938855215243,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "hypercoorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5974478451068018,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "laefmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.4522762029820781,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "leafmpa",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.47146897367207513,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "mootor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.5815562119794893,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "motdr",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.5528793184259368,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oepnai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.42968848865283765,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oiic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.5818756640326158,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.5130019679195688,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "olair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.44134915653139734,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "oortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6181628926893051,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "opehai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.45717680836038765,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "optiimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6244080401299537,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "optjmum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.5412675568403877,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "poyd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.46767952606606283,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psycop2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.4951675724582665,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psycopg2-binard",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.5003551314446659,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psycopgg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6006455471813148,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "psyycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6006455471813148,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "puthlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.4852209679504877,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.49626011989679875,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyoicd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.4498750751475558,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyoids",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.428695232110732,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyonneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.6072291200069919,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "pyou",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.48789848523963736,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "qortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.44418287302203324,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "raphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.47679814876063603,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "senitment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.4669311370344997,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sentiment-analyzer-lightnin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.47508848009993093,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "ses-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6151194757085612,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sqllmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.6056841801798167,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sqlmodl",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.5396184742843906,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "sserstarlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6561905495618306,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "staricmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.4468879633914352,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "staticmaq",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.4654418594974392,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "toortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6248928831516275,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "torchvisionn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6060990116606041,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "torhvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.481733071981857,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "toroise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.4737902569045672,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "arrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.565378273546394,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "bod-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.46011425821790747,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "body-arser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.4614788415512407,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chart.sj",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.4715660259588793,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "chsrt.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.5376430577712531,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "eneca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.4892406517791933,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "exeeca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.5149347216918759,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "goj",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.4855857704917599,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "graceful-ffs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.5526506863486489,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "gracefulf-s",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.4362352048080582,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "jjsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.594308140439373,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "jsdomm",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.5733812972199219,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "kga",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.4881248329917599,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "kof",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.4855857704917599,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "mot",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.4896636587493356,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "ooauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.5619257774593822,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "outh",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.4210074968675842,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "promts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.4841161206824037,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "proompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.6075593057246725,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "recharzs",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.46618507562103395,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rechwrts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.5075187928025048,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rgmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.49980168699280586,
+    "predicted": 0
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.5282723059118705,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rxjj",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.5835108485846014,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "rxjjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.5458305297525541,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Random Forest",
+    "name": "xrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.5039727726251292,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aioboto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 0,
+    "score": 0.6713054993412086,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiocache",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 0,
+    "score": 0.6694943116557748,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiofiles",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 0,
+    "score": 0.6703123824259722,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "anyio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 0,
+    "score": 0.6707541152200709,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "arcgis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 0,
+    "score": 0.6683664779562116,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "asyncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 0,
+    "score": 0.6648882836768661,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "asyncorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 0,
+    "score": 0.6684190671981873,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "authlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 0,
+    "score": 0.6703620536235552,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "backpressure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 0,
+    "score": 0.6619815301195586,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chromadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 0,
+    "score": 0.6653924127921692,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "cryptography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 0,
+    "score": 0.6667128729760908,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "ctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 0,
+    "score": 0.668448968562731,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "elastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 0,
+    "score": 0.6710060683285015,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "faiss-cpu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 0,
+    "score": 0.6656207526721497,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "flair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 0,
+    "score": 0.6701562808234895,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 0,
+    "score": 0.6687520839493494,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphitorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 0,
+    "score": 0.6688758162450832,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 0,
+    "score": 0.6676015031333448,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "hypercorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 0,
+    "score": 0.6665578403727029,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "leafmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 0,
+    "score": 0.6704400188440546,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "motor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 0,
+    "score": 0.6659739485689847,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 0,
+    "score": 0.6663827792202273,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "openai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 0,
+    "score": 0.6703715117981944,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "optimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 0,
+    "score": 0.6668962341103738,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.66742119079897,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psycopg2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.6698205124444914,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyod",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 0,
+    "score": 0.670163118142944,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyoidc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 0,
+    "score": 0.6707033640041821,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyoneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 0,
+    "score": 0.6636483497330982,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sentiment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 0,
+    "score": 0.6695573716481491,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sqlmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 0,
+    "score": 0.6673423063230327,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sse-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 0,
+    "score": 0.6592429649196548,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "staticmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 0,
+    "score": 0.6702443440240031,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "torchvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 0,
+    "score": 0.669507627802951,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "tortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.6702250225619294,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "tortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.6698988502058169,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "argon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 0,
+    "score": 0.6699442306020448,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "body-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 0,
+    "score": 0.6702580306141129,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chart.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 0,
+    "score": 0.6684004658457698,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "execa",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 0,
+    "score": 0.6703256741077179,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "got",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 0,
+    "score": 0.6670612456440479,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graceful-fs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 0,
+    "score": 0.6702851465066363,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "jsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 0,
+    "score": 0.6649244091709946,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "koa",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 0,
+    "score": 0.6695465624672184,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 0,
+    "score": 0.6704215016972772,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "prompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 0,
+    "score": 0.6674682658914335,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "recharts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 0,
+    "score": 0.6688667735635789,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rimraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 0,
+    "score": 0.6696052092823943,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rxjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 0,
+    "score": 0.6632567096181874,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiobotom",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.6694251753368798,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiocaceh",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.6694943116557748,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiocachu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.6694943116557748,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiofices",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.6697598699069046,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aioflies",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.6699084103906567,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aiooto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.6658228187974705,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "anyia",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.6698444294892305,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "arcgts",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.6654826953170018,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aregis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.6707029707429336,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "asyncio-mqt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.6699732573460769,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "asyncocm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.6687185610312874,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "asynczrm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.665062979546652,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "autlhib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.6703620536235552,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "ayio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.6689939196354624,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "aysncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.6648882836768661,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "backpresjure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6689602555561099,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "backpressurp",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6620703741867097,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "cctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.6620576752280294,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chormadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.6653924127921692,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chromadc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.6658317793565856,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "cryptogrpahy",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.6668079400489558,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "cryptoography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.6620589551325076,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "ctransfozmers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.6681589816128878,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "eastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.6711268372693301,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "elastiz",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.6710060683285015,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "faiss-cpj",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.6654958716853152,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "faiss-cpv",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.6654958716853152,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "flar",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.6678739064883565,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphdtorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.6660234277367189,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphenne",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.6621265317258355,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphitoqm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.6683759111036209,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graphqlxws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.6653882757049011,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "grphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.6687338133232154,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "hypercon",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.6645134670899482,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "hypercoorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.6620473264030672,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "laefmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.6704400188440546,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "leafmpa",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.6695699610967388,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "mootor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.6624269199555813,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "motdr",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.6630741570057185,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oepnai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.670382049564503,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oiic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.6623507013351204,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.6672494209304421,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "olair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.6701049844219423,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "oortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6631658445246672,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "opehai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.6697111985241172,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "optiimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6621989104225979,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "optjmum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6651249417041656,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "poyd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.6665884633006709,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psycop2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6700447769653833,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psycopg2-binard",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6696179038576636,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psycopgg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6636158404891698,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "psyycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6636158404891698,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "puthlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.6667669100710207,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.6640259995252163,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyoicd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.6707033640041821,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyoids",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.6713755062969667,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyonneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.6591836137715229,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "pyou",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.6685376198164605,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "qortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6708130238949765,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "raphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.6676874120046848,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "senitment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.6695573716481491,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sentiment-analyzer-lightnin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.6695370265950401,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "ses-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6628252440993677,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sqllmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.6621170923399317,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sqlmodl",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.664059522469815,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "sserstarlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6600327118274716,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "staricmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.6702900967563714,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "staticmaq",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.6699417733770523,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "toortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6627882591106592,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "torchvisionn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6619987021406623,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "torhvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6688911709830814,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "toroise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6699695095522674,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "arrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.6647772643504882,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "bod-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.6702482322308775,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "body-arser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.6702193791564388,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chart.sj",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.6684004658457698,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "chsrt.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.6658056749391467,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "eneca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.6701634065884844,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "exeeca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.6637134856008311,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "goj",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.6665313459723045,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "graceful-ffs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.663358516559409,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "gracefulf-s",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.6701896590899492,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "jjsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.661097056620668,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "jsdomm",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.6612314837798092,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "kga",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.6667452270614838,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "kof",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.6665313459723045,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "mot",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.6670612456440479,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "ooauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.6634602887775024,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "outh",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.6703384188890802,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "promts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.6675566074667407,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "proompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.6624419219420659,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "recharzs",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.6697996096412631,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rechwrts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.6678509640179837,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rgmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.66699059222849,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.6675036232073157,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rxjj",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6613183387486619,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "rxjjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6614020509128357,
+    "predicted": 1
+  },
+  {
+    "algorithm": "Support Vector Machine",
+    "name": "xrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.6676887303132051,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aioboto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 0,
+    "score": 0.4926880896091461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiocache",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 0,
+    "score": 0.4926880896091461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiofiles",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 0,
+    "score": 0.40762239694595337,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "anyio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 0,
+    "score": 0.3952491283416748,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "arcgis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 0,
+    "score": 0.4657432436943054,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "asyncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 0,
+    "score": 0.574045717716217,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "asyncorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 0,
+    "score": 0.4223654270172119,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "authlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 0,
+    "score": 0.37791791558265686,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "backpressure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 0,
+    "score": 0.6212273240089417,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chromadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 0,
+    "score": 0.526220440864563,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "cryptography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 0,
+    "score": 0.5216266512870789,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "ctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 0,
+    "score": 0.45149368047714233,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "elastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 0,
+    "score": 0.3720933198928833,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "faiss-cpu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 0,
+    "score": 0.5007544755935669,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "flair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 0,
+    "score": 0.41645878553390503,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 0,
+    "score": 0.48162296414375305,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphitorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 0,
+    "score": 0.4749027490615845,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 0,
+    "score": 0.5073409080505371,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "hypercorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 0,
+    "score": 0.5122999548912048,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "leafmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 0,
+    "score": 0.39350754022598267,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "motor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 0,
+    "score": 0.4643256366252899,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 0,
+    "score": 0.5716142058372498,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "openai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 0,
+    "score": 0.39723867177963257,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "optimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 0,
+    "score": 0.513759195804596,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.5736047625541687,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psycopg2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 0,
+    "score": 0.604137122631073,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyod",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 0,
+    "score": 0.4412524104118347,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyoidc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 0,
+    "score": 0.451748251914978,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyoneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 0,
+    "score": 0.6827697157859802,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sentiment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 0,
+    "score": 0.4780694544315338,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sqlmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 0,
+    "score": 0.5134814977645874,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sse-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 0,
+    "score": 0.7303383350372314,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "staticmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 0,
+    "score": 0.43337833881378174,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "torchvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 0,
+    "score": 0.40717169642448425,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "tortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.4169721305370331,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "tortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 0,
+    "score": 0.4431820809841156,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "argon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 0,
+    "score": 0.45327627658843994,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "body-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 0,
+    "score": 0.4355628788471222,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chart.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 0,
+    "score": 0.5259117484092712,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "execa",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 0,
+    "score": 0.42422300577163696,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "got",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 0,
+    "score": 0.5571194887161255,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graceful-fs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 0,
+    "score": 0.3893442749977112,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "jsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 0,
+    "score": 0.6185305714607239,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "koa",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 0,
+    "score": 0.43466272950172424,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 0,
+    "score": 0.3952491283416748,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "prompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 0,
+    "score": 0.5346302390098572,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "recharts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 0,
+    "score": 0.505907416343689,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rimraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 0,
+    "score": 0.4328509569168091,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rxjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 0,
+    "score": 0.47640663385391235,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiobotom",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.4926880896091461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiocaceh",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4926880896091461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiocachu",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiocache",
+    "truth": 1,
+    "score": 0.4926880896091461,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiofices",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.4902935028076172,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aioflies",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aiofiles",
+    "truth": 1,
+    "score": 0.46533671021461487,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aiooto3",
+    "ecosystem": "PyPI",
+    "family": "PyPI:aioboto3",
+    "truth": 1,
+    "score": 0.6971350312232971,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "anyia",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.41421419382095337,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "arcgts",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.5298050045967102,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aregis",
+    "ecosystem": "PyPI",
+    "family": "PyPI:arcgis",
+    "truth": 1,
+    "score": 0.38992980122566223,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "asyncio-mqt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.45736297965049744,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "asyncocm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.43849608302116394,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "asynczrm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncorm",
+    "truth": 1,
+    "score": 0.5444143414497375,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "autlhib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.37791791558265686,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "ayio",
+    "ecosystem": "PyPI",
+    "family": "PyPI:anyio",
+    "truth": 1,
+    "score": 0.4129263162612915,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "aysncio-mqtt",
+    "ecosystem": "PyPI",
+    "family": "PyPI:asyncio",
+    "truth": 1,
+    "score": 0.574045717716217,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "backpresjure",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.4781120717525482,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "backpressurp",
+    "ecosystem": "PyPI",
+    "family": "PyPI:backpressure",
+    "truth": 1,
+    "score": 0.6277392506599426,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "cctransformers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.7053580284118652,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chormadb",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.526220440864563,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chromadc",
+    "ecosystem": "PyPI",
+    "family": "PyPI:chromadb",
+    "truth": 1,
+    "score": 0.5425917506217957,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "cryptogrpahy",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.5216266512870789,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "cryptoography",
+    "ecosystem": "PyPI",
+    "family": "PyPI:cryptography",
+    "truth": 1,
+    "score": 0.6302350163459778,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "ctransfozmers",
+    "ecosystem": "PyPI",
+    "family": "PyPI:ctransformers",
+    "truth": 1,
+    "score": 0.4640035033226013,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "eastic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.44419676065444946,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "elastiz",
+    "ecosystem": "PyPI",
+    "family": "PyPI:elastic",
+    "truth": 1,
+    "score": 0.3720933198928833,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "faiss-cpj",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5172395706176758,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "faiss-cpv",
+    "ecosystem": "PyPI",
+    "family": "PyPI:faiss",
+    "truth": 1,
+    "score": 0.5172395706176758,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "flar",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.49163249135017395,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphdtorm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.5474936366081238,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphenne",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.6206527948379517,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphitoqm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphitorm",
+    "truth": 1,
+    "score": 0.4779515564441681,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graphqlxws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.5275423526763916,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "grphene",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphene",
+    "truth": 1,
+    "score": 0.49191051721572876,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "hypercon",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.5800446271896362,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "hypercoorn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:hypercorn",
+    "truth": 1,
+    "score": 0.6205365657806396,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "laefmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.39350754022598267,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "leafmpa",
+    "ecosystem": "PyPI",
+    "family": "PyPI:leafmap",
+    "truth": 1,
+    "score": 0.4203990697860718,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "mootor",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.6651326417922974,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "motdr",
+    "ecosystem": "PyPI",
+    "family": "PyPI:motor",
+    "truth": 1,
+    "score": 0.6142982244491577,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oepnai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.4011315703392029,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oiic",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.6395204663276672,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:oic",
+    "truth": 1,
+    "score": 0.5075880289077759,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "olair",
+    "ecosystem": "PyPI",
+    "family": "PyPI:flair",
+    "truth": 1,
+    "score": 0.4430954158306122,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "oortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.717985212802887,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "opehai",
+    "ecosystem": "PyPI",
+    "family": "PyPI:openai",
+    "truth": 1,
+    "score": 0.4291895627975464,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "optiimum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6948199272155762,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "optjmum",
+    "ecosystem": "PyPI",
+    "family": "PyPI:optimum",
+    "truth": 1,
+    "score": 0.6024354100227356,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "poyd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.4551922082901001,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psycop2-binary",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.5653349161148071,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psycopg2-binard",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.5883989930152893,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psycopgg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6663516759872437,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "psyycopg2",
+    "ecosystem": "PyPI",
+    "family": "PyPI:psycopg2",
+    "truth": 1,
+    "score": 0.6663516759872437,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "puthlib",
+    "ecosystem": "PyPI",
+    "family": "PyPI:authlib",
+    "truth": 1,
+    "score": 0.5067445635795593,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.51384037733078,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyoicd",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.451748251914978,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyoids",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoidc",
+    "truth": 1,
+    "score": 0.42056119441986084,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyonneer",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyoneer",
+    "truth": 1,
+    "score": 0.7156621217727661,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "pyou",
+    "ecosystem": "PyPI",
+    "family": "PyPI:pyod",
+    "truth": 1,
+    "score": 0.48361924290657043,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "qortoise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.40144363045692444,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "raphql-ws",
+    "ecosystem": "PyPI",
+    "family": "PyPI:graphql",
+    "truth": 1,
+    "score": 0.49966228008270264,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "senitment-analyzer-lightning",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.4780694544315338,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sentiment-analyzer-lightnin",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sentiment",
+    "truth": 1,
+    "score": 0.4825997054576874,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "ses-starlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.6512896418571472,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sqllmodel",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.6508113145828247,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sqlmodl",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sqlmodel",
+    "truth": 1,
+    "score": 0.6025571823120117,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "sserstarlette",
+    "ecosystem": "PyPI",
+    "family": "PyPI:sse",
+    "truth": 1,
+    "score": 0.7191771864891052,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "staricmap",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.42622026801109314,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "staticmaq",
+    "ecosystem": "PyPI",
+    "family": "PyPI:staticmap",
+    "truth": 1,
+    "score": 0.4338896870613098,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "toortoise-orm",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.6977276802062988,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "torchvisionn",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.6565927267074585,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "torhvision",
+    "ecosystem": "PyPI",
+    "family": "PyPI:torchvision",
+    "truth": 1,
+    "score": 0.42144596576690674,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "toroise",
+    "ecosystem": "PyPI",
+    "family": "PyPI:tortoise",
+    "truth": 1,
+    "score": 0.45798546075820923,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "arrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.5862894058227539,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "bod-parser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.4509560167789459,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "body-arser",
+    "ecosystem": "npm",
+    "family": "npm:body",
+    "truth": 1,
+    "score": 0.4509560167789459,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chart.sj",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.5259117484092712,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "chsrt.js",
+    "ecosystem": "npm",
+    "family": "npm:chart",
+    "truth": 1,
+    "score": 0.5963550209999084,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "eneca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.46606025099754333,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "exeeca",
+    "ecosystem": "npm",
+    "family": "npm:execa",
+    "truth": 1,
+    "score": 0.6187915205955505,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "goj",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.532461941242218,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "graceful-ffs",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.5541362166404724,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "gracefulf-s",
+    "ecosystem": "npm",
+    "family": "npm:graceful",
+    "truth": 1,
+    "score": 0.3928642272949219,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "jjsdom",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.6832212209701538,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "jsdomm",
+    "ecosystem": "npm",
+    "family": "npm:jsdom",
+    "truth": 1,
+    "score": 0.6308063268661499,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "kga",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.5432287454605103,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "kof",
+    "ecosystem": "npm",
+    "family": "npm:koa",
+    "truth": 1,
+    "score": 0.532461941242218,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "mot",
+    "ecosystem": "npm",
+    "family": "npm:got",
+    "truth": 1,
+    "score": 0.5571194887161255,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "ooauth",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.6131391525268555,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "outh",
+    "ecosystem": "npm",
+    "family": "npm:oauth",
+    "truth": 1,
+    "score": 0.39932358264923096,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "promts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.478084921836853,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "proompts",
+    "ecosystem": "npm",
+    "family": "npm:prompts",
+    "truth": 1,
+    "score": 0.6284564733505249,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "recharzs",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.45942822098731995,
+    "predicted": 0
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rechwrts",
+    "ecosystem": "npm",
+    "family": "npm:recharts",
+    "truth": 1,
+    "score": 0.6001748442649841,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rgmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.5224015712738037,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rmraf",
+    "ecosystem": "npm",
+    "family": "npm:rimraf",
+    "truth": 1,
+    "score": 0.5716766119003296,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rxjj",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6672263145446777,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "rxjjs",
+    "ecosystem": "npm",
+    "family": "npm:rxjs",
+    "truth": 1,
+    "score": 0.6010347604751587,
+    "predicted": 1
+  },
+  {
+    "algorithm": "XGBoost",
+    "name": "xrgon2",
+    "ecosystem": "npm",
+    "family": "npm:argon2",
+    "truth": 1,
+    "score": 0.5298458337783813,
+    "predicted": 1
+  }
+]

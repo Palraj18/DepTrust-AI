@@ -1,0 +1,271 @@
+{
+  "method": "Latest result per unique scenario, combining the full raw run and the corrected named-scan selector retest. The full raw run retains1 failed selector assertion; it is not rewritten as a43-pass run.",
+  "passed": 43,
+  "failed_unresolved": 0,
+  "skipped": 0,
+  "blocked": 0,
+  "source_reports": [
+    "phase6-1-browser.json",
+    "phase6-1-named-retest.json"
+  ],
+  "cases": [
+    {
+      "file": "accessibility.spec.js",
+      "title": "light: automated accessibility and keyboard checks",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "accessibility.spec.js",
+      "title": "dark: automated accessibility and keyboard checks",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "accessibility.spec.js",
+      "title": "touch controls, reduced motion and graphics fallback retain usable content",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 390px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 390px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 768px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 768px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 1440px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "candidate complete-function SHAP and research sections 1440px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml-advanced.spec.js",
+      "title": "named scan retains its ID, private history and original export",
+      "status": "passed",
+      "source": "phase6-1-named-retest.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 390px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 390px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 768px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 768px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 1440px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "ml.spec.js",
+      "title": "real stored ML, SHAP interaction and API 1440px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "phase4.spec.js",
+      "title": "real browser login, restore, saved history, original evidence, exports, scan, delete and logout",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "phase4.spec.js",
+      "title": "authenticated pages fit 390px viewport",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "phase4.spec.js",
+      "title": "authenticated pages fit 768px viewport",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "phase4.spec.js",
+      "title": "authenticated pages fit 1440px viewport",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "phase4.spec.js",
+      "title": "changes a real account password, signs in with it and restores the fixture password",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "research.spec.js",
+      "title": "recorded research, expandable metrics and screenshot 390px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "research.spec.js",
+      "title": "recorded research, expandable metrics and screenshot 390px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "research.spec.js",
+      "title": "recorded research, expandable metrics and screenshot 1440px light",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "research.spec.js",
+      "title": "recorded research, expandable metrics and screenshot 1440px dark",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "320px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "320px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "360px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "360px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "375px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "375px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "390px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "390px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "414px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "414px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "768px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "768px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1024px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1024px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1440px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1440px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1920px light: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    },
+    {
+      "file": "responsive.spec.js",
+      "title": "1920px dark: complete page and interaction audit",
+      "status": "passed",
+      "source": "phase6-1-browser.json"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": "synthetic-naming-v2",
+  "target": "generated naming variant versus unaltered registry-listed reference",
+  "rows": 6597,
+  "families": 1842,
+  "parents": 2199,
+  "seed": 6101,
+  "dataset_sha256": "eb4e64491b468a79e2e6128f25ccf1a4129e7170afa5a67d0e9c4e6667dabce0",
+  "reference_sha256": "ecbc945b3c51d6929af904e12863ab7debe1a3b8d1001f981d1de67fff40dd81",
+  "collisions_excluded": 128,
+  "duplicate_names": 0,
+  "phase6_family_overlap": 0,
+  "family_overlap": 0,
+  "heldout_transformation_types": [
+    "prefix",
+    "token_replacement"
+  ],
+  "heldout_transformation_rows": 1248,
+  "transformation_distribution": {
+    "original": 2199,
+    "repetition": 501,
+    "insertion": 492,
+    "combination": 505,
+    "suffix": 505,
+    "deletion": 504,
+    "separator": 438,
+    "lookalike": 510,
+    "transposition": 438,
+    "substitution": 505
+  },
+  "splits": {
+    "train": {
+      "rows": 4272,
+      "families": 1178,
+      "classes": {
+        "0": 1424,
+        "1": 2848
+      },
+      "ecosystems": {
+        "npm": 2127,
+        "PyPI": 2145
+      }
+    },
+    "calibration": {
+      "rows": 516,
+      "families": 147,
+      "classes": {
+        "0": 172,
+        "1": 344
+      },
+      "ecosystems": {
+        "npm": 273,
+        "PyPI": 243
+      }
+    },
+    "validation": {
+      "rows": 510,
+      "families": 148,
+      "classes": {
+        "0": 170,
+        "1": 340
+      },
+      "ecosystems": {
+        "npm": 258,
+        "PyPI": 252
+      }
+    },
+    "test": {
+      "rows": 1299,
+      "families": 369,
+      "classes": {
+        "0": 433,
+        "1": 866
+      },
+      "ecosystems": {
+        "npm": 642,
+        "PyPI": 657
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic transformations are not observed hallucinations or malicious intent.",
+    "Registry-listed originals are not benign labels; variants can also be registered.",
+    "Official-index sample and query-selected npm sample have different selection biases.",
+    "Prefix/scope grouping cannot guarantee all semantic dependence is removed.",
+    "Metadata presence/status is excluded from predictors."
+  ]
+}

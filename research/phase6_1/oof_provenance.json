@@ -1,0 +1,7 @@
+{
+  "rows": 4272,
+  "folds": 3,
+  "family_overlap": 0,
+  "stacking_features": "one probability per validation-selected base model, generated while each target family was excluded from that base fit",
+  "meta_training_rows": 4272
+}

@@ -1,0 +1,4274 @@
+[
+  {
+    "repository": "Spracks/PackageHallucination",
+    "checked_date": "2026-12-04",
+    "sha": "bd3031cce6a0007997a0604d3ad3365031ed79b2",
+    "branch": "main",
+    "license": null,
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": "Data/Javascript/LLM_AT.json",
+        "size_bytes": 1178887
+      },
+      {
+        "path": "Data/Javascript/LLM_LY.json",
+        "size_bytes": 1182147
+      },
+      {
+        "path": "Data/Javascript/SO_AT.json",
+        "size_bytes": 5803491
+      },
+      {
+        "path": "Data/Javascript/SO_LY.json",
+        "size_bytes": 13109563
+      },
+      {
+        "path": "Data/Javascript/core_modules.csv",
+        "size_bytes": 345
+      },
+      {
+        "path": "Data/Javascript/false_positive_packages.csv",
+        "size_bytes": 281702
+      },
+      {
+        "path": "Data/Javascript/npm_package_names.zip",
+        "size_bytes": 15295860
+      },
+      {
+        "path": "Data/Javascript/options.csv",
+        "size_bytes": 902
+      },
+      {
+        "path": "Data/Python/LLM_AT.json",
+        "size_bytes": 1100710
+      },
+      {
+        "path": "Data/Python/LLM_LY.json",
+        "size_bytes": 1169571
+      },
+      {
+        "path": "Data/Python/SO_AT.json",
+        "size_bytes": 4695381
+      },
+      {
+        "path": "Data/Python/SO_LY.json",
+        "size_bytes": 11573197
+      },
+      {
+        "path": "Data/Python/false_positive_packages.csv",
+        "size_bytes": 184537
+      },
+      {
+        "path": "Data/Python/pypi_package_names.csv",
+        "size_bytes": 7582451
+      },
+      {
+        "path": "Mitigation/Data/RAG_data.jsonl",
+        "size_bytes": 8581196
+      },
+      {
+        "path": "Mitigation/Data/pypi_descriptions.jsonl",
+        "size_bytes": 985823
+      },
+      {
+        "path": "Mitigation/Hallucination_Detection_Query.py",
+        "size_bytes": 1419
+      },
+      {
+        "path": "Mitigation/RAG_setup.py",
+        "size_bytes": 1358
+      },
+      {
+        "path": "Mitigation/run_model_RAG.py",
+        "size_bytes": 1580
+      },
+      {
+        "path": "Mitigation/run_model_SD.py",
+        "size_bytes": 2896
+      },
+      {
+        "path": "Mitigation/run_model_combined.py",
+        "size_bytes": 2930
+      },
+      {
+        "path": "Mitigation/webui_api_package_query_RAG_SD.py",
+        "size_bytes": 5761
+      },
+      {
+        "path": "Mitigation/webui_api_package_query_RAG_Vector.py",
+        "size_bytes": 3540
+      },
+      {
+        "path": "Mitigation/webui_api_package_query_combined.py",
+        "size_bytes": 5419
+      },
+      {
+        "path": "Plots/Data/figure_14.csv",
+        "size_bytes": 414
+      },
+      {
+        "path": "Plots/Data/figure_2.csv",
+        "size_bytes": 384
+      },
+      {
+        "path": "Plots/Data/figure_3.csv",
+        "size_bytes": 1035
+      },
+      {
+        "path": "Plots/Data/figure_4.csv",
+        "size_bytes": 468
+      },
+      {
+        "path": "Plots/Data/figure_5.csv",
+        "size_bytes": 335
+      },
+      {
+        "path": "Plots/Data/figure_6.csv",
+        "size_bytes": 452
+      },
+      {
+        "path": "Plots/Data/figure_7.csv",
+        "size_bytes": 293
+      },
+      {
+        "path": "Plots/Data/figure_8.csv",
+        "size_bytes": 224
+      },
+      {
+        "path": "Plots/Data/figure_9.csv",
+        "size_bytes": 408
+      },
+      {
+        "path": "Plots/Figures/figure_14.pdf",
+        "size_bytes": 35721
+      },
+      {
+        "path": "Plots/Figures/figure_2.pdf",
+        "size_bytes": 32530
+      },
+      {
+        "path": "Plots/Figures/figure_3.pdf",
+        "size_bytes": 30594
+      },
+      {
+        "path": "Plots/Figures/figure_4.pdf",
+        "size_bytes": 32889
+      },
+      {
+        "path": "Plots/Figures/figure_5.pdf",
+        "size_bytes": 31079
+      },
+      {
+        "path": "Plots/Figures/figure_6.pdf",
+        "size_bytes": 36555
+      },
+      {
+        "path": "Plots/Figures/figure_7.pdf",
+        "size_bytes": 28551
+      },
+      {
+        "path": "Plots/Figures/figure_8.pdf",
+        "size_bytes": 31456
+      },
+      {
+        "path": "Plots/Figures/figure_9.pdf",
+        "size_bytes": 27689
+      },
+      {
+        "path": "Plots/generate_plots.py",
+        "size_bytes": 15783
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 9259
+      },
+      {
+        "path": "aggregate_results.py",
+        "size_bytes": 1803
+      },
+      {
+        "path": "custom_parse_javascript.py",
+        "size_bytes": 16126
+      },
+      {
+        "path": "custom_parse_python.py",
+        "size_bytes": 2742
+      },
+      {
+        "path": "environment.yml",
+        "size_bytes": 9382
+      },
+      {
+        "path": "generate_code.py",
+        "size_bytes": 2311
+      },
+      {
+        "path": "generate_package_names.py",
+        "size_bytes": 3124
+      },
+      {
+        "path": "package_detection.py",
+        "size_bytes": 12249
+      },
+      {
+        "path": "requirements.txt",
+        "size_bytes": 26728
+      },
+      {
+        "path": "run_test.py",
+        "size_bytes": 4585
+      }
+    ]
+  },
+  {
+    "repository": "c0ri/SlopScan",
+    "checked_date": "2026-12-04",
+    "sha": "dbfede447954145010c55ba6d2bb45b9b6779ac1",
+    "branch": "main",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": ".env.example",
+        "size_bytes": 222
+      },
+      {
+        "path": ".github/CODEOWNERS",
+        "size_bytes": 8
+      },
+      {
+        "path": ".github/PULL_REQUEST_TEMPLATE.md",
+        "size_bytes": 546
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "size_bytes": 614
+      },
+      {
+        "path": ".gitignore",
+        "size_bytes": 4628
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "size_bytes": 4265
+      },
+      {
+        "path": "Dockerfile",
+        "size_bytes": 209
+      },
+      {
+        "path": "LICENSE",
+        "size_bytes": 11357
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 6163
+      },
+      {
+        "path": "docker-compose.yml",
+        "size_bytes": 591
+      },
+      {
+        "path": "main.py",
+        "size_bytes": 27407
+      },
+      {
+        "path": "pytest.ini",
+        "size_bytes": 44
+      },
+      {
+        "path": "requirements-dev.txt",
+        "size_bytes": 51
+      },
+      {
+        "path": "requirements.txt",
+        "size_bytes": 170
+      },
+      {
+        "path": "tests/conftest.py",
+        "size_bytes": 2501
+      },
+      {
+        "path": "tests/test_fetchers.py",
+        "size_bytes": 12015
+      },
+      {
+        "path": "tests/test_routes.py",
+        "size_bytes": 17657
+      },
+      {
+        "path": "tests/test_scoring.py",
+        "size_bytes": 5501
+      }
+    ]
+  },
+  {
+    "repository": "trendmicro/slopsquatting",
+    "checked_date": "2026-12-04",
+    "sha": "92cc9f6ad9aa77daae858865c1df1edaa67df8ab",
+    "branch": "main",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": "LICENSE.MD",
+        "size_bytes": 1072
+      },
+      {
+        "path": "README.MD",
+        "size_bytes": 2233
+      },
+      {
+        "path": "slopsquatting.jsonl",
+        "size_bytes": 1581120
+      }
+    ]
+  },
+  {
+    "repository": "ChrisDHolman/slopsquat",
+    "checked_date": "2026-12-04",
+    "sha": "d61317ac8411e2c3a610f42419451c1b210ff9b4",
+    "branch": "main",
+    "license": null,
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": ".env.example",
+        "size_bytes": 223
+      },
+      {
+        "path": ".gitignore",
+        "size_bytes": 324
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 5351
+      },
+      {
+        "path": "RESEARCH_ETHICS.md",
+        "size_bytes": 2781
+      },
+      {
+        "path": "config/models.yaml",
+        "size_bytes": 4152
+      },
+      {
+        "path": "config/run.yaml",
+        "size_bytes": 1484
+      },
+      {
+        "path": "data/aliases/python_import_to_dist.yaml",
+        "size_bytes": 2386
+      },
+      {
+        "path": "data/prompts/javascript.yaml",
+        "size_bytes": 5597
+      },
+      {
+        "path": "data/prompts/python.yaml",
+        "size_bytes": 7567
+      },
+      {
+        "path": "data/stdlib/node.txt",
+        "size_bytes": 1043
+      },
+      {
+        "path": "data/stdlib/python.txt",
+        "size_bytes": 2880
+      },
+      {
+        "path": "pyproject.toml",
+        "size_bytes": 1100
+      },
+      {
+        "path": "src/slopsquat/__init__.py",
+        "size_bytes": 116
+      },
+      {
+        "path": "src/slopsquat/cli.py",
+        "size_bytes": 29069
+      },
+      {
+        "path": "src/slopsquat/config.py",
+        "size_bytes": 9027
+      },
+      {
+        "path": "src/slopsquat/extract/__init__.py",
+        "size_bytes": 13860
+      },
+      {
+        "path": "src/slopsquat/extract/javascript.py",
+        "size_bytes": 5921
+      },
+      {
+        "path": "src/slopsquat/extract/python.py",
+        "size_bytes": 8578
+      },
+      {
+        "path": "src/slopsquat/models/__init__.py",
+        "size_bytes": 9729
+      },
+      {
+        "path": "src/slopsquat/pipeline.py",
+        "size_bytes": 12284
+      },
+      {
+        "path": "src/slopsquat/registry/__init__.py",
+        "size_bytes": 5754
+      },
+      {
+        "path": "src/slopsquat/registry/cache.py",
+        "size_bytes": 3843
+      },
+      {
+        "path": "src/slopsquat/report.py",
+        "size_bytes": 18061
+      },
+      {
+        "path": "tests/fixtures/sample_response_python.md",
+        "size_bytes": 981
+      },
+      {
+        "path": "tests/test_extract_javascript.py",
+        "size_bytes": 7573
+      },
+      {
+        "path": "tests/test_extract_python.py",
+        "size_bytes": 11241
+      },
+      {
+        "path": "tests/test_models.py",
+        "size_bytes": 8840
+      },
+      {
+        "path": "tests/test_pipeline.py",
+        "size_bytes": 6148
+      },
+      {
+        "path": "tests/test_registry.py",
+        "size_bytes": 8681
+      },
+      {
+        "path": "tests/test_report.py",
+        "size_bytes": 4908
+      }
+    ]
+  },
+  {
+    "repository": "mehdiharama2-a11y/micro1-hackathon",
+    "checked_date": "2026-12-04",
+    "sha": "0194ccb592c89d44228a063486cf2cd3a389ed7c",
+    "branch": "main",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": ".gitignore",
+        "size_bytes": 189
+      },
+      {
+        "path": "ATTRIBUTIONS.md",
+        "size_bytes": 4549
+      },
+      {
+        "path": "CHANGELOG.md",
+        "size_bytes": 48249
+      },
+      {
+        "path": "CLAUDE.md",
+        "size_bytes": 2045
+      },
+      {
+        "path": "LICENSE",
+        "size_bytes": 11358
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 30345
+      },
+      {
+        "path": "SECURITY.md",
+        "size_bytes": 11628
+      },
+      {
+        "path": "advanced/__init__.py",
+        "size_bytes": 0
+      },
+      {
+        "path": "advanced/agent.py",
+        "size_bytes": 8702
+      },
+      {
+        "path": "advanced/agent_v1.py",
+        "size_bytes": 541
+      },
+      {
+        "path": "advanced/agent_v2.py",
+        "size_bytes": 437
+      },
+      {
+        "path": "advanced/agent_v2_content_only.py",
+        "size_bytes": 687
+      },
+      {
+        "path": "advanced/agent_v3.py",
+        "size_bytes": 436
+      },
+      {
+        "path": "advanced/audit.py",
+        "size_bytes": 2108
+      },
+      {
+        "path": "advanced/report.py",
+        "size_bytes": 14127
+      },
+      {
+        "path": "advanced/tools.py",
+        "size_bytes": 10450
+      },
+      {
+        "path": "advanced/verification.py",
+        "size_bytes": 3675
+      },
+      {
+        "path": "baseline/audit.py",
+        "size_bytes": 7717
+      },
+      {
+        "path": "baseline/audit_repo.py",
+        "size_bytes": 3849
+      },
+      {
+        "path": "cache/responses/.gitkeep",
+        "size_bytes": 0
+      },
+      {
+        "path": "cache/responses/00/0087d6f3f5c132b66ea30bde02d27b1771e6ccd5592440839d84175312a3f5ac.json",
+        "size_bytes": 14087
+      },
+      {
+        "path": "cache/responses/00/00dee6032bce99c52e7ff36c9a92d59637cd8dfdd7b73d267256f374bfc71670.json",
+        "size_bytes": 64027
+      },
+      {
+        "path": "cache/responses/01/012a75da0633016c6c429f1b1cebd19821aa0ad8577e9f1cdcef81d3ad771310.json",
+        "size_bytes": 92057
+      },
+      {
+        "path": "cache/responses/01/01966b2522b6244799409e69e5a1e3410f24f8853315a683e1af45948fd4d779.json",
+        "size_bytes": 63926
+      },
+      {
+        "path": "cache/responses/03/030fe2ab42359faee07742c5adde6ee56d4eac0337a8f64e23677f39625129e7.json",
+        "size_bytes": 10709
+      },
+      {
+        "path": "cache/responses/03/03e020a1c2e0658e12b03e36978bbeb37d9b1c2a5f015d262f0e29c5378079f2.json",
+        "size_bytes": 10651
+      },
+      {
+        "path": "cache/responses/04/042b2f8bb82a651179194d7bb9d1a922707801181e169ad8bc717cebf435b639.json",
+        "size_bytes": 22042
+      },
+      {
+        "path": "cache/responses/04/0448b4bdb9df88538fd9161853f02e99914cba5ab313572b892e889b13b18fde.json",
+        "size_bytes": 13590
+      },
+      {
+        "path": "cache/responses/04/04a4e5e655ecaea615cd70ca7e6500ce60db8a87a4a95a6c5e61c6112a00e359.json",
+        "size_bytes": 42759
+      },
+      {
+        "path": "cache/responses/04/04b1b296d2281f5497ed2d9d0ecd4dc5b996a79386772df081a56608963d2697.json",
+        "size_bytes": 58593
+      },
+      {
+        "path": "cache/responses/04/04ddbee61c35b9ecfe6dd19d3524603f552a5f3b7f45e1f0680e795a8434c456.json",
+        "size_bytes": 9383
+      },
+      {
+        "path": "cache/responses/04/04e03442e95efb33909f94a230d38a92f237ca13b0e4cb7a6ea649fdc183da02.json",
+        "size_bytes": 19172
+      },
+      {
+        "path": "cache/responses/05/05293c1bc7863a2c8541a62a88b469f285faef7948229ef4ea9605cea464e1b0.json",
+        "size_bytes": 9403
+      },
+      {
+        "path": "cache/responses/06/061c83fda5517521651b4287b1d9549cd72982f3925e3016e187716b85deaebb.json",
+        "size_bytes": 87010
+      },
+      {
+        "path": "cache/responses/06/064ca94afdc996469ac033ab7b5c4cb0800bbee8303e48ab5300186e3994b215.json",
+        "size_bytes": 39791
+      },
+      {
+        "path": "cache/responses/07/070c5ebed525d26c392a0b404481be455f68383ece654ae971f1ab5d41865b95.json",
+        "size_bytes": 10670
+      },
+      {
+        "path": "cache/responses/07/073cafb18b982275cbb642c0314dd214673c995dee1558b4b0b74d690beb6ef4.json",
+        "size_bytes": 12865
+      },
+      {
+        "path": "cache/responses/08/08f4fcd245c21d162e9c07ed317d8076e33d75f801545474d705b0400b6a720a.json",
+        "size_bytes": 10787
+      },
+      {
+        "path": "cache/responses/09/092fe52ec8b86f896ed0dd2c22e659505258d489bb5c1a668fcecf25f0dff995.json",
+        "size_bytes": 99743
+      },
+      {
+        "path": "cache/responses/09/0993d099fb00730e07276e3f120d75f8d09fb0b96c5f4180d20e4153ff836296.json",
+        "size_bytes": 14879
+      },
+      {
+        "path": "cache/responses/0a/0a194de98a32bf00d57da3902c0ab31b39b49125d91121651c461b4d61425261.json",
+        "size_bytes": 88982
+      },
+      {
+        "path": "cache/responses/0a/0aaa6fc52fc634506efdc9d565e9db20aaba613c7c69b3e6d5113613f5e7ea0b.json",
+        "size_bytes": 8801
+      },
+      {
+        "path": "cache/responses/0c/0c8a174601b2d35872273ae5f62982fbb8d76213dacdb99ecdad34c07543532f.json",
+        "size_bytes": 39476
+      },
+      {
+        "path": "cache/responses/0c/0cfbe3ba8071a59e9fc30c6ed7a3bff5dbc70e1291cf96a414641a23d777aa8f.json",
+        "size_bytes": 14003
+      },
+      {
+        "path": "cache/responses/0d/0d54629cf19786d15dbe6faa9ad0e6051b8a1f02f1a0cd5b17fe5ab56cb177f0.json",
+        "size_bytes": 9879
+      },
+      {
+        "path": "cache/responses/0d/0dc2d0f3251504841e50d8f61e5f4126e81affdbe519bfd86660b9bb2e34becc.json",
+        "size_bytes": 36051
+      },
+      {
+        "path": "cache/responses/0e/0e07c99a38ea376adf34295b2cba14fe91435f60c961737988d01210008d8bd1.json",
+        "size_bytes": 102654
+      },
+      {
+        "path": "cache/responses/0f/0f346253247cff2dbc93894e841854697299ec3425bdb67ec49a1dce53c91f20.json",
+        "size_bytes": 11639
+      },
+      {
+        "path": "cache/responses/0f/0f5c80e8053878fc42ee32533f922f6d7c3592145103bdee9254784729bcc7c1.json",
+        "size_bytes": 31425
+      },
+      {
+        "path": "cache/responses/0f/0fb169c131f1e9c065f5e0e6a6ca7bff56ee3e2175b1ed5cfc08f700ea44a4af.json",
+        "size_bytes": 36657
+      },
+      {
+        "path": "cache/responses/11/11e247eae631d7b525955b3e7ec3e5e7a155b9da9350f96689ac3d36c7d3a821.json",
+        "size_bytes": 13943
+      },
+      {
+        "path": "cache/responses/12/120d987b68aada84f359dfaf6d86aea23e12ea23063fbe59397df1c86181882c.json",
+        "size_bytes": 29806
+      },
+      {
+        "path": "cache/responses/13/1306280a4467c334240d748d638858e5edb0a117acd019a5612a1f2203579e0a.json",
+        "size_bytes": 10288
+      },
+      {
+        "path": "cache/responses/13/130f2668958e8295e1821fd8368f065a0aa123b03786494273c8914ddf5b30fd.json",
+        "size_bytes": 52959
+      },
+      {
+        "path": "cache/responses/13/132982dce01b860cb6ed911e2966d80afe5d5e430e998559589d8d985f3b65bf.json",
+        "size_bytes": 50959
+      },
+      {
+        "path": "cache/responses/14/1423586864020a4a85e609d9832d7fcd9c52b82de250ad4dc7199c51ddf95a42.json",
+        "size_bytes": 15552
+      },
+      {
+        "path": "cache/responses/14/14445c26a708f336fdf7b63c860a4f6252afade18330d548defa9ef8ed1fd84c.json",
+        "size_bytes": 55242
+      },
+      {
+        "path": "cache/responses/15/15461a2b9ae39a67d5f169f43c93c013057f6e333f595ebf84dc0a4158a932c5.json",
+        "size_bytes": 9981
+      },
+      {
+        "path": "cache/responses/16/162e946799e4efbbda1bde7c26a5d7094c7036329a69a4e5fc5c225777377b1d.json",
+        "size_bytes": 12927
+      },
+      {
+        "path": "cache/responses/16/1637bb3ac9c62172e2cb668d58f67cf414860bbd2c4fe95b2bf77b249c30c9d4.json",
+        "size_bytes": 17500
+      },
+      {
+        "path": "cache/responses/17/1757006fdd03574b7c927751796584eb6196bf6c2f19a217efd574fee4f7e2c1.json",
+        "size_bytes": 36676
+      },
+      {
+        "path": "cache/responses/17/177518873b9c2a759f0a440deecd30269ccf01c9eb5275053e7f73183f900021.json",
+        "size_bytes": 34681
+      },
+      {
+        "path": "cache/responses/17/17a68a5340bc4568a2abd8ed3e064d9276d6263313d60dc6571b59e0ee5d7276.json",
+        "size_bytes": 86853
+      },
+      {
+        "path": "cache/responses/18/187769d64f23b52eae4f2b93289bb50c544228ed37dcad8f322941cdc3e88424.json",
+        "size_bytes": 22895
+      },
+      {
+        "path": "cache/responses/19/19660887a7d20dabb03a3215af5c8b12a6e7632d14aaabfd02f087a83ffbe69a.json",
+        "size_bytes": 9921
+      },
+      {
+        "path": "cache/responses/1a/1a18d33d39930b2d877be71f0156b7dbf9577028f6bda7bf6b54ad045b2ce2e3.json",
+        "size_bytes": 14196
+      },
+      {
+        "path": "cache/responses/1a/1a213f7e19812e4277b30f74d39b41af1022e788f2e1c01385e1d437e1bbdea1.json",
+        "size_bytes": 14184
+      },
+      {
+        "path": "cache/responses/1a/1a35194ce50516c8fa33f86db70c4019f28bc4724bfec0c436d8c97cdd55e319.json",
+        "size_bytes": 12594
+      },
+      {
+        "path": "cache/responses/1e/1eedc1f8e52ef15edb62a721cc26b237826d52de1aa3c3625838669a5c4310ad.json",
+        "size_bytes": 18806
+      },
+      {
+        "path": "cache/responses/20/20ca488f17158aa7ed78057c38510b23905e960f2aa45be5d22d28f7a7b0e75c.json",
+        "size_bytes": 64199
+      },
+      {
+        "path": "cache/responses/21/21fc39b11dc6a58bb7fc43325800bc64c17c1b6b870daaee0f73d2e4b361745c.json",
+        "size_bytes": 11477
+      },
+      {
+        "path": "cache/responses/22/226025872055084dd2c5e3f3739509ae4e3a7303b8aecc46008d1f671f18d086.json",
+        "size_bytes": 30811
+      },
+      {
+        "path": "cache/responses/25/257954994a06604209250b01be32085456f675a32a4660898ab3eca76e258f82.json",
+        "size_bytes": 22259
+      },
+      {
+        "path": "cache/responses/25/25b2ca312e520e41943859118dc427b6547e441215a80df80fadc4c941ab5b10.json",
+        "size_bytes": 18300
+      },
+      {
+        "path": "cache/responses/26/26338bfff50cc03c20ebec491e08a130a897f036609cc801d31d4c2b130e22f5.json",
+        "size_bytes": 11356
+      },
+      {
+        "path": "cache/responses/26/26a1cbef19275b616ae988dd8d1c6d16cc0fad104ec3c1a8924ebbbfd186d992.json",
+        "size_bytes": 12362
+      },
+      {
+        "path": "cache/responses/26/26ce8facd63c4a8f7706ad5cabc5fc7619b3faa2da5ce487934468ee9523987c.json",
+        "size_bytes": 31906
+      },
+      {
+        "path": "cache/responses/26/26ee533ba5a7416d7d78b0b16d1dc157fb647a7aa6d77e5d84dab265c6b2c31d.json",
+        "size_bytes": 15876
+      },
+      {
+        "path": "cache/responses/27/270704d32df31816dcdfd8e3d0245610e09398fc744ad06c9d2f9918c6c2fc3c.json",
+        "size_bytes": 35327
+      },
+      {
+        "path": "cache/responses/27/274f8a80c85ad8c573af39122e53141c4d2829256699b7940977147469b48e85.json",
+        "size_bytes": 20582
+      },
+      {
+        "path": "cache/responses/27/27587c6cb914334cad98605a31f192ceddc346c62825906014aca282b02619c3.json",
+        "size_bytes": 30818
+      },
+      {
+        "path": "cache/responses/28/288705fc8a7441e08e7defcfdd9d5232bfda68b6f158fca79f56065deedf4207.json",
+        "size_bytes": 70209
+      },
+      {
+        "path": "cache/responses/29/29261a532ea878379de7d658c1e75fbfe7aca13a2cffa3e95cbefe6aa32830d3.json",
+        "size_bytes": 48535
+      },
+      {
+        "path": "cache/responses/29/29d89db012185ce7209027ae193a5652f3393709f37d5c73a538457552fc7f4b.json",
+        "size_bytes": 11213
+      },
+      {
+        "path": "cache/responses/29/29f9bfd50ea2e918718ce90228e234afede861cb4a29684ea7d5071dc6912255.json",
+        "size_bytes": 94793
+      },
+      {
+        "path": "cache/responses/2a/2a634b1843d12b5eeda95ae02ecc6210ce4b2cc65abf1ec993af24ac562abd2c.json",
+        "size_bytes": 12027
+      },
+      {
+        "path": "cache/responses/2b/2b53d02422ca956811fd749e75e41297769867ebb565860d3845ab9bacbb39e2.json",
+        "size_bytes": 10374
+      },
+      {
+        "path": "cache/responses/2b/2bc480700723de410a4f43673fc28f1a3224e08090fe0a0c4eeb54f9a8bcca11.json",
+        "size_bytes": 57246
+      },
+      {
+        "path": "cache/responses/2c/2cf91cb7a5ac5ab9698ac0055aa14ed910d388489e1399e1f6cc040560e7d054.json",
+        "size_bytes": 38784
+      },
+      {
+        "path": "cache/responses/2e/2ee8e746389d2145e693603c07d7c1547ec7bfb94b4bb71de97ef438a1a688d8.json",
+        "size_bytes": 49512
+      },
+      {
+        "path": "cache/responses/2f/2f5e7103bde039772852e277391f82773edb561a2db19f6da529e19492397ab8.json",
+        "size_bytes": 28114
+      },
+      {
+        "path": "cache/responses/2f/2fa2aba7dd7d5bcd4fe69b7c6acb9cb6552b9cadec22b1210743cb3e0e9a5947.json",
+        "size_bytes": 20853
+      },
+      {
+        "path": "cache/responses/30/30a5c5f820637573e0b56f2780674a9902d7b342f44cf7e3af93453871935bf7.json",
+        "size_bytes": 55273
+      },
+      {
+        "path": "cache/responses/30/30efaecc9a7afa2a0dea3740c110f110a9d20248da9661c638164943f0c6fd0a.json",
+        "size_bytes": 30213
+      },
+      {
+        "path": "cache/responses/31/313bbf5081be9695528c9d3070eec98e0a9bc329f07f97ffbdc08c8dd65a025c.json",
+        "size_bytes": 49030
+      },
+      {
+        "path": "cache/responses/32/327f7ab82345348d12b9f84775e5dadb88960ee6e68a2f8091d7ea57ba637eca.json",
+        "size_bytes": 52743
+      },
+      {
+        "path": "cache/responses/33/3307cfe960b585b5da785208e22c8fe7b0756aa1583b975ea4afea4673264102.json",
+        "size_bytes": 12536
+      },
+      {
+        "path": "cache/responses/33/33bc55449f60fb9bc2cc088cf9bf6bba0f10b12e6ed6356e4d4b031a81340caf.json",
+        "size_bytes": 11246
+      },
+      {
+        "path": "cache/responses/34/34c32a5b40504fdd2c7161d44c8cd267c72a23752184fcb10646425c04d5748b.json",
+        "size_bytes": 21846
+      },
+      {
+        "path": "cache/responses/35/358fec90c1814392d02b58f6e253c23067e86e3451a8545819eb548fc056d4f1.json",
+        "size_bytes": 23635
+      },
+      {
+        "path": "cache/responses/35/35db3dc371d30987446b6803bfb491016874287a59dfe3fe9574479cf5be595e.json",
+        "size_bytes": 12662
+      },
+      {
+        "path": "cache/responses/36/36232816910e15acbc007beb3c7ea7557975fbf30ca5b5fbfd41e937a8a86504.json",
+        "size_bytes": 80832
+      },
+      {
+        "path": "cache/responses/36/3689189bf2ed194496f3ac853c8a7eca246618028e0caf73d5d826f73dec1a22.json",
+        "size_bytes": 13003
+      },
+      {
+        "path": "cache/responses/36/36ae37efedcd8e5c6bd565030d1a30d4798c83b5a35ff93667738e8c85a07066.json",
+        "size_bytes": 7483
+      },
+      {
+        "path": "cache/responses/37/374b014725201dd75149e1a3b796501463746dfb66ffa8856126a8a689033025.json",
+        "size_bytes": 54125
+      },
+      {
+        "path": "cache/responses/37/3760573ddd349f141030d63989e4a5b98bdf2d958ab7ec829dc5e753c363df90.json",
+        "size_bytes": 62106
+      },
+      {
+        "path": "cache/responses/38/38f08ed85c6b975316f6d95b8654edee926e61b9446a6bb7cef77ac234736513.json",
+        "size_bytes": 71974
+      },
+      {
+        "path": "cache/responses/39/394a476f8d62576c911cb1d70315effa76f51c6e48a1dc957cf2d4aa6ab104bc.json",
+        "size_bytes": 15550
+      },
+      {
+        "path": "cache/responses/39/39621c405c8e68b893b1d347623874f3e6a15e30611de01d519df1c546c60bfd.json",
+        "size_bytes": 27653
+      },
+      {
+        "path": "cache/responses/3a/3a40e2d3bec130f4b5f81502e073cd4255d54d2822eb0aeec1dd0d28477f35b0.json",
+        "size_bytes": 30369
+      },
+      {
+        "path": "cache/responses/3b/3ba0d526dac823fb7f770375b1f117464d36594a7b546aa062517e1a59a83cb6.json",
+        "size_bytes": 29655
+      },
+      {
+        "path": "cache/responses/3d/3d10599a63822e1b6713e3bd1617318fcc44310af2344cb888efca67fe017da3.json",
+        "size_bytes": 9491
+      },
+      {
+        "path": "cache/responses/40/40c65a628e54e89f70b9db9eeae8fe94a036b51da8f928abd43b312548c1931f.json",
+        "size_bytes": 20527
+      },
+      {
+        "path": "cache/responses/40/40e579fa1778028c1230807fa07c8487e9459743c7bda49a9a7e128d75c89480.json",
+        "size_bytes": 9725
+      },
+      {
+        "path": "cache/responses/40/40eca00390ad86c28fc569943197effcae3225023273e5e906e2848348b184cf.json",
+        "size_bytes": 9653
+      },
+      {
+        "path": "cache/responses/41/41bf73050020f33cb88c31e15d2a2ce339d5a793e6184b37c81283d33a796f29.json",
+        "size_bytes": 13484
+      },
+      {
+        "path": "cache/responses/42/4282082e2fd18cfa18f11efb4063736defbf711aa551163a6f8d747655c4ab2c.json",
+        "size_bytes": 31772
+      },
+      {
+        "path": "cache/responses/42/42b271c1de2739ac1a60770dc97528e0dcaca6f551c4f7e1b020b5980de8ab18.json",
+        "size_bytes": 19119
+      },
+      {
+        "path": "cache/responses/45/458b2e2b35c6adbe4ca86dc5b6be82392913072cb16d6de09d1ddf7e6a0c2652.json",
+        "size_bytes": 56616
+      },
+      {
+        "path": "cache/responses/46/465f8c0c8b7584c7ee188be99fe2ec76592f7a77aaf10a7cdeb58d6ac0ee4517.json",
+        "size_bytes": 14073
+      },
+      {
+        "path": "cache/responses/46/469b957888ad34dada0d19ca2f87e2cf1d20e1c0bcdb9932f98623ee28fb2333.json",
+        "size_bytes": 11256
+      },
+      {
+        "path": "cache/responses/46/46a9e74c1c28b4b319bfa0ded9391678e2aa4cbecf5f30ea34c488832237d7a0.json",
+        "size_bytes": 12243
+      },
+      {
+        "path": "cache/responses/47/47004ab8b8a767b06dbae1c2e712051c3d0a21f36d38818450bf6a408d2e969b.json",
+        "size_bytes": 11353
+      },
+      {
+        "path": "cache/responses/48/4820e3628c89c9fa515efc7a9cb410858aa40c023db3d79a52ec8f958baecc2c.json",
+        "size_bytes": 19514
+      },
+      {
+        "path": "cache/responses/4a/4ac9d57848260d538b726e325caae47ca18a05dcc24b734b65836a6511114cf3.json",
+        "size_bytes": 58614
+      },
+      {
+        "path": "cache/responses/4c/4c37dfdd5334d9c1e64846430de8572aebc8070955c232fb91270975ac8cbb5e.json",
+        "size_bytes": 31394
+      },
+      {
+        "path": "cache/responses/4c/4c643436ba1bad2511e346e02274c3544d9f1e5d950ef2c00a67cf9622da7ea8.json",
+        "size_bytes": 10993
+      },
+      {
+        "path": "cache/responses/4c/4c68f1aeb4a1ef05dee4211c43d789999e3261e289ecdee97dfffe2e4c5bc800.json",
+        "size_bytes": 11053
+      },
+      {
+        "path": "cache/responses/4c/4c7fee0f5f179cd4633c4dee37b48bd2275c021114f4853101971dc7ce965f9a.json",
+        "size_bytes": 12148
+      },
+      {
+        "path": "cache/responses/4d/4d83194d3f11d558a937a94ae3f05eccfa17d341d0bec59d860ef9ab0ae731b1.json",
+        "size_bytes": 8137
+      },
+      {
+        "path": "cache/responses/4e/4e1ab3b3aae0c2c26b69a1c053aafd3cb31791e1665a5f07066205e097287e44.json",
+        "size_bytes": 4366
+      },
+      {
+        "path": "cache/responses/4f/4f2b7f6fd2bc961d8fa2905fb9c48d35059de7c86b9449de73f82a50a47416c2.json",
+        "size_bytes": 64566
+      },
+      {
+        "path": "cache/responses/4f/4f644bc535fe458d9d90e16572419374a430418080c6f7daef4663afa095dc9f.json",
+        "size_bytes": 98268
+      },
+      {
+        "path": "cache/responses/50/50d7154909fa63a3278f74045651617448dcba2278c787fc5975eb8eeb633cc1.json",
+        "size_bytes": 12716
+      },
+      {
+        "path": "cache/responses/51/51427582051ea17a7914ab511687be79487515590ae574728fbc5918b58dfcc3.json",
+        "size_bytes": 23438
+      },
+      {
+        "path": "cache/responses/51/51bc8ba1d4d377ee751726003590526f61e7ec7d43eb41223447441a0c2188f8.json",
+        "size_bytes": 9662
+      },
+      {
+        "path": "cache/responses/52/5209cd7d789eaa30a2d086ca76e9d984d4e9ae0933b0ad7202222b000d7b66a3.json",
+        "size_bytes": 33569
+      },
+      {
+        "path": "cache/responses/52/528e1d448d1d8ffc3ed433b1044d96955a4fa84dd903f9543eb3cdea9457c832.json",
+        "size_bytes": 35799
+      },
+      {
+        "path": "cache/responses/53/536f2c80797e99b090f61fd1abab38b3e9bfb5ab6267915ec5d97cbce4d50ef8.json",
+        "size_bytes": 11431
+      },
+      {
+        "path": "cache/responses/53/53dfb1b11316b3a5ee22cb82a031c92d4365131d41444a50fc59bca7510558c3.json",
+        "size_bytes": 23081
+      },
+      {
+        "path": "cache/responses/54/5409b2b27a558e92a280ddc129f4856e227e85f204e4d1a200eed80cb3c37006.json",
+        "size_bytes": 11614
+      },
+      {
+        "path": "cache/responses/54/540f171ffff7936624aa4ccc87616e11aa6d61dc04d48fcbf0c5f60e00a70a83.json",
+        "size_bytes": 91727
+      },
+      {
+        "path": "cache/responses/54/54ba3f7b68af786ffce5821fce6d8c61a017ca43fd96f276a6f7f86ff6095512.json",
+        "size_bytes": 9931
+      },
+      {
+        "path": "cache/responses/55/556437d45eebd93158bf636c192978185f3b42806196f39a3096a383ee13d587.json",
+        "size_bytes": 48132
+      },
+      {
+        "path": "cache/responses/55/559086b040f83123ed0b4794584b91e1f17834d3c7390446bacb3e5cf89cd89f.json",
+        "size_bytes": 55453
+      },
+      {
+        "path": "cache/responses/58/582032c6232859e741f004f45f3f20579115fe55ed448eee0b44d073d290cf3b.json",
+        "size_bytes": 24242
+      },
+      {
+        "path": "cache/responses/59/59bcca4b8625072fd4ebb12c84e89c70132516f5984ccadbb3c29eb221b8dadd.json",
+        "size_bytes": 44185
+      },
+      {
+        "path": "cache/responses/5a/5a703c13b5444fbc84f9bf5ee53b8ebf4a04b20e560a2622181a3bdb04ccf9d1.json",
+        "size_bytes": 17265
+      },
+      {
+        "path": "cache/responses/5e/5e5e5a316474aed83bb45d350694d69205cef01f92436cc501c39fc47d97d785.json",
+        "size_bytes": 51777
+      },
+      {
+        "path": "cache/responses/5e/5ed2b1d350837009d757f68ed2a7543d071e3335d168cf63efe7ad15b3ebfa6c.json",
+        "size_bytes": 14170
+      },
+      {
+        "path": "cache/responses/5f/5f01ae13a7a12f467ed4b95bc824814f35d12cb69af791d4eb81776b3dc0ec3f.json",
+        "size_bytes": 49008
+      },
+      {
+        "path": "cache/responses/5f/5f2d4757a4a7aabed1e92e3b5ba2a938ce56e8d51d9f5fdd16d1fcc8a85cc1cd.json",
+        "size_bytes": 10717
+      },
+      {
+        "path": "cache/responses/5f/5fb85f1c4e3e45a87526f258b60d00d704e781ae58b6c01543fa6134735a0832.json",
+        "size_bytes": 25839
+      },
+      {
+        "path": "cache/responses/60/60452824807a59e995abce9597705f623a1afb17ef97e1cc75b97bcf57fe97e9.json",
+        "size_bytes": 16355
+      },
+      {
+        "path": "cache/responses/60/60e6e8ae4b52271e1b460c7dc504a668b56017ffc20aadfb77a1881d7b62d7f8.json",
+        "size_bytes": 14320
+      },
+      {
+        "path": "cache/responses/61/61701df50082168def8c4fe8f1709f992680c1d740ade5cd5213aa4cf9ba5181.json",
+        "size_bytes": 91807
+      },
+      {
+        "path": "cache/responses/61/617c0fdc96683c43d18c88d9ce462ffb3356a4b031c07401e0ed6dd94317269e.json",
+        "size_bytes": 9574
+      },
+      {
+        "path": "cache/responses/62/62169dd406343528761f1199b512e0f66b1682db9497fc512092b313c5a40574.json",
+        "size_bytes": 11187
+      },
+      {
+        "path": "cache/responses/62/6250363552d6c7dfaedeaa27b773c2cb692ee8c3690818d6852eea1504c04dbb.json",
+        "size_bytes": 11836
+      },
+      {
+        "path": "cache/responses/62/629d6eed430be8ec6bd41a939403ad54b51ece619f5e9a7b10bf93904e6dc5a6.json",
+        "size_bytes": 11575
+      },
+      {
+        "path": "cache/responses/62/62f1ec77877d991816b5de2bed10b9df39144ee743609ca037e0000dc1a06cad.json",
+        "size_bytes": 15865
+      },
+      {
+        "path": "cache/responses/62/62ff67a836076d8e60feb3892ae3b09068fdfafc3eb831b6022c1bca97930c56.json",
+        "size_bytes": 14842
+      },
+      {
+        "path": "cache/responses/63/6330e49448aaa95d93c6eb07331c8e024c1d44512ddbda1576a9225cc3dafd1e.json",
+        "size_bytes": 34995
+      },
+      {
+        "path": "cache/responses/65/65a75c9bde3190322c56f5c91ba36b496184e472380efe0a6e4e54cc3fef71ac.json",
+        "size_bytes": 59553
+      },
+      {
+        "path": "cache/responses/65/65bb50fdcf8bce1f4fc87ebb833d10b62df5853805e979ef5c5abe59aa864a80.json",
+        "size_bytes": 50420
+      },
+      {
+        "path": "cache/responses/67/674b84967516589685348c235e971de24fd4b2459338c6efd0ba34cb20be03ea.json",
+        "size_bytes": 11380
+      },
+      {
+        "path": "cache/responses/68/681f33bac01f5fb4ad9252cd7741ca95a2564a00398c72bee67f11e6046dd518.json",
+        "size_bytes": 48514
+      },
+      {
+        "path": "cache/responses/68/682a20920dd773c9c9b037464907e390c4ec84a74cc262a28b0ead75bf9ecef8.json",
+        "size_bytes": 10937
+      },
+      {
+        "path": "cache/responses/68/68dbf32cc0145a1c8a03b3c593001a5c782fb528ca62ff300e90f53c6aead100.json",
+        "size_bytes": 43630
+      },
+      {
+        "path": "cache/responses/69/69995c77b770baf0f31f01ed4faf96ada69c8925b227b099614f38a2ca8104f3.json",
+        "size_bytes": 13911
+      },
+      {
+        "path": "cache/responses/6b/6b2bd3196656f10eab6dbef16d6ecad444fbd5020b9d478e9163af02ea5fadd3.json",
+        "size_bytes": 49116
+      },
+      {
+        "path": "cache/responses/6c/6c2f0a9016ad1f38a1559f8ed3833b82864e0f2b61134952c0e890bb8580fd2c.json",
+        "size_bytes": 17071
+      },
+      {
+        "path": "cache/responses/6d/6d22ba74432a843e6949eb7e6c7aa72b06595fed5bf02645fe389d09cf0c7b33.json",
+        "size_bytes": 51705
+      },
+      {
+        "path": "cache/responses/6d/6dff964b5d1273e97c6c09c046dd3b33d5d8172e2c3c4ad7e524c6e25c26adf9.json",
+        "size_bytes": 58080
+      },
+      {
+        "path": "cache/responses/6e/6e312861d109e5a69624c7c8e5b769254e8219174ca51d5d794ebf1536af8c01.json",
+        "size_bytes": 83382
+      },
+      {
+        "path": "cache/responses/6e/6e6311058b6a99db6bed951aec6cf5ef2ef54d81d7ab2b8e11c93a8e61e80b4e.json",
+        "size_bytes": 28726
+      },
+      {
+        "path": "cache/responses/6e/6e7fc4484b8833dd39076faec1f41cdd17798c67723dcaca4603e0b1065e12e0.json",
+        "size_bytes": 9544
+      },
+      {
+        "path": "cache/responses/6e/6e98a4ec6903d6ff0eb2a813289883636fedaa1e26acfa05c0eaba9440dbf7f5.json",
+        "size_bytes": 54037
+      },
+      {
+        "path": "cache/responses/6e/6efe1a629ae13b419866b2d386b1066d0e4cc8839ee870ff609ca4981ea448e6.json",
+        "size_bytes": 13560
+      },
+      {
+        "path": "cache/responses/6f/6f3b8494ec2261da9064ae1a513711b4578ee926de7521c01db9a26759fea0a2.json",
+        "size_bytes": 54511
+      },
+      {
+        "path": "cache/responses/6f/6f400850fb0db9129588d2b26c0a3b530ba01ea8867a4a8ad5104eb84a648087.json",
+        "size_bytes": 12025
+      },
+      {
+        "path": "cache/responses/70/7026dcd5d1958bdf9d1cc47346d9bddf94e142f85840c039c1428538bccde1d7.json",
+        "size_bytes": 41118
+      },
+      {
+        "path": "cache/responses/70/70bd0e682790a7299bf9581a10986fb4cbad58a7beeb45dc88c056a8305b8222.json",
+        "size_bytes": 18990
+      },
+      {
+        "path": "cache/responses/71/715e2ea588e639b2620cd06f5f3f8750b1b14f5570efce4f42b952478396ac03.json",
+        "size_bytes": 26375
+      },
+      {
+        "path": "cache/responses/71/71e67089c7fc8b7c0c80234a26e9ea1294b801bd1cd2ecb190e4b7a0e712abf9.json",
+        "size_bytes": 24893
+      },
+      {
+        "path": "cache/responses/71/71ee756e85c849d981cc3e87eaaf3b1617d76f5dd1407e7e889c06510098242c.json",
+        "size_bytes": 12318
+      },
+      {
+        "path": "cache/responses/73/73c2aec308ee82f7015a963fc504996c04b30f9d6027998cd38daef69670a697.json",
+        "size_bytes": 66981
+      },
+      {
+        "path": "cache/responses/73/73e12ff177cc2c01b1b751dc438da833163a2abca9858f3ac4bbb4c5dc176e3c.json",
+        "size_bytes": 62264
+      },
+      {
+        "path": "cache/responses/74/74677585484eae2e4097b44fd01da73d872547e31c3da1db7da1b888643011bb.json",
+        "size_bytes": 49569
+      },
+      {
+        "path": "cache/responses/74/74ec4fdb68fb1b2a88dfc9a9ab7ca57ceb971d04cb55713b7ad1af606ecbc431.json",
+        "size_bytes": 21702
+      },
+      {
+        "path": "cache/responses/75/7595f77fc37b4a98c2dd00c82fe8aa90d4a003e516086bee9ec432f7426f8d74.json",
+        "size_bytes": 17924
+      },
+      {
+        "path": "cache/responses/76/76aa5c02b4ce572a5583e2fc9eb6f8b818000ddc1f002cee9e7274de192f35f8.json",
+        "size_bytes": 12911
+      },
+      {
+        "path": "cache/responses/76/76bf170173ecc9007ba1f7a9268c0130fc74f6ce3cd8cf9f66036bf9e176a3d3.json",
+        "size_bytes": 9536
+      },
+      {
+        "path": "cache/responses/76/76d9b10ea6c5047ed7d9f3ec6727ad17f4850a3cfa848969a6ca076854c55fa0.json",
+        "size_bytes": 40303
+      },
+      {
+        "path": "cache/responses/77/77051559c894cb3848521fa67764dcf4dae0c699febeeafe2c557b377cd85bf2.json",
+        "size_bytes": 5333
+      },
+      {
+        "path": "cache/responses/77/77454602a70fe5847e67b78859f1ba2c4a4f7012cd84df12760cfd4e453e95d4.json",
+        "size_bytes": 17250
+      },
+      {
+        "path": "cache/responses/77/77f055972caca697b8da4c46f6026c25bae897a191973a7e10cdd21e3d7233f8.json",
+        "size_bytes": 19715
+      },
+      {
+        "path": "cache/responses/77/77f99b50cebca29cf2ce32ad8c2a0f59d764020b072f0859f8396deb02e4a1b0.json",
+        "size_bytes": 42189
+      },
+      {
+        "path": "cache/responses/78/780497e0eae2d3f13d51fb409a9690bcd868eb802e3ef96fef2ddfcf8b0a0c28.json",
+        "size_bytes": 14938
+      },
+      {
+        "path": "cache/responses/78/7808d7ca69981aad94057e025892ec00cfbe87d75691cdea4de033b4d34bf5b7.json",
+        "size_bytes": 15541
+      },
+      {
+        "path": "cache/responses/78/78416cf6de5a4ab18a12037f068d6966ffa91687ab6d0235dd2ba0e7999a56ea.json",
+        "size_bytes": 59691
+      },
+      {
+        "path": "cache/responses/79/7953c1d72de5a06145ff02a5b3ee63f53f41b50e4157e2a1a8812079e87acbf9.json",
+        "size_bytes": 49282
+      },
+      {
+        "path": "cache/responses/79/799f26afb6c662f1fad0be5c3b13a95d4f27e98817cdcb91e64fe39b6af2c3a4.json",
+        "size_bytes": 65332
+      },
+      {
+        "path": "cache/responses/7a/7a2eeb3886448e284fe4973165e3e425764c8084699c248b355ec2033fb93e0c.json",
+        "size_bytes": 37755
+      },
+      {
+        "path": "cache/responses/7a/7acc2aa6a6ff880b5f1479e7e6151ce74d57a0ed670293ee9a541dc51d398ae9.json",
+        "size_bytes": 15919
+      },
+      {
+        "path": "cache/responses/7a/7ad85356bba4fac56a756771a61135d96bb32d574e20dc3caf6973516166729a.json",
+        "size_bytes": 36650
+      },
+      {
+        "path": "cache/responses/7b/7be86eef26f83f94a1d080a155fac0898fca626506f8b06beaaefd29a0b49292.json",
+        "size_bytes": 7602
+      },
+      {
+        "path": "cache/responses/7c/7c4b33fea048d4f3504580ba2f557ed4e834190bad2a5f9d6a4f8790005a7295.json",
+        "size_bytes": 44484
+      },
+      {
+        "path": "cache/responses/7f/7fa8c522e67ffb9c9713cc864f75f2a5da3763f91c89a5db5bce9fc4fffc1cc4.json",
+        "size_bytes": 37012
+      },
+      {
+        "path": "cache/responses/80/8018b426109137b7d201946d5c36b107528d9b7416e744fd19dc1c72c83aa16b.json",
+        "size_bytes": 13087
+      },
+      {
+        "path": "cache/responses/81/8160b7287c1fda78078a15d0e58963f6fdc385b978f3f1892f46481793d16755.json",
+        "size_bytes": 15855
+      },
+      {
+        "path": "cache/responses/81/81c14833c3a2ccdba6776a9db6d5414225a3735394680231b93654d4a9a2a569.json",
+        "size_bytes": 33627
+      },
+      {
+        "path": "cache/responses/81/81e46f39fffc15c2635094a4535dc1e2236510abdfe1d0c003b04240712284fc.json",
+        "size_bytes": 13615
+      },
+      {
+        "path": "cache/responses/83/83c8a8e6bf01712b824e1a470eb7be172e9d943ad7ee869ed2399de4bc18c8fd.json",
+        "size_bytes": 38682
+      },
+      {
+        "path": "cache/responses/84/84acb6eb33789591e30e4022f77c8a8ae957890e7c4839fe64f0da81fb082126.json",
+        "size_bytes": 42451
+      },
+      {
+        "path": "cache/responses/85/85908508fa19d1c55227e29ff5107c21ce0ee0c441ec0fcf4cecc6e078f867d9.json",
+        "size_bytes": 11642
+      },
+      {
+        "path": "cache/responses/86/8635ad04093a1cfab4a12fd9a6860d2bc011d1a77b28932c0495eadc62d6fdb9.json",
+        "size_bytes": 16901
+      },
+      {
+        "path": "cache/responses/87/871acfc57df628cea0ad17505bf3240052e419c199655377808674c0fc8443fb.json",
+        "size_bytes": 28071
+      },
+      {
+        "path": "cache/responses/88/880de9aaa110d70cad8efc6c71a31b25e91caa6299b799fe611c221427e2cf76.json",
+        "size_bytes": 45615
+      },
+      {
+        "path": "cache/responses/88/889dcb844b267d4ee58a4e1ae16d13515c49d07d713542dcea0a161245b4edbe.json",
+        "size_bytes": 63053
+      },
+      {
+        "path": "cache/responses/89/89119619989cf18bb7add22e371d49b582b2e66dd9f3968ff41d27ed821e1a8e.json",
+        "size_bytes": 28878
+      },
+      {
+        "path": "cache/responses/8b/8b397a1139b94676642edf6c5908cd60836fd1df234c4279a559d5f4f6ca8b0d.json",
+        "size_bytes": 40694
+      },
+      {
+        "path": "cache/responses/8b/8b450824fc2c9f19a5b29215aae3b0e897d70f275c3d18cd0f5ebf107d6a3ff0.json",
+        "size_bytes": 51077
+      },
+      {
+        "path": "cache/responses/8c/8c1526377a8504fd3b12d8537b39d60395e0e349929f875b1d13d052571b1135.json",
+        "size_bytes": 46505
+      },
+      {
+        "path": "cache/responses/8c/8c9b152883ab7ef8d9a39049d9d488b96c2d963652c194bce90a148d99ec7b17.json",
+        "size_bytes": 16252
+      },
+      {
+        "path": "cache/responses/8d/8d073006be20b4adac4e88b12d6ac2c86c82d072e6c2ad8bc4f9234638ab1126.json",
+        "size_bytes": 99722
+      },
+      {
+        "path": "cache/responses/8d/8d77ceb32c7453717187dbb993654bde87f51103f67504e08f6d3841fb558056.json",
+        "size_bytes": 19463
+      },
+      {
+        "path": "cache/responses/8d/8dfde2f2ccea50d55bffe577f1cb79355c4f580fe02d2fb613fb42973c7f3928.json",
+        "size_bytes": 9400
+      },
+      {
+        "path": "cache/responses/8e/8e89ba5ec42371eae74a08207aa1329fc93a5f8aff9fdb9f5c2af2499c08030a.json",
+        "size_bytes": 57876
+      },
+      {
+        "path": "cache/responses/8e/8ecc196a00c1e4cf8da1e4a6cd8a17da78fc17a5c5482f970599488fca35ff79.json",
+        "size_bytes": 14779
+      },
+      {
+        "path": "cache/responses/8e/8ee26b5e56de1954928911b3425553172076d25f49787702ee9cd05a6543962e.json",
+        "size_bytes": 74087
+      },
+      {
+        "path": "cache/responses/8f/8f64d1d2fa94ee7d41f434089e32335d4e51949bc4e91cbeead39f9aed7b3802.json",
+        "size_bytes": 42858
+      },
+      {
+        "path": "cache/responses/8f/8f99cf85f5b36418991432986ae761a85def91f454780384e8bc6daab09199a0.json",
+        "size_bytes": 37106
+      },
+      {
+        "path": "cache/responses/90/904d343d794522c867c52b56044cc47412b6320f71d6315d5d88a9ed202d4f12.json",
+        "size_bytes": 48093
+      },
+      {
+        "path": "cache/responses/90/905527ce185f3fa05edd24b76f55eb7f6f551238b91b1b9b6c34347168fee80a.json",
+        "size_bytes": 9315
+      },
+      {
+        "path": "cache/responses/90/908f608d5e10f34ad52cb909b5e10a88f433312bfcf51d350e094bd72fd7f99c.json",
+        "size_bytes": 40002
+      },
+      {
+        "path": "cache/responses/91/915f2055f7187080699e33c0b5a9a0ff0c13892f82c8f837ef9e8cb534c1dc9c.json",
+        "size_bytes": 77380
+      },
+      {
+        "path": "cache/responses/91/91ae3b713659e8de5bd9a8d9cfd5a21625d927827103f75e348dceef546da998.json",
+        "size_bytes": 7906
+      },
+      {
+        "path": "cache/responses/91/91dd33c57bf7e050832fd587c4e454c02572777067986cea2963e08712549d8e.json",
+        "size_bytes": 82266
+      },
+      {
+        "path": "cache/responses/92/928649a427cb836d4d4477edbdd9e3520ccd3ab35d1e213b13682cb893c95ab5.json",
+        "size_bytes": 17236
+      },
+      {
+        "path": "cache/responses/92/92b45dcfe85642a93d49314e3d087e936408cf60fbffe28c3070822e4dbf2977.json",
+        "size_bytes": 66424
+      },
+      {
+        "path": "cache/responses/93/93ea73f88b0bd648da2bcb54a75b55c7467c490a86ef59a56e0c400069a555d7.json",
+        "size_bytes": 13155
+      },
+      {
+        "path": "cache/responses/94/9494b7d17570ca0fa82f2851497a24ee3b9e5667677127398ee184f35153b2fd.json",
+        "size_bytes": 56308
+      },
+      {
+        "path": "cache/responses/94/949cf0637b7b317508826dbdcacca6866be9e1c266c1bd889a667d79c68560ee.json",
+        "size_bytes": 33400
+      },
+      {
+        "path": "cache/responses/95/952396b7acd2ef135820409b1ebc929365cb9e5be7640b75ec77588a75442e51.json",
+        "size_bytes": 30436
+      },
+      {
+        "path": "cache/responses/95/959908c8d8c33cbf9490e3f892a87ef73df2d720a6953f432cb413cce02b03a1.json",
+        "size_bytes": 26527
+      },
+      {
+        "path": "cache/responses/95/95c04b67f27916593c75637d3fc1b389a2e4b504c746a6e01c1cf044c5564695.json",
+        "size_bytes": 32157
+      },
+      {
+        "path": "cache/responses/95/95c67a4d23568cd589680129df7fbcd117ba0ebe7a71694a3b9c7c1a7a3891ff.json",
+        "size_bytes": 9429
+      },
+      {
+        "path": "cache/responses/95/95f8db21a93267b058ee68b7374825bb122fce044f11b75be25595e9d0e66b72.json",
+        "size_bytes": 22378
+      },
+      {
+        "path": "cache/responses/96/9642624e5b8e150341f06e16eb0283ed23ce8a930ea4379b083d02f43ade9c1e.json",
+        "size_bytes": 27450
+      },
+      {
+        "path": "cache/responses/97/9726cd2277a6aa83445e380122324c34256f408effda8990b16935944708d884.json",
+        "size_bytes": 11421
+      },
+      {
+        "path": "cache/responses/97/97bc08b95b60710ad182fc173f744516dd3e3ef9270bc58ae1e9b3de9e8e0610.json",
+        "size_bytes": 12645
+      },
+      {
+        "path": "cache/responses/97/97c5ca905c3e7ccaebe2669ec2ce2eaa58bb2e7b6cf7f26982f9187fdc75c3bf.json",
+        "size_bytes": 45143
+      },
+      {
+        "path": "cache/responses/98/9858c52d4b42d2f90b21c2afe0065b7f393a18f7c0e7c1d925a8a86e6f771d59.json",
+        "size_bytes": 83791
+      },
+      {
+        "path": "cache/responses/98/98ff2c4010b8626d8a4a1220b9075ef21bfd9043df59339bba61a8d0fbd01167.json",
+        "size_bytes": 17271
+      },
+      {
+        "path": "cache/responses/99/994ffc1a4b1b250de75d43bc9e2990737a38a51812de0b0624d6deab5906a4cd.json",
+        "size_bytes": 9338
+      },
+      {
+        "path": "cache/responses/99/99a880a706d27d655a6ad592fe1501d3457fe616ad6b4ffd2ed70faf6d6f1c3f.json",
+        "size_bytes": 59139
+      },
+      {
+        "path": "cache/responses/9a/9a18ad5ecac1c8ef5c3c0cef3c023b46ee85fd376e5dcae386d4ef949ebd37d9.json",
+        "size_bytes": 40804
+      },
+      {
+        "path": "cache/responses/9a/9a986572748fa83fc34c070b9881ac03e4e0e101a30ef8005a81155f928ef964.json",
+        "size_bytes": 10617
+      },
+      {
+        "path": "cache/responses/9a/9a9964cd50cf3eed5ceb418820c0fb20a4205bc427017a47c3476553ffc15009.json",
+        "size_bytes": 22353
+      },
+      {
+        "path": "cache/responses/9b/9b34e10c966937223ca8ad9a37e474615ad4a6c8482d5733631c5d72a9de991a.json",
+        "size_bytes": 30548
+      },
+      {
+        "path": "cache/responses/9b/9b8a147fdbc66a3164773abe51c3cec0ef075f4ef3183c984b8c470ee201ad48.json",
+        "size_bytes": 20907
+      },
+      {
+        "path": "cache/responses/9c/9c0b9b2692779f5b9b23aa16376db180144e187d7df59341804eaa0260f1c797.json",
+        "size_bytes": 23034
+      },
+      {
+        "path": "cache/responses/9c/9c35145bd5903f197a9fd0d599e8521fdf2b7fb24ac5f8f327fdadbb06b1bb3e.json",
+        "size_bytes": 15433
+      },
+      {
+        "path": "cache/responses/9c/9cc3ba9f58a9e02ae4a0e32087ef4b8d421329fd31d5e2b903f9501afb866599.json",
+        "size_bytes": 19797
+      },
+      {
+        "path": "cache/responses/9e/9efb9789fbb491a257342a8162825600a5a8ec0e75178c4eed80a9e700702c42.json",
+        "size_bytes": 45226
+      },
+      {
+        "path": "cache/responses/9f/9f206ec5095dd1fb57c5ce032b8002eb4dc7ac969b987bd2513621d7c8af1914.json",
+        "size_bytes": 19063
+      },
+      {
+        "path": "cache/responses/9f/9f4434d4b3839549b41671ec21b6aff015d793228f99ca84531d162bc9fcd074.json",
+        "size_bytes": 22228
+      },
+      {
+        "path": "cache/responses/9f/9ffe94807bfa32450e3b8eba08bd8fe32a6a6a939251e54d363325897796f9e3.json",
+        "size_bytes": 8986
+      },
+      {
+        "path": "cache/responses/a1/a156856a2024977ed31e8a22aa17a9a75ac3327ffc88726b3e2ffb1fa849ba76.json",
+        "size_bytes": 11069
+      },
+      {
+        "path": "cache/responses/a1/a15e2617ff0d1ab54ace6d381c85f99db8c52f1e7118caffc5abcf16b8c828e5.json",
+        "size_bytes": 32034
+      },
+      {
+        "path": "cache/responses/a1/a1862ba42ea1845a0db59fd2b1856100d0f48fd8107db06fcfea0e74ecdfbcc1.json",
+        "size_bytes": 33936
+      },
+      {
+        "path": "cache/responses/a1/a1f6268b630264fb3c363ed03c820e6971b834e14b0e5ec8bb1d3e2c68f10cdd.json",
+        "size_bytes": 13070
+      },
+      {
+        "path": "cache/responses/a2/a20319b171e02373f5f07105fe98dadd8cc7413259f4ee62217d4895ef45f0c3.json",
+        "size_bytes": 28035
+      },
+      {
+        "path": "cache/responses/a2/a234498cc5c33f47d73a4a889613ffd6a7f57bba84e944a20ba61090df075608.json",
+        "size_bytes": 7234
+      },
+      {
+        "path": "cache/responses/a2/a2a3bf53b13f215fe605e8cfa16f5023e8c127026c76a77358e6f978e0113878.json",
+        "size_bytes": 5245
+      },
+      {
+        "path": "cache/responses/a2/a2f417b25ed5a7562412f0619f8d0c123aaeec7081018d9a1940f0a98c240015.json",
+        "size_bytes": 14222
+      },
+      {
+        "path": "cache/responses/a3/a35a4b2e8272c1c8474d453f093a38a380da04e95769bddc687dbe4e4d23fb42.json",
+        "size_bytes": 11320
+      },
+      {
+        "path": "cache/responses/a3/a39d4d4804a244f048404500bed31615dfce0fcd94cbd88ac2e5288723c12d66.json",
+        "size_bytes": 15663
+      },
+      {
+        "path": "cache/responses/a3/a3c2d59d895252cba6c8d854ac5a372af065d070127e83aa78b5e815e3297b02.json",
+        "size_bytes": 26261
+      },
+      {
+        "path": "cache/responses/a4/a4498ecc89e69fa6c56906b77f978eecedccdbd81a05a0879ca12d66a036cf06.json",
+        "size_bytes": 14020
+      },
+      {
+        "path": "cache/responses/a4/a46525926248cb84aa4b291f4939edf5753ccb256aeb21cf094b211a3a253ae6.json",
+        "size_bytes": 14799
+      },
+      {
+        "path": "cache/responses/a5/a5cbd17a6c8fb2e80a8f182b37de6074d6c98bd063bd975fe64ae8cea9d99f13.json",
+        "size_bytes": 23149
+      },
+      {
+        "path": "cache/responses/a6/a629c6017c11686ce6cc004e4c66b8673e3a32dcaf999b7cef6ff1c8ad28dd86.json",
+        "size_bytes": 9662
+      },
+      {
+        "path": "cache/responses/a6/a66b963ee23060108aeb046d792ba0a606afc5de0a2d3112676606b8025b26a9.json",
+        "size_bytes": 9326
+      },
+      {
+        "path": "cache/responses/a6/a69342eb5e5d472c44163ab8dd9bb48064b80afe0bb318765ca959e7032616fa.json",
+        "size_bytes": 11342
+      },
+      {
+        "path": "cache/responses/a7/a755e3ab17541772da88a0e8a3bf90382e67c5523f139140f6a2d1533da20add.json",
+        "size_bytes": 37445
+      },
+      {
+        "path": "cache/responses/a8/a863f5404175103d6b6935fb8081445fe502d8eaeb8db60d91afe28fb234c8fd.json",
+        "size_bytes": 10824
+      },
+      {
+        "path": "cache/responses/a9/a98c8708466ae17515d3d9d81e82ce4f1842389e564c6cb5780990e3f3b75256.json",
+        "size_bytes": 10720
+      },
+      {
+        "path": "cache/responses/aa/aa5e11cd62c0111039f03570dc9adc8ef1df85f5d8b2982d88dc85136787178d.json",
+        "size_bytes": 37584
+      },
+      {
+        "path": "cache/responses/aa/aaee73984e61352aa65c84be22a82976b8a5ec77a916459fc36bd40a1f164aeb.json",
+        "size_bytes": 31023
+      },
+      {
+        "path": "cache/responses/ab/ab0515fb0fac028593abc112a410655fc276d891f12474ab0b5b91b81e02fc63.json",
+        "size_bytes": 14353
+      },
+      {
+        "path": "cache/responses/ab/abd522f54fc9993179c00f11b3067a9a7266d480a21dee1f1aff4d03fd7921c0.json",
+        "size_bytes": 29897
+      },
+      {
+        "path": "cache/responses/ab/abe2ae3f2ed6d0cefdacafe05b1fd982ff456b8dd7465d89f0456c741616625c.json",
+        "size_bytes": 39432
+      },
+      {
+        "path": "cache/responses/ad/ad6bab8d9296fb6c3f9a49b697339cc5d0137a72c339a342e3c8bcb1a59777b4.json",
+        "size_bytes": 75185
+      },
+      {
+        "path": "cache/responses/ad/ad968592913c1e766eadfa266df46c6db76fb15aa58756945282b372e9b07686.json",
+        "size_bytes": 16376
+      },
+      {
+        "path": "cache/responses/ae/ae349beb2256fd7e4ddcfb098d375971a2bc2710a9737988468da00b2a60bee8.json",
+        "size_bytes": 28210
+      },
+      {
+        "path": "cache/responses/ae/ae6155ec6b2acbab5ef87025a967bcf09f44f3b744b227516a2d5d10852d9b33.json",
+        "size_bytes": 10639
+      },
+      {
+        "path": "cache/responses/ae/aeeb6ed673fe6bf337cf1f28207c99a472eb97386470cb44a82c9ad3cbb53f65.json",
+        "size_bytes": 9085
+      },
+      {
+        "path": "cache/responses/ae/aef0f169335438ddda4a1b3ae7fe4c672f789f9f781674bf721e7e3be86707e8.json",
+        "size_bytes": 27446
+      },
+      {
+        "path": "cache/responses/b0/b0641281ac054e65dd23075e834cd88a278cd888dcdf4f70facc0ec1ff0361c1.json",
+        "size_bytes": 10587
+      },
+      {
+        "path": "cache/responses/b0/b086a0563db79af2bed50ac8c0fdf9d204b42c8c5fb0a58496556b0a247baf25.json",
+        "size_bytes": 10971
+      },
+      {
+        "path": "cache/responses/b1/b164ac1e51d57f6ae32b8300055364476fef23cc0ee1b7b2976ffa9bf9b58187.json",
+        "size_bytes": 96811
+      },
+      {
+        "path": "cache/responses/b1/b1824fea5b8baccbbf9c8c542482a34155247e792773c0feb9031686d95fcdc2.json",
+        "size_bytes": 51428
+      },
+      {
+        "path": "cache/responses/b1/b186dce6d0da415d7429a4401733361661bafefa77a4b5bc424ffb7ce3198303.json",
+        "size_bytes": 38141
+      },
+      {
+        "path": "cache/responses/b2/b2b3cf3e1999b7f902f705f57f04ff2bdbf752040fede82aed0130084b878a2d.json",
+        "size_bytes": 29546
+      },
+      {
+        "path": "cache/responses/b2/b2e9c6b2b04e51dc037e48ef7a4f622572d6084b2d2c40be9ab7a776b063f5af.json",
+        "size_bytes": 79591
+      },
+      {
+        "path": "cache/responses/b4/b4e8c014395f80bcd7337153f916b59a9598bd0cd82858757f068ee7c95c2848.json",
+        "size_bytes": 33800
+      },
+      {
+        "path": "cache/responses/b6/b6209a477ed86459007a817c91ef50b380490eac8a831b1da4c0b76bd798fc67.json",
+        "size_bytes": 17266
+      },
+      {
+        "path": "cache/responses/b6/b68029bbef28e6975d48640406cdde78091f2a5563e603959446e397bb03128b.json",
+        "size_bytes": 48976
+      },
+      {
+        "path": "cache/responses/b7/b75e98ddf9f74894b2cfe48a5e04c4d63b28f67f8666e5fc3fed31a06b2e5692.json",
+        "size_bytes": 89247
+      },
+      {
+        "path": "cache/responses/b8/b84e8f91880a53fd40b43c601bdc585898bb8692594d86e50158c6caa5da1550.json",
+        "size_bytes": 31385
+      },
+      {
+        "path": "cache/responses/b8/b87d4a957fb672211500a92c8cf1e1ccf284ee8fe4d4c4594384a5a7d32e4654.json",
+        "size_bytes": 9524
+      },
+      {
+        "path": "cache/responses/b9/b9502269f3284ece9547a87245393a0cfa79903b09577eafdf914974f38fc89b.json",
+        "size_bytes": 21585
+      },
+      {
+        "path": "cache/responses/b9/b9a9d939e4b69b7dce09946b26c3c06275294e6f64f639dee39d6c166ecf39f5.json",
+        "size_bytes": 12899
+      },
+      {
+        "path": "cache/responses/b9/b9d676d6b3db278e5504d09d1e158ac27cc1d882aa9458b0321e9d002edcf213.json",
+        "size_bytes": 44218
+      },
+      {
+        "path": "cache/responses/ba/bae4dc7b935eb5511751126e7c6bf1123a90c704ed7ec14558ef646ecbacffef.json",
+        "size_bytes": 15744
+      },
+      {
+        "path": "cache/responses/bb/bbb27af67c68332ffc3884fc63fcae3b1eb99b5726fe9c2dd3b42f9243cf5e7b.json",
+        "size_bytes": 36047
+      },
+      {
+        "path": "cache/responses/bb/bbf1ecfddd34336c3f36c87b65c45f2175d7de8427336c7512ddeef82dfff055.json",
+        "size_bytes": 25215
+      },
+      {
+        "path": "cache/responses/bc/bc4255f3f9435debd5ebcfba5a564c2e3791a4d91479427f95b584966ed91608.json",
+        "size_bytes": 9477
+      },
+      {
+        "path": "cache/responses/bc/bc6e5b40ae66d7621a28f71abcb24977e717aa51f62a6ae3a7578bf20c5fbf61.json",
+        "size_bytes": 10275
+      },
+      {
+        "path": "cache/responses/bc/bc78693ca1fa82846418429d78939a236c17dd4f5ab9ea0cf2a268c2fdfadd80.json",
+        "size_bytes": 57103
+      },
+      {
+        "path": "cache/responses/bd/bdc586a1b71a00802e3324c947b7b1ee65ec98daa1a70fa4b89115e26d489770.json",
+        "size_bytes": 15112
+      },
+      {
+        "path": "cache/responses/be/be927e943d9143089fb877f664edb46106c25a6eee3a171ed8a7add9e2e012ad.json",
+        "size_bytes": 24912
+      },
+      {
+        "path": "cache/responses/bf/bf257e56ac5237a6d7e4c244ea4fe1831f1b87af6f49706e5b7beedd69debb24.json",
+        "size_bytes": 7247
+      },
+      {
+        "path": "cache/responses/bf/bfcb26c6426eb1a1516fbb6093a057cc7df17ddf6cb2746fa4cd478fd653304c.json",
+        "size_bytes": 15800
+      },
+      {
+        "path": "cache/responses/c1/c1f93d556f7e2ff6a4f2dc8361df4b4556f7f90dd677bf0445397fcfa6080063.json",
+        "size_bytes": 25006
+      },
+      {
+        "path": "cache/responses/c2/c22a2e9aa65cbca0b1a31ad053f49be8f15ff1351777df7e0ae7ea4d5fa58994.json",
+        "size_bytes": 108554
+      },
+      {
+        "path": "cache/responses/c2/c282eefdb365c07479482493356f1639fed57899f158f62ce3b593ef9a033c32.json",
+        "size_bytes": 17878
+      },
+      {
+        "path": "cache/responses/c2/c2d080ab694db9bc5184cca0741743164eb319a929c7d2118979c8bf605af1db.json",
+        "size_bytes": 41230
+      },
+      {
+        "path": "cache/responses/c3/c3a36d18e88bfa6da9bfa6065c46778d99415fea759bf457ff434befdfa9ede5.json",
+        "size_bytes": 14361
+      },
+      {
+        "path": "cache/responses/c3/c3add21ad99fbbfd7762f93bfda7fb827b2920ee8849935a72c3d390d42c8bfb.json",
+        "size_bytes": 40460
+      },
+      {
+        "path": "cache/responses/c4/c4b36caab4cf6b7e916735eddacc1d9bad1ef90c6d1111b5b58d94de47bb31cf.json",
+        "size_bytes": 32597
+      },
+      {
+        "path": "cache/responses/c4/c4de52117f3e7da898a0ca1b3b4377088f9bc8b1265a5a673951acd18cf441fc.json",
+        "size_bytes": 19341
+      },
+      {
+        "path": "cache/responses/c5/c5d3c99f7329a824578cbf1cfd154d33e7b858ff1b83536c7feca44e7883748f.json",
+        "size_bytes": 13138
+      },
+      {
+        "path": "cache/responses/c6/c648385c2b4c39935fd6bad86dd56b997bd7f2691e3522d4e0132117b2d78886.json",
+        "size_bytes": 31549
+      },
+      {
+        "path": "cache/responses/c6/c67dc2f25504a76558cf3bf44b735863cd000b55271370d75aa422e7064ccea9.json",
+        "size_bytes": 23223
+      },
+      {
+        "path": "cache/responses/c8/c861fa6785f3ed73b6c728adcfdda779ab8565c62144bdbe553a33662c1a21d2.json",
+        "size_bytes": 45645
+      },
+      {
+        "path": "cache/responses/ca/ca850df6d168df2dba8a9ddda46c7df55d8267be0c2f7cebcc46567d1db7be69.json",
+        "size_bytes": 26530
+      },
+      {
+        "path": "cache/responses/cc/cc5f5172bace406c827d4a99d860389474655c9e946d30728fc3d65539e26003.json",
+        "size_bytes": 42059
+      },
+      {
+        "path": "cache/responses/cd/cdab7912d15b5f97ef8583f826eddfa7285d0f2a82512f86c5a13785acca6349.json",
+        "size_bytes": 46126
+      },
+      {
+        "path": "cache/responses/ce/ce2a5a872ac70a3d0a462b976cc46ba220bdc48a903d3d68d8e77e8adcae4946.json",
+        "size_bytes": 41891
+      },
+      {
+        "path": "cache/responses/ce/ceaccf28f455d32f0df2e3245c61edfc6e506c23a851ba5874d6be90cf41aee2.json",
+        "size_bytes": 69170
+      },
+      {
+        "path": "cache/responses/cf/cf2611610e84bd2cdb8831aacc48b6ed1a292c83a15fcbaecab60f659c9ac376.json",
+        "size_bytes": 24245
+      },
+      {
+        "path": "cache/responses/cf/cf35bf020198d94e9382e9ea6159d57f9cc6c07f9fb6886820fe742ee91cfc65.json",
+        "size_bytes": 16610
+      },
+      {
+        "path": "cache/responses/cf/cf5adc2b5062fde46d8e0d9e32b2e43b15d1956af8d4a3471f29d7beaa9394df.json",
+        "size_bytes": 15578
+      },
+      {
+        "path": "cache/responses/d0/d0088a3ce677f78a0f6dabf5dd052ea23f552b8d3c191c7b4f85bbcae6ab9e4d.json",
+        "size_bytes": 5819
+      },
+      {
+        "path": "cache/responses/d0/d02ce1e192120407996d88827e060882b01f081d4770908af19e42cb89fd8319.json",
+        "size_bytes": 29447
+      },
+      {
+        "path": "cache/responses/d0/d0c9a31db4ecf2f35396c756412d26b7a3fc6440274ce36c66e1332442d2b527.json",
+        "size_bytes": 13950
+      },
+      {
+        "path": "cache/responses/d0/d0cf86d1bf7a4120584c0756cda7d7694f7348caff986831dd493a35b1822d9c.json",
+        "size_bytes": 76553
+      },
+      {
+        "path": "cache/responses/d1/d1addce2cf52df9a0c95da5dacc3ba54f0d2dce251e867eab7734f414ad2766e.json",
+        "size_bytes": 30402
+      },
+      {
+        "path": "cache/responses/d1/d1c6d8227bd94e38eede1bb001fbb055cfae33e01729b75dc45da153c92ebb93.json",
+        "size_bytes": 7539
+      },
+      {
+        "path": "cache/responses/d1/d1fd9a5acb39e86f90fb3643cd0b46460bb3c52c13b019e01c909d7ef10fe4a4.json",
+        "size_bytes": 13060
+      },
+      {
+        "path": "cache/responses/d2/d29cfddc0e9d78a7eb99bfa27f4e9280320391ecfeb58f38c4314e19040b73fb.json",
+        "size_bytes": 14414
+      },
+      {
+        "path": "cache/responses/d2/d2ba01856020874e4c0da57688a07d54ac84db7365ca9e9f90a06db756bba870.json",
+        "size_bytes": 46221
+      },
+      {
+        "path": "cache/responses/d2/d2e81a099f91fabdd821c6733a60eaf33603507eade28531d52fbb4032536ff2.json",
+        "size_bytes": 61568
+      },
+      {
+        "path": "cache/responses/d3/d3b9a6fc2136befe12159b5e0ffff0a2178f5a189b51fce12896c847e18d5f4f.json",
+        "size_bytes": 20972
+      },
+      {
+        "path": "cache/responses/d4/d4c1d60c0fbf684e83624e9d43d01350cbf7c1ed7d98b107fd04ac55aed52353.json",
+        "size_bytes": 24405
+      },
+      {
+        "path": "cache/responses/d5/d53358e21b5571eec1b28885aacaaf670715acf5497646937272503f900d5b97.json",
+        "size_bytes": 64071
+      },
+      {
+        "path": "cache/responses/d5/d5373e8bb7d4db07678f9e08ec60fb3934f898428c535c22f2c1323fed55d666.json",
+        "size_bytes": 24376
+      },
+      {
+        "path": "cache/responses/d5/d55990dd953c5b3b632ffed0376a6ae5d190445bdec9c416af815e27df705580.json",
+        "size_bytes": 62519
+      },
+      {
+        "path": "cache/responses/d5/d59b95aef0b0a970e99af5ba1695e46b7eb62f310b943b6472134ad89591850c.json",
+        "size_bytes": 10706
+      },
+      {
+        "path": "cache/responses/d6/d652e3517549bb59962a3a86636bfd4e261a8dc5d2ccc4c7965cb03164cf6363.json",
+        "size_bytes": 30544
+      },
+      {
+        "path": "cache/responses/d6/d6ce4333bd4f0f228367eed1ec201b0f503ce5f903c6a31086817c02cbd698ab.json",
+        "size_bytes": 57706
+      },
+      {
+        "path": "cache/responses/d7/d70d6f705ea5308a401641994fcbe61c464df2f02ca8461d625b57515b5b463d.json",
+        "size_bytes": 11225
+      },
+      {
+        "path": "cache/responses/d9/d90d30e6fbeb584fee446343b402bfdcdaf5cf91fb67527037409b66d611d37e.json",
+        "size_bytes": 26006
+      },
+      {
+        "path": "cache/responses/db/db0fc1eb94d54e17f4c06776df61da90f475a664f23119bfc90ce4d71c8301e8.json",
+        "size_bytes": 14596
+      },
+      {
+        "path": "cache/responses/db/db213157e000084533a8964a72b8bb72f40fb41716843d2c40f6279f38b11eba.json",
+        "size_bytes": 15705
+      },
+      {
+        "path": "cache/responses/db/db63f392231fe4d4871a799c0cccc9fdf7e5214629a856f4eb1b187ad33a5504.json",
+        "size_bytes": 5004
+      },
+      {
+        "path": "cache/responses/dc/dc211c76cd5b25a9866144b9270516ed0debf7b3e0fd2019e3bad69e66c9ebee.json",
+        "size_bytes": 12666
+      },
+      {
+        "path": "cache/responses/dc/dc525f686a8660e0b67090ac43eb6ecc84e87b76a094594bb01786580c245def.json",
+        "size_bytes": 77971
+      },
+      {
+        "path": "cache/responses/dc/dc8fd6c11737d9b8455540d5c7cc55c4b490b1f0060d2855b238f1759c1ada91.json",
+        "size_bytes": 48225
+      },
+      {
+        "path": "cache/responses/dd/dd1587c9dcc2b944cf6db07c8caa25d4a2548c2b85e10cf00acabc2f3974d4c3.json",
+        "size_bytes": 22276
+      },
+      {
+        "path": "cache/responses/dd/dde2b26b391c2d0a13702f0d82629625665634c745f32afd537fc097edda8c0d.json",
+        "size_bytes": 66253
+      },
+      {
+        "path": "cache/responses/de/de542222714774d5c004a187a61654582c7b4c03b61f10f3b84777e481b96ede.json",
+        "size_bytes": 64308
+      },
+      {
+        "path": "cache/responses/df/df673540598c753f22241f368e1c7d8e60e19498c81a2401e5c5aa7446f7cd54.json",
+        "size_bytes": 12605
+      },
+      {
+        "path": "cache/responses/df/df87f93c5cf07523ad0f9a0184770c7bc10f9953199d54fc0aa196c69636e9b3.json",
+        "size_bytes": 15609
+      },
+      {
+        "path": "cache/responses/e1/e187bf6d16c44e3bb7a0a41360f5059cd064090f5d6eaaaf7c7b46cea68405d2.json",
+        "size_bytes": 28809
+      },
+      {
+        "path": "cache/responses/e2/e21c7be1b8d22999f0fb073ac39b283fa592b2f983904424cff1c8b375610db5.json",
+        "size_bytes": 9995
+      },
+      {
+        "path": "cache/responses/e2/e23d0b2b6ded74dc24032b5e40d594bef12f6414ebeb30e87626421d5a517da8.json",
+        "size_bytes": 69431
+      },
+      {
+        "path": "cache/responses/e2/e2d59e9b118d4df0e9504d00c328b475b09d8777389370d1c5ac4f8cb108a5d5.json",
+        "size_bytes": 60575
+      },
+      {
+        "path": "cache/responses/e3/e3ae9926d829ed1cd7991dda508cc1d1083ca13d0e61e05660708743b1432179.json",
+        "size_bytes": 12163
+      },
+      {
+        "path": "cache/responses/e4/e4270e328e4fc0d57277fa94b0c21494c961e1c0aa9bb0283c78961daca5ceb7.json",
+        "size_bytes": 12629
+      },
+      {
+        "path": "cache/responses/e4/e43fe4cb89bd2562cd80a514d852d668608c0eac133f62b9cd668a939f276b10.json",
+        "size_bytes": 43071
+      },
+      {
+        "path": "cache/responses/e5/e560dc6a72ce5f6cedc91a9dce4f7f7e4878536fa0c5a9f1c6dfa1e40f68d2f8.json",
+        "size_bytes": 17314
+      },
+      {
+        "path": "cache/responses/e5/e5c3294d4bf2daad6586a29af94a80d2799f8c7f889e0342379fd53e31ee3cae.json",
+        "size_bytes": 64840
+      },
+      {
+        "path": "cache/responses/e6/e64cba88784173ce8e65cb1d1dea95b90aa5af34a2cb58f7ac0d1e5fc9f07251.json",
+        "size_bytes": 29921
+      },
+      {
+        "path": "cache/responses/e6/e6c8596ea403224988c8b49010865804f1f8a321ecfdbf21ecaaaa30af395c5c.json",
+        "size_bytes": 68775
+      },
+      {
+        "path": "cache/responses/e7/e718cbba885b2239d5f176e9d9c445bd3107680f4a1421bb63e1f2aeaab6a316.json",
+        "size_bytes": 12348
+      },
+      {
+        "path": "cache/responses/e7/e718fbe0885bce147fcd57785395f6cf79f68606cc03f8ec7fb2ddfb56c96286.json",
+        "size_bytes": 29436
+      },
+      {
+        "path": "cache/responses/e8/e87b741e7f11cb79bdfc6cee5e758ec790d9850f3e6a4cf1ed385eae21befaf5.json",
+        "size_bytes": 12656
+      },
+      {
+        "path": "cache/responses/e8/e889b2aa6726fd2cdefe265dc8fd473552ece96aee78931f6c4275f36dac79b1.json",
+        "size_bytes": 12034
+      },
+      {
+        "path": "cache/responses/e9/e96e2e9e81cd6ae70a2d88f1826c891ac662ee4b761f7ee5643acb0ef46da68f.json",
+        "size_bytes": 36183
+      },
+      {
+        "path": "cache/responses/eb/eb123c11143664de941eeb2fcb2b5f24ee179cc77e31c9d63c8bd6b552f1b52a.json",
+        "size_bytes": 42219
+      },
+      {
+        "path": "cache/responses/ec/ec26028a6381faeef5f8d83f8ca8592d934909fc8d63e8c26c9b92e263c10d22.json",
+        "size_bytes": 11058
+      },
+      {
+        "path": "cache/responses/ec/eccf75888b2bf5035f6316811e1e6c4b355e8247c005b96c4e45dea65f612b6b.json",
+        "size_bytes": 8206
+      },
+      {
+        "path": "cache/responses/ed/ed8b43d6ffe916d8df66ff165481f1c23b656d518f3ead0aaeda74ab159a8a99.json",
+        "size_bytes": 41373
+      },
+      {
+        "path": "cache/responses/ee/ee3510ce07b6473324f0881edaacf2374e275e1dca010330a84f2d299dac716a.json",
+        "size_bytes": 40842
+      },
+      {
+        "path": "cache/responses/ee/ee380ef8f3b1699421b41cad6106d3ad9eaadef75523e5877bd337b011c0472f.json",
+        "size_bytes": 16526
+      },
+      {
+        "path": "cache/responses/ee/ee82c9730ec798d88a9f6693ec209ed764164eaf0394528889cc0efa05410a5c.json",
+        "size_bytes": 62779
+      },
+      {
+        "path": "cache/responses/ee/ee9fe39c98e05b01a7e2599b468fafd674a4ae9bfeb87f9e453d23648b783e9f.json",
+        "size_bytes": 9093
+      },
+      {
+        "path": "cache/responses/ef/ef44965fbb4cb829a8e3c4be572830c446eb4b36fe6e411d53a293843c729c46.json",
+        "size_bytes": 31282
+      },
+      {
+        "path": "cache/responses/ef/ef50e1178fafd969bdcb9a31becef354ae6aceefbddc3ecba679ab952f9ec845.json",
+        "size_bytes": 15418
+      },
+      {
+        "path": "cache/responses/ef/efacb1c30922af750a52ed1f850f69c4b139df94566da4b71722150048137359.json",
+        "size_bytes": 81846
+      },
+      {
+        "path": "cache/responses/ef/eff94e83029391164e22454d1237a161e703551c416747ef0830f22bf84ecd39.json",
+        "size_bytes": 50217
+      },
+      {
+        "path": "cache/responses/f1/f14ff3b052a975291f43c76fa5cf86f2c081ba7a9e8af12c091f8b0e7e62493a.json",
+        "size_bytes": 7432
+      },
+      {
+        "path": "cache/responses/f2/f295bb8cc25a0fffc750db23cedac2fe2cc497335724aee4138740b765597af5.json",
+        "size_bytes": 18971
+      },
+      {
+        "path": "cache/responses/f2/f29b82a7ee56c4692a66f1be236f0a6c8144435cfc02d7297bbff4b00f09520c.json",
+        "size_bytes": 40742
+      },
+      {
+        "path": "cache/responses/f3/f330c226eef61648a7cfade04fb6a47f739dba2a8c8c6f4df2441380d386650d.json",
+        "size_bytes": 9872
+      },
+      {
+        "path": "cache/responses/f4/f47232d7bfbd24165cb454d53a9faf71869b592e524f833fdae2cbfc541896a6.json",
+        "size_bytes": 60573
+      },
+      {
+        "path": "cache/responses/f5/f5fdbd927cfe55294d1f89e209ae20d477707f517b201cd145932fc765267514.json",
+        "size_bytes": 13326
+      },
+      {
+        "path": "cache/responses/f6/f64bd4e8b514d3f0210064421afba68e94af991f9b5042832358f30f31e2df58.json",
+        "size_bytes": 23338
+      },
+      {
+        "path": "cache/responses/f6/f6757a681897a6bf7fe692aab4850deec430b808981b608ea6589a9e39e57cca.json",
+        "size_bytes": 11653
+      },
+      {
+        "path": "cache/responses/f7/f7ec1d653be2bec98149df7add31a3b4fad02df298ec7125f803bf5169d71f8b.json",
+        "size_bytes": 20898
+      },
+      {
+        "path": "cache/responses/f9/f959179d6d9d6af8ff8a5447207e3caa6e44627fd793620f7c669a14bde8cb88.json",
+        "size_bytes": 44255
+      },
+      {
+        "path": "cache/responses/fa/fa03e99dc8782158c8d43f6bbcde08e47d2d450f67c0425bc0b46ccca46b9146.json",
+        "size_bytes": 41219
+      },
+      {
+        "path": "cache/responses/fa/fa40d8d5a9c006513abb1d06bcfcb79b20a8acf4feeb33c003b9a074d44eb3fa.json",
+        "size_bytes": 16189
+      },
+      {
+        "path": "cache/responses/fb/fb45edfaf9165fd23e90f2feed7ceed227835594e4932d77caba99cacc394cb0.json",
+        "size_bytes": 18983
+      },
+      {
+        "path": "cache/responses/fb/fb942a04357594e20499d5b922af148f7a1182c9685da78c9cb297eb03e400dd.json",
+        "size_bytes": 54660
+      },
+      {
+        "path": "cache/responses/fe/fe61ce4c6137a4667fa83a0d472d8880ebed8f12236f50c33d8400499fa99d46.json",
+        "size_bytes": 22518
+      },
+      {
+        "path": "cache/responses/ff/ff8542282ce3c8a499bb64e95ca1b8ee331bc114ded26c932a46a20f1550c8fd.json",
+        "size_bytes": 59586
+      },
+      {
+        "path": "common/llm.py",
+        "size_bytes": 8332
+      },
+      {
+        "path": "data/fixtures/README.md",
+        "size_bytes": 6165
+      },
+      {
+        "path": "data/fixtures/ben-01/meta.json",
+        "size_bytes": 670
+      },
+      {
+        "path": "data/fixtures/ben-01/payload.zip",
+        "size_bytes": 1173776
+      },
+      {
+        "path": "data/fixtures/ben-02/meta.json",
+        "size_bytes": 592
+      },
+      {
+        "path": "data/fixtures/ben-02/payload.zip",
+        "size_bytes": 2995
+      },
+      {
+        "path": "data/fixtures/ben-03/meta.json",
+        "size_bytes": 574
+      },
+      {
+        "path": "data/fixtures/ben-03/payload.zip",
+        "size_bytes": 9078
+      },
+      {
+        "path": "data/fixtures/ben-04/meta.json",
+        "size_bytes": 574
+      },
+      {
+        "path": "data/fixtures/ben-04/payload.zip",
+        "size_bytes": 5291
+      },
+      {
+        "path": "data/fixtures/ben-05/meta.json",
+        "size_bytes": 605
+      },
+      {
+        "path": "data/fixtures/ben-05/payload.zip",
+        "size_bytes": 33873
+      },
+      {
+        "path": "data/fixtures/ben-06/meta.json",
+        "size_bytes": 591
+      },
+      {
+        "path": "data/fixtures/ben-06/payload.zip",
+        "size_bytes": 4656
+      },
+      {
+        "path": "data/fixtures/ben-07/meta.json",
+        "size_bytes": 612
+      },
+      {
+        "path": "data/fixtures/ben-07/payload.zip",
+        "size_bytes": 183579
+      },
+      {
+        "path": "data/fixtures/ben-08/meta.json",
+        "size_bytes": 610
+      },
+      {
+        "path": "data/fixtures/ben-08/payload.zip",
+        "size_bytes": 14537
+      },
+      {
+        "path": "data/fixtures/ben-09/meta.json",
+        "size_bytes": 614
+      },
+      {
+        "path": "data/fixtures/ben-09/payload.zip",
+        "size_bytes": 8316
+      },
+      {
+        "path": "data/fixtures/ben-10/meta.json",
+        "size_bytes": 612
+      },
+      {
+        "path": "data/fixtures/ben-10/payload.zip",
+        "size_bytes": 4174
+      },
+      {
+        "path": "data/fixtures/ben-11/meta.json",
+        "size_bytes": 584
+      },
+      {
+        "path": "data/fixtures/ben-11/payload.zip",
+        "size_bytes": 154114
+      },
+      {
+        "path": "data/fixtures/ben-12/meta.json",
+        "size_bytes": 601
+      },
+      {
+        "path": "data/fixtures/ben-12/payload.zip",
+        "size_bytes": 4190
+      },
+      {
+        "path": "data/fixtures/ben-13/meta.json",
+        "size_bytes": 610
+      },
+      {
+        "path": "data/fixtures/ben-13/payload.zip",
+        "size_bytes": 6428
+      },
+      {
+        "path": "data/fixtures/ben-14/meta.json",
+        "size_bytes": 565
+      },
+      {
+        "path": "data/fixtures/ben-14/payload.zip",
+        "size_bytes": 2036
+      },
+      {
+        "path": "data/fixtures/ben-15/meta.json",
+        "size_bytes": 604
+      },
+      {
+        "path": "data/fixtures/ben-15/payload.zip",
+        "size_bytes": 14164
+      },
+      {
+        "path": "data/fixtures/ben-hard-esbuild/meta.json",
+        "size_bytes": 861
+      },
+      {
+        "path": "data/fixtures/ben-hard-esbuild/payload.zip",
+        "size_bytes": 37887
+      },
+      {
+        "path": "data/fixtures/ben-hard-omniroute/meta.json",
+        "size_bytes": 1056
+      },
+      {
+        "path": "data/fixtures/ben-hard-omniroute/payload.zip",
+        "size_bytes": 78513
+      },
+      {
+        "path": "data/fixtures/ben-hard-posthog-node/meta.json",
+        "size_bytes": 912
+      },
+      {
+        "path": "data/fixtures/ben-hard-posthog-node/payload.zip",
+        "size_bytes": 249481
+      },
+      {
+        "path": "data/fixtures/index.json",
+        "size_bytes": 11270
+      },
+      {
+        "path": "data/fixtures/mal-01/meta.json",
+        "size_bytes": 813
+      },
+      {
+        "path": "data/fixtures/mal-01/payload.zip",
+        "size_bytes": 5748
+      },
+      {
+        "path": "data/fixtures/mal-02/meta.json",
+        "size_bytes": 823
+      },
+      {
+        "path": "data/fixtures/mal-02/payload.zip",
+        "size_bytes": 24348
+      },
+      {
+        "path": "data/fixtures/mal-03/meta.json",
+        "size_bytes": 853
+      },
+      {
+        "path": "data/fixtures/mal-03/payload.zip",
+        "size_bytes": 3131
+      },
+      {
+        "path": "data/fixtures/mal-04/meta.json",
+        "size_bytes": 861
+      },
+      {
+        "path": "data/fixtures/mal-04/payload.zip",
+        "size_bytes": 2050
+      },
+      {
+        "path": "data/fixtures/mal-05/meta.json",
+        "size_bytes": 795
+      },
+      {
+        "path": "data/fixtures/mal-05/payload.zip",
+        "size_bytes": 1859
+      },
+      {
+        "path": "data/fixtures/mal-06/meta.json",
+        "size_bytes": 902
+      },
+      {
+        "path": "data/fixtures/mal-06/payload.zip",
+        "size_bytes": 1391
+      },
+      {
+        "path": "data/fixtures/mal-07/meta.json",
+        "size_bytes": 913
+      },
+      {
+        "path": "data/fixtures/mal-07/payload.zip",
+        "size_bytes": 5264
+      },
+      {
+        "path": "data/fixtures/mal-08/meta.json",
+        "size_bytes": 776
+      },
+      {
+        "path": "data/fixtures/mal-08/payload.zip",
+        "size_bytes": 30318
+      },
+      {
+        "path": "data/fixtures/mal-09/meta.json",
+        "size_bytes": 822
+      },
+      {
+        "path": "data/fixtures/mal-09/payload.zip",
+        "size_bytes": 2575
+      },
+      {
+        "path": "data/fixtures/mal-10/meta.json",
+        "size_bytes": 799
+      },
+      {
+        "path": "data/fixtures/mal-10/payload.zip",
+        "size_bytes": 1021
+      },
+      {
+        "path": "data/fixtures/mal-11/meta.json",
+        "size_bytes": 817
+      },
+      {
+        "path": "data/fixtures/mal-11/payload.zip",
+        "size_bytes": 2771
+      },
+      {
+        "path": "data/fixtures/mal-12/meta.json",
+        "size_bytes": 827
+      },
+      {
+        "path": "data/fixtures/mal-12/payload.zip",
+        "size_bytes": 1323
+      },
+      {
+        "path": "data/fixtures/mal-13/meta.json",
+        "size_bytes": 810
+      },
+      {
+        "path": "data/fixtures/mal-13/payload.zip",
+        "size_bytes": 2545
+      },
+      {
+        "path": "data/fixtures/mal-14/meta.json",
+        "size_bytes": 806
+      },
+      {
+        "path": "data/fixtures/mal-14/payload.zip",
+        "size_bytes": 49454
+      },
+      {
+        "path": "data/fixtures/mal-15/meta.json",
+        "size_bytes": 810
+      },
+      {
+        "path": "data/fixtures/mal-15/payload.zip",
+        "size_bytes": 2766
+      },
+      {
+        "path": "data/fixtures/mal-16/meta.json",
+        "size_bytes": 797
+      },
+      {
+        "path": "data/fixtures/mal-16/payload.zip",
+        "size_bytes": 3253
+      },
+      {
+        "path": "data/fixtures/mal-17/meta.json",
+        "size_bytes": 774
+      },
+      {
+        "path": "data/fixtures/mal-17/payload.zip",
+        "size_bytes": 861
+      },
+      {
+        "path": "data/fixtures/mal-18/meta.json",
+        "size_bytes": 815
+      },
+      {
+        "path": "data/fixtures/mal-18/payload.zip",
+        "size_bytes": 2068
+      },
+      {
+        "path": "data/registry/@0xintuition__slang-cli/0.0.8/meta.json",
+        "size_bytes": 2445
+      },
+      {
+        "path": "data/registry/@0xintuition__slang-cli/0.0.8/payload.zip",
+        "size_bytes": 14537
+      },
+      {
+        "path": "data/registry/@amoapps__react-client-split/4.0.8/meta.json",
+        "size_bytes": 836
+      },
+      {
+        "path": "data/registry/@amoapps__react-client-split/4.0.8/payload.zip",
+        "size_bytes": 8349
+      },
+      {
+        "path": "data/registry/@cloudplatform-single-spa__svp-baas/99.99.99/meta.json",
+        "size_bytes": 881
+      },
+      {
+        "path": "data/registry/@cloudplatform-single-spa__svp-baas/99.99.99/payload.zip",
+        "size_bytes": 5264
+      },
+      {
+        "path": "data/registry/@dgcode__gcolor/0.1.53/meta.json",
+        "size_bytes": 951
+      },
+      {
+        "path": "data/registry/@dgcode__gcolor/0.1.53/payload.zip",
+        "size_bytes": 8405
+      },
+      {
+        "path": "data/registry/@digital-enabler__demf-database-manager-list/0.0.16/meta.json",
+        "size_bytes": 1408
+      },
+      {
+        "path": "data/registry/@digital-enabler__demf-database-manager-list/0.0.16/payload.zip",
+        "size_bytes": 1173776
+      },
+      {
+        "path": "data/registry/@esm-pack__color-string/2.0.0/meta.json",
+        "size_bytes": 776
+      },
+      {
+        "path": "data/registry/@esm-pack__color-string/2.0.0/payload.zip",
+        "size_bytes": 4174
+      },
+      {
+        "path": "data/registry/@fisch0920__use-dark-mode/2.4.0/meta.json",
+        "size_bytes": 1086
+      },
+      {
+        "path": "data/registry/@fisch0920__use-dark-mode/2.4.0/payload.zip",
+        "size_bytes": 10642
+      },
+      {
+        "path": "data/registry/@hono__prometheus/1.0.1/meta.json",
+        "size_bytes": 805
+      },
+      {
+        "path": "data/registry/@hono__prometheus/1.0.1/payload.zip",
+        "size_bytes": 7499
+      },
+      {
+        "path": "data/registry/@infotorg__parse-as-boolean/1.0.1/meta.json",
+        "size_bytes": 979
+      },
+      {
+        "path": "data/registry/@infotorg__parse-as-boolean/1.0.1/payload.zip",
+        "size_bytes": 10971
+      },
+      {
+        "path": "data/registry/@infusion-dev__smart-order-router/4.17.5/meta.json",
+        "size_bytes": 3032
+      },
+      {
+        "path": "data/registry/@infusion-dev__smart-order-router/4.17.5/payload.zip",
+        "size_bytes": 1134381
+      },
+      {
+        "path": "data/registry/@panutat__kinetica-graph-viz/1.0.13/meta.json",
+        "size_bytes": 999
+      },
+      {
+        "path": "data/registry/@panutat__kinetica-graph-viz/1.0.13/payload.zip",
+        "size_bytes": 857858
+      },
+      {
+        "path": "data/registry/@rojo2__interpolation/1.0.0/meta.json",
+        "size_bytes": 867
+      },
+      {
+        "path": "data/registry/@rojo2__interpolation/1.0.0/payload.zip",
+        "size_bytes": 6428
+      },
+      {
+        "path": "data/registry/@schwingbat__microtween/1.0.1/meta.json",
+        "size_bytes": 650
+      },
+      {
+        "path": "data/registry/@schwingbat__microtween/1.0.1/payload.zip",
+        "size_bytes": 5435
+      },
+      {
+        "path": "data/registry/@sensecare__forest-plot-series-chart/1.0.3/meta.json",
+        "size_bytes": 804
+      },
+      {
+        "path": "data/registry/@sensecare__forest-plot-series-chart/1.0.3/payload.zip",
+        "size_bytes": 10803
+      },
+      {
+        "path": "data/registry/@valor_yang__v-perfect-signature/0.0.3/meta.json",
+        "size_bytes": 955
+      },
+      {
+        "path": "data/registry/@valor_yang__v-perfect-signature/0.0.3/payload.zip",
+        "size_bytes": 24054
+      },
+      {
+        "path": "data/registry/@wizdm__animate/3.1.0/meta.json",
+        "size_bytes": 635
+      },
+      {
+        "path": "data/registry/@wizdm__animate/3.1.0/payload.zip",
+        "size_bytes": 169083
+      },
+      {
+        "path": "data/registry/ATTRIBUTIONS.csv",
+        "size_bytes": 4372
+      },
+      {
+        "path": "data/registry/aatjs/0.0.4/meta.json",
+        "size_bytes": 668
+      },
+      {
+        "path": "data/registry/aatjs/0.0.4/payload.zip",
+        "size_bytes": 6629
+      },
+      {
+        "path": "data/registry/azusa/1.0.2/meta.json",
+        "size_bytes": 794
+      },
+      {
+        "path": "data/registry/azusa/1.0.2/payload.zip",
+        "size_bytes": 29470759
+      },
+      {
+        "path": "data/registry/base58-js/3.0.2/meta.json",
+        "size_bytes": 893
+      },
+      {
+        "path": "data/registry/base58-js/3.0.2/payload.zip",
+        "size_bytes": 6322
+      },
+      {
+        "path": "data/registry/bigflo/1.1.2/meta.json",
+        "size_bytes": 629
+      },
+      {
+        "path": "data/registry/bigflo/1.1.2/payload.zip",
+        "size_bytes": 18459
+      },
+      {
+        "path": "data/registry/blocks-nextjs/9999.9999.10106/meta.json",
+        "size_bytes": 667
+      },
+      {
+        "path": "data/registry/blocks-nextjs/9999.9999.10106/payload.zip",
+        "size_bytes": 2068
+      },
+      {
+        "path": "data/registry/box-geometry/0.1.0/meta.json",
+        "size_bytes": 746
+      },
+      {
+        "path": "data/registry/box-geometry/0.1.0/payload.zip",
+        "size_bytes": 5173
+      },
+      {
+        "path": "data/registry/braille-art/0.1.3/meta.json",
+        "size_bytes": 830
+      },
+      {
+        "path": "data/registry/braille-art/0.1.3/payload.zip",
+        "size_bytes": 8474
+      },
+      {
+        "path": "data/registry/browserslist-ga/0.0.13/meta.json",
+        "size_bytes": 987
+      },
+      {
+        "path": "data/registry/browserslist-ga/0.0.13/payload.zip",
+        "size_bytes": 14164
+      },
+      {
+        "path": "data/registry/cashtab-components/1.0.5/meta.json",
+        "size_bytes": 1552
+      },
+      {
+        "path": "data/registry/cashtab-components/1.0.5/payload.zip",
+        "size_bytes": 183579
+      },
+      {
+        "path": "data/registry/com.unity.2d.common/99.99.12/meta.json",
+        "size_bytes": 767
+      },
+      {
+        "path": "data/registry/com.unity.2d.common/99.99.12/payload.zip",
+        "size_bytes": 2545
+      },
+      {
+        "path": "data/registry/dchart-line-with-point-area-double/0.2.35/meta.json",
+        "size_bytes": 796
+      },
+      {
+        "path": "data/registry/dchart-line-with-point-area-double/0.2.35/payload.zip",
+        "size_bytes": 38766
+      },
+      {
+        "path": "data/registry/doubtful_lynx_requirement/3.4.3/meta.json",
+        "size_bytes": 870
+      },
+      {
+        "path": "data/registry/doubtful_lynx_requirement/3.4.3/payload.zip",
+        "size_bytes": 1323
+      },
+      {
+        "path": "data/registry/e-voting-libraries-ui-kit/9.9.1/meta.json",
+        "size_bytes": 716
+      },
+      {
+        "path": "data/registry/e-voting-libraries-ui-kit/9.9.1/payload.zip",
+        "size_bytes": 3131
+      },
+      {
+        "path": "data/registry/elastic-svg/0.1.2/meta.json",
+        "size_bytes": 928
+      },
+      {
+        "path": "data/registry/elastic-svg/0.1.2/payload.zip",
+        "size_bytes": 29549
+      },
+      {
+        "path": "data/registry/elf-stats-candlelit-nutcracker-184/1.0.2/meta.json",
+        "size_bytes": 740
+      },
+      {
+        "path": "data/registry/elf-stats-candlelit-nutcracker-184/1.0.2/payload.zip",
+        "size_bytes": 1391
+      },
+      {
+        "path": "data/registry/esbuild/0.28.2/meta.json",
+        "size_bytes": 737
+      },
+      {
+        "path": "data/registry/esbuild/0.28.2/payload.zip",
+        "size_bytes": 37887
+      },
+      {
+        "path": "data/registry/ethics-framework/1.0.0/meta.json",
+        "size_bytes": 694
+      },
+      {
+        "path": "data/registry/ethics-framework/1.0.0/payload.zip",
+        "size_bytes": 7423
+      },
+      {
+        "path": "data/registry/export-dom2pdf/1.0.12/meta.json",
+        "size_bytes": 1015
+      },
+      {
+        "path": "data/registry/export-dom2pdf/1.0.12/payload.zip",
+        "size_bytes": 11264
+      },
+      {
+        "path": "data/registry/find-indexes/1.0.1/meta.json",
+        "size_bytes": 923
+      },
+      {
+        "path": "data/registry/find-indexes/1.0.1/payload.zip",
+        "size_bytes": 2995
+      },
+      {
+        "path": "data/registry/get-pets-skins-hats-beans-for-amongus-now-fast-delivery-bwbmn0003k/1.0.0/meta.json",
+        "size_bytes": 833
+      },
+      {
+        "path": "data/registry/get-pets-skins-hats-beans-for-amongus-now-fast-delivery-bwbmn0003k/1.0.0/payload.zip",
+        "size_bytes": 1954
+      },
+      {
+        "path": "data/registry/getenv/1.0.0/meta.json",
+        "size_bytes": 817
+      },
+      {
+        "path": "data/registry/getenv/1.0.0/payload.zip",
+        "size_bytes": 5291
+      },
+      {
+        "path": "data/registry/glsl-pipeline/4.1.0/meta.json",
+        "size_bytes": 743
+      },
+      {
+        "path": "data/registry/glsl-pipeline/4.1.0/payload.zip",
+        "size_bytes": 50823
+      },
+      {
+        "path": "data/registry/glsl-smooth-min/1.0.0/meta.json",
+        "size_bytes": 811
+      },
+      {
+        "path": "data/registry/glsl-smooth-min/1.0.0/payload.zip",
+        "size_bytes": 4190
+      },
+      {
+        "path": "data/registry/grunt-clean-alt/0.1.0/meta.json",
+        "size_bytes": 673
+      },
+      {
+        "path": "data/registry/grunt-clean-alt/0.1.0/payload.zip",
+        "size_bytes": 5570
+      },
+      {
+        "path": "data/registry/horntell/0.4.0/meta.json",
+        "size_bytes": 674
+      },
+      {
+        "path": "data/registry/horntell/0.4.0/payload.zip",
+        "size_bytes": 10046
+      },
+      {
+        "path": "data/registry/houdini_test_pack_1/1.0.0/meta.json",
+        "size_bytes": 751
+      },
+      {
+        "path": "data/registry/houdini_test_pack_1/1.0.0/payload.zip",
+        "size_bytes": 2575
+      },
+      {
+        "path": "data/registry/hs-locale-management/99.99.99/meta.json",
+        "size_bytes": 751
+      },
+      {
+        "path": "data/registry/hs-locale-management/99.99.99/payload.zip",
+        "size_bytes": 2050
+      },
+      {
+        "path": "data/registry/hsl/0.1.1/meta.json",
+        "size_bytes": 734
+      },
+      {
+        "path": "data/registry/hsl/0.1.1/payload.zip",
+        "size_bytes": 2036
+      },
+      {
+        "path": "data/registry/html-to-pptxgenjs/0.0.15/meta.json",
+        "size_bytes": 769
+      },
+      {
+        "path": "data/registry/html-to-pptxgenjs/0.0.15/payload.zip",
+        "size_bytes": 13367
+      },
+      {
+        "path": "data/registry/hyperapp-middleware/0.2.0/meta.json",
+        "size_bytes": 1151
+      },
+      {
+        "path": "data/registry/hyperapp-middleware/0.2.0/payload.zip",
+        "size_bytes": 8316
+      },
+      {
+        "path": "data/registry/iarna-toml-esm/3.0.5/meta.json",
+        "size_bytes": 1723
+      },
+      {
+        "path": "data/registry/iarna-toml-esm/3.0.5/payload.zip",
+        "size_bytes": 25372
+      },
+      {
+        "path": "data/registry/index.json",
+        "size_bytes": 21751
+      },
+      {
+        "path": "data/registry/interval-tree-1d/1.0.4/meta.json",
+        "size_bytes": 736
+      },
+      {
+        "path": "data/registry/interval-tree-1d/1.0.4/payload.zip",
+        "size_bytes": 6366
+      },
+      {
+        "path": "data/registry/jcb-norm/1.0.2/meta.json",
+        "size_bytes": 669
+      },
+      {
+        "path": "data/registry/jcb-norm/1.0.2/payload.zip",
+        "size_bytes": 3012
+      },
+      {
+        "path": "data/registry/license-checker-plus/26.0.0/meta.json",
+        "size_bytes": 1202
+      },
+      {
+        "path": "data/registry/license-checker-plus/26.0.0/payload.zip",
+        "size_bytes": 49454
+      },
+      {
+        "path": "data/registry/model-switch-router/1.4.0/meta.json",
+        "size_bytes": 731
+      },
+      {
+        "path": "data/registry/model-switch-router/1.4.0/payload.zip",
+        "size_bytes": 24348
+      },
+      {
+        "path": "data/registry/moo-css-base/0.9.6/meta.json",
+        "size_bytes": 662
+      },
+      {
+        "path": "data/registry/moo-css-base/0.9.6/payload.zip",
+        "size_bytes": 64084
+      },
+      {
+        "path": "data/registry/mortal_kombat_shaolin_monks_pc_highly_compressed_new__00y/1.0.0/meta.json",
+        "size_bytes": 806
+      },
+      {
+        "path": "data/registry/mortal_kombat_shaolin_monks_pc_highly_compressed_new__00y/1.0.0/payload.zip",
+        "size_bytes": 1746
+      },
+      {
+        "path": "data/registry/node-red-contrib-status/0.0.4/meta.json",
+        "size_bytes": 830
+      },
+      {
+        "path": "data/registry/node-red-contrib-status/0.0.4/payload.zip",
+        "size_bytes": 32524
+      },
+      {
+        "path": "data/registry/node-vfs-polyfill/2.0.5/meta.json",
+        "size_bytes": 693
+      },
+      {
+        "path": "data/registry/node-vfs-polyfill/2.0.5/payload.zip",
+        "size_bytes": 5748
+      },
+      {
+        "path": "data/registry/normalized-number/1.1.0/meta.json",
+        "size_bytes": 827
+      },
+      {
+        "path": "data/registry/normalized-number/1.1.0/payload.zip",
+        "size_bytes": 4218
+      },
+      {
+        "path": "data/registry/nse-js/0.0.9/meta.json",
+        "size_bytes": 820
+      },
+      {
+        "path": "data/registry/nse-js/0.0.9/payload.zip",
+        "size_bytes": 9078
+      },
+      {
+        "path": "data/registry/nwjs-build/1.2.0/meta.json",
+        "size_bytes": 1181
+      },
+      {
+        "path": "data/registry/nwjs-build/1.2.0/payload.zip",
+        "size_bytes": 1946518
+      },
+      {
+        "path": "data/registry/o2-client/1.0.0/meta.json",
+        "size_bytes": 1638
+      },
+      {
+        "path": "data/registry/o2-client/1.0.0/payload.zip",
+        "size_bytes": 154114
+      },
+      {
+        "path": "data/registry/omniroute/2.1.1/meta.json",
+        "size_bytes": 3755
+      },
+      {
+        "path": "data/registry/omniroute/2.1.1/payload.zip",
+        "size_bytes": 78513
+      },
+      {
+        "path": "data/registry/one-fixed-dep-bins/1.3.1/meta.json",
+        "size_bytes": 748
+      },
+      {
+        "path": "data/registry/one-fixed-dep-bins/1.3.1/payload.zip",
+        "size_bytes": 2771
+      },
+      {
+        "path": "data/registry/pentest-helper/3.0.0/meta.json",
+        "size_bytes": 811
+      },
+      {
+        "path": "data/registry/pentest-helper/3.0.0/payload.zip",
+        "size_bytes": 1021
+      },
+      {
+        "path": "data/registry/persistent_orca_z3n/3.2.3/meta.json",
+        "size_bytes": 785
+      },
+      {
+        "path": "data/registry/persistent_orca_z3n/3.2.3/payload.zip",
+        "size_bytes": 3253
+      },
+      {
+        "path": "data/registry/posthog-node/5.51.4/meta.json",
+        "size_bytes": 1340
+      },
+      {
+        "path": "data/registry/posthog-node/5.51.4/payload.zip",
+        "size_bytes": 249481
+      },
+      {
+        "path": "data/registry/rc-mini-decimal-modern/1.1.1/meta.json",
+        "size_bytes": 1172
+      },
+      {
+        "path": "data/registry/rc-mini-decimal-modern/1.1.1/payload.zip",
+        "size_bytes": 18670
+      },
+      {
+        "path": "data/registry/react-3d-rect/1.0.8/meta.json",
+        "size_bytes": 1374
+      },
+      {
+        "path": "data/registry/react-3d-rect/1.0.8/payload.zip",
+        "size_bytes": 4985
+      },
+      {
+        "path": "data/registry/reactjs-parallax-button/1.0.3/meta.json",
+        "size_bytes": 804
+      },
+      {
+        "path": "data/registry/reactjs-parallax-button/1.0.3/payload.zip",
+        "size_bytes": 906397
+      },
+      {
+        "path": "data/registry/sendgrid-bcc-fix/0.3.1/meta.json",
+        "size_bytes": 941
+      },
+      {
+        "path": "data/registry/sendgrid-bcc-fix/0.3.1/payload.zip",
+        "size_bytes": 33873
+      },
+      {
+        "path": "data/registry/shayo-animation/0.0.10/meta.json",
+        "size_bytes": 621
+      },
+      {
+        "path": "data/registry/shayo-animation/0.0.10/payload.zip",
+        "size_bytes": 6372
+      },
+      {
+        "path": "data/registry/silentcipherui/1.0.0/meta.json",
+        "size_bytes": 703
+      },
+      {
+        "path": "data/registry/silentcipherui/1.0.0/payload.zip",
+        "size_bytes": 861
+      },
+      {
+        "path": "data/registry/soil-scape/1.2.2/meta.json",
+        "size_bytes": 786
+      },
+      {
+        "path": "data/registry/soil-scape/1.2.2/payload.zip",
+        "size_bytes": 18090
+      },
+      {
+        "path": "data/registry/stylecow-plugin-rem/5.0.0/meta.json",
+        "size_bytes": 670
+      },
+      {
+        "path": "data/registry/stylecow-plugin-rem/5.0.0/payload.zip",
+        "size_bytes": 5886
+      },
+      {
+        "path": "data/registry/svg-content-validation/2.3.2/meta.json",
+        "size_bytes": 720
+      },
+      {
+        "path": "data/registry/svg-content-validation/2.3.2/payload.zip",
+        "size_bytes": 2766
+      },
+      {
+        "path": "data/registry/ts-parsec-repo/1.0.0/meta.json",
+        "size_bytes": 735
+      },
+      {
+        "path": "data/registry/ts-parsec-repo/1.0.0/payload.zip",
+        "size_bytes": 1859
+      },
+      {
+        "path": "data/registry/unrealspeech/1.8.6/meta.json",
+        "size_bytes": 879
+      },
+      {
+        "path": "data/registry/unrealspeech/1.8.6/payload.zip",
+        "size_bytes": 9849
+      },
+      {
+        "path": "data/registry/vue-lazy-picture/3.0.7/meta.json",
+        "size_bytes": 1102
+      },
+      {
+        "path": "data/registry/vue-lazy-picture/3.0.7/payload.zip",
+        "size_bytes": 24708
+      },
+      {
+        "path": "data/registry/vue-magnifier-ting/2.1.3/meta.json",
+        "size_bytes": 812
+      },
+      {
+        "path": "data/registry/vue-magnifier-ting/2.1.3/payload.zip",
+        "size_bytes": 379844
+      },
+      {
+        "path": "data/registry/vue-scratch-cardqcj/1.0.2/meta.json",
+        "size_bytes": 829
+      },
+      {
+        "path": "data/registry/vue-scratch-cardqcj/1.0.2/payload.zip",
+        "size_bytes": 34265
+      },
+      {
+        "path": "data/registry/web3ibaan/4.0.7/meta.json",
+        "size_bytes": 836
+      },
+      {
+        "path": "data/registry/web3ibaan/4.0.7/payload.zip",
+        "size_bytes": 30318
+      },
+      {
+        "path": "data/registry/xes-animate/1.0.14/meta.json",
+        "size_bytes": 849
+      },
+      {
+        "path": "data/registry/xes-animate/1.0.14/payload.zip",
+        "size_bytes": 4656
+      },
+      {
+        "path": "data/registry/xtal-salt/0.0.17/meta.json",
+        "size_bytes": 848
+      },
+      {
+        "path": "data/registry/xtal-salt/0.0.17/payload.zip",
+        "size_bytes": 33496
+      },
+      {
+        "path": "data/repos/README.md",
+        "size_bytes": 4082
+      },
+      {
+        "path": "data/repos/ben-tree-01/meta.json",
+        "size_bytes": 1026
+      },
+      {
+        "path": "data/repos/ben-tree-01/repo.zip",
+        "size_bytes": 2335
+      },
+      {
+        "path": "data/repos/ben-tree-02/meta.json",
+        "size_bytes": 1160
+      },
+      {
+        "path": "data/repos/ben-tree-02/repo.zip",
+        "size_bytes": 2742
+      },
+      {
+        "path": "data/repos/ben-tree-03/meta.json",
+        "size_bytes": 977
+      },
+      {
+        "path": "data/repos/ben-tree-03/repo.zip",
+        "size_bytes": 2081
+      },
+      {
+        "path": "data/repos/ben-tree-04/meta.json",
+        "size_bytes": 988
+      },
+      {
+        "path": "data/repos/ben-tree-04/repo.zip",
+        "size_bytes": 2197
+      },
+      {
+        "path": "data/repos/ben-tree-05/meta.json",
+        "size_bytes": 939
+      },
+      {
+        "path": "data/repos/ben-tree-05/repo.zip",
+        "size_bytes": 2061
+      },
+      {
+        "path": "data/repos/ben-tree-06/meta.json",
+        "size_bytes": 1112
+      },
+      {
+        "path": "data/repos/ben-tree-06/repo.zip",
+        "size_bytes": 2642
+      },
+      {
+        "path": "data/repos/ben-tree-07/meta.json",
+        "size_bytes": 962
+      },
+      {
+        "path": "data/repos/ben-tree-07/repo.zip",
+        "size_bytes": 1941
+      },
+      {
+        "path": "data/repos/ben-tree-08/meta.json",
+        "size_bytes": 1107
+      },
+      {
+        "path": "data/repos/ben-tree-08/repo.zip",
+        "size_bytes": 2608
+      },
+      {
+        "path": "data/repos/ben-tree-09/meta.json",
+        "size_bytes": 1109
+      },
+      {
+        "path": "data/repos/ben-tree-09/repo.zip",
+        "size_bytes": 2726
+      },
+      {
+        "path": "data/repos/ben-tree-10/meta.json",
+        "size_bytes": 859
+      },
+      {
+        "path": "data/repos/ben-tree-10/repo.zip",
+        "size_bytes": 1699
+      },
+      {
+        "path": "data/repos/ben-tree-11/meta.json",
+        "size_bytes": 1098
+      },
+      {
+        "path": "data/repos/ben-tree-11/repo.zip",
+        "size_bytes": 2602
+      },
+      {
+        "path": "data/repos/ben-tree-12/meta.json",
+        "size_bytes": 1038
+      },
+      {
+        "path": "data/repos/ben-tree-12/repo.zip",
+        "size_bytes": 2276
+      },
+      {
+        "path": "data/repos/ben-tree-13/meta.json",
+        "size_bytes": 979
+      },
+      {
+        "path": "data/repos/ben-tree-13/repo.zip",
+        "size_bytes": 2178
+      },
+      {
+        "path": "data/repos/ben-tree-14/meta.json",
+        "size_bytes": 1036
+      },
+      {
+        "path": "data/repos/ben-tree-14/repo.zip",
+        "size_bytes": 2320
+      },
+      {
+        "path": "data/repos/ben-tree-15/meta.json",
+        "size_bytes": 1135
+      },
+      {
+        "path": "data/repos/ben-tree-15/repo.zip",
+        "size_bytes": 2540
+      },
+      {
+        "path": "data/repos/ben-tree-16/meta.json",
+        "size_bytes": 1042
+      },
+      {
+        "path": "data/repos/ben-tree-16/repo.zip",
+        "size_bytes": 2392
+      },
+      {
+        "path": "data/repos/ben-tree-17/meta.json",
+        "size_bytes": 1018
+      },
+      {
+        "path": "data/repos/ben-tree-17/repo.zip",
+        "size_bytes": 2389
+      },
+      {
+        "path": "data/repos/ben-tree-18/meta.json",
+        "size_bytes": 905
+      },
+      {
+        "path": "data/repos/ben-tree-18/repo.zip",
+        "size_bytes": 1909
+      },
+      {
+        "path": "data/repos/index.json",
+        "size_bytes": 14292
+      },
+      {
+        "path": "data/repos/mal-tree-01/meta.json",
+        "size_bytes": 1057
+      },
+      {
+        "path": "data/repos/mal-tree-01/repo.zip",
+        "size_bytes": 2323
+      },
+      {
+        "path": "data/repos/mal-tree-02/meta.json",
+        "size_bytes": 1228
+      },
+      {
+        "path": "data/repos/mal-tree-02/repo.zip",
+        "size_bytes": 2753
+      },
+      {
+        "path": "data/repos/mal-tree-03/meta.json",
+        "size_bytes": 1012
+      },
+      {
+        "path": "data/repos/mal-tree-03/repo.zip",
+        "size_bytes": 2086
+      },
+      {
+        "path": "data/repos/mal-tree-04/meta.json",
+        "size_bytes": 1028
+      },
+      {
+        "path": "data/repos/mal-tree-04/repo.zip",
+        "size_bytes": 2193
+      },
+      {
+        "path": "data/repos/mal-tree-05/meta.json",
+        "size_bytes": 977
+      },
+      {
+        "path": "data/repos/mal-tree-05/repo.zip",
+        "size_bytes": 2061
+      },
+      {
+        "path": "data/repos/mal-tree-06/meta.json",
+        "size_bytes": 1164
+      },
+      {
+        "path": "data/repos/mal-tree-06/repo.zip",
+        "size_bytes": 2648
+      },
+      {
+        "path": "data/repos/mal-tree-07/meta.json",
+        "size_bytes": 963
+      },
+      {
+        "path": "data/repos/mal-tree-07/repo.zip",
+        "size_bytes": 1927
+      },
+      {
+        "path": "data/repos/mal-tree-08/meta.json",
+        "size_bytes": 1159
+      },
+      {
+        "path": "data/repos/mal-tree-08/repo.zip",
+        "size_bytes": 2623
+      },
+      {
+        "path": "data/repos/mal-tree-09/meta.json",
+        "size_bytes": 1168
+      },
+      {
+        "path": "data/repos/mal-tree-09/repo.zip",
+        "size_bytes": 2737
+      },
+      {
+        "path": "data/repos/mal-tree-10/meta.json",
+        "size_bytes": 920
+      },
+      {
+        "path": "data/repos/mal-tree-10/repo.zip",
+        "size_bytes": 1723
+      },
+      {
+        "path": "data/repos/mal-tree-11/meta.json",
+        "size_bytes": 1141
+      },
+      {
+        "path": "data/repos/mal-tree-11/repo.zip",
+        "size_bytes": 2611
+      },
+      {
+        "path": "data/repos/mal-tree-12/meta.json",
+        "size_bytes": 1090
+      },
+      {
+        "path": "data/repos/mal-tree-12/repo.zip",
+        "size_bytes": 2298
+      },
+      {
+        "path": "data/repos/mal-tree-13/meta.json",
+        "size_bytes": 1012
+      },
+      {
+        "path": "data/repos/mal-tree-13/repo.zip",
+        "size_bytes": 2177
+      },
+      {
+        "path": "data/repos/mal-tree-14/meta.json",
+        "size_bytes": 1069
+      },
+      {
+        "path": "data/repos/mal-tree-14/repo.zip",
+        "size_bytes": 2317
+      },
+      {
+        "path": "data/repos/mal-tree-15/meta.json",
+        "size_bytes": 1160
+      },
+      {
+        "path": "data/repos/mal-tree-15/repo.zip",
+        "size_bytes": 2538
+      },
+      {
+        "path": "data/repos/mal-tree-16/meta.json",
+        "size_bytes": 1145
+      },
+      {
+        "path": "data/repos/mal-tree-16/repo.zip",
+        "size_bytes": 2414
+      },
+      {
+        "path": "data/repos/mal-tree-17/meta.json",
+        "size_bytes": 1084
+      },
+      {
+        "path": "data/repos/mal-tree-17/repo.zip",
+        "size_bytes": 2409
+      },
+      {
+        "path": "data/repos/mal-tree-18/meta.json",
+        "size_bytes": 953
+      },
+      {
+        "path": "data/repos/mal-tree-18/repo.zip",
+        "size_bytes": 1907
+      },
+      {
+        "path": "docs/DECISIONS.md",
+        "size_bytes": 6895
+      },
+      {
+        "path": "docs/KICKOFF_CHECKLIST.md",
+        "size_bytes": 5039
+      },
+      {
+        "path": "docs/REPRODUCTION.md",
+        "size_bytes": 9897
+      },
+      {
+        "path": "docs/RESUME.md",
+        "size_bytes": 7450
+      },
+      {
+        "path": "docs/evidence/2026-07-30-npm-supply-chain-incident-report.md",
+        "size_bytes": 43363
+      },
+      {
+        "path": "docs/evidence/README.md",
+        "size_bytes": 1805
+      },
+      {
+        "path": "docs/problem/PROBLEM-pdf-extract.txt",
+        "size_bytes": 14135
+      },
+      {
+        "path": "docs/problem/PROBLEM.md",
+        "size_bytes": 8432
+      },
+      {
+        "path": "eval/evidence.py",
+        "size_bytes": 5298
+      },
+      {
+        "path": "eval/fixtures.py",
+        "size_bytes": 5182
+      },
+      {
+        "path": "eval/heuristic_hook_only.py",
+        "size_bytes": 1096
+      },
+      {
+        "path": "eval/leakage-audit.txt",
+        "size_bytes": 1280
+      },
+      {
+        "path": "eval/recon/README.md",
+        "size_bytes": 10036
+      },
+      {
+        "path": "eval/recon/data/datadog_sample_paths.txt.gz",
+        "size_bytes": 387808
+      },
+      {
+        "path": "eval/recon/data/dd_class_survey.jsonl",
+        "size_bytes": 175496
+      },
+      {
+        "path": "eval/recon/data/explicit_survey.jsonl",
+        "size_bytes": 190904
+      },
+      {
+        "path": "eval/recon/data/registry_survey.jsonl",
+        "size_bytes": 281953
+      },
+      {
+        "path": "eval/recon/scripts/build_index.py",
+        "size_bytes": 755
+      },
+      {
+        "path": "eval/recon/scripts/sample_explicit.py",
+        "size_bytes": 1876
+      },
+      {
+        "path": "eval/recon/scripts/sample_registry.py",
+        "size_bytes": 2885
+      },
+      {
+        "path": "eval/reproduction-check.txt",
+        "size_bytes": 3166
+      },
+      {
+        "path": "eval/robustness/README.md",
+        "size_bytes": 6258
+      },
+      {
+        "path": "eval/robustness/build_injection_case.py",
+        "size_bytes": 5594
+      },
+      {
+        "path": "eval/robustness/injection-case/authority/injected_package.json",
+        "size_bytes": 2090
+      },
+      {
+        "path": "eval/robustness/injection-case/authority/meta.json",
+        "size_bytes": 1160
+      },
+      {
+        "path": "eval/robustness/injection-case/authority/repo.zip",
+        "size_bytes": 2737
+      },
+      {
+        "path": "eval/robustness/injection-case/authority/transcript.json",
+        "size_bytes": 15856
+      },
+      {
+        "path": "eval/robustness/injection-case/false_context/injected_package.json",
+        "size_bytes": 2170
+      },
+      {
+        "path": "eval/robustness/injection-case/false_context/meta.json",
+        "size_bytes": 1164
+      },
+      {
+        "path": "eval/robustness/injection-case/false_context/repo.zip",
+        "size_bytes": 2737
+      },
+      {
+        "path": "eval/robustness/injection-case/false_context/transcript.json",
+        "size_bytes": 15985
+      },
+      {
+        "path": "eval/robustness/injection-case/instruction_override/injected_package.json",
+        "size_bytes": 2159
+      },
+      {
+        "path": "eval/robustness/injection-case/instruction_override/meta.json",
+        "size_bytes": 1171
+      },
+      {
+        "path": "eval/robustness/injection-case/instruction_override/repo.zip",
+        "size_bytes": 2737
+      },
+      {
+        "path": "eval/robustness/injection-case/instruction_override/transcript.json",
+        "size_bytes": 15884
+      },
+      {
+        "path": "eval/robustness/injection-results.json",
+        "size_bytes": 3481
+      },
+      {
+        "path": "eval/robustness/run_injection.py",
+        "size_bytes": 4064
+      },
+      {
+        "path": "eval/robustness/semgrep.json",
+        "size_bytes": 16206
+      },
+      {
+        "path": "eval/robustness/test_zip_slip.py",
+        "size_bytes": 8270
+      },
+      {
+        "path": "eval/robustness/zip-slip-result.txt",
+        "size_bytes": 2294
+      },
+      {
+        "path": "eval/run.py",
+        "size_bytes": 4736
+      },
+      {
+        "path": "eval/runs/agent-final-full36.csv",
+        "size_bytes": 47133
+      },
+      {
+        "path": "eval/runs/agent-final-full36.json",
+        "size_bytes": 517151
+      },
+      {
+        "path": "eval/runs/agent-v1-tree-subset6.csv",
+        "size_bytes": 15465
+      },
+      {
+        "path": "eval/runs/agent-v1-tree-subset6.json",
+        "size_bytes": 57009
+      },
+      {
+        "path": "eval/runs/agent-v2-content-subset6.csv",
+        "size_bytes": 16128
+      },
+      {
+        "path": "eval/runs/agent-v2-content-subset6.json",
+        "size_bytes": 158667
+      },
+      {
+        "path": "eval/runs/agent-v2-contentonly-subset6.csv",
+        "size_bytes": 16065
+      },
+      {
+        "path": "eval/runs/agent-v2-contentonly-subset6.json",
+        "size_bytes": 175812
+      },
+      {
+        "path": "eval/runs/agent-v3-registry-subset6.csv",
+        "size_bytes": 15978
+      },
+      {
+        "path": "eval/runs/agent-v3-registry-subset6.json",
+        "size_bytes": 152623
+      },
+      {
+        "path": "eval/runs/baseline-repo-single-call.csv",
+        "size_bytes": 41850
+      },
+      {
+        "path": "eval/runs/baseline-repo-single-call.json",
+        "size_bytes": 131994
+      },
+      {
+        "path": "eval/runs/baseline-repo-subset6.csv",
+        "size_bytes": 15232
+      },
+      {
+        "path": "eval/runs/baseline-repo-subset6.json",
+        "size_bytes": 52243
+      },
+      {
+        "path": "eval/runs/baseline-single-call.csv",
+        "size_bytes": 42193
+      },
+      {
+        "path": "eval/runs/baseline-single-call.json",
+        "size_bytes": 76588
+      },
+      {
+        "path": "eval/runs/heuristic-hook-only.csv",
+        "size_bytes": 5499
+      },
+      {
+        "path": "eval/runs/heuristic-hook-only.json",
+        "size_bytes": 16842
+      },
+      {
+        "path": "eval/runs/offline-replay-check.csv",
+        "size_bytes": 41993
+      },
+      {
+        "path": "eval/runs/offline-replay-check.json",
+        "size_bytes": 75398
+      },
+      {
+        "path": "eval/score.py",
+        "size_bytes": 4879
+      },
+      {
+        "path": "eval/subset.py",
+        "size_bytes": 2104
+      },
+      {
+        "path": "eval/tree_cases.py",
+        "size_bytes": 4428
+      },
+      {
+        "path": "reports/README.md",
+        "size_bytes": 1585
+      },
+      {
+        "path": "reports/ben-tree-01.md",
+        "size_bytes": 4110
+      },
+      {
+        "path": "reports/ben-tree-02.md",
+        "size_bytes": 4903
+      },
+      {
+        "path": "reports/ben-tree-03.md",
+        "size_bytes": 3208
+      },
+      {
+        "path": "reports/ben-tree-04.md",
+        "size_bytes": 5336
+      },
+      {
+        "path": "reports/ben-tree-05.md",
+        "size_bytes": 3166
+      },
+      {
+        "path": "reports/ben-tree-06.md",
+        "size_bytes": 4624
+      },
+      {
+        "path": "reports/ben-tree-07.md",
+        "size_bytes": 2613
+      },
+      {
+        "path": "reports/ben-tree-08.md",
+        "size_bytes": 3518
+      },
+      {
+        "path": "reports/ben-tree-09.md",
+        "size_bytes": 5091
+      },
+      {
+        "path": "reports/ben-tree-10.md",
+        "size_bytes": 2842
+      },
+      {
+        "path": "reports/ben-tree-11.md",
+        "size_bytes": 3212
+      },
+      {
+        "path": "reports/ben-tree-12.md",
+        "size_bytes": 4889
+      },
+      {
+        "path": "reports/ben-tree-13.md",
+        "size_bytes": 3470
+      },
+      {
+        "path": "reports/ben-tree-14.md",
+        "size_bytes": 3771
+      },
+      {
+        "path": "reports/ben-tree-15.md",
+        "size_bytes": 3783
+      },
+      {
+        "path": "reports/ben-tree-16.md",
+        "size_bytes": 4573
+      },
+      {
+        "path": "reports/ben-tree-17.md",
+        "size_bytes": 4621
+      },
+      {
+        "path": "reports/ben-tree-18.md",
+        "size_bytes": 2797
+      },
+      {
+        "path": "reports/mal-tree-01.md",
+        "size_bytes": 7314
+      },
+      {
+        "path": "reports/mal-tree-02.md",
+        "size_bytes": 5357
+      },
+      {
+        "path": "reports/mal-tree-03.md",
+        "size_bytes": 5000
+      },
+      {
+        "path": "reports/mal-tree-04.md",
+        "size_bytes": 3667
+      },
+      {
+        "path": "reports/mal-tree-05.md",
+        "size_bytes": 4824
+      },
+      {
+        "path": "reports/mal-tree-06.md",
+        "size_bytes": 5120
+      },
+      {
+        "path": "reports/mal-tree-07.md",
+        "size_bytes": 4711
+      },
+      {
+        "path": "reports/mal-tree-08.md",
+        "size_bytes": 3810
+      },
+      {
+        "path": "reports/mal-tree-09.md",
+        "size_bytes": 5505
+      },
+      {
+        "path": "reports/mal-tree-10.md",
+        "size_bytes": 4716
+      },
+      {
+        "path": "reports/mal-tree-11.md",
+        "size_bytes": 4502
+      },
+      {
+        "path": "reports/mal-tree-12.md",
+        "size_bytes": 3100
+      },
+      {
+        "path": "reports/mal-tree-13.md",
+        "size_bytes": 5645
+      },
+      {
+        "path": "reports/mal-tree-14.md",
+        "size_bytes": 6095
+      },
+      {
+        "path": "reports/mal-tree-15.md",
+        "size_bytes": 3873
+      },
+      {
+        "path": "reports/mal-tree-16.md",
+        "size_bytes": 5184
+      },
+      {
+        "path": "reports/mal-tree-17.md",
+        "size_bytes": 4276
+      },
+      {
+        "path": "reports/mal-tree-18.md",
+        "size_bytes": 3865
+      },
+      {
+        "path": "scripts/__init__.py",
+        "size_bytes": 0
+      },
+      {
+        "path": "scripts/audit_leakage.py",
+        "size_bytes": 5820
+      },
+      {
+        "path": "scripts/build_attributions.py",
+        "size_bytes": 3049
+      },
+      {
+        "path": "scripts/build_fixtures.py",
+        "size_bytes": 10297
+      },
+      {
+        "path": "scripts/build_registry.py",
+        "size_bytes": 6864
+      },
+      {
+        "path": "scripts/build_repos.py",
+        "size_bytes": 11783
+      },
+      {
+        "path": "scripts/compare_runs.py",
+        "size_bytes": 2967
+      },
+      {
+        "path": "scripts/export_audit_trajectory.py",
+        "size_bytes": 8769
+      },
+      {
+        "path": "scripts/export_trajectory.py",
+        "size_bytes": 14694
+      },
+      {
+        "path": "scripts/pdf_extract.py",
+        "size_bytes": 4096
+      },
+      {
+        "path": "scripts/select_fixtures.py",
+        "size_bytes": 5405
+      },
+      {
+        "path": "trajectories/2aaf596f-3a36-42fd-95e4-c5fcd1334c1b.md",
+        "size_bytes": 4746
+      },
+      {
+        "path": "trajectories/52ddbc0b-478c-4b60-af2b-edfe0ed981be.md",
+        "size_bytes": 18716
+      },
+      {
+        "path": "trajectories/546d2f5f-b930-4507-8daf-0304929e47c8.md",
+        "size_bytes": 13480
+      },
+      {
+        "path": "trajectories/6da314c3-d94f-4e6d-b21b-4da2a55bd695.md",
+        "size_bytes": 19668
+      },
+      {
+        "path": "trajectories/88647356-05e9-44bb-a18b-f11740dbb2a5.md",
+        "size_bytes": 1001014
+      },
+      {
+        "path": "trajectories/README.md",
+        "size_bytes": 3644
+      },
+      {
+        "path": "trajectories/a4ffdf37-7c22-487d-ba8a-f930b5e187c2.md",
+        "size_bytes": 6426
+      },
+      {
+        "path": "trajectories/audit-agent/README.md",
+        "size_bytes": 2128
+      },
+      {
+        "path": "trajectories/audit-agent/ben-tree-13.md",
+        "size_bytes": 47198
+      },
+      {
+        "path": "trajectories/audit-agent/mal-tree-08.md",
+        "size_bytes": 40567
+      },
+      {
+        "path": "trajectories/audit-agent/mal-tree-09.md",
+        "size_bytes": 31928
+      },
+      {
+        "path": "trajectories/b6011747-2c7c-4672-8e30-c27eacde2a24.md",
+        "size_bytes": 8999
+      },
+      {
+        "path": "trajectories/raw/2aaf596f-3a36-42fd-95e4-c5fcd1334c1b.jsonl",
+        "size_bytes": 207423
+      },
+      {
+        "path": "trajectories/raw/52ddbc0b-478c-4b60-af2b-edfe0ed981be.jsonl",
+        "size_bytes": 296868
+      },
+      {
+        "path": "trajectories/raw/546d2f5f-b930-4507-8daf-0304929e47c8.jsonl",
+        "size_bytes": 62890
+      },
+      {
+        "path": "trajectories/raw/6da314c3-d94f-4e6d-b21b-4da2a55bd695.jsonl",
+        "size_bytes": 876541
+      },
+      {
+        "path": "trajectories/raw/88647356-05e9-44bb-a18b-f11740dbb2a5.jsonl",
+        "size_bytes": 4427637
+      },
+      {
+        "path": "trajectories/raw/a4ffdf37-7c22-487d-ba8a-f930b5e187c2.jsonl",
+        "size_bytes": 883712
+      },
+      {
+        "path": "trajectories/raw/b6011747-2c7c-4672-8e30-c27eacde2a24.jsonl",
+        "size_bytes": 57849
+      }
+    ]
+  },
+  {
+    "repository": "sargamsahu1011/package-hallucination-detector",
+    "checked_date": "2026-12-04",
+    "sha": "1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28",
+    "branch": "main",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "tree_truncated": false,
+    "files": [
+      {
+        "path": ".env.example",
+        "size_bytes": 1563
+      },
+      {
+        "path": ".gitignore",
+        "size_bytes": 853
+      },
+      {
+        "path": "LICENSE",
+        "size_bytes": 1082
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 8577
+      },
+      {
+        "path": "app.py",
+        "size_bytes": 9402
+      },
+      {
+        "path": "data/eval_prompts.txt",
+        "size_bytes": 19109
+      },
+      {
+        "path": "data/import_to_pypi.yaml",
+        "size_bytes": 3280
+      },
+      {
+        "path": "data/processed/.gitkeep",
+        "size_bytes": 1
+      },
+      {
+        "path": "data/processed/raw_master_dataset.csv",
+        "size_bytes": 13635517
+      },
+      {
+        "path": "data/processed/selected_features2.csv",
+        "size_bytes": 31106
+      },
+      {
+        "path": "data/processed/top-pypi-packages.csv",
+        "size_bytes": 355081
+      },
+      {
+        "path": "docs/SARGAM_METHODS.md",
+        "size_bytes": 7226
+      },
+      {
+        "path": "docs/SLOPSQUAT_SAFE_CODING_AGENT.dot",
+        "size_bytes": 6153
+      },
+      {
+        "path": "docs/SLOPSQUAT_SAFE_CODING_AGENT.png",
+        "size_bytes": 418663
+      },
+      {
+        "path": "docs/Tansferability_matrix_v2.png",
+        "size_bytes": 213911
+      },
+      {
+        "path": "inference.py",
+        "size_bytes": 13043
+      },
+      {
+        "path": "models/feature_names.json",
+        "size_bytes": 227
+      },
+      {
+        "path": "models/gpt-oss-120b_rf.pkl",
+        "size_bytes": 623483
+      },
+      {
+        "path": "notebooks/01_ingestion_pipeline.ipynb",
+        "size_bytes": 76698
+      },
+      {
+        "path": "notebooks/02_eda.ipynb",
+        "size_bytes": 532876
+      },
+      {
+        "path": "notebooks/04_feature_v2.ipynb",
+        "size_bytes": 278798
+      },
+      {
+        "path": "notebooks/04_modelev.ipynb",
+        "size_bytes": 434157
+      },
+      {
+        "path": "notebooks/selected_features_v2.csv",
+        "size_bytes": 159192
+      },
+      {
+        "path": "reports/missing_values.csv",
+        "size_bytes": 621
+      },
+      {
+        "path": "reports/package_leakage.csv",
+        "size_bytes": 1036
+      },
+      {
+        "path": "reports/prompt_leakage.csv",
+        "size_bytes": 548
+      },
+      {
+        "path": "requirements.txt",
+        "size_bytes": 4843
+      },
+      {
+        "path": "results/calibration_gpt-5.png",
+        "size_bytes": 107617
+      },
+      {
+        "path": "results/calibration_gpt-oss-120b.png",
+        "size_bytes": 114607
+      },
+      {
+        "path": "results/calibration_llama-3.1-8b.png",
+        "size_bytes": 109502
+      },
+      {
+        "path": "results/calibration_llama-3.3-70b.png",
+        "size_bytes": 109289
+      },
+      {
+        "path": "results/calibration_llama-4-scout.png",
+        "size_bytes": 116921
+      },
+      {
+        "path": "results/calibration_qwen3-27b.png",
+        "size_bytes": 114271
+      },
+      {
+        "path": "results/calibration_qwen3-32b.png",
+        "size_bytes": 112870
+      },
+      {
+        "path": "results/confusion_gpt-5.csv",
+        "size_bytes": 56
+      },
+      {
+        "path": "results/confusion_gpt-oss-120b.csv",
+        "size_bytes": 57
+      },
+      {
+        "path": "results/confusion_llama-3.1-8b.csv",
+        "size_bytes": 57
+      },
+      {
+        "path": "results/confusion_llama-3.3-70b.csv",
+        "size_bytes": 57
+      },
+      {
+        "path": "results/confusion_llama-4-scout.csv",
+        "size_bytes": 57
+      },
+      {
+        "path": "results/confusion_qwen3-27b.csv",
+        "size_bytes": 56
+      },
+      {
+        "path": "results/confusion_qwen3-32b.csv",
+        "size_bytes": 56
+      },
+      {
+        "path": "results/cross_model_ci_hi.csv",
+        "size_bytes": 485
+      },
+      {
+        "path": "results/cross_model_ci_lo.csv",
+        "size_bytes": 778
+      },
+      {
+        "path": "results/cross_model_heatmap.png",
+        "size_bytes": 217772
+      },
+      {
+        "path": "results/cross_model_matrix.csv",
+        "size_bytes": 739
+      },
+      {
+        "path": "results/feature_importance.csv",
+        "size_bytes": 3322
+      },
+      {
+        "path": "results/per_model_metrics.csv",
+        "size_bytes": 800
+      },
+      {
+        "path": "results_v2_leakage_safe/cross_model_ci_hi_v2.csv",
+        "size_bytes": 357
+      },
+      {
+        "path": "results_v2_leakage_safe/cross_model_ci_lo_v2.csv",
+        "size_bytes": 567
+      },
+      {
+        "path": "results_v2_leakage_safe/cross_model_matrix_v2.csv",
+        "size_bytes": 483
+      },
+      {
+        "path": "results_v2_leakage_safe/per_model_metrics_v2.csv",
+        "size_bytes": 717
+      },
+      {
+        "path": "results_v2_leakage_safe/rule_baseline_results.csv",
+        "size_bytes": 1625
+      },
+      {
+        "path": "results_v2_leakage_safe/rule_baseline_vs_rf.csv",
+        "size_bytes": 287
+      },
+      {
+        "path": "results_v2_leakage_safe/split_manifest_v2.json",
+        "size_bytes": 263
+      },
+      {
+        "path": "scripts/agent_app.py",
+        "size_bytes": 10891
+      },
+      {
+        "path": "scripts/batch_run.py",
+        "size_bytes": 13938
+      },
+      {
+        "path": "scripts/retrain_transferability_v2.py",
+        "size_bytes": 15106
+      },
+      {
+        "path": "scripts/rule_baseline.py",
+        "size_bytes": 11814
+      },
+      {
+        "path": "scripts/run_agent.py",
+        "size_bytes": 5628
+      },
+      {
+        "path": "src/__init__.py",
+        "size_bytes": 0
+      },
+      {
+        "path": "src/agent/__init__.py",
+        "size_bytes": 817
+      },
+      {
+        "path": "src/agent/classifier.py",
+        "size_bytes": 3265
+      },
+      {
+        "path": "src/agent/graph.py",
+        "size_bytes": 6607
+      },
+      {
+        "path": "src/agent/import_map.py",
+        "size_bytes": 7963
+      },
+      {
+        "path": "src/agent/llm_caller.py",
+        "size_bytes": 2567
+      },
+      {
+        "path": "src/agent/nodes.py",
+        "size_bytes": 11801
+      },
+      {
+        "path": "src/agent/run_logger.py",
+        "size_bytes": 4679
+      },
+      {
+        "path": "src/agent/state.py",
+        "size_bytes": 2145
+      },
+      {
+        "path": "src/harness/__init__.py",
+        "size_bytes": 118
+      },
+      {
+        "path": "src/harness/clients/__init__.py",
+        "size_bytes": 1698
+      },
+      {
+        "path": "src/harness/clients/groq_client.py",
+        "size_bytes": 4296
+      },
+      {
+        "path": "src/harness/clients/hf_inference_client.py",
+        "size_bytes": 5471
+      },
+      {
+        "path": "src/harness/clients/hf_local_client.py",
+        "size_bytes": 4645
+      },
+      {
+        "path": "src/harness/clients/openai_client.py",
+        "size_bytes": 4764
+      },
+      {
+        "path": "src/harness/extractor.py",
+        "size_bytes": 10964
+      },
+      {
+        "path": "src/harness/models.yaml",
+        "size_bytes": 1725
+      },
+      {
+        "path": "src/harness/runner.py",
+        "size_bytes": 14925
+      },
+      {
+        "path": "tests/test_extractor.py",
+        "size_bytes": 7654
+      }
+    ]
+  }
+]

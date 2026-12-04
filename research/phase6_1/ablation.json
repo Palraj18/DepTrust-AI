@@ -1,0 +1,52 @@
+[
+  {
+    "representation": "legacy",
+    "algorithm": "Logistic Regression C=1",
+    "fold_scores": [
+      0.5994736842105264,
+      0.6152631578947368,
+      0.5949367088607596
+    ],
+    "cv_balanced_accuracy": 0.6032245169886742
+  },
+  {
+    "representation": "numeric",
+    "algorithm": "Logistic Regression C=1",
+    "fold_scores": [
+      0.6163157894736842,
+      0.6368421052631579,
+      0.6313291139240507
+    ],
+    "cv_balanced_accuracy": 0.6281623362202976
+  },
+  {
+    "representation": "no_similarity",
+    "algorithm": "Logistic Regression C=1",
+    "fold_scores": [
+      0.618421052631579,
+      0.6357894736842105,
+      0.630801687763713
+    ],
+    "cv_balanced_accuracy": 0.6283374046931675
+  },
+  {
+    "representation": "text",
+    "algorithm": "Logistic Regression C=1",
+    "fold_scores": [
+      0.6531578947368422,
+      0.65,
+      0.6476793248945147
+    ],
+    "cv_balanced_accuracy": 0.6502790732104523
+  },
+  {
+    "representation": "hybrid",
+    "algorithm": "Logistic Regression C=1",
+    "fold_scores": [
+      0.6599999999999999,
+      0.6784210526315789,
+      0.6635021097046414
+    ],
+    "cv_balanced_accuracy": 0.6673077207787402
+  }
+]

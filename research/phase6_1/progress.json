@@ -1,0 +1,15 @@
+{
+  "data": "complete",
+  "training": "complete",
+  "calibration": "complete",
+  "SHAP": "complete",
+  "promotion": "rejected; unseen-transformation generalization gate failed; activePhase6 preserved",
+  "external_diagnostics": "complete",
+  "frontend": "complete; verified",
+  "documentation": "complete",
+  "baseline_files_preserved": true,
+  "testing": "181 backend +3 public live +41 frontend +43 unique browser scenarios verified;10 Supabase outcome groups",
+  "active_model": "synthetic-naming-v1",
+  "candidate": "research preview only; promotion rejected",
+  "remaining_blocker": "Historical hallucination labels still unsuitable; no independent malware classifier claimed."
+}

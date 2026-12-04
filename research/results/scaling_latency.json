@@ -1,0 +1,986 @@
+{
+  "evaluated_at": "2026-12-04T05:42:20.018844+00:00",
+  "study": "Unversioned PyPI manifest scaling pilot",
+  "selection": "First 50 alphabetically sorted currently-found candidates from the recorded registry observation study.",
+  "names": [
+    "accelerate",
+    "aerich",
+    "aio-pika",
+    "aioboto3",
+    "aiobotocore",
+    "aiocache",
+    "aiofiles",
+    "aiokafka",
+    "aiolimiter",
+    "aioquic",
+    "aioredis",
+    "aioschedule",
+    "aiosmtplib",
+    "aiosqlite",
+    "alembic",
+    "amqtt",
+    "anomalib",
+    "anyio",
+    "apscheduler",
+    "arcgis",
+    "aredis",
+    "ariadne",
+    "arq",
+    "async-broadcast",
+    "async-redisgraph",
+    "async-scheduler",
+    "asyncio-mqtt",
+    "asyncorm",
+    "asyncpg",
+    "asynq",
+    "auth0-python",
+    "authfusion",
+    "authlib",
+    "aws-cdk-aws-ec2",
+    "aws-cdk-core",
+    "aws-lambda-powertools",
+    "backoff",
+    "backpressure",
+    "bcrypt",
+    "beanie",
+    "borb",
+    "boto3",
+    "broadcaster",
+    "bson",
+    "celery",
+    "chroma",
+    "chromadb",
+    "chronotask",
+    "cloud-storage",
+    "cryptography"
+  ],
+  "timings": [
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 144.9564000358805,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 2.200899994932115,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 41.389099962543696,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 2.1474999957717955,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 32.9749999800697,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 2.2835000418126583,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 378.4080999903381,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 31.059900007676333,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 173.15579997375607,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 33.384100010152906,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 185.05049997474998,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 34.78919999906793,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 1918.861599988304,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 237.18380002537742,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 918.3321999735199,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 209.38300003763288,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 935.4555000318214,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 224.65940000256523,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 53.695500013418496,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 2.6385000091977417,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 30.40390001842752,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 3.0329999863170087,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 28.12099998118356,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 2.17489997157827,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 150.1257999916561,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 31.282999960239977,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 138.5323999566026,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 33.62670005299151,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 192.99389998195693,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 34.60620000259951,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 782.130400009919,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 212.76439999928698,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 897.0408999593928,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 238.37610002374277,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 973.132099956274,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 269.3925999919884,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 60.68990001222119,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 2.8040999895893037,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 30.059500015340745,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 2.278400002978742,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 35.62520002014935,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 2.1076000411994755,
+      "partial": false,
+      "registry": {
+        "exists": 1
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 1,
+      "evidence_count": 1
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 182.12870002025738,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 34.160599985625595,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 208.5685000056401,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 43.221799947787076,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 170.91659997822717,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 35.271800006739795,
+      "partial": false,
+      "registry": {
+        "exists": 10
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 10,
+      "evidence_count": 10
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 0,
+      "wall_ms": 1049.5142999570817,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 0,
+      "wall_ms": 425.2246999531053,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 1,
+      "wall_ms": 1074.6914999908768,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 1,
+      "wall_ms": 363.16860001534224,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "cold",
+      "repeat": 2,
+      "wall_ms": 1217.7353000151925,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 0,
+      "evidence_count": 50
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "warm",
+      "repeat": 2,
+      "wall_ms": 320.24739996995777,
+      "partial": false,
+      "registry": {
+        "exists": 50
+      },
+      "advisory_scope": "unversioned; no exact-version query",
+      "cached_evidence": 50,
+      "evidence_count": 50
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 41.389099962543696,
+      "p95_ms": 134.59967002854683,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 1,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 2.200899994932115,
+      "p95_ms": 2.275240037124604,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 185.05049997474998,
+      "p95_ms": 359.0723399887793,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 10,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 33.384100010152906,
+      "p95_ms": 34.64869000017643,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 935.4555000318214,
+      "p95_ms": 1820.5209899926558,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_only",
+      "dependencies": 50,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 224.65940000256523,
+      "p95_ms": 235.9313600230962,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 30.40390001842752,
+      "p95_ms": 51.3663400139194,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 1,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 2.6385000091977417,
+      "p95_ms": 2.993549988605082,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 150.1257999916561,
+      "p95_ms": 188.70708998292685,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 10,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 33.62670005299151,
+      "p95_ms": 34.50825000763871,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 897.0408999593928,
+      "p95_ms": 965.5229799565859,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "registry_osv",
+      "dependencies": 50,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 238.37610002374277,
+      "p95_ms": 266.2909499951638,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 35.62520002014935,
+      "p95_ms": 58.183430013014004,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 1,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 2.278400002978742,
+      "p95_ms": 2.7515299909282476,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 182.12870002025738,
+      "p95_ms": 205.92452000710182,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 10,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 35.271800006739795,
+      "p95_ms": 42.42679995368235,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "cold",
+      "n": 3,
+      "p50_ms": 1074.6914999908768,
+      "p95_ms": 1203.430920012761,
+      "partial_scans": 0
+    },
+    {
+      "strategy": "hybrid",
+      "dependencies": 50,
+      "cache": "warm",
+      "n": 3,
+      "p50_ms": 363.16860001534224,
+      "p95_ms": 419.019089959329,
+      "partial_scans": 0
+    }
+  ],
+  "limitations": [
+    "Three paired repetitions per tier/strategy, not a population performance guarantee.",
+    "Unpinned names have no exact-version advisory query; this isolates metadata workload. Use the separate advisory pilot for OSV latency.",
+    "Application-cold clears local JSON cache only. Shared HTTP client/DNS/TLS/CDN reuse and network variability remain.",
+    "Partial scans and resource-budget effects are retained, not removed from timings."
+  ],
+  "max_concurrency": 4
+}

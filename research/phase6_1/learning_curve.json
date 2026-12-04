@@ -1,0 +1,20 @@
+[
+  {
+    "fraction": 0.25,
+    "rows": 705,
+    "train_BA": 0.9042553191489362,
+    "group_validation_BA": 0.6431578947368422
+  },
+  {
+    "fraction": 0.5,
+    "rows": 1419,
+    "train_BA": 0.897463002114165,
+    "group_validation_BA": 0.6594736842105263
+  },
+  {
+    "fraction": 1.0,
+    "rows": 2847,
+    "train_BA": 0.8724973656480506,
+    "group_validation_BA": 0.6736842105263158
+  }
+]

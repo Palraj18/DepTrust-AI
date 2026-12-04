@@ -1,0 +1,31 @@
+{
+  "rows": 256,
+  "baseline_BA": 0.6807113543091656,
+  "groups": [
+    {
+      "group": "numeric_structure_and_similarity",
+      "mean_BA_decrease": 0.11742818057455551,
+      "std": 0.02165533157089541,
+      "repetitions": [
+        0.12845417236662116,
+        0.08775649794801654,
+        0.1051299589603284,
+        0.11402188782489753,
+        0.15177838577291392
+      ]
+    },
+    {
+      "group": "character_TFIDF",
+      "mean_BA_decrease": 0.07991792065663479,
+      "std": 0.01147567525978358,
+      "repetitions": [
+        0.07886456908344741,
+        0.09042407660738716,
+        0.08748290013679894,
+        0.058276333789329726,
+        0.08454172366621071
+      ]
+    }
+  ],
+  "method": "Post-hoc group permutation,5 deterministic repeats on first256 frozen test rows. Never feature/model selection input. Whole feature blocks are permuted together; mixed representations may be infeasible names, so these are sensitivity diagnostics, not causal importance."
+}

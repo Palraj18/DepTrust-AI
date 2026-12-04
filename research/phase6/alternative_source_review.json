@@ -1,0 +1,15 @@
+{
+  "zenodo_status": 200,
+  "complete_archive_downloaded": false,
+  "github_source": "https://github.com/Spracks/PackageHallucination",
+  "github_detailed_labels": "README explicitly withholds hallucinated-name master list and detailed per-prompt results; individual prompt/master-list resources are available but do not solve labelled-task validity.",
+  "zenodo_files": [
+    {
+      "name": "Artifacts_Submission.zip",
+      "bytes": 9934802766
+    }
+  ],
+  "license": {
+    "id": "cc-by-4.0"
+  }
+}

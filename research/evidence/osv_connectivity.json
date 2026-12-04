@@ -1,0 +1,37 @@
+{
+  "checked_date": "2026-12-04",
+  "probes": [
+    {
+      "name": "requests",
+      "version": "2.19.1",
+      "ecosystem": "PyPI",
+      "http_status": 200,
+      "advisory_ids": [
+        "GHSA-9hjg-9r4m-mvj7",
+        "GHSA-9wx4-h78v-vm56",
+        "GHSA-gc5v-m9x4-r6x2",
+        "GHSA-j8r2-6x86-q33q",
+        "GHSA-x84v-xcm2-53pg",
+        "PYSEC-2018-28",
+        "PYSEC-2023-74",
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ],
+      "meaning": "API connectivity probe; not a controlled experiment"
+    },
+    {
+      "name": "lodash",
+      "version": "4.17.20",
+      "ecosystem": "npm",
+      "http_status": 200,
+      "advisory_ids": [
+        "GHSA-29mw-wpgm-hmr9",
+        "GHSA-35jh-r3h4-6jhm",
+        "GHSA-r5fr-rjxr-66jc",
+        "GHSA-xxjr-mmjv-4gpg"
+      ],
+      "meaning": "API connectivity probe; not a controlled experiment"
+    }
+  ]
+}

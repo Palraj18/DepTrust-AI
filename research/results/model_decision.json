@@ -1,0 +1,55 @@
+{
+  "status": "unavailable",
+  "validated": false,
+  "trained_models": [],
+  "selected_model": null,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "Canonical names and shared prompt IDs form fewer than three independent connected groups; a package-and-prompt-disjoint train/validation/test split is infeasible.",
+      "Source lacks per-observation collection timestamps and explicit ecosystem labels; present-day existence is not independently adjudicated historical hallucination truth.",
+      "Import/distribution aliases, standard-library references and empty generations require adjudication; missing names are not maliciousness labels."
+    ],
+    "decision": "Do not train or select a production lexical model on this corpus. Complete descriptive drift and evidence-engine evaluation instead."
+  },
+  "artifact_loaded": false,
+  "explainability": {
+    "global_feature_importance": null,
+    "individual_ml_explanation": null,
+    "reason": "No validated fitted model; feature values and rule explanations remain available."
+  },
+  "supplementary_review": {
+    "source": "Names Can Hurt companion repository",
+    "revision": "1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28",
+    "labelled_rows": 3260,
+    "unique_names": 464,
+    "component_sizes": [
+      445,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "decision": "Not approved as an independently adjudicated leakage-free production training/holdout corpus.",
+    "reasons": [
+      "The target is a source verification label; registry status and metadata-presence features can reveal the target and must be excluded.",
+      "The largest joint package/prompt component contains 445 of 464 names; only 19 remain outside it, preventing the planned independent development and holdout partitions.",
+      "Shared package/prompt connected components are recorded explicitly; do not relax the prespecified package-and-prompt-disjoint split after seeing data.",
+      "The source documents package/prompt leakage in its original experiments; published correction does not independently adjudicate label meaning or establish temporal generalization.",
+      "Registered lookalikes, import aliases and historical registry absence are different claims; source labels require per-case adjudication before combining datasets.",
+      "A root license and an existing RF model do not establish a validated DepTrust model; no upstream pickle is loaded."
+    ]
+  },
+  "candidate_models": {
+    "Dummy": "not_trained: independent-data gate unmet",
+    "Logistic Regression": "not_trained: independent-data gate unmet",
+    "Decision Tree": "not_trained: independent-data gate unmet",
+    "Random Forest": "not_trained: independent-data gate unmet"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "acquired_at": "2026-12-04T06:55:34.529627+00:00",
+  "sources": [
+    {
+      "source": "Trend Micro MIT observations + own current registry identity checks",
+      "revision": "92cc9f6ad9aa77daae858865c1df1edaa67df8ab",
+      "license_notice": "research/results/TRENDMICRO_LICENSE.txt"
+    },
+    {
+      "source": "Manually curated npm factual identities + public registry identity checks",
+      "license": "Original DepTrust seed selection; registry package-name facts, not redistributed upstream descriptions/code."
+    },
+    {
+      "source": "Synthetic variants",
+      "license": "Original deterministic DepTrust generator; not observed attacks or hallucinations."
+    }
+  ],
+  "reviewed_not_used": [
+    "Historical Trend Micro and Names Can Hurt labels: unsuitable for the earlier joint-split task.",
+    "USENIX GitHub individual metadata lists available, but code/data license ambiguity and historical labels remain; complete 9.9 GB archive not acquired.",
+    "OpenSSF/OSV malicious reports concern a different target; no matched benign cohort.",
+    "No external typosquatting corpus with independently established rights/labels was required for this synthetic task."
+  ],
+  "requested_references": 464,
+  "verification_states": {
+    "exists": 394,
+    "unknown": 70
+  },
+  "reference_digest": "c693ba835eef021f9a07137fbf71de111e8af963d99d061572c7e01fe2cfb5c1"
+}

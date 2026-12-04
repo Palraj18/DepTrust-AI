@@ -1,0 +1,9 @@
+{
+  "path": ".git/deptrust-checkpoints/phase6-completed.zip",
+  "files": 335,
+  "bytes": 8454394,
+  "sha256": "31646bb71ac0df4f5f3892ed1e79a06edd1980b71b1816b2724f497116381571",
+  "crc_verified": true,
+  "includes_frozen_phase6_data_and_trained_models": true,
+  "excludes_credentials_environments_private_accounts": true
+}

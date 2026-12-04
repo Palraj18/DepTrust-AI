@@ -1,0 +1,103 @@
+{
+  "ecosystem": "PyPI",
+  "name": "sse-starlette",
+  "base_value": 0.49591562925168936,
+  "model_output": 0.6304874504906136,
+  "features": [
+    {
+      "feature": "name_length",
+      "value": 13.0,
+      "contribution": 0.007065844360340634
+    },
+    {
+      "feature": "entropy_bits",
+      "value": 2.6031579868726,
+      "contribution": 0.009868461386759009
+    },
+    {
+      "feature": "digit_ratio",
+      "value": 0.0,
+      "contribution": 0.0014847854126855964
+    },
+    {
+      "feature": "separator_ratio",
+      "value": 0.07692307692307693,
+      "contribution": -0.0036607593474400346
+    },
+    {
+      "feature": "hyphen_count",
+      "value": 1.0,
+      "contribution": -0.0017161252926598536
+    },
+    {
+      "feature": "underscore_count",
+      "value": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "token_count",
+      "value": 2.0,
+      "contribution": -0.0006313734211289557
+    },
+    {
+      "feature": "longest_token",
+      "value": 9.0,
+      "contribution": 0.0020361229412628745
+    },
+    {
+      "feature": "unique_character_ratio",
+      "value": 0.5384615384615384,
+      "contribution": 0.017592039386272518
+    },
+    {
+      "feature": "vowel_ratio",
+      "value": 0.3076923076923077,
+      "contribution": -0.002824591938406229
+    },
+    {
+      "feature": "adjacent_repeat_count",
+      "value": 2.0,
+      "contribution": 0.10132758769213979
+    },
+    {
+      "feature": "triple_repeat",
+      "value": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "nearest_anchor_distance",
+      "value": 9.0,
+      "contribution": 0.004106752694497118
+    },
+    {
+      "feature": "anchor_jaro_winkler",
+      "value": 0.6032051282051282,
+      "contribution": -0.0001438934473299014
+    },
+    {
+      "feature": "starts_py",
+      "value": 0.0,
+      "contribution": 0.0002023099668804207
+    },
+    {
+      "feature": "ends_utils",
+      "value": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "scope_present",
+      "value": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "scope_length",
+      "value": 0.0,
+      "contribution": 0.0
+    },
+    {
+      "feature": "ecosystem_npm",
+      "value": 0.0,
+      "contribution": -0.00013533724268199876
+    }
+  ]
+}

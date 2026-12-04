@@ -1,0 +1,69 @@
+{
+  "acquired_at": "2026-12-04T09:38:20.114216+00:00",
+  "sources": [
+    {
+      "url": "https://pypi.org/simple/",
+      "decoded_bytes": 48504666,
+      "eligible_names_seen": 913518,
+      "stream_sha256": "66783dbf2fb5860ed556e8010d97985929f93003a6c295cd7823a67b9581f9b8",
+      "rights": "Official factual name observations only; no descriptions/code or third-party ranked dataset copied. PSF API terms reviewed."
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "testing",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "database",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "cli",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "parser",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "css",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "http",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "security",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "stream",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "math",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "build",
+      "returned": 250
+    },
+    {
+      "url": "https://registry.npmjs.org/-/v1/search",
+      "query": "typescript",
+      "returned": 250
+    }
+  ],
+  "license_scope": "Original factual registry observations/name selection and original synthetic transformations; upstream code/descriptions not reused. No blanket upstream package-license claim.",
+  "third_party_top_pypi_not_used": "No explicit dataset license found; ranked corpus not acquired/reused."
+}

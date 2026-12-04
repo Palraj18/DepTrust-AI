@@ -1,0 +1,49 @@
+{
+  "baseline_model_bytes_unchanged": true,
+  "candidate_files": {
+    "models/phase6_1-naming-v2/background.json": {
+      "sha256": "37bc91e204d95aeb9a3365c3d3ec38b1cdcc94d8e76a63c0883ef14a3d2a6f61",
+      "bytes": 8589
+    },
+    "models/phase6_1-naming-v2/catboost.joblib": {
+      "sha256": "1c88c75c1e8e439f88d0ba8c40f6d4c69682f8804f53bd4a0607854216d8d781",
+      "bytes": 56433
+    },
+    "models/phase6_1-naming-v2/extra-trees.joblib": {
+      "sha256": "819ac318e006d041c66c577ca5147d9c89d2067c513a2b70468ee857a58b626a",
+      "bytes": 1596637
+    },
+    "models/phase6_1-naming-v2/lightgbm.joblib": {
+      "sha256": "cf4e661cc3663849027248f96406c09af65aa70bb170a95ecb3fc48be954d973",
+      "bytes": 96517
+    },
+    "models/phase6_1-naming-v2/linear-svm.joblib": {
+      "sha256": "49d68941ae06eb2ec8c584279fd33a51a8a60df56e17f0c1d90752d247ae1476",
+      "bytes": 65698
+    },
+    "models/phase6_1-naming-v2/logistic-regression.joblib": {
+      "sha256": "d422089aca50e1c5202aaa308ee8f2e1bc90d13b38bfcb15ef901c6701a02c4e",
+      "bytes": 65600
+    },
+    "models/phase6_1-naming-v2/metadata.json": {
+      "sha256": "7b2cc25b4824e73ab4a040ce1cba833af6386dd9a92f10d7978c168cdb0f4fe6",
+      "bytes": 4570
+    },
+    "models/phase6_1-naming-v2/model.joblib": {
+      "sha256": "cdefc9765a3acfe3cd9ba69d22bfca4673b0ed27be76f36b61f78e159a0f4414",
+      "bytes": 66030
+    },
+    "models/phase6_1-naming-v2/random-forest.joblib": {
+      "sha256": "718baf62817d47bfcd6f10cd41c9e9095f5615068d401947620d6cab28888a01",
+      "bytes": 1007699
+    },
+    "models/phase6_1-naming-v2/svm-rbf.joblib": {
+      "sha256": "cd151f9e606bfa6f7dbf217998d34c835a699f92fef5e9d14b48dda93695e787",
+      "bytes": 197402
+    },
+    "models/phase6_1-naming-v2/xgboost.joblib": {
+      "sha256": "843203d3679b7f9d91610985725bda0e769ba083c83a80ef8339cbd3698caf82",
+      "bytes": 47367
+    }
+  }
+}

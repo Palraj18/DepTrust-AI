@@ -1,0 +1,129 @@
+/* DepTrust AI Phase 3.5 Design System Tokens
+ * Intentionally crafted Warm Alabaster Light Theme + Deep Obsidian Dark Theme.
+ * Non-binary semantic status palette: existence ("found") never claims "completely safe".
+ */
+
+:root {
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Theme: Warm Alabaster & Deep Ink (Intentional daylight composition) */
+  --bg-canvas: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eef1f5;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-subtle-tint: rgba(14, 116, 144, 0.04);
+
+  --border-subtle: #e2e6ed;
+  --border-strong: #c8d0dc;
+
+  --text-primary: #0d1321;
+  --text-secondary: #435066;
+  --text-muted: #5d6a7d;
+
+  /* Brand & Tactile Pop Accents */
+  --accent-primary: #0891b2;
+  --accent-primary-hover: #0e7490;
+  --accent-pop: #059669;
+  --accent-soft: rgba(8, 145, 178, 0.09);
+  --accent-ring: rgba(8, 145, 178, 0.35);
+
+  /* Semantic Verification States (WCAG AA tuned for light surface) */
+  --status-exists-bg: #ecfdf5;
+  --status-exists-fg: #065f46;
+  --status-exists-border: #a7f3d0;
+
+  --status-absent-bg: #fff7ed;
+  --status-absent-fg: #9a3412;
+  --status-absent-border: #fed7aa;
+
+  --status-vuln-bg: #fff1f2;
+  --status-vuln-fg: #9f1239;
+  --status-vuln-border: #fecdd3;
+
+  --status-malicious-bg: #ffe4e6;
+  --status-malicious-fg: #881337;
+  --status-malicious-border: #fda4af;
+
+  --status-suspicious-bg: #fffbeb;
+  --status-suspicious-fg: #92400e;
+  --status-suspicious-border: #fde68a;
+
+  --status-uncertain-bg: #eef2ff;
+  --status-uncertain-fg: #3730a3;
+  --status-uncertain-border: #c7d2fe;
+
+  --status-unsupported-bg: #f1f5f9;
+  --status-unsupported-fg: #334155;
+  --status-unsupported-border: #cbd5e1;
+
+  /* Elevation & Depth */
+  --shadow-card: 0 1px 2px rgba(13, 19, 33, 0.04), 0 6px 20px -6px rgba(13, 19, 33, 0.07);
+  --shadow-elevated: 0 12px 32px -8px rgba(13, 19, 33, 0.12), 0 2px 6px rgba(13, 19, 33, 0.04);
+  --glow-accent: 0 0 0 1px rgba(8, 145, 178, 0.2), 0 8px 24px -8px rgba(8, 145, 178, 0.18);
+
+  --scrollbar-track: #eef1f5;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+.dark {
+  /* Dark Theme: Deep Obsidian Observatory */
+  --bg-canvas: #060911;
+  --bg-surface: #0c121e;
+  --bg-surface-elevated: #131c2e;
+  --bg-glass: rgba(12, 18, 30, 0.8);
+  --bg-subtle-tint: rgba(34, 211, 238, 0.05);
+
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.25);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #9aa8be;
+  --text-muted: #8a9bb4;
+
+  /* Brand & Tactile Pop Accents */
+  --accent-primary: #22d3ee;
+  --accent-primary-hover: #06b6d4;
+  --accent-pop: #34d399;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-ring: rgba(34, 211, 238, 0.38);
+
+  /* Semantic Verification States (WCAG AA tuned for dark surface) */
+  --status-exists-bg: rgba(16, 185, 129, 0.14);
+  --status-exists-fg: #6ee7b7;
+  --status-exists-border: rgba(16, 185, 129, 0.34);
+
+  --status-absent-bg: rgba(249, 115, 22, 0.15);
+  --status-absent-fg: #fdba74;
+  --status-absent-border: rgba(249, 115, 22, 0.36);
+
+  --status-vuln-bg: rgba(244, 63, 94, 0.15);
+  --status-vuln-fg: #fda4af;
+  --status-vuln-border: rgba(244, 63, 94, 0.38);
+
+  --status-malicious-bg: rgba(225, 29, 72, 0.26);
+  --status-malicious-fg: #fecdd3;
+  --status-malicious-border: rgba(251, 113, 133, 0.55);
+
+  --status-suspicious-bg: rgba(245, 158, 11, 0.14);
+  --status-suspicious-fg: #fcd34d;
+  --status-suspicious-border: rgba(245, 158, 11, 0.34);
+
+  --status-uncertain-bg: rgba(129, 140, 248, 0.16);
+  --status-uncertain-fg: #c7d2fe;
+  --status-uncertain-border: rgba(129, 140, 248, 0.36);
+
+  --status-unsupported-bg: rgba(148, 163, 184, 0.12);
+  --status-unsupported-fg: #cbd5e1;
+  --status-unsupported-border: rgba(148, 163, 184, 0.28);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 20px 48px -12px rgba(0, 0, 0, 0.72);
+  --glow-accent: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 12px 32px -12px rgba(34, 211, 238, 0.25);
+
+  --scrollbar-track: #0c121e;
+  --scrollbar-thumb: #24324b;
+  --scrollbar-thumb-hover: #364a6e;
+}

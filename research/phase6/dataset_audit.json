@@ -1,0 +1,99 @@
+{
+  "version": "synthetic-naming-v1",
+  "seed": 42,
+  "target": "generated naming variant versus unaltered registry-listed reference",
+  "rows": 1110,
+  "reference_parents": 370,
+  "families": 309,
+  "collisions_excluded": 2,
+  "duplicate_names": 0,
+  "family_overlap": 0,
+  "anchor_family_overlap": 0,
+  "features": [
+    "name_length",
+    "entropy_bits",
+    "digit_ratio",
+    "separator_ratio",
+    "hyphen_count",
+    "underscore_count",
+    "token_count",
+    "longest_token",
+    "unique_character_ratio",
+    "vowel_ratio",
+    "adjacent_repeat_count",
+    "triple_repeat",
+    "nearest_anchor_distance",
+    "anchor_jaro_winkler",
+    "starts_py",
+    "ends_utils",
+    "scope_present",
+    "scope_length",
+    "ecosystem_npm"
+  ],
+  "feature_version": "naming-features-1",
+  "anchors": {
+    "PyPI": [
+      "requests",
+      "numpy",
+      "pandas",
+      "flask",
+      "django",
+      "fastapi",
+      "scikit-learn"
+    ],
+    "npm": [
+      "react",
+      "lodash",
+      "express",
+      "axios",
+      "typescript",
+      "vite",
+      "vue"
+    ]
+  },
+  "dataset_sha256": "a430a688f5d36cc2e48ef01aab44dfd281bd0e95319ad83e724c151d6e122bd2",
+  "splits": {
+    "train": {
+      "rows": 807,
+      "families": 216,
+      "classes": {
+        "0": 269,
+        "1": 538
+      },
+      "ecosystems": {
+        "PyPI": 603,
+        "npm": 204
+      }
+    },
+    "validation": {
+      "rows": 156,
+      "families": 46,
+      "classes": {
+        "0": 52,
+        "1": 104
+      },
+      "ecosystems": {
+        "PyPI": 126,
+        "npm": 30
+      }
+    },
+    "test": {
+      "rows": 147,
+      "families": 47,
+      "classes": {
+        "0": 49,
+        "1": 98
+      },
+      "ecosystems": {
+        "PyPI": 108,
+        "npm": 39
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+    "A registry-listed reference is not a benign label; generated variants can also be registered.",
+    "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+    "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero."
+  ]
+}

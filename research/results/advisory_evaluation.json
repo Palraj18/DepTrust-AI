@@ -1,0 +1,1008 @@
+{
+  "schema_version": 1,
+  "evaluated_at": "2026-12-04T00:17:09.260842+00:00",
+  "case_manifest_sha256": "fc2b80fdd18585c5328a00636f3df526d898ec7e8fabfa67ec9789d563603b05",
+  "study": "Small advisory boundary retrieval pilot",
+  "cases": 16,
+  "unique_dependency_versions": 13,
+  "systems": [
+    {
+      "strategy": "registry_only",
+      "task": "specific_advisory_membership",
+      "applicable": false,
+      "metrics": {
+        "n": 16,
+        "decided": 0,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "unknown_positive": 8,
+        "unknown_negative": 8,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "matrix_rows": [
+          "negative_truth",
+          "positive_truth"
+        ],
+        "matrix_columns": [
+          "negative",
+          "positive",
+          "unknown"
+        ],
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_positive_rate": null,
+        "false_negative_rate": null,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "operational_recall": 0.0,
+        "unresolved_positive_fraction": 1.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "auc_note": "No continuous validated model score for this task."
+      },
+      "latency": {
+        "cold": {
+          "n": 3,
+          "p50_ms": 276.1987000121735,
+          "p95_ms": 1037.4609099759255
+        },
+        "warm": {
+          "n": 3,
+          "p50_ms": 50.791300018318,
+          "p95_ms": 54.300850024446845
+        }
+      }
+    },
+    {
+      "strategy": "registry_osv",
+      "task": "specific_advisory_membership",
+      "applicable": true,
+      "metrics": {
+        "n": 16,
+        "decided": 16,
+        "tp": 8,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "unknown_positive": 0,
+        "unknown_negative": 0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ],
+        "matrix_rows": [
+          "negative_truth",
+          "positive_truth"
+        ],
+        "matrix_columns": [
+          "negative",
+          "positive",
+          "unknown"
+        ],
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "operational_recall": 1.0,
+        "unresolved_positive_fraction": 0.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "auc_note": "No continuous validated model score for this task."
+      },
+      "latency": {
+        "cold": {
+          "n": 3,
+          "p50_ms": 2163.4705999749713,
+          "p95_ms": 2306.122219952522
+        },
+        "warm": {
+          "n": 3,
+          "p50_ms": 78.40320002287626,
+          "p95_ms": 85.39385997573845
+        }
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "task": "specific_advisory_membership",
+      "applicable": true,
+      "metrics": {
+        "n": 16,
+        "decided": 16,
+        "tp": 8,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "unknown_positive": 0,
+        "unknown_negative": 0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ]
+        ],
+        "matrix_rows": [
+          "negative_truth",
+          "positive_truth"
+        ],
+        "matrix_columns": [
+          "negative",
+          "positive",
+          "unknown"
+        ],
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "operational_recall": 1.0,
+        "unresolved_positive_fraction": 0.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "auc_note": "No continuous validated model score for this task."
+      },
+      "latency": {
+        "cold": {
+          "n": 3,
+          "p50_ms": 2149.6145999990404,
+          "p95_ms": 2160.3514199785423
+        },
+        "warm": {
+          "n": 3,
+          "p50_ms": 80.24530002148822,
+          "p95_ms": 89.13711999193765
+        }
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.1",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.20.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.2.1",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.3.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.30.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.19",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash-es",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "3.10.1",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.0.0",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "registry_only",
+      "predicted": null,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "not_checked",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.1",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.20.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.2.1",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.3.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.30.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.19",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash-es",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "3.10.1",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.0.0",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "registry_osv",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "registry_osv",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.19.1",
+      "advisory": "PYSEC-2018-28",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.20.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2018-28",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.2.1",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.3.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.30.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "version": "2.31.0",
+      "advisory": "PYSEC-2023-74",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.19",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash-es",
+      "version": "4.17.21",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "3.10.1",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.0.0",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": true,
+      "strategy": "hybrid",
+      "predicted": true,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.21",
+      "advisory": "GHSA-29mw-wpgm-hmr9",
+      "expected": false,
+      "strategy": "hybrid",
+      "predicted": false,
+      "registry": "exists",
+      "version_state": "exists",
+      "advisory_state": "matched",
+      "reason": "Specific advisory ID or alias membership; not overall package safety."
+    }
+  ],
+  "timings": [
+    {
+      "strategy": "registry_only",
+      "cache": "cold",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 1122.045599971898,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_only",
+      "cache": "warm",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 54.69080002512783,
+      "partial": false,
+      "cached_evidence": 13,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_only",
+      "cache": "cold",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 276.1987000121735,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_only",
+      "cache": "warm",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 50.791300018318,
+      "partial": false,
+      "cached_evidence": 13,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_only",
+      "cache": "cold",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 255.14159997692332,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_only",
+      "cache": "warm",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 46.619999979157,
+      "partial": false,
+      "cached_evidence": 13,
+      "evidence_count": 13
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "cold",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 2321.9723999500275,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "warm",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 86.17059997050092,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "cold",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 2148.6048999940977,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "warm",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 74.91450000088662,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "cold",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 2163.4705999749713,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "registry_osv",
+      "cache": "warm",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 78.40320002287626,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "cold",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 2161.5443999762647,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "warm",
+      "repeat": 0,
+      "dependencies": 13,
+      "wall_ms": 80.19589999457821,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "cold",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 2149.6145999990404,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "warm",
+      "repeat": 1,
+      "dependencies": 13,
+      "wall_ms": 80.24530002148822,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "cold",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 2089.021799969487,
+      "partial": false,
+      "cached_evidence": 0,
+      "evidence_count": 26
+    },
+    {
+      "strategy": "hybrid",
+      "cache": "warm",
+      "repeat": 2,
+      "dependencies": 13,
+      "wall_ms": 90.12509998865426,
+      "partial": false,
+      "cached_evidence": 26,
+      "evidence_count": 26
+    }
+  ],
+  "limitations": [
+    "Sixteen correlated advisory/version cases from four advisories and three package names; not a representative security benchmark.",
+    "Truth boundaries transcribed from upstream source records; source agreement evaluates retrieval/conformance, not new vulnerability discovery.",
+    "Registry-only has no advisory detector; its unknown outputs indicate inapplicable capability, not an accuracy of zero.",
+    "Three paired cold/warm repetitions; cold clears application JSON cache, not DNS/TLS/OS/CDN caches. Request reuse and external network variability remain.",
+    "No validated lexical model, ROC/PR curves, model selection, SHAP or malware-classifier performance is claimed."
+  ]
+}

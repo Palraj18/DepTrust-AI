@@ -1,0 +1,37 @@
+{
+  "version": "lexical-audit-1",
+  "normalization": "lowercase; collapse [-_.]+ for candidate identity only",
+  "features": [
+    "length",
+    "digit_count",
+    "digit_fraction",
+    "hyphen_count",
+    "underscore_count",
+    "dot_count",
+    "token_count",
+    "longest_token",
+    "unique_fraction",
+    "entropy_bits",
+    "vowel_fraction",
+    "nearest_reference_distance"
+  ],
+  "reference_names": [
+    "requests",
+    "numpy",
+    "pandas",
+    "flask",
+    "django",
+    "fastapi",
+    "scikit-learn"
+  ],
+  "excluded": [
+    "registry status",
+    "metadata presence",
+    "source label",
+    "model ID",
+    "prompt ID",
+    "advisory presence"
+  ],
+  "fitted": false,
+  "purpose": "Reproducible descriptive name features; not a trained predictor."
+}

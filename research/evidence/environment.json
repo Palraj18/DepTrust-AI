@@ -1,0 +1,26 @@
+{
+  "checked_date": "2026-12-04",
+  "timezone": "Asia/Calcutta",
+  "workspace": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI",
+  "python_executable": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\.venv\\Scripts\\python.exe",
+  "python": "3.11.9",
+  "python_isolated_venv": true,
+  "architecture": "AMD64",
+  "node": "22.13.0",
+  "npm": "11.4.2",
+  "git": "2.47.1.windows.2",
+  "powershell": "5.1.26100.9818",
+  "pip": "26.3",
+  "installed_python_packages": [
+    {
+      "name": "pip",
+      "version": "26.3"
+    },
+    {
+      "name": "setuptools",
+      "version": "65.5.0"
+    }
+  ],
+  "git_state": "Initialized master branch with no commits before Phase 1; no remotes configured.",
+  "phase1_actions": "Metadata requests, source-text inspection and documentation only; no package installation, source execution, large archive download, or cloud resource mutation."
+}

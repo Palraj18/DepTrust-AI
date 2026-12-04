@@ -1,0 +1,4153 @@
+{
+  "name": "mock-http-server",
+  "ecosystem": "npm",
+  "method": "LinearExplainer interventional; full sigmoid-calibrated decision function",
+  "scale": "final calibrated log-odds",
+  "base_value": 0.5129691038987153,
+  "model_output": -0.14859960702015207,
+  "final_probability": 0.46291830915213966,
+  "output_transform": "sigmoid",
+  "additivity_error": 3.885780586188048e-16,
+  "contributions": [
+    {
+      "feature": "lexical__name_length",
+      "value": 2.1137993380691658,
+      "contribution": -0.258951244035737,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__entropy_bits",
+      "value": 6.215061930443758,
+      "contribution": 0.059213906571186664,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__digit_ratio",
+      "value": 0.0,
+      "contribution": 0.02097111464995831,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__separator_ratio",
+      "value": 2.2762171863906246,
+      "contribution": 0.13816987880804746,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__hyphen_count",
+      "value": 1.772488418280674,
+      "contribution": 0.22633384951382768,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__token_count",
+      "value": 2.6744435113767793,
+      "contribution": -0.03388368736332887,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__longest_token",
+      "value": 2.1455813964980464,
+      "contribution": -0.06876253461476511,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__unique_character_ratio",
+      "value": 4.788837244089029,
+      "contribution": 0.005412237927175483,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__vowel_ratio",
+      "value": 1.8674689018541448,
+      "contribution": -0.08293452783938651,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__adjacent_repeat_count",
+      "value": 1.5767827280392526,
+      "contribution": 0.47252094095102204,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__triple_repeat",
+      "value": 0.0,
+      "contribution": -0.004111081642291944,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__nearest_anchor_distance",
+      "value": 1.9078521229967345,
+      "contribution": 0.0774112532418454,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__anchor_jaro_winkler",
+      "value": 6.653799832217716,
+      "contribution": -0.018138066944723894,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__starts_py",
+      "value": 0.0,
+      "contribution": 0.013228046752514367,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__scope_present",
+      "value": 0.0,
+      "contribution": -0.02279006770815292,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__scope_length",
+      "value": 0.0,
+      "contribution": 0.00840610638030763,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__ecosystem_npm",
+      "value": 2.000017753676581,
+      "contribution": 0.1543377513776587,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__normalized_anchor_distance",
+      "value": 7.896905725468604,
+      "contribution": 0.01507606053068107,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__anchor_prefix_overlap",
+      "value": 0.0,
+      "contribution": 0.021582973556688725,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__anchor_suffix_overlap",
+      "value": 0.0,
+      "contribution": 0.0054810485783489335,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__anchor_character_overlap",
+      "value": 2.083849472880019,
+      "contribution": 0.004714630863898294,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__vowel_transition_ratio",
+      "value": 2.2981332785974096,
+      "contribution": 0.13196368088883326,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__digit_transition_ratio",
+      "value": 0.0,
+      "contribution": -0.03643478057715414,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__max_character_frequency",
+      "value": 1.5781738677570538,
+      "contribution": -0.03315565357021004,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__consonant_run",
+      "value": 3.986258087629284,
+      "contribution": 0.2431208104487068,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__short_token_ratio",
+      "value": 0.0,
+      "contribution": -0.0923564079309559,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__trailing_digit",
+      "value": 0.0,
+      "contribution": 0.0011746789360984093,
+      "group": "naming structure"
+    },
+    {
+      "feature": "lexical__name_token_length_std",
+      "value": 0.776750487261262,
+      "contribution": -0.00018168957760265878,
+      "group": "naming structure"
+    },
+    {
+      "feature": "characters__-a",
+      "value": 0.0,
+      "contribution": -0.003966189120867686,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ar",
+      "value": 0.0,
+      "contribution": -0.001462871993332398,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-as",
+      "value": 0.0,
+      "contribution": -0.004909973739365164,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ast",
+      "value": 0.0,
+      "contribution": 0.0002666517400053842,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-b",
+      "value": 0.0,
+      "contribution": 0.004470017058442161,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-bl",
+      "value": 0.0,
+      "contribution": 0.003134923357120239,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-blo",
+      "value": 0.0,
+      "contribution": 0.0012545689091448145,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-bo",
+      "value": 0.0,
+      "contribution": 0.0003996057439256778,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-c",
+      "value": 0.0,
+      "contribution": -0.008506372614368015,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-cl",
+      "value": 0.0,
+      "contribution": 0.002363086464917179,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-cla",
+      "value": 0.0,
+      "contribution": 0.001405412775391908,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-co",
+      "value": 0.0,
+      "contribution": -0.0032681810587146328,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-con",
+      "value": 0.0,
+      "contribution": 0.0013323952810427879,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-cr",
+      "value": 0.0,
+      "contribution": -0.0001978820852557224,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-d",
+      "value": 0.0,
+      "contribution": 0.0009700342118523898,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-da",
+      "value": 0.0,
+      "contribution": 0.001990422597683212,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-dar",
+      "value": 0.0,
+      "contribution": -0.0005902952971666849,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-e",
+      "value": 0.0,
+      "contribution": -0.010361263838526794,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ex",
+      "value": 0.0,
+      "contribution": -0.0065789556307669275,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ext",
+      "value": 0.0,
+      "contribution": -0.010523228425389707,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-g",
+      "value": 0.0,
+      "contribution": 0.002595871658191265,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ge",
+      "value": 0.0,
+      "contribution": -0.005837004815860317,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-h",
+      "value": 0.13298582738949008,
+      "contribution": 0.07097877197854434,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ht",
+      "value": 0.17544406129498505,
+      "contribution": -0.07585848738402469,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-htt",
+      "value": 0.18048629033355063,
+      "contribution": -0.12563666649291427,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-i",
+      "value": 0.0,
+      "contribution": -0.014413217278624798,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-in",
+      "value": 0.0,
+      "contribution": 0.005453843351835009,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-int",
+      "value": 0.0,
+      "contribution": -0.0003957276250323487,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-it",
+      "value": 0.0,
+      "contribution": -0.002411325653729852,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-j",
+      "value": 0.0,
+      "contribution": -0.0030190009772383297,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-l",
+      "value": 0.0,
+      "contribution": -0.005622231237562377,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-lo",
+      "value": 0.0,
+      "contribution": 0.0023802445788158057,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-loc",
+      "value": 0.0,
+      "contribution": 0.005717410961853773,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-n",
+      "value": 0.0,
+      "contribution": -0.003114038163126412,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-na",
+      "value": 0.0,
+      "contribution": 0.0011262798988432297,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-nat",
+      "value": 0.0,
+      "contribution": 0.005234799442143363,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-o",
+      "value": 0.0,
+      "contribution": -0.009601551776063854,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-or",
+      "value": 0.0,
+      "contribution": 0.005229192844786343,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-p",
+      "value": 0.0,
+      "contribution": -0.006469528814495523,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-pa",
+      "value": 0.0,
+      "contribution": 0.008091092944419587,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-par",
+      "value": 0.0,
+      "contribution": 0.012828351753840818,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-pl",
+      "value": 0.0,
+      "contribution": -0.0013310627517596992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-plu",
+      "value": 0.0,
+      "contribution": 0.0010023422002188615,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-py",
+      "value": 0.0,
+      "contribution": 0.007330946241019938,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-pyt",
+      "value": 0.0,
+      "contribution": 0.003496028918381039,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-r",
+      "value": 0.0,
+      "contribution": -0.010190640109891583,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-re",
+      "value": 0.0,
+      "contribution": 0.0041289421183694185,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-rea",
+      "value": 0.0,
+      "contribution": 0.004464255824445597,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-s",
+      "value": 0.10228361152286385,
+      "contribution": 0.03667461837641992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-se",
+      "value": 0.1487686686102731,
+      "contribution": -0.03195601484676016,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-sec",
+      "value": 0.0,
+      "contribution": 0.0014484277019931847,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-sel",
+      "value": 0.0,
+      "contribution": 0.006700924892257832,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ser",
+      "value": 0.18788506749627196,
+      "contribution": 0.13806347068474262,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-st",
+      "value": 0.0,
+      "contribution": 0.0008539082989750061,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-sto",
+      "value": 0.0,
+      "contribution": 0.0011049168330416964,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-str",
+      "value": 0.0,
+      "contribution": 0.0028811039336205566,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-t",
+      "value": 0.0,
+      "contribution": -0.005248491530562802,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-to",
+      "value": 0.0,
+      "contribution": 0.0024161881426082977,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-tr",
+      "value": 0.0,
+      "contribution": -0.006709428120917992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-tra",
+      "value": 0.0,
+      "contribution": 0.0007765448146036851,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-u",
+      "value": 0.0,
+      "contribution": -0.0088260129866766,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-ui",
+      "value": 0.0,
+      "contribution": 0.01944408532690737,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-v",
+      "value": 0.0,
+      "contribution": -0.0007707143024130374,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-vi",
+      "value": 0.0,
+      "contribution": 0.00047133557702972107,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__-vis",
+      "value": 0.0,
+      "contribution": -0.0023970331499800833,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/b",
+      "value": 0.0,
+      "contribution": 0.0017898609961949099,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/br",
+      "value": 0.0,
+      "contribution": 0.000176547988645645,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/bro",
+      "value": 0.0,
+      "contribution": 0.000176547988645645,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/d",
+      "value": 0.0,
+      "contribution": -0.0004276668205774282,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/da",
+      "value": 0.0,
+      "contribution": -0.001473439302272195,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/dat",
+      "value": 0.0,
+      "contribution": 0.0015656084953605712,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/do",
+      "value": 0.0,
+      "contribution": 0.002066234456954796,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/l",
+      "value": 0.0,
+      "contribution": -0.014766037620721588,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/li",
+      "value": 0.0,
+      "contribution": 0.001363722031969244,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/m",
+      "value": 0.0,
+      "contribution": -0.0043039942338733385,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/ma",
+      "value": 0.0,
+      "contribution": 0.002265091236831207,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/mat",
+      "value": 0.0,
+      "contribution": 0.008015489265495916,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/r",
+      "value": 0.0,
+      "contribution": -0.003592783608201613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__/t",
+      "value": 0.0,
+      "contribution": -0.0025243814427597087,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__64",
+      "value": 0.0,
+      "contribution": -0.0002934906501305496,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@a",
+      "value": 0.0,
+      "contribution": -0.009648466665783425,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@ar",
+      "value": 0.0,
+      "contribution": 0.0004213710959066514,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@as",
+      "value": 0.0,
+      "contribution": -1.7540985489925635e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@asa",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@m",
+      "value": 0.0,
+      "contribution": -0.0008193148176782756,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@ma",
+      "value": 0.0,
+      "contribution": -0.0036404613268247086,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@mat",
+      "value": 0.0,
+      "contribution": -0.004416617032792192,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@p",
+      "value": 0.0,
+      "contribution": 0.0026120942610160904,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@pa",
+      "value": 0.0,
+      "contribution": 0.0035621821428525715,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@r",
+      "value": 0.0,
+      "contribution": 0.00030735744914989465,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@t",
+      "value": 0.0,
+      "contribution": -0.0015141610847552126,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@tu",
+      "value": 0.0,
+      "contribution": -0.00019207533072466214,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@tur",
+      "value": 0.0,
+      "contribution": -0.00019207533072466214,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__@u",
+      "value": 0.0,
+      "contribution": -0.002324242821171758,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__a-",
+      "value": 0.0,
+      "contribution": -0.017733765436169002,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__a-c",
+      "value": 0.0,
+      "contribution": 0.002998044341833629,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__a-g",
+      "value": 0.0,
+      "contribution": 0.004326167829301732,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ab",
+      "value": 0.0,
+      "contribution": 0.002864574915014685,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__aba",
+      "value": 0.0,
+      "contribution": -0.000670814136821816,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__abas",
+      "value": 0.0,
+      "contribution": 0.005424175533163207,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ac",
+      "value": 0.0,
+      "contribution": -0.002537622918381037,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__act",
+      "value": 0.0,
+      "contribution": 0.00016894152081868338,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ad",
+      "value": 0.0,
+      "contribution": -0.0012553174650592658,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ag",
+      "value": 0.0,
+      "contribution": -0.00707880279207063,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__agi",
+      "value": 0.0,
+      "contribution": 0.0018542985538020913,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ak",
+      "value": 0.0,
+      "contribution": 0.004942669284471268,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__akj",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__akjp",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__am",
+      "value": 0.0,
+      "contribution": -0.0015564079411314574,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__am-",
+      "value": 0.0,
+      "contribution": -0.0003888977759126319,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__aml",
+      "value": 0.0,
+      "contribution": -0.0006260187781200625,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__amu",
+      "value": 0.0,
+      "contribution": 0.0014551365528790417,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__amuz",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__an",
+      "value": 0.0,
+      "contribution": 0.006203998209887982,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ans",
+      "value": 0.0,
+      "contribution": -0.0007825900184648678,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ansp",
+      "value": 0.0,
+      "contribution": 0.001181938185187995,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ar",
+      "value": 0.0,
+      "contribution": -0.007393310463112683,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__arg",
+      "value": 0.0,
+      "contribution": 0.00726152549737001,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ars",
+      "value": 0.0,
+      "contribution": 0.009574683135749664,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__arse",
+      "value": 0.0,
+      "contribution": 0.014689037266272992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__art",
+      "value": 0.0,
+      "contribution": -0.0018322294574059934,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__arw",
+      "value": 0.0,
+      "contribution": 0.0006703689344467613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__arwi",
+      "value": 0.0,
+      "contribution": 0.0006703689344467613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ary",
+      "value": 0.0,
+      "contribution": -0.0020370355832335704,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__as",
+      "value": 0.0,
+      "contribution": -0.004755676594263457,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__asa",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__asam",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ase",
+      "value": 0.0,
+      "contribution": 0.0062901205310956065,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ase-",
+      "value": 0.0,
+      "contribution": 0.002281356453056897,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ase/",
+      "value": 0.0,
+      "contribution": -0.0018888487306541004,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ass",
+      "value": 0.0,
+      "contribution": 0.002038342407940604,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ast",
+      "value": 0.0,
+      "contribution": 0.00042431621824976466,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ast-",
+      "value": 0.0,
+      "contribution": 0.0018371714901022028,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__at",
+      "value": 0.0,
+      "contribution": -0.023291199743102318,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ata",
+      "value": 0.0,
+      "contribution": -0.0032327587029055125,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__atab",
+      "value": 0.0,
+      "contribution": 0.003860430301916103,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ath",
+      "value": 0.0,
+      "contribution": 0.01077622763882867,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ath-",
+      "value": 0.0,
+      "contribution": 0.006179742057164263,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ati",
+      "value": 0.0,
+      "contribution": 0.0035067221251346412,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ativ",
+      "value": 0.0,
+      "contribution": 0.006691818488923355,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ax",
+      "value": 0.0,
+      "contribution": -0.0026829869747525548,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ay",
+      "value": 0.0,
+      "contribution": 0.0012054225203626636,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ba",
+      "value": 0.0,
+      "contribution": -0.0005103919323978896,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__bas",
+      "value": 0.0,
+      "contribution": -0.0014577627482239071,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__base",
+      "value": 0.0,
+      "contribution": 0.001863763169038137,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__bl",
+      "value": 0.0,
+      "contribution": -0.0015552434360390122,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__blo",
+      "value": 0.0,
+      "contribution": -0.0022124774815539057,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__bloc",
+      "value": 0.0,
+      "contribution": 0.0018767872451289284,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__bo",
+      "value": 0.0,
+      "contribution": 0.007087845162033044,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__br",
+      "value": 0.0,
+      "contribution": -0.0012360241361026652,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__bro",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__brow",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__by",
+      "value": 0.0,
+      "contribution": 0.01596636444647656,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__c-",
+      "value": 0.0,
+      "contribution": -0.018189403817672953,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__c-c",
+      "value": 0.0,
+      "contribution": -0.0047231336443859405,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__c-u",
+      "value": 0.0,
+      "contribution": 0.010388101612476901,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ca",
+      "value": 0.0,
+      "contribution": 0.00011308954384471776,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__car",
+      "value": 0.0,
+      "contribution": -0.0009389335498450408,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cc",
+      "value": 0.0,
+      "contribution": -0.003111648980589697,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ch",
+      "value": 0.0,
+      "contribution": -0.0005203969630014361,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ck",
+      "value": 0.13450322899512626,
+      "contribution": -0.055158567433174176,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ck-",
+      "value": 0.18714146867028966,
+      "contribution": 0.01613842913848934,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cks",
+      "value": 0.0,
+      "contribution": -0.0017454446429108503,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cks/",
+      "value": 0.0,
+      "contribution": -0.002943252432200473,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cl",
+      "value": 0.0,
+      "contribution": -0.00805544829091514,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cla",
+      "value": 0.0,
+      "contribution": 0.000142675645235518,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__clas",
+      "value": 0.0,
+      "contribution": 0.004894871627481992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cli",
+      "value": 0.0,
+      "contribution": 0.009466723808121,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cm",
+      "value": 0.0,
+      "contribution": 0.0033977931095127284,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__co",
+      "value": 0.0,
+      "contribution": -0.0020260241911767233,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__con",
+      "value": 0.0,
+      "contribution": 0.00035423261014005757,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__conf",
+      "value": 0.0,
+      "contribution": 0.0007532804440529982,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cp",
+      "value": 0.0,
+      "contribution": -0.002601312872163223,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cp-",
+      "value": 0.0,
+      "contribution": -0.0021191440659157697,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cr",
+      "value": 0.0,
+      "contribution": -0.002235094640869708,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cro",
+      "value": 0.0,
+      "contribution": 0.0007997989850902971,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cs",
+      "value": 0.0,
+      "contribution": -0.0006549118379643471,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__css",
+      "value": 0.0,
+      "contribution": 0.01615581514629732,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__css/",
+      "value": 0.0,
+      "contribution": -0.007031376982657905,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ct",
+      "value": 0.0,
+      "contribution": 0.008967475385396283,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cto",
+      "value": 0.0,
+      "contribution": 0.004229855240029734,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ctor",
+      "value": 0.0,
+      "contribution": 0.005809003889169886,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cu",
+      "value": 0.0,
+      "contribution": -0.00216559943073988,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__cur",
+      "value": 0.0,
+      "contribution": 0.005600853112192705,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__curi",
+      "value": 0.0,
+      "contribution": 0.007339099688384458,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__da",
+      "value": 0.0,
+      "contribution": -0.002151127707666122,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__dar",
+      "value": 0.0,
+      "contribution": -0.004493394213287328,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__darw",
+      "value": 0.0,
+      "contribution": 0.0006703689344467613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__dat",
+      "value": 0.0,
+      "contribution": 0.0016284929179694008,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__data",
+      "value": 0.0,
+      "contribution": 0.005960499315494228,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__dc",
+      "value": 0.0,
+      "contribution": -0.009678918306124516,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__do",
+      "value": 0.0,
+      "contribution": 0.0016231763929500864,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__dom",
+      "value": 0.0,
+      "contribution": -0.0021018996973501494,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__dom-",
+      "value": 0.0,
+      "contribution": 0.0006866111217165814,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-",
+      "value": 0.0,
+      "contribution": -0.009912636284756636,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-b",
+      "value": 0.0,
+      "contribution": -0.0030873588541174357,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-d",
+      "value": 0.0,
+      "contribution": -0.002656911373361993,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-da",
+      "value": 0.0,
+      "contribution": -0.00031707656748647444,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-l",
+      "value": 0.0,
+      "contribution": -0.007405847273518674,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e-r",
+      "value": 0.0,
+      "contribution": -0.0037205290062910204,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e/",
+      "value": 0.0,
+      "contribution": -0.001121252643157065,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e/d",
+      "value": 0.0,
+      "contribution": -0.0007265655415028913,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__e/da",
+      "value": 0.0,
+      "contribution": 0.00034145780474097295,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ea",
+      "value": 0.0,
+      "contribution": -0.005882587924226435,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eac",
+      "value": 0.0,
+      "contribution": 0.00048345695139327146,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eact",
+      "value": 0.0,
+      "contribution": 0.002014502081267804,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eam",
+      "value": 0.0,
+      "contribution": 0.006903100763268157,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eam-",
+      "value": 0.0,
+      "contribution": 0.0002820233015195773,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ean",
+      "value": 0.0,
+      "contribution": -0.002646918016306493,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ec",
+      "value": 0.0,
+      "contribution": -0.0036921046367291654,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ect",
+      "value": 0.0,
+      "contribution": 0.005612210644990108,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ecto",
+      "value": 0.0,
+      "contribution": -0.0018589738097504205,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ecu",
+      "value": 0.0,
+      "contribution": -0.0008826789629707388,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ecur",
+      "value": 0.0,
+      "contribution": 0.010579521706130728,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__el",
+      "value": 0.0,
+      "contribution": -0.004505319883642297,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ele",
+      "value": 0.0,
+      "contribution": -0.006510206631918812,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__elec",
+      "value": 0.0,
+      "contribution": 0.0019559939759883206,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__em",
+      "value": 0.0,
+      "contribution": -0.0018174896214004487,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__emo",
+      "value": 0.0,
+      "contribution": 0.0036477289584935795,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__emov",
+      "value": 0.0,
+      "contribution": 0.002829651611843857,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__en",
+      "value": 0.0,
+      "contribution": -0.0002928446102710101,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__enc",
+      "value": 0.0,
+      "contribution": -0.00026646415292122956,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__er",
+      "value": 0.1404765331918254,
+      "contribution": -0.07194827702896231,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ert",
+      "value": 0.0,
+      "contribution": -0.0056141413979730196,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__erte",
+      "value": 0.0,
+      "contribution": 0.001006570778049043,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__erv",
+      "value": 0.1787207218597789,
+      "contribution": -0.004917602854131989,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__erve",
+      "value": 0.19638763389837877,
+      "contribution": -0.20308434669845463,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__es",
+      "value": 0.0,
+      "contribution": -0.006785356426545398,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__esl",
+      "value": 0.0,
+      "contribution": 0.003329315538762452,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__esli",
+      "value": 0.0,
+      "contribution": 0.0023439719900008784,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__est",
+      "value": 0.0,
+      "contribution": 0.004947783194836144,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__est-",
+      "value": 0.0,
+      "contribution": 2.053327593427835e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__esti",
+      "value": 0.0,
+      "contribution": 0.0012573147737127521,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__et",
+      "value": 0.0,
+      "contribution": -0.008761527051361599,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ete",
+      "value": 0.0,
+      "contribution": -0.002739110034467861,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eti",
+      "value": 0.0,
+      "contribution": 0.007695633890123001,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__eu",
+      "value": 0.0,
+      "contribution": 0.0016898083858232185,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ex",
+      "value": 0.0,
+      "contribution": -0.001617191758602125,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ex-",
+      "value": 0.0,
+      "contribution": -0.0006459699075745979,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ex-s",
+      "value": 0.0,
+      "contribution": -0.004329666636402788,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ext",
+      "value": 0.0,
+      "contribution": -0.0012919210305600572,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__extr",
+      "value": 0.0,
+      "contribution": -0.012649693551979839,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__fc",
+      "value": 0.0,
+      "contribution": -0.0006714491903018725,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__fe",
+      "value": 0.0,
+      "contribution": -0.006604431091696962,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__fet",
+      "value": 0.0,
+      "contribution": -0.000947033957716634,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ge",
+      "value": 0.0,
+      "contribution": 0.0009117613492689478,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gi",
+      "value": 0.0,
+      "contribution": -0.003945573924491251,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gic",
+      "value": 0.0,
+      "contribution": -0.00580910041669371,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gin",
+      "value": 0.0,
+      "contribution": 0.002881883272491002,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gin-",
+      "value": 0.0,
+      "contribution": 0.007145831410897607,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gm",
+      "value": 0.0,
+      "contribution": -0.02043453939856211,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__gs",
+      "value": 0.0,
+      "contribution": -0.00642059654137628,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__h-",
+      "value": 0.0,
+      "contribution": -0.0020283880761322666,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__h-b",
+      "value": 0.0,
+      "contribution": -0.002943252432200473,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__h-bl",
+      "value": 0.0,
+      "contribution": -0.002943252432200473,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__h/",
+      "value": 0.0,
+      "contribution": 0.0007940938570950234,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__h/m",
+      "value": 0.0,
+      "contribution": -0.0016115745292650798,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__hb",
+      "value": 0.0,
+      "contribution": 0.020900878746570282,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__he",
+      "value": 0.0,
+      "contribution": -0.001733945144878377,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__hes",
+      "value": 0.0,
+      "contribution": -0.001090275782816068,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__hm",
+      "value": 0.0,
+      "contribution": -0.0195297888665345,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ho",
+      "value": 0.0,
+      "contribution": 0.0006690841922232748,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__hon",
+      "value": 0.0,
+      "contribution": -0.0018132421530102163,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__hon-",
+      "value": 0.0,
+      "contribution": -0.0011381978779005032,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ht",
+      "value": 0.14351960180362455,
+      "contribution": -0.04808866727735554,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__htt",
+      "value": 0.15986960321643892,
+      "contribution": -0.32879870728146504,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__http",
+      "value": 0.16019967787976389,
+      "contribution": -0.3982253774197926,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__i-",
+      "value": 0.0,
+      "contribution": -0.006801875264116618,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__i-s",
+      "value": 0.0,
+      "contribution": 0.005196840322745057,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__i-se",
+      "value": 0.0,
+      "contribution": 0.003904562690846055,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ia",
+      "value": 0.0,
+      "contribution": -0.0016497949319739952,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ian",
+      "value": 0.0,
+      "contribution": 0.00039296528896246366,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ic",
+      "value": 0.0,
+      "contribution": -0.0027264774603611972,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ic-",
+      "value": 0.0,
+      "contribution": 0.0053546489245455495,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ic-c",
+      "value": 0.0,
+      "contribution": -0.0037189265223656464,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__im",
+      "value": 0.0,
+      "contribution": -0.004044502609335134,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__imp",
+      "value": 0.0,
+      "contribution": 0.0008129900760029894,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__impl",
+      "value": 0.0,
+      "contribution": 0.001060668634390035,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__in",
+      "value": 0.0,
+      "contribution": -0.0060291253584931585,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__in-",
+      "value": 0.0,
+      "contribution": 0.007941364396032796,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__in-a",
+      "value": 0.0,
+      "contribution": 0.004703126190031907,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ing",
+      "value": 0.0,
+      "contribution": 0.0025105746519535417,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ins",
+      "value": 0.0,
+      "contribution": 0.00036819446678769787,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__inst",
+      "value": 0.0,
+      "contribution": 0.0025926497134738896,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__int",
+      "value": 0.0,
+      "contribution": -0.0025750299075333076,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__int-",
+      "value": 0.0,
+      "contribution": -0.0016794875501581464,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__inte",
+      "value": 0.0,
+      "contribution": -0.000566070112790501,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ip",
+      "value": 0.0,
+      "contribution": -0.0031940974076119276,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ipe",
+      "value": 0.0,
+      "contribution": -0.003286842140121534,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__is",
+      "value": 0.0,
+      "contribution": 0.0003254453794539761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__it",
+      "value": 0.0,
+      "contribution": -0.005126119626439955,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ite",
+      "value": 0.0,
+      "contribution": 0.005340902971844811,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ites",
+      "value": 0.0,
+      "contribution": 1.838976116148903e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ity",
+      "value": 0.0,
+      "contribution": -0.0002558684027371411,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__iv",
+      "value": 0.0,
+      "contribution": -0.010813025028308831,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ive",
+      "value": 0.0,
+      "contribution": 0.0016931663501604907,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__iz",
+      "value": 0.0,
+      "contribution": 0.005994185732064929,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__jp",
+      "value": 0.0,
+      "contribution": 0.001214400517731333,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__jp/",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__js",
+      "value": 0.0,
+      "contribution": -0.0009704833295287201,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__jso",
+      "value": 0.0,
+      "contribution": 0.0011744834402397564,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__json",
+      "value": 0.0,
+      "contribution": 0.009963324830681786,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__k-",
+      "value": 0.1555578367642669,
+      "contribution": -0.01901271189032118,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__kj",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__kjp",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__kjp/",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ks",
+      "value": 0.0,
+      "contribution": -6.183755572308178e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ks/",
+      "value": 0.0,
+      "contribution": -0.002943252432200473,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__l-",
+      "value": 0.0,
+      "contribution": -0.0049161398367622774,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__l-a",
+      "value": 0.0,
+      "contribution": -0.007872861452372447,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__la",
+      "value": 0.0,
+      "contribution": -0.014689260484824643,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lab",
+      "value": 0.0,
+      "contribution": 0.006463357719834702,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__las",
+      "value": 0.0,
+      "contribution": 0.00929838368455317,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lass",
+      "value": 0.0,
+      "contribution": 0.006272003839207597,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__le",
+      "value": 0.0,
+      "contribution": -0.007050282407798065,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__le-",
+      "value": 0.0,
+      "contribution": 0.002272080523306376,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__le-l",
+      "value": 0.0,
+      "contribution": -0.000962988513593899,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lec",
+      "value": 0.0,
+      "contribution": -0.008128758744599464,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lect",
+      "value": 0.0,
+      "contribution": -0.0014328054805134761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__li",
+      "value": 0.0,
+      "contribution": -0.006335606283540486,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lin",
+      "value": 0.0,
+      "contribution": 0.00813219858222629,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lint",
+      "value": 0.0,
+      "contribution": 0.007758783966713287,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ll",
+      "value": 0.0,
+      "contribution": -0.0017464127947362598,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lla",
+      "value": 0.0,
+      "contribution": -0.002964298841074868,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lo",
+      "value": 0.0,
+      "contribution": -0.014899332629547436,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__loa",
+      "value": 0.0,
+      "contribution": 0.004503644420295168,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__load",
+      "value": 0.0,
+      "contribution": 0.010640769265835494,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__loc",
+      "value": 0.0,
+      "contribution": 0.009828811469881694,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lock",
+      "value": 0.0,
+      "contribution": 0.003254939215019858,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lok",
+      "value": 0.0,
+      "contribution": -0.004363558889095596,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lu",
+      "value": 0.0,
+      "contribution": 0.0014562019776805796,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lug",
+      "value": 0.0,
+      "contribution": 0.0035122284026324327,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__lugi",
+      "value": 0.0,
+      "contribution": 0.0006550337804736112,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__m-",
+      "value": 0.0,
+      "contribution": -0.006983886741286868,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__m-e",
+      "value": 0.0,
+      "contribution": -0.0028974919871539275,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__m-s",
+      "value": 0.0,
+      "contribution": 0.006575891676968838,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ma",
+      "value": 0.0,
+      "contribution": -0.009621009574898157,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mag",
+      "value": 0.0,
+      "contribution": 0.004229431072425609,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mat",
+      "value": 0.0,
+      "contribution": 0.001353409757874198,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__math",
+      "value": 0.0,
+      "contribution": 0.02405086907165439,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mc",
+      "value": 0.0,
+      "contribution": -0.0017857539851221156,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ml",
+      "value": 0.0,
+      "contribution": -0.005187991722279654,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ml-",
+      "value": 0.0,
+      "contribution": 3.467544053548047e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mo",
+      "value": 0.14005645081917142,
+      "contribution": -0.08453029842372878,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mon",
+      "value": 0.0,
+      "contribution": -0.010906321918555017,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mor",
+      "value": 0.0,
+      "contribution": 0.004277292369888946,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mov",
+      "value": 0.0,
+      "contribution": 0.001977660101050671,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__move",
+      "value": 0.0,
+      "contribution": 0.001977660101050671,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mp",
+      "value": 0.0,
+      "contribution": -0.006771935295239786,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mpl",
+      "value": 0.0,
+      "contribution": 5.6117883274861324e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mple",
+      "value": 0.0,
+      "contribution": 0.004081419915283127,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ms",
+      "value": 0.0,
+      "contribution": -0.0015030728483659984,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ms/",
+      "value": 0.0,
+      "contribution": 0.004685301864548297,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__mu",
+      "value": 0.0,
+      "contribution": 0.0009345091453039471,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__muz",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__muza",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__my",
+      "value": 0.0,
+      "contribution": 0.001104438255431301,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-",
+      "value": 0.0,
+      "contribution": 0.0027249907527949814,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-a",
+      "value": 0.0,
+      "contribution": 0.001224168251508525,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-ar",
+      "value": 0.0,
+      "contribution": -0.0007061014563326255,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-i",
+      "value": 0.0,
+      "contribution": 0.0001163777947487456,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-j",
+      "value": 0.0,
+      "contribution": 0.0061849672516662065,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-t",
+      "value": 0.0,
+      "contribution": -0.001740557620250618,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-tr",
+      "value": 0.0,
+      "contribution": -0.0009459835698653478,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n-v",
+      "value": 0.0,
+      "contribution": 0.000589588354481961,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n2",
+      "value": 0.0,
+      "contribution": 0.011299148506344345,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__n3",
+      "value": 0.0,
+      "contribution": 0.002968938590403307,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__na",
+      "value": 0.0,
+      "contribution": -0.0033892158521040645,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nat",
+      "value": 0.0,
+      "contribution": 0.0017105912114350758,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nati",
+      "value": 0.0,
+      "contribution": 0.002754447423055851,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nc",
+      "value": 0.0,
+      "contribution": 0.0009888006211633974,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nca",
+      "value": 0.0,
+      "contribution": -0.000502917948223519,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nf",
+      "value": 0.0,
+      "contribution": -0.0007909577761215712,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ng",
+      "value": 0.0,
+      "contribution": 0.00020583536711235847,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__no",
+      "value": 0.0,
+      "contribution": -0.00692544359381263,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ns",
+      "value": 0.0,
+      "contribution": 0.004825577071246146,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nsp",
+      "value": 0.0,
+      "contribution": -0.00020661895225346433,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nst",
+      "value": 0.0,
+      "contribution": 0.005708227372181869,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nt",
+      "value": 0.0,
+      "contribution": 0.006774069199518207,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nt-",
+      "value": 0.0,
+      "contribution": -0.005271675712988544,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nt-c",
+      "value": 0.0,
+      "contribution": 0.0006961097166051188,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nt-p",
+      "value": 0.0,
+      "contribution": -0.0008830419656224119,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nte",
+      "value": 0.0,
+      "contribution": 0.0007345925183277965,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nter",
+      "value": 0.0,
+      "contribution": -0.0004364932426099508,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__nu",
+      "value": 0.0,
+      "contribution": -0.008067873264065736,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__oa",
+      "value": 0.0,
+      "contribution": -0.006544053575018428,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__oad",
+      "value": 0.0,
+      "contribution": 0.007966523317030098,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__oc",
+      "value": 0.1402398246265457,
+      "contribution": 0.18399741295349986,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ock",
+      "value": 0.174927526305441,
+      "contribution": -0.11385183621501181,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ock-",
+      "value": 0.2188853679751878,
+      "contribution": -0.021037270384732493,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ocks",
+      "value": 0.0,
+      "contribution": -0.0034851392515478897,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ocs",
+      "value": 0.0,
+      "contribution": -0.008555237871405701,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__od",
+      "value": 0.0,
+      "contribution": -0.0025025464502640028,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__oda",
+      "value": 0.0,
+      "contribution": 0.0005966832720611866,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__odat",
+      "value": 0.0,
+      "contribution": 0.0013725090123750843,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ok",
+      "value": 0.0,
+      "contribution": 0.00888093655394467,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ol",
+      "value": 0.0,
+      "contribution": -0.008034376454516094,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__oll",
+      "value": 0.0,
+      "contribution": 0.0041070165218352285,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__om",
+      "value": 0.0,
+      "contribution": -0.002978014527316885,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__om-",
+      "value": 0.0,
+      "contribution": -0.005996653582500973,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__om-s",
+      "value": 0.0,
+      "contribution": -0.0021170118953558353,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__on",
+      "value": 0.0,
+      "contribution": 0.002795842391167428,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__on-",
+      "value": 0.0,
+      "contribution": 0.0016839034521935411,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__on-t",
+      "value": 0.0,
+      "contribution": -0.0033956915148984483,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__onf",
+      "value": 0.0,
+      "contribution": 0.0009983094638290255,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ons",
+      "value": 0.0,
+      "contribution": -0.0004010805024168164,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__op",
+      "value": 0.0,
+      "contribution": 0.0028744503676731157,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ope",
+      "value": 0.0,
+      "contribution": -0.0016917840700237344,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__open",
+      "value": 0.0,
+      "contribution": 0.003910575695391567,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__or",
+      "value": 0.0,
+      "contribution": -0.004432032753193699,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__or-",
+      "value": 0.0,
+      "contribution": 0.00966757181576231,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__or-p",
+      "value": 0.0,
+      "contribution": -0.003185904619273835,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ora",
+      "value": 0.0,
+      "contribution": 0.0035262605007160067,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ora-",
+      "value": 0.0,
+      "contribution": 0.005497310621587178,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__orc",
+      "value": 0.0,
+      "contribution": 0.003086501149199465,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__orch",
+      "value": 0.0,
+      "contribution": 0.005505930213762946,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__orp",
+      "value": 0.0,
+      "contribution": 0.0043735976258055,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ort",
+      "value": 0.0,
+      "contribution": 0.004060350672195446,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ory",
+      "value": 0.0,
+      "contribution": 0.0003073138277082904,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ov",
+      "value": 0.0,
+      "contribution": 0.026428254916878103,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ove",
+      "value": 0.0,
+      "contribution": -0.0016105432128419271,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ove-",
+      "value": 0.0,
+      "contribution": 0.001977660101050671,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ow",
+      "value": 0.0,
+      "contribution": -0.004002333482181041,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ows",
+      "value": 0.0,
+      "contribution": 0.0049993398754765404,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__owse",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__p-",
+      "value": 0.13658341599455578,
+      "contribution": 0.18791776244279312,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__p-p",
+      "value": 0.0,
+      "contribution": -0.005385937735875777,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__p-s",
+      "value": 0.19360532292711502,
+      "contribution": -0.13893478689845848,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__p-se",
+      "value": 0.20644436177390085,
+      "contribution": 0.024114159772788947,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__p/",
+      "value": 0.0,
+      "contribution": 0.0008245941286704881,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pa",
+      "value": 0.0,
+      "contribution": -0.024963063214160596,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__par",
+      "value": 0.0,
+      "contribution": 0.004067742699446057,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pars",
+      "value": 0.0,
+      "contribution": 0.03641457775619765,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pay",
+      "value": 0.0,
+      "contribution": 0.003844652315405992,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pc",
+      "value": 0.0,
+      "contribution": 0.009598814398313189,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pe",
+      "value": 0.0,
+      "contribution": -0.001197637715100964,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pea",
+      "value": 0.0,
+      "contribution": -0.008572338142816868,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pen",
+      "value": 0.0,
+      "contribution": 0.001314734698037579,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__penc",
+      "value": 0.0,
+      "contribution": 0.0016614551941751732,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ph",
+      "value": 0.0,
+      "contribution": 0.0019113616318254078,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__phe",
+      "value": 0.0,
+      "contribution": -0.002116743349337871,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pi",
+      "value": 0.0,
+      "contribution": -0.007124508048204621,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pip",
+      "value": 0.0,
+      "contribution": 0.0004441400236398925,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pipe",
+      "value": 0.0,
+      "contribution": 0.003826678881451456,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pl",
+      "value": 0.0,
+      "contribution": -0.0016893646813112397,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ple",
+      "value": 0.0,
+      "contribution": 0.0038248998306780464,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ple-",
+      "value": 0.0,
+      "contribution": 0.0020940794133910627,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__plu",
+      "value": 0.0,
+      "contribution": 0.009111294357057185,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__plug",
+      "value": 0.0,
+      "contribution": 0.0028205961056766583,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pr",
+      "value": 0.0,
+      "contribution": 0.0004865719451589053,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pre",
+      "value": 0.0,
+      "contribution": 0.004187962922973922,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pv",
+      "value": 0.0,
+      "contribution": -0.006583117866816859,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__py",
+      "value": 0.0,
+      "contribution": 0.007775477125123418,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pys",
+      "value": 0.0,
+      "contribution": -0.006004229722919517,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pyt",
+      "value": 0.0,
+      "contribution": -0.0023595234226593985,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__pyth",
+      "value": 0.0,
+      "contribution": -0.0018496313660684067,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-",
+      "value": 0.0,
+      "contribution": -0.01625411090466535,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-e",
+      "value": 0.0,
+      "contribution": -0.0020898070102840292,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-ex",
+      "value": 0.0,
+      "contribution": -0.0016299243245086169,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-p",
+      "value": 0.0,
+      "contribution": 0.002263633496805678,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-r",
+      "value": 0.0,
+      "contribution": -0.0010302289199880961,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__r-re",
+      "value": 0.0,
+      "contribution": 0.0003656798991285554,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ra",
+      "value": 0.0,
+      "contribution": -0.012236274872694257,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ra-",
+      "value": 0.0,
+      "contribution": -0.00039289802201802383,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ran",
+      "value": 0.0,
+      "contribution": -0.00020452231336725725,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rans",
+      "value": 0.0,
+      "contribution": 0.005081168935431275,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rc",
+      "value": 0.0,
+      "contribution": -0.005327518352210477,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rch",
+      "value": 0.0,
+      "contribution": -0.00025846182196572956,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__re",
+      "value": 0.0,
+      "contribution": -0.00891751257391283,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rea",
+      "value": 0.0,
+      "contribution": -0.002463098165151544,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__reac",
+      "value": 0.0,
+      "contribution": 0.005223586512918434,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ream",
+      "value": 0.0,
+      "contribution": 0.006360646050024747,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rem",
+      "value": 0.0,
+      "contribution": -0.008244762995137768,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__remo",
+      "value": 0.0,
+      "contribution": 0.0007680112543020363,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ret",
+      "value": 0.0,
+      "contribution": 0.007849073679835573,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rete",
+      "value": 0.0,
+      "contribution": 0.0020695905801867247,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rg",
+      "value": 0.0,
+      "contribution": -0.002130617168935232,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ri",
+      "value": 0.0,
+      "contribution": -0.003577445156125711,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rit",
+      "value": 0.0,
+      "contribution": -0.004741586043757935,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rity",
+      "value": 0.0,
+      "contribution": 0.0030141457789513424,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__riz",
+      "value": 0.0,
+      "contribution": -0.004907061304859901,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ro",
+      "value": 0.0,
+      "contribution": -0.0015346757990650876,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rol",
+      "value": 0.0,
+      "contribution": -0.005484436511249789,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__roll",
+      "value": 0.0,
+      "contribution": 0.0028180408784094896,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__row",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rows",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rp",
+      "value": 0.0,
+      "contribution": -0.03171610719400122,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rpc",
+      "value": 0.0,
+      "contribution": 0.02565785482740952,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rs",
+      "value": 0.0,
+      "contribution": -0.01184498514489284,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rse",
+      "value": 0.0,
+      "contribution": 0.0005677922847436052,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rser",
+      "value": 0.0,
+      "contribution": 0.012694814415223585,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rso",
+      "value": 0.0,
+      "contribution": 0.0019257617509772413,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rsod",
+      "value": 0.0,
+      "contribution": 5.5112825741983474e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rst",
+      "value": 0.0,
+      "contribution": 0.00844312086940983,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rt",
+      "value": 0.0,
+      "contribution": -0.006730938972453955,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rte",
+      "value": 0.0,
+      "contribution": 5.736465785420681e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rv",
+      "value": 0.17198372393144384,
+      "contribution": 0.19158357560947414,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rve",
+      "value": 0.19360532292711502,
+      "contribution": -0.05194987708153748,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rver",
+      "value": 0.19638763389837877,
+      "contribution": -0.03110711381912008,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rw",
+      "value": 0.0,
+      "contribution": -0.002812738166445167,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rwi",
+      "value": 0.0,
+      "contribution": 0.0006703689344467613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__rwin",
+      "value": 0.0,
+      "contribution": 0.0006703689344467613,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ry",
+      "value": 0.0,
+      "contribution": 0.006362591336300312,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ryt",
+      "value": 0.0,
+      "contribution": 0.003163950085834048,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s-",
+      "value": 0.0,
+      "contribution": 0.0006518190332333474,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s-p",
+      "value": 0.0,
+      "contribution": 0.004154961912245516,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s-t",
+      "value": 0.0,
+      "contribution": -0.009587079919799384,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s-to",
+      "value": 0.0,
+      "contribution": 0.004360366504256599,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s/",
+      "value": 0.0,
+      "contribution": -0.012404069949375263,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s/l",
+      "value": 0.0,
+      "contribution": -0.0020017979174623357,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s/r",
+      "value": 0.0,
+      "contribution": -0.003979487059610553,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__s/t",
+      "value": 0.0,
+      "contribution": -0.0041767722171319925,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sa",
+      "value": 0.0,
+      "contribution": -0.0011899063517569024,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sam",
+      "value": 0.0,
+      "contribution": 0.00040229522918313135,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__samu",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__se",
+      "value": 0.0966179577598806,
+      "contribution": 0.06146682850203741,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__se-",
+      "value": 0.0,
+      "contribution": 0.0006781069032951419,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__se-r",
+      "value": 0.0,
+      "contribution": -0.005011290436230372,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__se/",
+      "value": 0.0,
+      "contribution": -0.0018888487306541004,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__se/d",
+      "value": 0.0,
+      "contribution": -0.0012639532497951721,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sec",
+      "value": 0.0,
+      "contribution": -0.0002722792003214073,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__secu",
+      "value": 0.0,
+      "contribution": 0.010072406027085666,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sel",
+      "value": 0.0,
+      "contribution": -0.005584336923534855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sele",
+      "value": 0.0,
+      "contribution": 0.00798007476307446,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ser",
+      "value": 0.13014109502665233,
+      "contribution": 0.08926182360723331,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__serv",
+      "value": 0.18171669445943484,
+      "contribution": -0.23256683666073577,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sl",
+      "value": 0.0,
+      "contribution": -0.017972151306122095,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sli",
+      "value": 0.0,
+      "contribution": -0.0010844561556377446,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__slin",
+      "value": 0.0,
+      "contribution": 0.0008003870614742988,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__so",
+      "value": 0.0,
+      "contribution": -0.015875620076965358,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sod",
+      "value": 0.0,
+      "contribution": 5.5112825741983474e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__soda",
+      "value": 0.0,
+      "contribution": 5.5112825741983474e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__son",
+      "value": 0.0,
+      "contribution": 0.008574714082731864,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sp",
+      "value": 0.0,
+      "contribution": 0.004628339511695914,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sp-",
+      "value": 0.0,
+      "contribution": -0.001187477522167457,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ss",
+      "value": 0.0,
+      "contribution": 0.016915339022247372,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ss/",
+      "value": 0.0,
+      "contribution": -0.005683711814566614,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__st",
+      "value": 0.0,
+      "contribution": -0.01685666058165001,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__st-",
+      "value": 0.0,
+      "contribution": 0.013005042537710032,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__st-p",
+      "value": 0.0,
+      "contribution": -0.004200111176502962,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ste",
+      "value": 0.0,
+      "contribution": -0.0003460660839150248,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sti",
+      "value": 0.0,
+      "contribution": 0.0003427671211586512,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__stin",
+      "value": 0.0,
+      "contribution": 0.0022013261250782633,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sto",
+      "value": 0.0,
+      "contribution": 0.0015133337833053318,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__stor",
+      "value": 0.0,
+      "contribution": 0.03825511876716438,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__str",
+      "value": 0.0,
+      "contribution": 0.0026360501411191195,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__stre",
+      "value": 0.0,
+      "contribution": 0.0013152492587268176,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__su",
+      "value": 0.0,
+      "contribution": -0.0026571527410792074,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__sur",
+      "value": 0.0,
+      "contribution": 0.007836423295789617,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-",
+      "value": 0.0,
+      "contribution": -0.015656076691140157,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-c",
+      "value": 0.0,
+      "contribution": -0.000895167472983503,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-co",
+      "value": 0.0,
+      "contribution": -0.0007575344212840524,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-p",
+      "value": 0.0,
+      "contribution": -0.00021002004381560593,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-pa",
+      "value": 0.0,
+      "contribution": 0.008705916142011013,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-pl",
+      "value": 0.0,
+      "contribution": -0.011911241283300894,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-s",
+      "value": 0.0,
+      "contribution": 0.0015000208013562831,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t-se",
+      "value": 0.0,
+      "contribution": 0.001156665540761186,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t/",
+      "value": 0.0,
+      "contribution": -0.0008802987746252765,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__t/b",
+      "value": 0.0,
+      "contribution": -0.001768421291118075,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ta",
+      "value": 0.0,
+      "contribution": -0.004906529127735876,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tab",
+      "value": 0.0,
+      "contribution": -0.0010883599589994572,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__taba",
+      "value": 0.0,
+      "contribution": 0.0024021853118241583,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__te",
+      "value": 0.0,
+      "contribution": -0.005538459960068792,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ter",
+      "value": 0.0,
+      "contribution": 0.007887318098064073,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tes",
+      "value": 0.0,
+      "contribution": 0.0005423466717455138,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__test",
+      "value": 0.0,
+      "contribution": 0.013184916561289197,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tex",
+      "value": 0.0,
+      "contribution": 0.0004612269105705928,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tex-",
+      "value": 0.0,
+      "contribution": -0.001897906787795017,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tf",
+      "value": 0.0,
+      "contribution": -0.0011560055672977685,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__th",
+      "value": 0.0,
+      "contribution": 0.013141004278727726,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__th-",
+      "value": 0.0,
+      "contribution": 0.0028627347132485163,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__th-b",
+      "value": 0.0,
+      "contribution": -0.002943252432200473,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__th/",
+      "value": 0.0,
+      "contribution": -0.0029991866221945832,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__the",
+      "value": 0.0,
+      "contribution": -0.0011154452111984733,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tho",
+      "value": 0.0,
+      "contribution": 0.0017954117635202937,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__thon",
+      "value": 0.0,
+      "contribution": -0.0004671713098452002,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ti",
+      "value": 0.0,
+      "contribution": -0.006933096763869347,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tin",
+      "value": 0.0,
+      "contribution": -0.001641956717188001,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ting",
+      "value": 0.0,
+      "contribution": 0.00321697004208187,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tiv",
+      "value": 0.0,
+      "contribution": 0.004872435856686242,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tive",
+      "value": 0.0,
+      "contribution": 0.0074807427774399625,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__to",
+      "value": 0.0,
+      "contribution": 0.005507453263774746,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ton",
+      "value": 0.0,
+      "contribution": -0.006532752663312727,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tor",
+      "value": 0.0,
+      "contribution": -0.00901155551365596,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tor-",
+      "value": 0.0,
+      "contribution": 0.000260281907245985,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tora",
+      "value": 0.0,
+      "contribution": 0.0007907126249711255,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tory",
+      "value": 0.0,
+      "contribution": 0.0009676902188267084,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tp",
+      "value": 0.15498439278798967,
+      "contribution": -0.00452662615669398,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tp-",
+      "value": 0.17060261851123712,
+      "contribution": -0.027809419442641585,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tp-s",
+      "value": 0.24233618999705975,
+      "contribution": -0.013005777139515172,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tr",
+      "value": 0.0,
+      "contribution": 0.0015126436565949457,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tra",
+      "value": 0.0,
+      "contribution": -0.0036943681221980485,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tran",
+      "value": 0.0,
+      "contribution": 0.0017650842552441955,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tre",
+      "value": 0.0,
+      "contribution": -0.0016098090826563833,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__trea",
+      "value": 0.0,
+      "contribution": 0.004430515668165878,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ts",
+      "value": 0.0,
+      "contribution": 0.0030664767856720954,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tsl",
+      "value": 0.0,
+      "contribution": -0.002785682209409323,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tsli",
+      "value": 0.0,
+      "contribution": 0.000378725549017393,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tt",
+      "value": 0.1396926582318891,
+      "contribution": -0.06803515912263618,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ttp",
+      "value": 0.15921896038262578,
+      "contribution": -0.3033163725382435,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ttp-",
+      "value": 0.17391752937364488,
+      "contribution": -0.15039620908308576,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tu",
+      "value": 0.0,
+      "contribution": -0.002120454239433728,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__tur",
+      "value": 0.0,
+      "contribution": 0.0004493299835575687,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__turs",
+      "value": 0.0,
+      "contribution": 5.5112825741983474e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ty",
+      "value": 0.0,
+      "contribution": -0.002692790991883663,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ug",
+      "value": 0.0,
+      "contribution": -0.010397227832121464,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ugi",
+      "value": 0.0,
+      "contribution": -0.0016325099354723073,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ugin",
+      "value": 0.0,
+      "contribution": 0.0022778653111023136,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ui",
+      "value": 0.0,
+      "contribution": 0.005506440932302292,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__un",
+      "value": 0.0,
+      "contribution": 0.0009918637599294722,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__uno",
+      "value": 0.0,
+      "contribution": -0.002430168081443575,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__up",
+      "value": 0.0,
+      "contribution": 0.008193185507454775,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__upa",
+      "value": 0.0,
+      "contribution": 0.0022398331012965897,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ur",
+      "value": 0.0,
+      "contribution": -0.000687811180811322,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__uri",
+      "value": 0.0,
+      "contribution": -0.0008039586887047009,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__urit",
+      "value": 0.0,
+      "contribution": -0.0007566092179828266,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__urs",
+      "value": 0.0,
+      "contribution": 0.0008053093546053602,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__urso",
+      "value": 0.0,
+      "contribution": 0.002619112339314291,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__us",
+      "value": 0.0,
+      "contribution": 0.0012376649828889997,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__us-",
+      "value": 0.0,
+      "contribution": 0.0004718522288572306,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ut",
+      "value": 0.0,
+      "contribution": -0.004323347336920712,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__uz",
+      "value": 0.0,
+      "contribution": -6.746546818638702e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__uza",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__uzak",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ve",
+      "value": 0.13096968463569422,
+      "contribution": 0.08587066766550083,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ve-",
+      "value": 0.0,
+      "contribution": -0.0005759032876239604,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ver",
+      "value": 0.16155315374789542,
+      "contribution": -0.09190277408543805,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vert",
+      "value": 0.0,
+      "contribution": -0.0004266561551324805,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vi",
+      "value": 0.0,
+      "contribution": -0.0007879752287976897,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vis",
+      "value": 0.0,
+      "contribution": 0.001535527673604302,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vit",
+      "value": 0.0,
+      "contribution": 7.009820470873043e-05,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vite",
+      "value": 0.0,
+      "contribution": -0.0013451922043756486,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vp",
+      "value": 0.0,
+      "contribution": -0.014387761107717932,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__vv",
+      "value": 0.0,
+      "contribution": 0.014417376972991338,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__wi",
+      "value": 0.0,
+      "contribution": 0.00087561523080326,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__win",
+      "value": 0.0,
+      "contribution": 0.0032246366236659565,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__win-",
+      "value": 0.0,
+      "contribution": -0.0002481135891151957,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ws",
+      "value": 0.0,
+      "contribution": 0.0013777409111742811,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__wse",
+      "value": 0.0,
+      "contribution": 0.002508895831768855,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__x-",
+      "value": 0.0,
+      "contribution": -0.0041799067584941995,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__x-s",
+      "value": 0.0,
+      "contribution": -0.002580822171087192,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__xa",
+      "value": 0.0,
+      "contribution": 0.002267196030844024,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__xt",
+      "value": 0.0,
+      "contribution": 0.0012795212425721384,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__xtr",
+      "value": 0.0,
+      "contribution": -0.012649693551979839,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__xtra",
+      "value": 0.0,
+      "contribution": -0.012649693551979839,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ya",
+      "value": 0.0,
+      "contribution": -0.00414922816914343,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yam",
+      "value": 0.0,
+      "contribution": 0.002350591938254309,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yaml",
+      "value": 0.0,
+      "contribution": 0.008547469535829648,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yb",
+      "value": 0.0,
+      "contribution": -0.009515107103309895,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ybl",
+      "value": 0.0,
+      "contribution": 0.0013192601204124487,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yf",
+      "value": 0.0,
+      "contribution": -0.004701976511754886,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yl",
+      "value": 0.0,
+      "contribution": -3.824079580984381e-06,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ys",
+      "value": 0.0,
+      "contribution": 0.014322599489011075,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yt",
+      "value": 0.0,
+      "contribution": -0.005233452503114776,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__yth",
+      "value": 0.0,
+      "contribution": -0.005289840111046246,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__ytho",
+      "value": 0.0,
+      "contribution": 0.0016307803920537212,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__za",
+      "value": 0.0,
+      "contribution": -0.0032643396689831412,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__zak",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__zakj",
+      "value": 0.0,
+      "contribution": 0.000403736705295761,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__zi",
+      "value": 0.0,
+      "contribution": -0.004149508891284045,
+      "group": "character patterns"
+    },
+    {
+      "feature": "characters__zz",
+      "value": 0.0,
+      "contribution": 0.0022306296032013955,
+      "group": "character patterns"
+    }
+  ],
+  "group_contributions": {
+    "character patterns": -1.6089879390913568,
+    "naming structure": 0.9474192281724902
+  },
+  "summary": "adjacent repeat count increased the naming-model output; character pattern 'http' decreased the naming-model output; character pattern 'htt' decreased the naming-model output",
+  "limitations": "Associations in this synthetic model are not causal or maliciousness evidence. Log-odds add before applying the sigmoid to obtain the final naming probability."
+}

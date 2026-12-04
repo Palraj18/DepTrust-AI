@@ -1,0 +1,24 @@
+{
+  "candidate": "synthetic-naming-v2",
+  "research_gates": {
+    "validation_gain": true,
+    "paired_final_improvement": true,
+    "final_BA": true,
+    "unseen_transform_BA": false,
+    "additivity": true,
+    "explanation_latency": true,
+    "reproducible": true,
+    "final_estimator_converged": true
+  },
+  "research_eligible": false,
+  "regression_tests_required": true,
+  "active_changed": false,
+  "note": "Activation requires the lifecycle command after successful regression checks; failing a gate retains Phase6. No alternative is selected using final test.",
+  "latency_gate_evidence": {
+    "method": "Recorded20-name complete service explanation median, uncached",
+    "median_ms": 32.28149999631569,
+    "maximum_ms": 1000
+  },
+  "regression_checks_passed": true,
+  "regression_provenance": "docs/PHASE_6_1_TESTING.md"
+}

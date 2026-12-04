@@ -1,0 +1,685 @@
+{
+  "evaluated_at": "2026-12-04T00:19:31.563175+00:00",
+  "study": "Controlled evidence-to-finding conformance",
+  "synthetic": true,
+  "cases": 12,
+  "checks": 36,
+  "passed": 36,
+  "results": [
+    {
+      "strategy": "registry_only",
+      "case": "registered",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.03260001540184021,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "absent",
+      "passed": true,
+      "expected": [
+        "package_not_found"
+      ],
+      "forbidden": [
+        "reported_malicious",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "package_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.01680001150816679,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "timeout",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "insufficient_evidence"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.014299992471933365,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "rate-limit",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "insufficient_evidence"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012699980288743973,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "missing-version",
+      "passed": true,
+      "expected": [
+        "version_not_found"
+      ],
+      "forbidden": [
+        "package_not_found",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.02340000355616212,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "unsupported",
+      "passed": true,
+      "expected": [
+        "unsupported_reference"
+      ],
+      "forbidden": [
+        "package_not_found",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "unsupported_reference"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012700038496404886,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "vulnerable",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.01379998866468668,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "malicious-and-absent",
+      "passed": true,
+      "expected": [
+        "package_not_found"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "package_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012800039257854223,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "missing-metadata",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012599979527294636,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "young-lookalike",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [
+        "reported_malicious",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012999982573091984,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "osv-outage",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.011300027836114168,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_only",
+      "case": "unresolved-version",
+      "passed": true,
+      "expected": [
+        "version_unresolved"
+      ],
+      "forbidden": [
+        "known_vulnerability",
+        "known_vulnerability",
+        "reported_malicious"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_unresolved"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012399978004395962,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "registered",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "forbidden": [],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.015700003132224083,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "absent",
+      "passed": true,
+      "expected": [
+        "package_not_found"
+      ],
+      "forbidden": [
+        "reported_malicious"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "package_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012100033927708864,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "timeout",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012499978765845299,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "rate-limit",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.011399970389902592,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "missing-version",
+      "passed": true,
+      "expected": [
+        "version_not_found"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013200042303651571,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "unsupported",
+      "passed": true,
+      "expected": [
+        "unsupported_reference"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "unsupported_reference"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.011000025551766157,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "vulnerable",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "known_vulnerability"
+      ],
+      "forbidden": [],
+      "findings": [
+        "known_vulnerability",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.015300000086426735,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "malicious-and-absent",
+      "passed": true,
+      "expected": [
+        "package_not_found",
+        "reported_malicious"
+      ],
+      "forbidden": [],
+      "findings": [
+        "package_not_found",
+        "reported_malicious"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013199984095990658,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "missing-metadata",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.012899981811642647,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "young-lookalike",
+      "passed": true,
+      "expected": [
+        "registry_exists"
+      ],
+      "forbidden": [
+        "reported_malicious"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013200042303651571,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "osv-outage",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "insufficient_evidence"
+      ],
+      "forbidden": [],
+      "findings": [
+        "insufficient_evidence",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013999990187585354,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "registry_osv",
+      "case": "unresolved-version",
+      "passed": true,
+      "expected": [
+        "version_unresolved"
+      ],
+      "forbidden": [
+        "known_vulnerability"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_unresolved"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.011599971912801266,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "registered",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "version_exists"
+      ],
+      "forbidden": [],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": 0,
+      "elapsed_ms": 0.03060000017285347,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "absent",
+      "passed": true,
+      "expected": [
+        "package_not_found"
+      ],
+      "forbidden": [
+        "reported_malicious"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories",
+        "package_not_found"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013899989426136017,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "timeout",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013200042303651571,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "rate-limit",
+      "passed": true,
+      "expected": [
+        "insufficient_evidence"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013399985618889332,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "missing-version",
+      "passed": true,
+      "expected": [
+        "version_not_found"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "version_not_found"
+      ],
+      "rule_index": 0,
+      "elapsed_ms": 0.022099993657320738,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "unsupported",
+      "passed": true,
+      "expected": [
+        "unsupported_reference"
+      ],
+      "forbidden": [
+        "package_not_found"
+      ],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories",
+        "unsupported_reference"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.013400043826550245,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "vulnerable",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "known_vulnerability"
+      ],
+      "forbidden": [],
+      "findings": [
+        "known_vulnerability",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": 0,
+      "elapsed_ms": 0.022899999748915434,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "malicious-and-absent",
+      "passed": true,
+      "expected": [
+        "package_not_found",
+        "reported_malicious"
+      ],
+      "forbidden": [],
+      "findings": [
+        "insufficient_evidence",
+        "package_not_found",
+        "reported_malicious"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.014899997040629387,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "missing-metadata",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "insufficient_evidence"
+      ],
+      "forbidden": [],
+      "findings": [
+        "insufficient_evidence",
+        "no_known_advisories",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": null,
+      "elapsed_ms": 0.02139998832717538,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "young-lookalike",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "suspicious_indicator"
+      ],
+      "forbidden": [
+        "reported_malicious"
+      ],
+      "findings": [
+        "no_known_advisories",
+        "registry_exists",
+        "suspicious_indicator",
+        "version_exists"
+      ],
+      "rule_index": 15,
+      "elapsed_ms": 0.03709999145939946,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "osv-outage",
+      "passed": true,
+      "expected": [
+        "registry_exists",
+        "insufficient_evidence"
+      ],
+      "forbidden": [],
+      "findings": [
+        "insufficient_evidence",
+        "registry_exists",
+        "version_exists"
+      ],
+      "rule_index": 0,
+      "elapsed_ms": 0.0219999928958714,
+      "explanation_fields_complete": true
+    },
+    {
+      "strategy": "hybrid",
+      "case": "unresolved-version",
+      "passed": true,
+      "expected": [
+        "version_unresolved"
+      ],
+      "forbidden": [
+        "known_vulnerability"
+      ],
+      "findings": [
+        "registry_exists",
+        "version_unresolved"
+      ],
+      "rule_index": 0,
+      "elapsed_ms": 0.018300022929906845,
+      "explanation_fields_complete": true
+    }
+  ],
+  "limitations": [
+    "Constructed evidence states test engine behavior, not real-world detection accuracy, malware prevalence or transport handling.",
+    "Application network fault handling is separately covered by backend regression tests.",
+    "Heuristic-on/off strategy comparison is an engineering ablation; no causal human-utility claim is made."
+  ]
+}

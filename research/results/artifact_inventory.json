@@ -1,0 +1,135 @@
+{
+  "created_at": "2026-12-04T06:01:51.822095+00:00",
+  "files": [
+    {
+      "path": "ADVISORY_ATTRIBUTION.md",
+      "bytes": 1241,
+      "sha256": "a6d3d04431a148ee0c68a83d87997ab954884d9847c4df2157bd8fe2e8f5b69b"
+    },
+    {
+      "path": "advisory_evaluation.json",
+      "bytes": 29421,
+      "sha256": "f3818c2936a774642f01d27fd90aa20608337000bcddce9ee6a05e6d667d4f62"
+    },
+    {
+      "path": "advisory_latency.csv",
+      "bytes": 1018,
+      "sha256": "411c358f7c39681266d59f9926ad84f9b567dcfca809613e2b75e7f7b5822910"
+    },
+    {
+      "path": "advisory_metrics.csv",
+      "bytes": 610,
+      "sha256": "61919de3f0119e98b8e01c707539ade9a2b535ccc9e501cbd7626be71bd4d3b3"
+    },
+    {
+      "path": "advisory_predictions.csv",
+      "bytes": 7404,
+      "sha256": "adb2993353fd692e77ad9136df037afa48faf4a20e6b66f5da0fd48e0c1d5030"
+    },
+    {
+      "path": "advisory_scan_evidence.json",
+      "bytes": 1456624,
+      "sha256": "50c03cc4bda41150ae1c7b2adb7e073defd5eb7cca4fac647054e6b6cd1e5332"
+    },
+    {
+      "path": "advisory_sources.json",
+      "bytes": 24271,
+      "sha256": "1a61f64f4b6e4d1fa6feaca05f806a9d715178508b1b706b75d97a92ffa7ef88"
+    },
+    {
+      "path": "controlled_evaluation.json",
+      "bytes": 16887,
+      "sha256": "cee4200d2885533ab7e635a3be70967170ca2efda40284df3bf1089cb15817fe"
+    },
+    {
+      "path": "dataset_audit.json",
+      "bytes": 2632,
+      "sha256": "e05db9b6791c411cc949511184076ac5b029b39b9dfeb3f484ed54130be82283"
+    },
+    {
+      "path": "dataset_provenance.json",
+      "bytes": 1148,
+      "sha256": "11e0df2db2235c39d0068eee4e634ac98f5f798228a2ab7992fe9d801f602027"
+    },
+    {
+      "path": "execution_progress.json",
+      "bytes": 1188,
+      "sha256": "158851026bb9e3a5e8cd75d26309c42cf9773348087dce0049c5a9c78fa0e92a"
+    },
+    {
+      "path": "feature_config.json",
+      "bytes": 802,
+      "sha256": "ea1e2e4a4c4122f7a0d65e2311a133b642530490ce3b2bde4ef9262c2478731c"
+    },
+    {
+      "path": "figures/dataset_and_registry.png",
+      "bytes": 64860,
+      "sha256": "ec101baa6d238ee777926a5f51b83955e3dbedf3dd5dd479a82d8df484d4fe1b"
+    },
+    {
+      "path": "figures/dataset_and_registry.svg",
+      "bytes": 49304,
+      "sha256": "e8a837b3f742851f8c20d6c13cbf2ae3f22050844c65f1762051271618523e12"
+    },
+    {
+      "path": "figures/strategy_pilot.png",
+      "bytes": 77740,
+      "sha256": "e06853276d690585af6ebbbaeba1ca028f89b66e4f7f74619664cbf40f15ac4f"
+    },
+    {
+      "path": "figures/strategy_pilot.svg",
+      "bytes": 54067,
+      "sha256": "6edcb32d96637389a45ad5526ce0572e087d2dacd10c896312972c53c656b6ae"
+    },
+    {
+      "path": "lexical_features.csv",
+      "bytes": 31558,
+      "sha256": "2980e23fdee65ed7211ccd4662e28620f930d00c451b612b01e5bea7b23beeab"
+    },
+    {
+      "path": "model_decision.json",
+      "bytes": 2820,
+      "sha256": "be1f2b7a7fa6adb6e6393d40baee6603a9b1d6f24904578b56934e5f0757a15b"
+    },
+    {
+      "path": "NAMES_CAN_HURT_LICENSE.txt",
+      "bytes": 1082,
+      "sha256": "9df6de11460436b18812ed0c9dc834ce47143d8ef8c1483736bdbd51f79685ed"
+    },
+    {
+      "path": "observations.json",
+      "bytes": 274133,
+      "sha256": "dd91dd014f9f044294b93801ac0ed24e6565ce088fa3481cb8442a5135ce2264"
+    },
+    {
+      "path": "registry_observations.csv",
+      "bytes": 16856,
+      "sha256": "031da6942562adf2786c96f8bc3b54c26817b82a0673f6b1e832e470266e2170"
+    },
+    {
+      "path": "registry_revalidation.json",
+      "bytes": 362473,
+      "sha256": "ac8f1db35c965cb648d3310e292378a90ca826fb4189483066340bd3ecd89e68"
+    },
+    {
+      "path": "scaling_latency.csv",
+      "bytes": 4822,
+      "sha256": "a690b8f7acb5a8b67f6100d22eb7d3529e300227c85e69abaade937f147ec1cb"
+    },
+    {
+      "path": "scaling_latency.json",
+      "bytes": 24701,
+      "sha256": "9f12854f862c09a5a182c11f86c3ae9cad1ded88d1bd663a8611a040c1136a5e"
+    },
+    {
+      "path": "supplementary_audit.json",
+      "bytes": 5666,
+      "sha256": "1715671936bb17fd5e5ad8c9042a258d8e77f1051dd1a9e98e90b854465594cd"
+    },
+    {
+      "path": "TRENDMICRO_LICENSE.txt",
+      "bytes": 1072,
+      "sha256": "5e10857703bb9e2c633e789dd7359491b6f17da64846682ba9306c10bcb7cd10"
+    }
+  ]
+}

@@ -1,0 +1,799 @@
+{
+  "checked_date": "2026-12-04",
+  "packages": [
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi",
+      "version": "0.165.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "starlette>=1.6.0",
+        "anyio>=4.1.0",
+        "pydantic>=2.9.0",
+        "typing-extensions>=4.8.0",
+        "typing-inspection>=0.4.2",
+        "annotated-doc>=0.0.2",
+        "opentelemetry-api>=1.44.0",
+        "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+        "fastar>=0.9.0; extra == \"standard\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+        "httpx2>=2.0.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "pydantic-settings>=2.0.0; extra == \"standard\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+        "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+        "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+        "httpx2>=2.0.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "fastapi-0.165.1-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/fastapi/0.165.1/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "click>=7.0",
+        "h11>=0.8",
+        "httptools>=0.8.0; extra == \"standard\"",
+        "python-dotenv>=0.13; extra == \"standard\"",
+        "pyyaml>=5.1; extra == \"standard\"",
+        "uvloop>=0.15.1; (sys_platform != \"win32\" and (sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\")) and extra == \"standard\"",
+        "watchfiles>=0.20; extra == \"standard\"",
+        "websockets>=13.0; extra == \"standard\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "uvicorn-0.55.0-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/uvicorn/0.55.0/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpx",
+      "version": "0.29.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+        "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+        "click==8.*; extra == \"cli\"",
+        "pygments==2.*; extra == \"cli\"",
+        "rich<15,>=10; extra == \"cli\"",
+        "h2<5,>=3; extra == \"http2\"",
+        "socksio==1.*; extra == \"socks\"",
+        "zstandard>=0.18.0; extra == \"zstd\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "httpx-0.29.0-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/httpx/0.29.0/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4",
+        "email-validator>=2.0.0; extra == \"email\"",
+        "tzdata; platform_system == \"Windows\" and extra == \"timezone\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "pydantic-2.14.4-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/pydantic/2.14.4/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "pydantic>=2.7.0",
+        "python-dotenv>=1.2.2",
+        "typing-extensions>=4.0.0",
+        "typing-inspection>=0.4.0",
+        "boto3>=1.35.0; extra == \"aws-secrets-manager\"",
+        "boto3>=1.35.0; extra == \"aws-systems-manager\"",
+        "azure-identity>=1.16.0; extra == \"azure-key-vault\"",
+        "azure-keyvault-secrets>=4.8.0; extra == \"azure-key-vault\"",
+        "google-cloud-secret-manager>=2.23.1; extra == \"gcp-secret-manager\"",
+        "pyyaml>=6.0.1; extra == \"yaml\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "pydantic_settings-2.16.4-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/pydantic-settings/2.16.4/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "packaging",
+      "version": "26.4",
+      "requires_python": ">=3.10",
+      "requires_dist": null,
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "packaging-26.4-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/packaging/26.4/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "requires_python": ">=3.11",
+      "requires_dist": null,
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "python_multipart-0.0.34-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/python-multipart/0.0.34/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "typing_extensions>=4.0; python_version < \"3.11\"",
+        "cryptography>=3.4.0; extra == \"crypto\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "pyjwt-2.15.1-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/PyJWT/2.15.1/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest",
+      "version": "9.2.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "colorama>=0.4; sys_platform == \"win32\"",
+        "exceptiongroup>=1; python_version < \"3.11\"",
+        "iniconfig>=2",
+        "packaging>=24",
+        "pluggy<2,>=1.6",
+        "pygments>=2.15",
+        "tomli>=2; python_version < \"3.11\"",
+        "argcomplete; extra == \"dev\"",
+        "asynctest; python_version < \"3.11\" and extra == \"dev\"",
+        "attrs>=23.1; extra == \"dev\"",
+        "coverage>=7.5; extra == \"dev\"",
+        "hypothesis>=6.75; extra == \"dev\"",
+        "mock; extra == \"dev\"",
+        "numpy>=1.26; extra == \"dev\"",
+        "pexpect>=4.9; extra == \"dev\"",
+        "pytest-xdist>=3.5; extra == \"dev\"",
+        "pyyaml; extra == \"dev\"",
+        "requests; extra == \"dev\"",
+        "setuptools; extra == \"dev\"",
+        "xmlschema; extra == \"dev\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "pytest-9.2.0-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/pytest/9.2.0/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numpy>=1.24.1",
+        "scipy>=1.10.0",
+        "joblib>=1.4.0",
+        "narwhals>=2.0.1",
+        "threadpoolctl>=3.5.0"
+      ],
+      "windows_cp311_wheels": [
+        "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl"
+      ],
+      "universal_wheels": [],
+      "source_url": "https://pypi.org/pypi/scikit-learn/1.9.1/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "shap",
+      "version": "0.54.1",
+      "requires_python": ">=3.12",
+      "requires_dist": [
+        "numpy>=2",
+        "scipy",
+        "scikit-learn",
+        "pandas",
+        "tqdm>=4.27.0",
+        "packaging>20.9",
+        "slicer==0.0.8",
+        "cloudpickle",
+        "shap-cuda==0.54.1; extra == \"cuda\""
+      ],
+      "windows_cp311_wheels": [
+        "shap-0.54.1-cp312-abi3-win_amd64.whl"
+      ],
+      "universal_wheels": [],
+      "source_url": "https://pypi.org/pypi/shap/0.54.1/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "supabase",
+      "version": "2.34.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "realtime==2.34.1",
+        "supabase-functions==2.34.1",
+        "storage3==2.34.1",
+        "supabase-auth==2.34.1",
+        "postgrest==2.34.1",
+        "httpx<0.29,>=0.26",
+        "yarl>=1.22.0",
+        "storage3[iceberg]==2.34.1; extra == \"iceberg\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [
+        "supabase-2.34.1-py3-none-any.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/supabase/2.34.1/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "numpy",
+      "version": "2.5.5",
+      "requires_python": ">=3.12",
+      "requires_dist": null,
+      "windows_cp311_wheels": [],
+      "universal_wheels": [],
+      "source_url": "https://pypi.org/pypi/numpy/2.5.5/json"
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "scipy",
+      "version": "1.18.1",
+      "requires_python": ">=3.12",
+      "requires_dist": [
+        "numpy<2.8,>=2.0.0",
+        "pytest>=8.0.0; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "asv; extra == \"test\"",
+        "mpmath; extra == \"test\"",
+        "gmpy2; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "scikit-umfpack; extra == \"test\"",
+        "pooch; extra == \"test\"",
+        "hypothesis>=6.30; extra == \"test\"",
+        "array-api-strict>=2.3.1; extra == \"test\"",
+        "Cython; extra == \"test\"",
+        "meson; extra == \"test\"",
+        "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+        "scipy-doctest>=2.0.0; extra == \"test\"",
+        "sphinx<8.2.0,>=5.0.0; extra == \"doc\"",
+        "intersphinx_registry; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+        "sphinx-copybutton; extra == \"doc\"",
+        "sphinx-design>=0.4.0; extra == \"doc\"",
+        "matplotlib>=3.5; extra == \"doc\"",
+        "numpydoc; extra == \"doc\"",
+        "jupytext; extra == \"doc\"",
+        "myst-nb>=1.2.0; extra == \"doc\"",
+        "pooch; extra == \"doc\"",
+        "jupyterlite-sphinx>=0.19.1; extra == \"doc\"",
+        "jupyterlite-pyodide-kernel; extra == \"doc\"",
+        "linkify-it-py; extra == \"doc\"",
+        "tabulate; extra == \"doc\"",
+        "click<8.3.0; extra == \"dev\"",
+        "spin; extra == \"dev\"",
+        "mypy==1.19.1; extra == \"dev\"",
+        "pyrefly==0.63.0; extra == \"dev\"",
+        "typing_extensions; extra == \"dev\"",
+        "types-psutil; extra == \"dev\"",
+        "pycodestyle; extra == \"dev\"",
+        "ruff>=0.12.0; extra == \"dev\"",
+        "cython-lint>=0.12.2; extra == \"dev\""
+      ],
+      "windows_cp311_wheels": [],
+      "universal_wheels": [],
+      "source_url": "https://pypi.org/pypi/scipy/1.18.1/json"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.1",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "peerDependencies": null,
+      "dependencies": null,
+      "source_url": "https://registry.npmjs.org/react/19.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "engines": null,
+      "peerDependencies": {
+        "react": "^19.3.1"
+      },
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "source_url": "https://registry.npmjs.org/react-dom/19.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite",
+      "version": "8.4.1",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+      },
+      "dependencies": {
+        "postcss": "^8.5.34",
+        "rolldown": "~1.3.4",
+        "picomatch": "^4.0.7",
+        "tinyglobby": "^0.2.17",
+        "lightningcss": "^1.33.0"
+      },
+      "source_url": "https://registry.npmjs.org/vite/8.4.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitejs/plugin-react",
+      "version": "6.3.1",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "vite": "^8.0.0",
+        "oxc-transform-react": ">=0.152.0 <0.157.0",
+        "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+        "babel-plugin-react-compiler": "^1.0.0"
+      },
+      "dependencies": {
+        "@rolldown/pluginutils": "^1.1.1"
+      },
+      "source_url": "https://registry.npmjs.org/%40vitejs%2Fplugin-react/6.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "engines": null,
+      "peerDependencies": null,
+      "dependencies": null,
+      "source_url": "https://registry.npmjs.org/tailwindcss/4.3.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "engines": null,
+      "peerDependencies": {
+        "vite": "^5.2.0 || ^6 || ^7 || ^8"
+      },
+      "dependencies": {
+        "tailwindcss": "4.3.5",
+        "@tailwindcss/node": "4.3.5",
+        "@tailwindcss/oxide": "4.3.5"
+      },
+      "source_url": "https://registry.npmjs.org/%40tailwindcss%2Fvite/4.3.5"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "shadcn",
+      "version": "4.24.0",
+      "engines": {
+        "node": ">=20.18.1"
+      },
+      "peerDependencies": null,
+      "dependencies": {
+        "cn": "^0.2.4",
+        "ora": "^8.2.0",
+        "zod": "^4.2.0",
+        "diff": "^8.0.2",
+        "open": "^11.0.4",
+        "execa": "^9.6.0",
+        "kleur": "^4.1.5",
+        "socks": "^2.8.8",
+        "dedent": "^1.6.0",
+        "recast": "^0.23.11",
+        "undici": "^7.30.1",
+        "postcss": "^8.5.23",
+        "prompts": "^2.4.2",
+        "fs-extra": "^11.3.1",
+        "ts-morph": "^28.0.0",
+        "commander": "^14.0.0",
+        "deepmerge": "^4.3.1",
+        "fast-glob": "^3.3.3",
+        "fuzzysort": "^3.1.0",
+        "@babel/core": "^7.28.0",
+        "browserslist": "^4.29.3",
+        "@babel/parser": "^7.28.0",
+        "tsconfig-paths": "^4.2.0",
+        "@dotenvx/dotenvx": "^1.48.4",
+        "@shadcn/registry": "0.3.0",
+        "stringify-object": "^5.0.0",
+        "postcss-selector-parser": "^7.1.6",
+        "@babel/preset-typescript": "^7.27.1",
+        "validate-npm-package-name": "^7.0.1",
+        "@modelcontextprotocol/server": "^2.3.1",
+        "@types/validate-npm-package-name": "^4.0.2",
+        "@babel/plugin-transform-typescript": "^7.28.0"
+      },
+      "source_url": "https://registry.npmjs.org/shadcn/4.24.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "recharts",
+      "version": "3.11.3",
+      "engines": {
+        "node": ">=18"
+      },
+      "peerDependencies": {
+        "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+        "react-is": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+        "react-dom": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+        "@types/react": "*"
+      },
+      "dependencies": {
+        "immer": "^11.1.8",
+        "reselect": "5.2.0",
+        "es-toolkit": "^1.39.3",
+        "react-redux": "8.x.x || 9.x.x",
+        "eventemitter3": "^5.0.1",
+        "tiny-invariant": "^1.3.3",
+        "victory-vendor": "^38.1.1",
+        "@reduxjs/toolkit": "^1.9.0 || 2.x.x",
+        "decimal.js-light": "^2.5.1",
+        "use-sync-external-store": "^1.2.2"
+      },
+      "source_url": "https://registry.npmjs.org/recharts/3.11.3"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@supabase/supabase-js",
+      "version": "2.120.0",
+      "engines": {
+        "node": ">=22.0.0"
+      },
+      "peerDependencies": {
+        "@opentelemetry/api": ">=1.0.0"
+      },
+      "dependencies": {
+        "@supabase/auth-js": "2.120.0",
+        "@supabase/storage-js": "2.120.0",
+        "@supabase/realtime-js": "2.120.0",
+        "@supabase/functions-js": "2.120.0",
+        "@supabase/postgrest-js": "2.120.0"
+      },
+      "source_url": "https://registry.npmjs.org/%40supabase%2Fsupabase-js/2.120.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-is",
+      "version": "19.3.1",
+      "engines": null,
+      "peerDependencies": null,
+      "dependencies": null,
+      "source_url": "https://registry.npmjs.org/react-is/19.3.1"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "semver",
+      "version": "7.8.6",
+      "engines": {
+        "node": ">=10"
+      },
+      "peerDependencies": null,
+      "dependencies": null,
+      "source_url": "https://registry.npmjs.org/semver/7.8.6"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "npm",
+      "version": "12.2.3",
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      },
+      "peerDependencies": null,
+      "dependencies": {
+        "ms": "^2.1.2",
+        "ini": "^7.0.0",
+        "tar": "^7.5.22",
+        "diff": "^8.0.2",
+        "glob": "^13.0.6",
+        "nopt": "^10.0.1",
+        "read": "^6.0.0",
+        "ssri": "^14.0.0",
+        "archy": "~1.0.0",
+        "chalk": "^5.6.2",
+        "p-map": "^7.0.4",
+        "which": "^7.0.0",
+        "abbrev": "^5.0.0",
+        "pacote": "^22.0.1",
+        "semver": "^7.8.6",
+        "cacache": "^21.0.1",
+        "ci-info": "^4.4.0",
+        "is-cidr": "^7.0.0",
+        "minipass": "^7.1.3",
+        "node-gyp": "^13.0.0",
+        "proc-log": "^7.0.0",
+        "bin-links": "^7.0.1",
+        "libnpmorg": "^9.0.0",
+        "minimatch": "^10.2.5",
+        "treeverse": "^3.0.0",
+        "@npmcli/fs": "^6.0.0",
+        "libnpmdiff": "^9.0.5",
+        "libnpmexec": "^11.0.6",
+        "libnpmfund": "^8.0.5",
+        "libnpmpack": "^10.0.5",
+        "libnpmteam": "^9.0.0",
+        "text-table": "~0.2.0",
+        "@npmcli/git": "^8.0.0",
+        "fs-minipass": "^3.0.3",
+        "graceful-fs": "^4.2.11",
+        "npm-profile": "^13.0.1",
+        "libnpmaccess": "^11.0.0",
+        "libnpmsearch": "^10.0.0",
+        "@sigstore/tuf": "^5.0.0",
+        "libnpmpublish": "^12.0.1",
+        "libnpmversion": "^9.0.0",
+        "@npmcli/config": "^11.2.1",
+        "@npmcli/redact": "^5.0.0",
+        "supports-color": "^10.2.2",
+        "hosted-git-info": "^10.1.1",
+        "npm-package-arg": "^14.0.0",
+        "qrcode-terminal": "^0.12.0",
+        "@npmcli/arborist": "^10.0.5",
+        "npm-audit-report": "^8.0.0",
+        "init-package-json": "^9.0.0",
+        "make-fetch-happen": "^16.0.1",
+        "minipass-pipeline": "^1.2.4",
+        "npm-pick-manifest": "^12.0.0",
+        "npm-user-validate": "^5.0.0",
+        "@npmcli/run-script": "^11.0.0",
+        "npm-install-checks": "^9.0.0",
+        "npm-registry-fetch": "^20.0.1",
+        "tiny-relative-date": "^2.0.2",
+        "fastest-levenshtein": "^1.0.16",
+        "parse-conflict-json": "^6.0.0",
+        "@npmcli/package-json": "^8.0.0",
+        "@npmcli/promise-spawn": "^10.0.1",
+        "spdx-expression-parse": "^4.0.0",
+        "@npmcli/map-workspaces": "^6.0.0",
+        "validate-npm-package-name": "^8.0.0",
+        "@npmcli/metavuln-calculator": "^10.0.0",
+        "@isaacs/string-locale-compare": "^1.1.0",
+        "json-parse-even-better-errors": "^6.0.0"
+      },
+      "source_url": "https://registry.npmjs.org/npm/12.2.3"
+    }
+  ],
+  "python311_alternatives_and_transitive_check": [
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "requires_python": ">=3.11",
+      "requires_dist": null,
+      "wheels": [
+        "numpy-2.4.6-cp311-cp311-win_amd64.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/numpy/2.4.6/json"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numpy<2.7,>=1.26.4",
+        "pytest>=8.0.0; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "asv; extra == \"test\"",
+        "mpmath; extra == \"test\"",
+        "gmpy2; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "scikit-umfpack; extra == \"test\"",
+        "pooch; extra == \"test\"",
+        "hypothesis>=6.30; extra == \"test\"",
+        "array-api-strict>=2.3.1; extra == \"test\"",
+        "Cython; extra == \"test\"",
+        "meson; extra == \"test\"",
+        "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+        "sphinx<8.2.0,>=5.0.0; extra == \"doc\"",
+        "intersphinx_registry; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+        "sphinx-copybutton; extra == \"doc\"",
+        "sphinx-design>=0.4.0; extra == \"doc\"",
+        "matplotlib>=3.5; extra == \"doc\"",
+        "numpydoc; extra == \"doc\"",
+        "jupytext; extra == \"doc\"",
+        "myst-nb>=1.2.0; extra == \"doc\"",
+        "pooch; extra == \"doc\"",
+        "jupyterlite-sphinx>=0.19.1; extra == \"doc\"",
+        "jupyterlite-pyodide-kernel; extra == \"doc\"",
+        "linkify-it-py; extra == \"doc\"",
+        "tabulate; extra == \"doc\"",
+        "click<8.3.0; extra == \"dev\"",
+        "spin; extra == \"dev\"",
+        "mypy==1.10.0; extra == \"dev\"",
+        "typing_extensions; extra == \"dev\"",
+        "types-psutil; extra == \"dev\"",
+        "pycodestyle; extra == \"dev\"",
+        "ruff>=0.12.0; extra == \"dev\"",
+        "cython-lint>=0.12.2; extra == \"dev\""
+      ],
+      "wheels": [
+        "scipy-1.17.1-cp311-cp311-win_amd64.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/scipy/1.17.1/json"
+    },
+    {
+      "name": "shap",
+      "version": "0.51.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "numpy>=2",
+        "scipy",
+        "scikit-learn",
+        "pandas",
+        "tqdm>=4.27.0",
+        "packaging>20.9",
+        "slicer==0.0.8",
+        "numba<0.63; sys_platform == \"darwin\" and platform_machine == \"x86_64\"",
+        "numba; sys_platform != \"darwin\" or platform_machine != \"x86_64\"",
+        "llvmlite<0.46; sys_platform == \"darwin\" and platform_machine == \"x86_64\"",
+        "llvmlite; sys_platform != \"darwin\" or platform_machine != \"x86_64\"",
+        "cloudpickle",
+        "typing-extensions",
+        "matplotlib; extra == \"plots\"",
+        "ipython; extra == \"plots\"",
+        "lime; extra == \"others\"",
+        "scikit-learn; extra == \"download-datasets\"",
+        "matplotlib; extra == \"docs\"",
+        "ipython; extra == \"docs\"",
+        "numpydoc; extra == \"docs\"",
+        "sphinx_rtd_theme; extra == \"docs\"",
+        "sphinx; extra == \"docs\"",
+        "nbsphinx; extra == \"docs\"",
+        "sphinx_github_changelog; extra == \"docs\"",
+        "myst-parser; extra == \"docs\"",
+        "requests; extra == \"docs\"",
+        "ipywidgets; extra == \"docs\"",
+        "pytest; extra == \"test-core\"",
+        "pytest-mpl; extra == \"test-core\"",
+        "pytest-cov; extra == \"test-core\"",
+        "mypy; extra == \"test-core\"",
+        "pytest; extra == \"test\"",
+        "pytest-mpl; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "xgboost; extra == \"test\"",
+        "lightgbm; extra == \"test\"",
+        "catboost; python_version < \"3.14\" and extra == \"test\"",
+        "gpboost==1.6.3.1; python_version < \"3.14\" and extra == \"test\"",
+        "ngboost; extra == \"test\"",
+        "pyspark; extra == \"test\"",
+        "pyod; extra == \"test\"",
+        "transformers<4.54.0; extra == \"test\"",
+        "tf-keras; extra == \"test\"",
+        "protobuf; extra == \"test\"",
+        "torch; python_version < \"3.14\" and extra == \"test\"",
+        "torchvision; python_version < \"3.14\" and extra == \"test\"",
+        "tensorflow; python_version < \"3.14\" and extra == \"test\"",
+        "sentencepiece; extra == \"test\"",
+        "opencv-python; extra == \"test\"",
+        "numpy>=2.0; extra == \"test\"",
+        "numba==0.63.0; extra == \"test\"",
+        "causalml; extra == \"test\"",
+        "selenium; extra == \"test\"",
+        "jupyter; extra == \"test-notebooks\"",
+        "nbconvert; extra == \"test-notebooks\"",
+        "nbformat; extra == \"test-notebooks\"",
+        "nlp; extra == \"test-notebooks\"",
+        "transformers; extra == \"test-notebooks\"",
+        "datasets; extra == \"test-notebooks\"",
+        "keras; extra == \"test-notebooks\"",
+        "nbtest-plugin; extra == \"nbtest\"",
+        "nbtest-gen; extra == \"nbtest\"",
+        "nbtest-lab-extension; extra == \"nbtest\""
+      ],
+      "wheels": [
+        "shap-0.51.0-cp311-cp311-win_amd64.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/shap/0.51.0/json"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+        "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+        "click==8.*; extra == \"cli\"",
+        "pygments==2.*; extra == \"cli\"",
+        "rich<14,>=10; extra == \"cli\"",
+        "h2<5,>=3; extra == \"http2\"",
+        "socksio==1.*; extra == \"socks\"",
+        "zstandard>=0.18.0; extra == \"zstd\""
+      ],
+      "wheels": [],
+      "source_url": "https://pypi.org/pypi/httpx/0.28.1/json"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "typing-extensions>=4.16.0"
+      ],
+      "wheels": [
+        "pydantic_core-2.50.5-cp311-cp311-win_amd64.whl"
+      ],
+      "source_url": "https://pypi.org/pypi/pydantic-core/2.50.5/json"
+    }
+  ]
+}

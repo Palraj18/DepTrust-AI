@@ -1,0 +1,24 @@
+{
+  "method": "Diagnostic only: same frozen selected C=1 architecture, primal optimizer, training-only folds. Does not replace artifacts, change selection/threshold or reevaluate final labels.",
+  "folds": [
+    {
+      "iterations": 34,
+      "convergence_warning": false,
+      "BA": 0.6763157894736842
+    },
+    {
+      "iterations": 26,
+      "convergence_warning": false,
+      "BA": 0.6757894736842105
+    },
+    {
+      "iterations": 35,
+      "convergence_warning": false,
+      "BA": 0.6714135021097046
+    }
+  ],
+  "converged_mean_cv_BA": 0.6745062550891997,
+  "selected_full_fit_iterations": 212,
+  "initial_warning_scope": "Dual solver reached5000 iterations in selected CV folds and reduced learning-curve subsets. Full selected fit converged in212 iterations.",
+  "limitation": "Initial CV/learning-curve figures retain original approximate solver results; convergence-confirmation scores are supplementary."
+}

@@ -1,0 +1,4 @@
+abstention_rate,accuracy,applicable,auc_note,coverage,decided,f1,false_negative_rate,false_positive_rate,fn,fp,n,operational_recall,pr_auc,precision,recall,roc_auc,strategy,tn,tp,unknown_negative,unknown_positive,unresolved_positive_fraction
+1.0,,False,No continuous validated model score for this task.,0.0,0,,,,0,0,16,0.0,,,,,registry_only,0,0,8,8,1.0
+0.0,1.0,True,No continuous validated model score for this task.,1.0,16,1.0,0.0,0.0,0,0,16,1.0,,1.0,1.0,,registry_osv,8,8,0,0,0.0
+0.0,1.0,True,No continuous validated model score for this task.,1.0,16,1.0,0.0,0.0,0,0,16,1.0,,1.0,1.0,,hybrid,8,8,0,0,0.0

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "task": "Specific frozen-advisory membership at exact version boundaries",
+  "truth_method": "Manually transcribed introduced/fixed boundaries from four OSV source records before detector query. False means this advisory does not affect this version; it does not mean the version is safe.",
+  "license": "Derived boundary annotations by DepTrust; underlying GitHub/PyPI advisory records CC-BY-4.0, retained in results/advisory_sources.json.",
+  "cases": [
+    {"ecosystem":"PyPI","name":"requests","version":"2.19.0","advisory":"PYSEC-2018-28","expected":true},
+    {"ecosystem":"PyPI","name":"requests","version":"2.19.1","advisory":"PYSEC-2018-28","expected":true},
+    {"ecosystem":"PyPI","name":"requests","version":"2.20.0","advisory":"PYSEC-2018-28","expected":false},
+    {"ecosystem":"PyPI","name":"requests","version":"2.31.0","advisory":"PYSEC-2018-28","expected":false},
+    {"ecosystem":"PyPI","name":"requests","version":"2.2.1","advisory":"PYSEC-2023-74","expected":false},
+    {"ecosystem":"PyPI","name":"requests","version":"2.3.0","advisory":"PYSEC-2023-74","expected":true},
+    {"ecosystem":"PyPI","name":"requests","version":"2.30.0","advisory":"PYSEC-2023-74","expected":true},
+    {"ecosystem":"PyPI","name":"requests","version":"2.31.0","advisory":"PYSEC-2023-74","expected":false},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.19","advisory":"GHSA-35jh-r3h4-6jhm","expected":true},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.20","advisory":"GHSA-35jh-r3h4-6jhm","expected":true},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.21","advisory":"GHSA-35jh-r3h4-6jhm","expected":false},
+    {"ecosystem":"npm","name":"lodash-es","version":"4.17.21","advisory":"GHSA-35jh-r3h4-6jhm","expected":false},
+    {"ecosystem":"npm","name":"lodash","version":"3.10.1","advisory":"GHSA-29mw-wpgm-hmr9","expected":false},
+    {"ecosystem":"npm","name":"lodash","version":"4.0.0","advisory":"GHSA-29mw-wpgm-hmr9","expected":true},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.20","advisory":"GHSA-29mw-wpgm-hmr9","expected":true},
+    {"ecosystem":"npm","name":"lodash","version":"4.17.21","advisory":"GHSA-29mw-wpgm-hmr9","expected":false}
+  ]
+}

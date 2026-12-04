@@ -1,0 +1,31 @@
+{
+  "balanced_accuracy": 0.5816326530612245,
+  "confusion_matrix": [
+    [
+      34,
+      15
+    ],
+    [
+      52,
+      46
+    ]
+  ],
+  "false_positive_names": [
+    "asyncio-mqtt",
+    "backpressure",
+    "chromadb",
+    "cryptography",
+    "faiss-cpu",
+    "motor",
+    "oic",
+    "optimum",
+    "psycopg2",
+    "psycopg2-binary",
+    "pyoneer",
+    "sse-starlette",
+    "jsdom",
+    "prompts",
+    "rxjs"
+  ],
+  "false_negative_count": 52
+}

@@ -1,0 +1,139 @@
+import { useState } from 'react';
+import { Play, Sparkles, Eraser } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Textarea } from '@/components/ui/Input';
+import { Alert } from '@/components/ui/Alert';
+import { StrategySelector } from '@/components/scanner/StrategySelector';
+import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
+import {
+  BACKEND_LIMITS,
+  EXAMPLE_PACKAGE_JSON,
+  EXAMPLE_REQUIREMENTS_TXT,
+  validateManifestText,
+} from '@/utils/validation';
+import { formatBytes } from '@/utils/formatters';
+
+export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) {
+  const [content, setContent] = useState('');
+  const [scanName, setScanName] = useState('');
+  const [strategy, setStrategy] = useState('hybrid');
+  const [aiOrigin, setAiOrigin] = useState(false);
+  const [localError, setLocalError] = useState(null);
+
+  const byteCount = new TextEncoder().encode(content).length;
+  const lineCount = content ? content.split(/\r\n|\r|\n/).length : 0;
+
+  const handleLoadExample = () => {
+    setLocalError(null);
+    setContent(manifestType === 'package.json' ? EXAMPLE_PACKAGE_JSON : EXAMPLE_REQUIREMENTS_TXT);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const validationError = validateManifestText(manifestType, content);
+    if (validationError) {
+      setLocalError(validationError);
+      return;
+    }
+    setLocalError(null);
+    try {
+      const res = await mutation.mutateAsync({
+        manifest_type: manifestType,
+        content,
+        strategy,
+        ai_generated_origin: aiOrigin,
+        scan_name: scanName.trim() || undefined,
+      });
+      onSuccessReport?.(res.report);
+    } catch {
+      // Handled by mutation.error
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-[var(--text-secondary)]">
+          {manifestType === 'package.json'
+            ? 'Paste your JavaScript package.json below. DepTrust checks all dependency sections without running install scripts.'
+            : 'Paste your Python requirements.txt below. External includes and URLs are flagged safely without downloading.'}
+        </p>
+        <div className="flex items-center gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={handleLoadExample}>
+            <Sparkles className="h-3.5 w-3.5" />
+            Try Example {manifestType}
+          </Button>
+          {content && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setContent('');
+                setLocalError(null);
+              }}
+            >
+              <Eraser className="h-3.5 w-3.5" />
+              Clear
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+          <label htmlFor={`manifest-editor-${manifestType}`} className="font-medium text-[var(--text-secondary)]">
+            {manifestType} Contents
+          </label>
+          <span className="font-mono">
+            {lineCount} lines • {formatBytes(byteCount)} / {formatBytes(BACKEND_LIMITS.maxManifestBytes)}
+          </span>
+        </div>
+        <Textarea
+          id={`manifest-editor-${manifestType}`}
+          rows={9}
+          value={content}
+          onChange={(e) => {
+            setContent(e.target.value);
+            if (localError) setLocalError(null);
+          }}
+          placeholder={
+            manifestType === 'package.json'
+              ? '{\n  "dependencies": {\n    "lodash": "4.17.20"\n  }\n}'
+              : 'requests==2.19.1\nnumpy>=1.26'
+          }
+          className="font-mono text-xs leading-relaxed"
+          spellCheck={false}
+        />
+      </div>
+
+      {localError && (
+        <Alert variant="error" title="Please Fix This Input">
+          {localError}
+        </Alert>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span className="text-[11px] text-[var(--text-muted)]">
+          Only package names & versions are sent to public npm/PyPI/OSV lookups.
+        </span>
+        <Button type="submit" size="lg" disabled={mutation.isPending}>
+          <Play className="h-4 w-4" />
+          {mutation.isPending ? 'Scanning...' : `Scan ${manifestType}`}
+        </Button>
+      </div>
+
+      <label className="block space-y-2 text-sm">Project or scan name (optional)<input className="flex h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm" maxLength={80} value={scanName} onChange={(e) => setScanName(e.target.value)} placeholder="For example, Checkout service" /></label>
+      <StrategySelector
+        strategy={strategy}
+        onStrategyChange={setStrategy}
+        aiGeneratedOrigin={aiOrigin}
+        onAiGeneratedOriginChange={setAiOrigin}
+        idPrefix={manifestType}
+      />
+
+      <ScanProgressNotice isPending={mutation.isPending} sourceLabel={manifestType} />
+      <ScanErrorBanner error={mutation.error} />
+    </form>
+  );
+}

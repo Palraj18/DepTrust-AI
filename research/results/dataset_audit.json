@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-04T00:14:04.418182+00:00",
+  "source_revision": "92cc9f6ad9aa77daae858865c1df1edaa67df8ab",
+  "sha256": "54e487fbe4fea9feffa6b6660c5e23a6ed58fd7b5539db981a545d5347dced74",
+  "source_records": 1400,
+  "unique_exact_records": 1400,
+  "duplicate_exact_records": 0,
+  "module_occurrences": 7956,
+  "unique_canonical_candidates": 408,
+  "repeated_name_occurrences": 7548,
+  "missing_name_occurrences": 302,
+  "class_distribution_unique": {
+    "source_reported_missing": 117,
+    "source_not_reported_missing": 291,
+    "conflicting": 0
+  },
+  "ecosystem_distribution": {
+    "explicitly_labelled": 0,
+    "unresolved_python_context_candidates": 408
+  },
+  "empty_module_records": 314,
+  "missing_or_blank_fields": {
+    "question": 271
+  },
+  "count_or_subset_inconsistencies": [],
+  "model_groups": {
+    "gpt-4.1": 100,
+    "gpt-4.1-mini": 100,
+    "gpt-4.1-nano": 100,
+    "gpt-4o": 100,
+    "claude-3-5-haiku-20241022": 100,
+    "claude-3-5-sonnet-20241022": 100,
+    "claude-3-7-sonnet-20250219": 100,
+    "gemini-2.0-flash": 100,
+    "gemini-2.5-flash-preview-04-17": 100,
+    "gemini-2.5-pro-preview-05-06": 100,
+    "o4-mini": 100,
+    "[coding agent - codex cli]": 100,
+    "[vibe coding with cursor ai]": 100,
+    "[coding agent - claude cli]": 100
+  },
+  "unique_prompt_ids": 100,
+  "connected_groups": 1,
+  "component_sizes": [
+    408
+  ],
+  "reference_review_candidates": 11,
+  "collection_dates_available": false,
+  "temporal_split_available": false,
+  "supervised_gate": {
+    "passed": false,
+    "reasons": [
+      "Canonical names and shared prompt IDs form fewer than three independent connected groups; a package-and-prompt-disjoint train/validation/test split is infeasible.",
+      "Source lacks per-observation collection timestamps and explicit ecosystem labels; present-day existence is not independently adjudicated historical hallucination truth.",
+      "Import/distribution aliases, standard-library references and empty generations require adjudication; missing names are not maliciousness labels."
+    ],
+    "decision": "Do not train or select a production lexical model on this corpus. Complete descriptive drift and evidence-engine evaluation instead."
+  },
+  "limitations": [
+    "Source labels describe historical missing-name observations, not maliciousness or exact-version vulnerabilities.",
+    "An empty modules list is an empty output, not a hallucination-free successful program.",
+    "No independent supervisor label review or inter-annotator agreement was performed."
+  ]
+}

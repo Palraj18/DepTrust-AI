@@ -1,0 +1,33 @@
+{
+  "method": "Two fresh Python processes per model; OS filesystem cache not flushed. Includes Python imports/artifact loading/startup self-check; first and repeated identical-name explanations measured separately. No HTTP.",
+  "measurements": {
+    "phase6": [
+      {
+        "import_load_selfcheck_ms": 11162.771000002977,
+        "first_explanation_ms": 29.076300037559122,
+        "cached_explanation_ms": 0.2855999628081918,
+        "whole_process_ms": 12093.64579996327
+      },
+      {
+        "import_load_selfcheck_ms": 10791.914200002793,
+        "first_explanation_ms": 27.31490001315251,
+        "cached_explanation_ms": 0.28909998945891857,
+        "whole_process_ms": 11651.706999982707
+      }
+    ],
+    "candidate": [
+      {
+        "import_load_selfcheck_ms": 10578.377600002568,
+        "first_explanation_ms": 66.93429994629696,
+        "cached_explanation_ms": 5.230000009760261,
+        "whole_process_ms": 11476.546699996106
+      },
+      {
+        "import_load_selfcheck_ms": 9588.490800000727,
+        "first_explanation_ms": 66.1419999669306,
+        "cached_explanation_ms": 4.709500004537404,
+        "whole_process_ms": 10483.746799989603
+      }
+    ]
+  }
+}

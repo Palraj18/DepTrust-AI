@@ -1,0 +1,169 @@
+import { Link } from 'react-router-dom';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  HelpCircle,
+  Package,
+  ScanSearch,
+  ShieldAlert,
+} from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Badge } from '@/components/ui/Badge';
+
+const CONCEPTS = [
+  {
+    icon: Package,
+    title: 'What is a software dependency?',
+    body: 'Modern apps rely on reusable open-source libraries written by other developers. When an AI assistant generates code, it often tells you to install libraries from a package list like package.json or requirements.txt.',
+  },
+  {
+    icon: BookOpen,
+    title: 'What are npm and PyPI?',
+    body: 'npm is the main public library directory for JavaScript/Node.js (using package.json). PyPI is the main public directory for Python (using requirements.txt). DepTrust AI checks both.',
+  },
+  {
+    icon: ShieldAlert,
+    title: 'What does a vulnerability mean?',
+    body: 'A vulnerability is a publicly documented security flaw in a specific version of a package. DepTrust AI queries the OSV database for exact version matches and shows fixed versions when available.',
+  },
+  {
+    icon: AlertTriangle,
+    title: 'What does "Package Not Found" mean?',
+    body: 'It means the package name does not exist in the public npm or PyPI directory. This can happen because of a typo, a private internal package, or an AI hallucinating a name that sounds real.',
+  },
+  {
+    icon: HelpCircle,
+    title: 'What does "Needs Review" mean?',
+    body: 'DepTrust AI could not complete a full exact-version security check—for example, because a version range (like ^18.0.0) was used instead of an exact version, or because a local file/URL was referenced.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Why doesn’t "Found" mean "100% Safe"?',
+    body: 'A package can exist on npm or PyPI and have zero known advisories today, yet still contain an unreported issue or be the wrong package for your project. Always verify names and publishers.',
+  },
+];
+
+export function HelpGuidePage() {
+  return (
+    <div className="space-y-8 max-w-5xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Help & Beginner’s Guide</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Plain-English explanations for scanning packages and understanding your security report.
+          </p>
+        </div>
+        <Button asChild>
+          <Link to="/scanner">
+            <ScanSearch className="h-4 w-4" />
+            Try a Scan Now
+          </Link>
+        </Button>
+      </div>
+
+      {/* Quick 3-Step Guide */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">How to Use DepTrust AI in 3 Simple Steps</CardTitle>
+          <CardDescription>No security background required.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-3 text-xs">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-4 space-y-1.5">
+            <span className="font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-400">STEP 1</span>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Add packages or upload a file</p>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              Type package names directly, paste your <code className="font-mono">package.json</code> or{' '}
+              <code className="font-mono">requirements.txt</code>, or upload a file.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-4 space-y-1.5">
+            <span className="font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-400">STEP 2</span>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Review clear status badges</p>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              See which packages have known security issues, which ones could not be found, and which need an exact version pin.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-4 space-y-1.5">
+            <span className="font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-400">STEP 3</span>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">Follow the recommended action</p>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              Open <strong>View Details</strong> on any package to see why it was flagged, what fixed versions exist, and how to export your report.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Result Badges Legend */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Understanding Result Badges</CardTitle>
+          <CardDescription>Each badge uses a distinct icon, label, and color.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-3 sm:grid-cols-2 text-xs">
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
+            <Badge tone="vuln">Vulnerable</Badge>
+            <p className="text-[var(--text-secondary)]">
+              Known security advisories match this exact version. Update or avoid installing it.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
+            <Badge tone="malicious">Reported Malicious</Badge>
+            <p className="text-[var(--text-secondary)]">
+              Upstream security feeds flagged this package/version as malicious. Do not install.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
+            <Badge tone="absent">Not Found</Badge>
+            <p className="text-[var(--text-secondary)]">
+              Not found in the public registry. Double-check spelling or whether an AI invented the name.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
+            <Badge tone="uncertain">Needs Review</Badge>
+            <p className="text-[var(--text-secondary)]">
+              Version range, unsupported source, or incomplete check—pin an exact version or check manually.
+            </p>
+          </div>
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5 sm:col-span-2">
+            <Badge tone="exists">Found • No Known Issues</Badge>
+            <p className="text-[var(--text-secondary)]">
+              Listed in npm or PyPI with no matching known advisories right now. Always verify it is the exact package you meant to use.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Key Concepts Grid */}
+      <div className="grid gap-4 md:grid-cols-2">
+        {CONCEPTS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Card key={item.title}>
+              <CardHeader className="pb-2">
+                <div className="flex items-center gap-2 text-cyan-800 dark:text-cyan-400">
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <CardTitle className="text-sm">{item.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      <div className="flex justify-end">
+        <Button asChild variant="outline">
+          <Link to="/scanner">
+            Open New Scan
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}

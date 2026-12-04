@@ -1,0 +1,14 @@
+# Phase 6 training and inference, verified Python 3.11 wheels.
+-r requirements.txt
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+scikit-learn==1.9.1
+xgboost==3.1.3
+joblib==1.6.0
+shap==0.51.0
+RapidFuzz==3.14.7
+
+# Phase6.1 justified CPU boosting comparisons
+lightgbm==4.7.0
+catboost==1.2.10
