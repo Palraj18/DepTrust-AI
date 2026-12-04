@@ -12,7 +12,9 @@ from backend.app.config import ROOT, Settings
 from backend.app.jobs.storage import InputStore, is_link
 
 
-def main():
+def main(phase="8"):
+    if phase not in {"8", "8-1"}:
+        raise ValueError("Unknown cleanup phase")
     settings = Settings()
     fixture_path = ROOT / "backend/.phase4-test-accounts.json"
     if not fixture_path.exists():
@@ -208,7 +210,7 @@ def main():
         "known_credential_scan_build_files": sum(p.is_file() for p in build_files),
         "credential_scan": "passed; intentionally public build publishable key permitted",
     }
-    (ROOT / "docs/test-results/phase8-cleanup.json").write_text(
+    (ROOT / f"docs/test-results/phase{phase}-cleanup.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8"
     )
     print(
@@ -224,4 +226,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    main(parser.parse_args().phase)

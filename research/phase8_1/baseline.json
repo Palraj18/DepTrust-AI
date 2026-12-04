@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "commit": "66cf5bbec8e6c5c6183ac8f5dd59783ac5ebd1e6",
+  "archive_files": 806,
+  "archive_crc": "passed",
+  "archive_sha256": "80c582d24b79c6813bfc40c3c27ee977b8d2c96ff51e6746827301aabfebe77b",
+  "frozen_files_verified": 25,
+  "frozen_unchanged": true,
+  "migrations_matched": 5,
+  "native_services_running": 0,
+  "docker_engine": "29.10.1",
+  "compose": "5.8.1",
+  "docker_memory_bytes": 8160366592,
+  "initial_free_host_kib": 2014880,
+  "build_paused_free_host_kib": 964200,
+  "build_status": "paused safely before installation for memory; reusable base-image layers retained"
+}

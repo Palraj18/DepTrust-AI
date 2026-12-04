@@ -1,0 +1,7 @@
+# Explicit test-only override. No authentication, database or broker mocks.
+# Restore normal entrypoints afterward with compose up -d --force-recreate backend worker.
+services:
+  backend:
+    command: ["python", "-m", "uvicorn", "backend.tests.phase8_1_container:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-access-log"]
+  worker:
+    command: ["python", "-m", "backend.tests.phase8_1_container"]

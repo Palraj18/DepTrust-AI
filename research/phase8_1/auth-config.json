@@ -1,0 +1,20 @@
+{
+  "source": "Supabase CLI 3.5.0 config pull --dry-run against exact project",
+  "remote_configuration_modified": false,
+  "project_ref": "kwkyzvpiuqieoyxiinxe",
+  "verified": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": [
+      "http://localhost:5173/auth/callback",
+      "http://localhost:5173/auth/callback?next=/reset-password",
+      "http://127.0.0.1:5173/auth/callback",
+      "http://127.0.0.1:5173/auth/callback?next=/reset-password"
+    ],
+    "email_confirmations": true,
+    "email_max_frequency": "1m0s",
+    "email_otp_length": 8
+  },
+  "smtp_delivery": "not verified; requires user-owned receiving mailbox/SMTP configuration",
+  "changelog_reviewed": "https://supabase.com/changelog.md",
+  "redirect_docs": "https://supabase.com/docs/guides/auth/redirect-urls"
+}

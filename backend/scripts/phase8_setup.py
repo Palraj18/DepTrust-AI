@@ -74,8 +74,23 @@ def main():
     for p in (web, datasource):
         if os.name != "nt":
             os.chmod(p, 0o444)
-    (ROOT / "infra/.env").write_text(
-        "DEPTRUST_INFRA_SECRET_DIR=" + folder.as_posix() + "\n", encoding="utf-8"
+    compose_environment = ROOT / "infra/.env"
+    ports = []
+    if compose_environment.exists():
+        for line in compose_environment.read_text(encoding="utf-8-sig").splitlines():
+            name, _, value = line.partition("=")
+            if (
+                name in {"DEPTRUST_API_PORT", "DEPTRUST_FRONTEND_PORT"}
+                and value.isdecimal()
+                and 1024 <= int(value) <= 65535
+            ):
+                ports.append(name + "=" + value)
+    compose_environment.write_text(
+        "DEPTRUST_INFRA_SECRET_DIR="
+        + folder.as_posix()
+        + "\n"
+        + "".join(line + "\n" for line in ports),
+        encoding="utf-8",
     )
     print(
         json.dumps(

@@ -37,15 +37,20 @@ celery_app.conf.update(
 )
 
 
+def create_job_app():
+    from ..main import create_app
+
+    return create_app()
+
+
 @celery_app.task(name="deptrust.execute", acks_late=True, ignore_result=True)
 def execute(job_id):
     job_id = str(UUID(job_id))
 
     async def run():
-        from ..main import create_app
         from .engine import run_claimed
 
-        app = create_app()
+        app = create_job_app()
         async with app.router.lifespan_context(app):
             row = await app.state.jobs.repo.command(
                 "claim", job=job_id, data={"worker_id": WORKER_ID}

@@ -31,7 +31,11 @@ def start(settings):
             self.send_header("Content-Type", "text/plain; version=0.0.4")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                # Scrapers and short health probes may close their socket early.
+                pass
 
         def log_message(self, *args):
             pass

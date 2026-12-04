@@ -9,10 +9,13 @@ import subprocess
 import zipfile
 from datetime import UTC, datetime
 
+from backend.app import __version__
 from backend.app.config import ROOT, Settings
 
 
-def main(checkpoint_name="integration"):
+def main(checkpoint_name="integration", phase="8"):
+    if phase not in {"8", "8-1"}:
+        raise ValueError("Unknown recovery checkpoint phase")
     if checkpoint_name not in {"integration", "recovery-tested", "completed"}:
         raise ValueError("Choose a known Phase 8 checkpoint name")
     if checkpoint_name == "completed" and subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
@@ -20,7 +23,7 @@ def main(checkpoint_name="integration"):
             "Commit the reviewed source changes before making the final archive."
         )
     folder = ROOT / ".git/deptrust-checkpoints"
-    target = folder / f"phase8-{checkpoint_name}.zip"
+    target = folder / f"phase{phase}-{checkpoint_name}.zip"
     if target.exists():
         raise FileExistsError(
             "Preserve the existing Phase 8 archive; checkpoints are never overwritten."
@@ -91,7 +94,7 @@ def main(checkpoint_name="integration"):
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT)
         .decode()
         .strip(),
-        "version": "0.8.0",
+        "version": __version__,
         "files": records,
         "credential_check": "passed; env files and temporary accounts excluded",
         "frozen_models_and_data": "unchanged from before-phase8.zip",
@@ -116,7 +119,7 @@ def main(checkpoint_name="integration"):
         "per_file_sha256": "passed",
         "credential_scan": "passed",
     }
-    (folder / f"phase8-{checkpoint_name}.integrity.json").write_text(
+    (folder / f"phase{phase}-{checkpoint_name}.integrity.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8"
     )
     print(json.dumps(result, indent=2))
@@ -129,4 +132,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--name", choices=["integration", "recovery-tested", "completed"], default="integration"
     )
-    main(parser.parse_args().name)
+    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    args = parser.parse_args()
+    main(args.name, args.phase)

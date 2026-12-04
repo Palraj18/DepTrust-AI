@@ -14,13 +14,14 @@ services:
       options:
         max-size: 10m
         max-file: '3'
-    image: deptrust-backend:0.8.0
+    image: deptrust-backend:0.8.1
     build:
       context: .
       dockerfile: infra/backend.Dockerfile
     environment:
       DEPTRUST_JOBS_ENABLED: 'true'
       DEPTRUST_JOB_BACKEND: celery
+      DEPTRUST_CORS_ORIGINS: '["http://localhost:${DEPTRUST_FRONTEND_PORT:-5173}","http://127.0.0.1:${DEPTRUST_FRONTEND_PORT:-5173}"]'
       DEPTRUST_JOB_INPUT_DIR: /app/.runtime/inputs
       DEPTRUST_TRUSTED_PROXY_NETWORKS: '["172.29.80.0/24","172.29.81.0/24"]'
       DEPTRUST_INTERNAL_HOSTS: '["localhost","127.0.0.1","::1","backend","worker"]'
@@ -30,7 +31,7 @@ services:
       DEPTRUST_REDIS_CACHE_URL_FILE: /run/secrets/redis_cache_url
       DEPTRUST_REDIS_BROKER_URL_FILE: /run/secrets/redis_broker_url
     ports:
-    - 127.0.0.1:8000:8000
+    - 127.0.0.1:${DEPTRUST_API_PORT:-8000}:8000
     secrets:
     - supabase_secret_key
     - supabase_publishable_key
@@ -101,7 +102,7 @@ services:
     - app
     - intelligence
     - monitoring
-    mem_limit: 1536m
+    mem_limit: 1g
     cpus: 1
     depends_on:
       backend:
@@ -132,7 +133,7 @@ services:
     tmpfs:
     - /tmp:size=32m,mode=1777
     ports:
-    - 127.0.0.1:5173:8080
+    - 127.0.0.1:${DEPTRUST_FRONTEND_PORT:-5173}:8080
     networks:
     - app
     mem_limit: 128m

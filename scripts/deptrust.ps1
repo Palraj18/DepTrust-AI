@@ -1,12 +1,13 @@
 param(
-  [ValidateSet('environment','start','stop','restart','status','logs','test','docker-start','docker-stop','docker-status')]
+  [ValidateSet('environment','start','stop','restart','status','logs','test','docker-start','docker-stop','docker-restart','docker-status','docker-logs','monitoring-start','monitoring-stop')]
   [string]$Action = 'status',
   [ValidateSet('all','backend','worker','frontend')]
   [string]$Service = 'all',
   [ValidateRange(1024,65535)][int]$ApiPort = 8000,
   [ValidateRange(1024,65535)][int]$FrontendPort = 5173,
   [ValidateRange(1024,65535)][int]$WorkerPort = 9101,
-  [switch]$Monitoring
+  [switch]$Monitoring,
+  [switch]$NoBuild
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -51,6 +52,10 @@ function StopNative {
   if ($remaining.Count) { $remaining | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $recordPath -Encoding UTF8 } else { Remove-Item -LiteralPath $recordPath -ErrorAction SilentlyContinue }
 }
 function StartNative {
+  if (Get-Command docker -ErrorAction SilentlyContinue) {
+    $runningContainers = @(docker ps --filter 'label=com.docker.compose.project=deptrust-local' --format '{{.Names}}' 2>$null)
+    if ($LASTEXITCODE -eq 0 -and $runningContainers.Count) { throw 'DepTrust Docker services are running. Run docker-stop before starting native services.' }
+  }
   $existing = @(Records)
   if (@($existing | Where-Object { $selectedServices -contains $_.name }).Count) { throw 'Selected service records exist. Run status or restart first.' }
   $ports = @{backend=$ApiPort;frontend=$FrontendPort;worker=$WorkerPort}
@@ -110,10 +115,42 @@ switch ($Action) {
   'logs' { Get-ChildItem -LiteralPath $runtime -Filter '*.log' | ForEach-Object { Write-Host $_.Name; Get-Content -LiteralPath $_.FullName -Tail 25 } }
   'test' { & $python -m pytest backend/tests -m 'not live'; if ($LASTEXITCODE) { exit $LASTEXITCODE }; Push-Location frontend; try { npm test; if (!$LASTEXITCODE) { npm run lint } } finally { Pop-Location } }
   'docker-start' {
+    $available = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024
+    $requiredMemory = if ($NoBuild) { 1GB } else { 3GB }
+    if ($available -lt $requiredMemory) { throw 'Available host RAM is insufficient. Builds require 3 GiB; -NoBuild requires 1 GiB. Close unused applications and retry; no applications were stopped.' }
+    foreach ($record in @(Records)) {
+      if (OwnedProcess $record) { throw 'A recorded native service is running. Stop native services before starting Docker.' }
+    }
+    foreach ($port in @($ApiPort,$FrontendPort)) {
+      if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) { throw "Port $port is occupied. Select -ApiPort/-FrontendPort; no process was stopped." }
+    }
     & $python -m backend.scripts.phase8_setup
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
-    if ($Monitoring) { docker compose --env-file infra/.env --profile monitoring up --build -d } else { docker compose --env-file infra/.env up --build -d }
+    $previous = @{}
+    foreach ($key in @('COMPOSE_PARALLEL_LIMIT','DEPTRUST_API_PORT','DEPTRUST_FRONTEND_PORT')) { $previous[$key]=[Environment]::GetEnvironmentVariable($key,'Process') }
+    try {
+      $env:COMPOSE_PARALLEL_LIMIT='1'; $env:DEPTRUST_API_PORT="$ApiPort"; $env:DEPTRUST_FRONTEND_PORT="$FrontendPort"
+      # Persist only non-secret port choices for subsequent status/restart commands.
+      $composeEnv = Join-Path $projectRoot 'infra/.env'
+      $lines = @(Get-Content -LiteralPath $composeEnv | Where-Object { $_ -notmatch '^DEPTRUST_(API|FRONTEND)_PORT=' })
+      $lines += @("DEPTRUST_API_PORT=$ApiPort", "DEPTRUST_FRONTEND_PORT=$FrontendPort")
+      $lines | Set-Content -LiteralPath $composeEnv -Encoding UTF8
+      if (!$NoBuild) {
+        foreach ($image in @('backend','worker','frontend')) {
+          docker compose --env-file infra/.env build $image
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        }
+      }
+      if ($Monitoring) { docker compose --env-file infra/.env --profile monitoring up --no-build -d } else { docker compose --env-file infra/.env up --no-build -d }
+    } finally { foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key,$previous[$key],'Process') } }
   }
   'docker-stop' { docker compose --env-file infra/.env --profile monitoring down }
+  'docker-restart' { docker compose --env-file infra/.env --profile monitoring restart }
   'docker-status' { docker compose --env-file infra/.env --profile monitoring ps }
+  'docker-logs' { docker compose --env-file infra/.env --profile monitoring logs --tail 50 }
+  'monitoring-start' {
+    if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024 -lt 1GB) { throw 'At least 1 GiB available host RAM is required to start monitoring.' }
+    docker compose --env-file infra/.env --profile monitoring up --no-build -d prometheus grafana
+  }
+  'monitoring-stop' { docker compose --env-file infra/.env --profile monitoring stop grafana prometheus }
 }
