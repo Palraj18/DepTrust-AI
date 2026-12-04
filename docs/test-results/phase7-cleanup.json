@@ -1,0 +1,10 @@
+{
+  "reserved_fixture_accounts_removed": 2,
+  "remote_verification_statuses": [
+    404,
+    404
+  ],
+  "remaining_fixture_accounts": 0,
+  "local_fixture_file_absent": true,
+  "unrelated_users_untouched": true
+}

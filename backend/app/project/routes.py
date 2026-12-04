@@ -6,6 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import Response
+from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from ..auth import Identity, require_user
@@ -98,7 +99,14 @@ async def scan_uploads(
     finally:
         for upload in files:
             await upload.close()
-    payload = ProjectRequest(files=content, strategy=strategy, scan_name=scan_name)
+    try:
+        payload = ProjectRequest(files=content, strategy=strategy, scan_name=scan_name)
+    except ValidationError:
+        raise InputError(
+            "Upload contains an unsafe path, unsupported language or invalid project fields.",
+            code="invalid_project_input",
+            status=422,
+        ) from None
     return await pipeline(request).run(
         user,
         [f.model_dump() for f in payload.files],

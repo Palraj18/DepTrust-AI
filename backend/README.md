@@ -38,3 +38,8 @@ Actual synthetic naming models, SHAP, local trusted artifacts and integrated hyb
 ## Phase6.1 (0.6.1)
 
 See [Phase6.1 handoff](../docs/PHASE_6_1_HANDOFF.md) for the expanded experiment, trusted candidate preview, failed promotion decision, exact commands and recovery. The active scan model remains Phase6; existing Auth/private ownership policies are preserved. Optional project/scan names are immutable report metadata.
+
+
+## Phase 7 (0.7.0)
+
+Advanced bounded static intake and project intelligence reuse the original scanner and private writer. See [architecture](../docs/PHASE_7_SCANNING_ARCHITECTURE.md), [format matrix](../docs/PHASE_7_SUPPORTED_FORMATS.md) and [startup/verification commands](../docs/PHASE_7_HANDOFF.md). Dependencies are pinned in requirements.txt and the full existing-environment requirements.lock.txt. Do not retrain or promote the research candidate.

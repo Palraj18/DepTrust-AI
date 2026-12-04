@@ -86,6 +86,8 @@ def test_exact_transitive_advisory_path_upgrade_and_valid_sbom(client_factory):
     upgrade = body["project"]["intelligence"]["upgrades"][0]
     assert upgrade["verified_no_matching_advisories"] and upgrade["major_change"]
     assert upgrade["declared_constraint_compatible"] is False
+    assert upgrade["introduced_by"] == ["parent"]
+    assert upgrade["dependency_path_labels"][0][-2:] == ["parent", "child"]
     exported = client.get("/api/v1/scans/" + body["scan_id"] + "/sbom.json")
     assert exported.status_code == 200
     document = exported.json()
@@ -313,4 +315,43 @@ def test_failed_batch_falls_back_to_exact_queries(client_factory):
     body = client.post("/api/v1/scans/packages", json={"packages": packages}).json()
     assert calls == ["batch"] and all(
         r["vulnerabilities"]["state"] == "no_known_advisories" for r in body["results"]
+    )
+
+
+def test_multipart_unsafe_path_is_validation_error_not_internal_server_error(
+    client_factory,
+):
+    client = client_factory()
+    response = client.post(
+        "/api/v1/project/uploads",
+        files=[("files", ("../escape.py", b"import os", "text/plain"))],
+    )
+    assert (
+        response.status_code == 422
+        and response.json()["error"]["code"] == "invalid_project_input"
+    )
+
+
+def test_nested_manifest_roots_are_detected_without_inventing_workspace_edges(
+    client_factory,
+):
+    client = client_factory()
+    body = project(
+        client,
+        [
+            {
+                "path": "package.json",
+                "content": '{"name":"root","dependencies":{"react":"18.2.0"}}',
+            },
+            {
+                "path": "nested/pyproject.toml",
+                "content": '[project]\nname="nested"\nversion="1.0.0"\ndependencies=["requests==2.32.3"]\n',
+            },
+        ],
+        strategy="registry_only",
+    ).json()
+    assert body["project"]["coverage"]["monorepo_detected"] is True
+    assert body["project"]["coverage"]["manifest_project_roots"] == 2
+    assert not any(
+        e["relation"] == "workspace" for e in body["project"]["graph"]["edges"]
     )

@@ -1,0 +1,207 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "project.spec.js",
+      "--grep",
+      "manifest, lockfile|public GitHub",
+      "--max-failures=1"
+    ],
+    "configFile": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/test-results/phase7-project-flows",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results\\phase7-project-flows",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "channel": "msedge",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "reducedMotion": "reduce"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/test-results/phase7-project-final-flows.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "project.spec.js",
+      "file": "project.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "manifest, lockfile, multiple uploads, ZIP, SBOM and private history comparison",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23759,
+                  "error": {
+                    "message": "Error: ENOENT: no such file or directory, stat 'C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA%20Practicals\\Mini%20Project\\DepTrust-AI\\research\\phase7\\browser-project.zip'",
+                    "stack": "Error: ENOENT: no such file or directory, stat 'C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA%20Practicals\\Mini%20Project\\DepTrust-AI\\research\\phase7\\browser-project.zip'\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\project.spec.js:64:3",
+                    "location": {
+                      "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\project.spec.js",
+                      "column": 3,
+                      "line": 64
+                    },
+                    "snippet": " \u001b[90m 62 |\u001b[39m   expect((\u001b[36mawait\u001b[39m submit(page))\u001b[33m.\u001b[39mproject\u001b[33m.\u001b[39mcoverage\u001b[33m.\u001b[39mfiles_analyzed)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/scanner'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Advanced scan mode'\u001b[39m)\u001b[33m.\u001b[39mselectOption(\u001b[32m'zip'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Project ZIP file'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[32m'../../research/phase7/browser-project.zip'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mimport\u001b[39m\u001b[33m.\u001b[39mmeta\u001b[33m.\u001b[39murl)\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mreplace(\u001b[35m/^\\/(?:([A-Z]):)/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'$1:'\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m   \u001b[36mconst\u001b[39m zipped \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m submit(page)\u001b[33m;\u001b[39mexpect(zipped\u001b[33m.\u001b[39msource_type)\u001b[33m.\u001b[39mtoBe(\u001b[32m'project_zip'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m   \u001b[36mconst\u001b[39m download\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'download'\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Download CycloneDX SBOM'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m download)\u001b[33m.\u001b[39msuggestedFilename())\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\.cdx\\.json$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/history'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\project.spec.js",
+                        "column": 3,
+                        "line": 64
+                      },
+                      "message": "Error: ENOENT: no such file or directory, stat 'C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA%20Practicals\\Mini%20Project\\DepTrust-AI\\research\\phase7\\browser-project.zip'\n\n  62 |   expect((await submit(page)).project.coverage.files_analyzed).toBe(2);\n  63 |   await page.goto('/scanner');await page.getByLabel('Advanced scan mode').selectOption('zip');\n> 64 |   await page.getByLabel('Project ZIP file').setInputFiles(new URL('../../research/phase7/browser-project.zip', import.meta.url).pathname.replace(/^\\/(?:([A-Z]):)/, '$1:'));\n     |   ^\n  65 |   const zipped = await submit(page);expect(zipped.source_type).toBe('project_zip');\n  66 |   const download=page.waitForEvent('download');await page.getByRole('button', { name: 'Download CycloneDX SBOM' }).click();expect((await download).suggestedFilename()).toMatch(/\\.cdx\\.json$/);\n  67 |   await page.goto('/history');\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\project.spec.js:64:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T13:01:08.984Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results\\phase7-project-flows\\project-manifest-lockfile--b8209--private-history-comparison\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\project.spec.js",
+                    "column": 3,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-dd8fba7058a2f7686c34",
+          "file": "project.spec.js",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "public GitHub URL form returns a stored commit-pinned snapshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-f68893285b175184484a",
+          "file": "project.spec.js",
+          "line": 74,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-04T13:01:07.893Z",
+    "duration": 26414.386,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -29,6 +29,8 @@ def parse(payload):
     source_files = []
     for file in files:
         path = path_name(file["path"])
+        if len(PurePosixPath(path).parts) > limits.get("directory_depth", 15):
+            raise ValueError("Project directory depth limit exceeded")
         key = path.casefold()
         if key in seen:
             raise ValueError("Duplicate file paths are not allowed")
@@ -55,6 +57,7 @@ def parse(payload):
             PurePosixPath(path).suffix.lower() in SOURCE_EXTENSIONS
             or file.get("language", "auto") != "auto"
         ):
+            record["status"] = "pending"
             source_files.append(file)
             continue
         try:
@@ -82,11 +85,16 @@ def parse(payload):
             )
     reconcile(g)
     connect_workspaces(g)
-    for file in source_files:
+    for source_index, file in enumerate(source_files):
         if monotonic() - start > limits["seconds"]:
             g.issue(file["path"], "Parsing deadline reached.", kind="partial_parse")
+            for remaining in source_files[source_index:]:
+                next(r for r in g.files if r["path"] == remaining["path"])["status"] = (
+                    "not_analyzed_deadline"
+                )
             break
         try:
+            next(r for r in g.files if r["path"] == file["path"])["status"] = "parsed"
             parse_source(
                 g, file, [f["path"] for f in files], aliases, start + limits["seconds"]
             )

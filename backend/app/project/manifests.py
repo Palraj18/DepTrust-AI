@@ -294,6 +294,26 @@ def yarn_lock(g, path, text):
             continue
         name, _ = descriptor_name(str(selectors).split(",")[0])
         v = item["version"]
+        locator = str(item.get("resolution", selectors))
+        if re.search(r"://|git\+|(?:workspace|portal|link|file|patch):", locator):
+            ident = g.package(
+                "npm",
+                name,
+                "",
+                path,
+                instance="unsupported-yarn:" + str(len(g.nodes)),
+                role="unknown",
+            )
+            g.nodes[ident].update(
+                reference_kind="unsupported",
+                purl=None,
+                requested="[non-registry reference redacted]",
+            )
+            g.issue(
+                path,
+                "Non-registry Yarn locator was not fetched or treated as a registry installation.",
+            )
+            continue
         ident = g.package(
             "npm", name, v, path, instance=str(selectors), role="resolved"
         )
@@ -362,6 +382,8 @@ def pnpm_lock(g, path, data):
 
 def python_lock(g, path, data, kind):
     if kind == "Pipfile.lock":
+        if data.get("_meta", {}).get("pipfile-spec") != 6:
+            raise ValueError("Supported Pipfile.lock specification:6")
         root = g.project_root(path, "PyPI")
         for section, role in [("default", "direct"), ("develop", "development")]:
             for name, item in data.get(section, {}).items():
@@ -430,7 +452,12 @@ def python_lock(g, path, data, kind):
                                 ident,
                                 "PyPI",
                                 canonicalize_name(row["name"]),
-                                "==" + row["version"] if row.get("version") else "",
+                                ("==" + row["version"] if row.get("version") else "")
+                                + (
+                                    ";" + str(row["marker"])
+                                    if row.get("marker")
+                                    else ""
+                                ),
                                 role,
                                 path,
                             )
@@ -438,7 +465,15 @@ def python_lock(g, path, data, kind):
             elif isinstance(deps, dict):
                 for n, spec in deps.items():
                     if isinstance(spec, dict):
-                        spec = spec.get("version", "")
+                        condition = spec.get("markers")
+                        if spec.get("python") or spec.get("platform"):
+                            g.issue(
+                                path,
+                                "Conditional lock dependency needs target-environment review.",
+                            )
+                        spec = str(spec.get("version", "")) + (
+                            ";" + str(condition) if condition else ""
+                        )
                     if isinstance(spec, str):
                         g.pending.append(
                             (

@@ -47,7 +47,21 @@ def similarity_candidates(ecosystem, name, limit=2):
                 continue
         distance = DamerauLevenshtein.distance(name, target)
         normalized = Levenshtein.normalized_distance(name, target)
-        if (
+        bounded_affix = (
+            len(target) >= 5
+            and not target.startswith("@")
+            and (
+                any(
+                    name == prefix + target
+                    for prefix in ("official-", "python-", "py-", "npm-", "js-")
+                )
+                or any(
+                    name == target + suffix
+                    for suffix in ("-official", "-python", "-js")
+                )
+            )
+        )
+        if not bounded_affix and (
             distance > (1 if min(len(name), len(target)) <= 5 else 2)
             or normalized > 0.3
         ):
@@ -58,13 +72,20 @@ def similarity_candidates(ecosystem, name, limit=2):
             {
                 "name": target,
                 "ecosystem": ecosystem,
+                "bounded_affix_match": bounded_affix,
                 "damerau_levenshtein": distance,
                 "levenshtein": Levenshtein.distance(name, target),
                 "jaro_winkler": JaroWinkler.normalized_similarity(name, target),
                 "bigram_jaccard": len(a & b) / max(1, len(a | b)),
-                "prefix_similarity": len(commonprefix([name,target])) / max(len(name),len(target)),
-                "suffix_similarity": len(commonprefix([name[::-1],target[::-1]])) / max(len(name),len(target)),
-                "token_similarity": fuzz.token_set_ratio(name.replace("-"," ").replace("_"," "), target.replace("-"," ").replace("_"," ")) / 100,
+                "prefix_similarity": len(commonprefix([name, target]))
+                / max(len(name), len(target)),
+                "suffix_similarity": len(commonprefix([name[::-1], target[::-1]]))
+                / max(len(name), len(target)),
+                "token_similarity": fuzz.token_set_ratio(
+                    name.replace("-", " ").replace("_", " "),
+                    target.replace("-", " ").replace("_", " "),
+                )
+                / 100,
                 "provenance": row["source"],
                 "explanation": "Close spelling under bounded same-ecosystem edit/similarity checks; resemblance is not maliciousness or a replacement recommendation.",
             }
@@ -122,7 +143,7 @@ async def enrich(report, scanner, settings):
                     }
                 )
                 fixed = sorted((v for v in fixed if valid_version(v)), key=Version)
-                for version in (fixed if len(fixed) <= 3 else [fixed[0], *fixed[-2:]]):
+                for version in fixed if len(fixed) <= 3 else [fixed[0], *fixed[-2:]]:
                     if upgrade_count >= settings.project_upgrade_checks:
                         incomplete = True
                         break

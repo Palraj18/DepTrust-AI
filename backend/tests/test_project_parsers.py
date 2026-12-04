@@ -272,3 +272,78 @@ def test_poetry_basic_numeric_constraint_translation(spec, expected):
 def test_unsupported_or_malformed_formats_are_explicit(path, content):
     r = project({path: content})
     assert r["issues"] and r["files"][0]["status"] == "unsupported_or_malformed"
+
+
+def test_cycles_shared_dependencies_and_pinned_constraints_are_evidenced():
+    from backend.app.project.versions import conflict_analysis
+
+    g = GraphBuilder()
+    root = g.project_root("package.json", "npm", "app")
+    a = g.package("npm", "a", "1.0.0", "package.json", instance="a")
+    b = g.package("npm", "b", "1.0.0", "package.json", instance="b")
+    g.edge(root, a, "declared", "direct", "1.0.0")
+    g.edge(a, b, "lock_dependency", "transitive", "^1.0.0")
+    g.edge(b, a, "lock_dependency", "transitive", "1.0.0")
+    graph = g.finalize()
+    assert sorted(graph["cycles"][0]) == sorted([a, b])
+    assert next(n for n in graph["nodes"] if n["id"] == b)["path"] == [root, a, b]
+    assert not conflict_analysis(graph)
+
+
+def test_incompatible_python_pins_are_distinct_from_marker_compatibility_concerns():
+    from backend.app.project.versions import conflict_analysis
+
+    plain = project({"requirements.txt": "requests==1.0.0\nrequests>=2.0\n"})
+    assert any(
+        c["kind"] == "incompatible_declared_constraints"
+        for c in conflict_analysis(plain)
+    )
+    conditional = project(
+        {
+            "requirements.txt": 'requests==1.0.0;python_version < "3.0"\nrequests>=2.0;python_version >= "3.0"\n'
+        }
+    )
+    kinds = [c["kind"] for c in conflict_analysis(conditional)]
+    assert (
+        "conditional_compatibility_concern" in kinds
+        and "incompatible_declared_constraints" not in kinds
+    )
+
+
+def test_shadowed_python_dynamic_loader_is_not_assumed_to_import_distribution():
+    graph = project({"app.py": 'def f(__import__):\n    __import__("requests")\n'})
+    assert not [n for n in graph["nodes"] if n["kind"] == "package"]
+
+
+def test_import_observation_cap_applies_to_dynamic_expressions():
+    graph = project(
+        {
+            "app.py": "import importlib\n"
+            + "importlib.import_module(expression)\n" * 5100
+        }
+    )
+    assert len(graph["imports"]) <= 5000 and graph["issues"]
+
+
+def test_verified_reference_candidates_support_bounded_affixes_without_unrelated_suffixes():
+    from backend.app.project.intelligence import similarity_candidates
+
+    rows = similarity_candidates("PyPI", "official-requests")
+    assert any(r["name"] == "requests" and r["bounded_affix_match"] for r in rows)
+    assert not any(
+        r["name"] == "requests"
+        for r in similarity_candidates("PyPI", "requests-completely-unrelated")
+    )
+
+
+def test_project_root_identity_does_not_depend_on_manifest_upload_order():
+    files = {
+        "package.json": '{"name":"app","dependencies":{"react":"1.0.0"}}',
+        "package-lock.json": '{"name":"app","lockfileVersion":3,"packages":{"":{"dependencies":{"react":"1.0.0"}},"node_modules/react":{"version":"1.0.0"}}}',
+    }
+    a = project(files)
+    b = project(dict(reversed(list(files.items()))))
+    assert {n["id"] for n in a["nodes"]} == {n["id"] for n in b["nodes"]}
+    assert {(e["source"], e["target"], e["relation"]) for e in a["edges"]} == {
+        (e["source"], e["target"], e["relation"]) for e in b["edges"]
+    }

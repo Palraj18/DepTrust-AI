@@ -1,5 +1,7 @@
 # DepTrust AI
 
+Current application: **0.7.0**. Phase 7 adds static source/project/ZIP/public GitHub scanning, evidenced dependency graphs, registry-rechecked similarity, exact OSV batching, verified upgrade boundaries, constraint observations, validated CycloneDX SBOMs and owner-only comparisons. Existing authentication, scanning modes, research and the active Phase 6 model remain intact. Start with the [Phase 7 report](docs/PHASE_7_REPORT.md), [supported formats/limits](docs/PHASE_7_SUPPORTED_FORMATS.md), [verification](docs/PHASE_7_TESTING.md) and [startup/recovery](docs/PHASE_7_HANDOFF.md).
+
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 
 Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.

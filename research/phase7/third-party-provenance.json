@@ -1,0 +1,114 @@
+{
+  "installed_runtime_dependencies": [
+    {
+      "name": "tree-sitter",
+      "installed_version": "0.27.0",
+      "license_expression": null,
+      "license": null,
+      "project_urls": [
+        "Homepage, https://tree-sitter.github.io/tree-sitter/",
+        "Source, https://github.com/tree-sitter/py-tree-sitter",
+        "Documentation, https://tree-sitter.github.io/py-tree-sitter/",
+        "Discord, https://discord.gg/w7nTvsVJhm",
+        "Matrix, https://matrix.to/#/#tree-sitter-chat:matrix.org"
+      ]
+    },
+    {
+      "name": "tree-sitter-javascript",
+      "installed_version": "0.25.0",
+      "license_expression": null,
+      "license": "MIT",
+      "project_urls": [
+        "Homepage, https://github.com/tree-sitter/tree-sitter-javascript"
+      ]
+    },
+    {
+      "name": "tree-sitter-typescript",
+      "installed_version": "0.23.2",
+      "license_expression": null,
+      "license": "MIT",
+      "project_urls": [
+        "Homepage, https://github.com/tree-sitter/tree-sitter-typescript"
+      ]
+    },
+    {
+      "name": "networkx",
+      "installed_version": "3.6.1",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "project_urls": [
+        "Homepage, https://networkx.org/",
+        "Bug Tracker, https://github.com/networkx/networkx/issues",
+        "Documentation, https://networkx.org/documentation/stable/",
+        "Source Code, https://github.com/networkx/networkx"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "installed_version": "6.0.4",
+      "license_expression": null,
+      "license": "MIT",
+      "project_urls": [
+        "Bug Tracker, https://github.com/yaml/pyyaml/issues",
+        "CI, https://github.com/yaml/pyyaml/actions",
+        "Documentation, https://pyyaml.org/wiki/PyYAMLDocumentation",
+        "Mailing lists, http://lists.sourceforge.net/lists/listinfo/yaml-core",
+        "Source Code, https://github.com/yaml/pyyaml"
+      ]
+    },
+    {
+      "name": "semantic-version",
+      "installed_version": "2.10.0",
+      "license_expression": null,
+      "license": "BSD",
+      "project_urls": []
+    },
+    {
+      "name": "packageurl-python",
+      "installed_version": "0.17.6",
+      "license_expression": null,
+      "license": "MIT",
+      "project_urls": []
+    },
+    {
+      "name": "jsonschema",
+      "installed_version": "4.26.0",
+      "license_expression": "MIT",
+      "license": null,
+      "project_urls": [
+        "Homepage, https://github.com/python-jsonschema/jsonschema",
+        "Documentation, https://python-jsonschema.readthedocs.io/",
+        "Issues, https://github.com/python-jsonschema/jsonschema/issues/",
+        "Funding, https://github.com/sponsors/Julian",
+        "Tidelift, https://tidelift.com/subscription/pkg/pypi-jsonschema?utm_source=pypi-jsonschema&utm_medium=referral&utm_campaign=pypi-link",
+        "Changelog, https://github.com/python-jsonschema/jsonschema/blob/main/CHANGELOG.rst",
+        "Source, https://github.com/python-jsonschema/jsonschema"
+      ]
+    }
+  ],
+  "bundled_files": [
+    {
+      "path": "backend/app/project/reference_index.json",
+      "sha256": "5e85afc793786e26bcd60806668121aaf83233aa8c692456f8820a595ecf817d"
+    },
+    {
+      "path": "backend/app/project/schemas/bom-1.6.schema.json",
+      "sha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93"
+    },
+    {
+      "path": "backend/app/project/schemas/jsf-0.82.schema.json",
+      "sha256": "8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae"
+    },
+    {
+      "path": "backend/app/project/schemas/LICENSE",
+      "sha256": "6c29f22a4a7385285c6f579ec9f33c5e989f00739d6b257243a0b082ec9447ae"
+    },
+    {
+      "path": "backend/app/project/schemas/spdx.schema.json",
+      "sha256": "baa9d3bd1ed57b6751b0887edead6b5063ff53ff7429cf85d476c6c94af0166e"
+    }
+  ],
+  "schema_origin": "https://github.com/CycloneDX/specification/tree/1.6/schema",
+  "schema_license": "Apache-2.0, bundled LICENSE",
+  "reference_index": "700 bounded factual/seed identities with per-row provenance; candidates are reverified, never a benign security label."
+}

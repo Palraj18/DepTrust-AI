@@ -1,0 +1,854 @@
+{
+  "schema_version": 2,
+  "project": {
+    "schema_version": 1,
+    "scan_type": "files",
+    "repository": null,
+    "archive": null,
+    "graph": {
+      "schema_version": 1,
+      "nodes": [
+        {
+          "id": "root:package-lock.json",
+          "kind": "project",
+          "name": "Project",
+          "file": "package-lock.json",
+          "ecosystem": null,
+          "version": null,
+          "roles": [],
+          "evidence_files": [
+            "package-lock.json"
+          ],
+          "depth": 0,
+          "path": [
+            "root:package-lock.json"
+          ]
+        },
+        {
+          "id": "2a65164580e637b9903e9e76",
+          "kind": "package",
+          "name": "lodash",
+          "ecosystem": "npm",
+          "version": "4.17.21",
+          "requested": "4.17.21",
+          "reference_kind": "exact",
+          "file": "package-lock.json",
+          "instance": "node_modules/lodash",
+          "roles": [
+            "resolved"
+          ],
+          "contexts": [
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "4.17.21",
+              "declared_name": "lodash",
+              "extras": [],
+              "marker": null
+            },
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "^3.0.0",
+              "declared_name": "lodash",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:npm/lodash@4.17.21",
+          "depth": 1,
+          "path": [
+            "root:package-lock.json",
+            "2a65164580e637b9903e9e76"
+          ],
+          "result_index": 0,
+          "security_state": "vulnerable",
+          "ml_state": "uncertain"
+        }
+      ],
+      "edges": [
+        {
+          "source": "root:package-lock.json",
+          "target": "2a65164580e637b9903e9e76",
+          "relation": "manifest_lock",
+          "roles": [
+            "direct"
+          ],
+          "requested": "^3.0.0"
+        }
+      ],
+      "cycles": [],
+      "imports": [],
+      "issues": [],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "bytes": 127,
+          "sha256": "6697ab55b86946c16c305608503a116faf50dcc684ce1a674058c05ac6d52c7b",
+          "status": "parsed",
+          "format_version": 3
+        }
+      ],
+      "limitations": [
+        "Relationships come only from declarations/imports/lockfiles; this is not a package-manager resolver.",
+        "Unreachable packages have unknown depth, not invented root relationships."
+      ],
+      "parse_duration_ms": 0.0,
+      "worker_memory_limit_applied": true
+    },
+    "conflicts": [
+      {
+        "kind": "confirmed_constraint_mismatch",
+        "source": "root:package-lock.json",
+        "target": "2a65164580e637b9903e9e76",
+        "message": "The evidenced resolved version does not satisfy this declared constraint."
+      }
+    ],
+    "intelligence": {
+      "suggestions": [],
+      "upgrades": [
+        {
+          "result_index": 0,
+          "package": "lodash",
+          "from_version": "4.17.21",
+          "candidate_version": "4.17.23",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": false,
+          "original_advisory_ids": [
+            "GHSA-r5fr-rjxr-66jc",
+            "GHSA-xxjr-mmjv-4gpg"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-f23m-r3pf-42rh",
+            "GHSA-r5fr-rjxr-66jc"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/lodash",
+              "verified_at": "2026-12-04T13:11:56.137827Z",
+              "http_status": 200,
+              "response_sha256": "cea21bed9a713fe810c57112dacaae11b33ebd02ddd99116ac16a42bae2cdd0a",
+              "cached": true,
+              "cache_age_seconds": 1.069642,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T13:11:57.208444Z",
+              "http_status": 200,
+              "response_sha256": "8b8bd8e89623209a613ee5e96928ca0b0c148a071e75caa8ca932917e51b08a7",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "2a65164580e637b9903e9e76"
+            ]
+          ],
+          "direct_or_transitive": [
+            "1"
+          ]
+        },
+        {
+          "result_index": 0,
+          "package": "lodash",
+          "from_version": "4.17.21",
+          "candidate_version": "4.18.0",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": false,
+          "original_advisory_ids": [
+            "GHSA-r5fr-rjxr-66jc",
+            "GHSA-xxjr-mmjv-4gpg"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-f23m-r3pf-42rh"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/lodash",
+              "verified_at": "2026-12-04T13:11:56.137827Z",
+              "http_status": 200,
+              "response_sha256": "cea21bed9a713fe810c57112dacaae11b33ebd02ddd99116ac16a42bae2cdd0a",
+              "cached": true,
+              "cache_age_seconds": 1.532574,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T13:11:57.670401Z",
+              "http_status": 200,
+              "response_sha256": "36de6e9b4a3485be0274deb24deca745c3c16f8cab689f7fde382b77bf72db15",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "2a65164580e637b9903e9e76"
+            ]
+          ],
+          "direct_or_transitive": [
+            "1"
+          ]
+        }
+      ],
+      "partial": false,
+      "similarity_checks": 0,
+      "upgrade_checks": 2,
+      "limits": {
+        "similarity_checks": 12,
+        "upgrade_checks": 6
+      }
+    },
+    "coverage": {
+      "files_analyzed": 1,
+      "components": 1,
+      "verified_unique_identities": 1,
+      "unverified_components": 0,
+      "unresolved_imports": 0,
+      "partial": false,
+      "source_retained": false,
+      "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+    }
+  },
+  "scan_name": "Phase7 controlled conflict",
+  "scan_id": "5c18d469-9db6-4a82-b42f-aa3bc11a0f2b",
+  "scanned_at": "2026-12-04T13:11:57.184814Z",
+  "scanner_version": "0.2.0",
+  "strategy": "hybrid",
+  "ai_generated_origin": false,
+  "origin_limitations": "AI origin is caller-declared, not independently authenticated. Absence does not prove hallucination.",
+  "source_type": "files",
+  "source_sha256": "992c1c49b0d056703b19ad3193a4d57d221a34aeb05b0d446ee03a19afb26aa4",
+  "summary": {
+    "total_dependencies": 1,
+    "total_declarations": 2,
+    "registry": {
+      "exists": 1
+    },
+    "versions": {
+      "exists": 1
+    },
+    "vulnerable_dependencies": 1,
+    "reported_malicious_dependencies": 0,
+    "unique_advisories": 2,
+    "suspicious_findings": 0,
+    "uncertain_findings": 0,
+    "unsupported_dependencies": 0,
+    "partial_failures": 0
+  },
+  "results": [
+    {
+      "dependency": {
+        "ecosystem": "npm",
+        "name": "lodash",
+        "requested": "4.17.21",
+        "exact_version": "4.17.21",
+        "reference_kind": "exact",
+        "contexts": [
+          {
+            "source": "package-lock.json",
+            "declared_name": "lodash",
+            "requested": "4.17.21",
+            "line": null,
+            "extras": [],
+            "marker": null
+          },
+          {
+            "source": "package-lock.json",
+            "declared_name": "lodash",
+            "requested": "^3.0.0",
+            "line": null,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "exists",
+        "error": null,
+        "metadata": {
+          "name": "lodash",
+          "latest_version": "4.18.1",
+          "matched_version": "4.17.21",
+          "available_versions": [
+            "0.1.0",
+            "0.2.0",
+            "0.2.1",
+            "0.2.2",
+            "0.3.0",
+            "0.3.1",
+            "0.3.2",
+            "0.4.0",
+            "0.4.1",
+            "0.4.2",
+            "0.5.0-rc.1",
+            "0.5.0",
+            "0.5.1",
+            "0.5.2",
+            "0.6.0",
+            "0.6.1",
+            "0.7.0",
+            "0.8.0",
+            "0.8.1",
+            "0.8.2",
+            "0.9.0",
+            "0.9.1",
+            "0.9.2",
+            "0.10.0",
+            "1.0.0-rc.1",
+            "1.0.0-rc.2",
+            "1.0.0-rc.3",
+            "1.0.0",
+            "1.0.1",
+            "1.1.0",
+            "1.1.1",
+            "1.2.0",
+            "1.2.1",
+            "1.3.0",
+            "1.3.1",
+            "2.0.0",
+            "2.1.0",
+            "2.2.0",
+            "2.2.1",
+            "2.3.0",
+            "2.4.0",
+            "2.4.1",
+            "3.0.0",
+            "3.0.1",
+            "3.1.0",
+            "3.2.0",
+            "3.3.0",
+            "3.3.1",
+            "3.4.0",
+            "3.5.0",
+            "3.6.0",
+            "1.0.2",
+            "3.7.0",
+            "2.4.2",
+            "3.8.0",
+            "3.9.0",
+            "3.9.1",
+            "3.9.2",
+            "3.9.3",
+            "3.10.0",
+            "3.10.1",
+            "4.0.0",
+            "4.0.1",
+            "4.1.0",
+            "4.2.0",
+            "4.2.1",
+            "4.3.0",
+            "4.4.0",
+            "4.5.0",
+            "4.5.1",
+            "4.6.0",
+            "4.6.1",
+            "4.7.0",
+            "4.8.0",
+            "4.8.1",
+            "4.8.2",
+            "4.9.0",
+            "4.10.0",
+            "4.11.0",
+            "4.11.1",
+            "4.11.2",
+            "4.12.0",
+            "4.13.0",
+            "4.13.1",
+            "4.14.0",
+            "4.14.1",
+            "4.14.2",
+            "4.15.0",
+            "4.16.0",
+            "4.16.1",
+            "4.16.2",
+            "4.16.3",
+            "4.16.4",
+            "4.16.5",
+            "4.16.6",
+            "4.17.0",
+            "4.17.1",
+            "4.17.2",
+            "4.17.3",
+            "4.17.4",
+            "4.17.5",
+            "4.17.9",
+            "4.17.10",
+            "4.17.11",
+            "4.17.12",
+            "4.17.13",
+            "4.17.14",
+            "4.17.15",
+            "4.17.16",
+            "4.17.17",
+            "4.17.18",
+            "4.17.19",
+            "4.17.20",
+            "4.17.21",
+            "4.17.23",
+            "4.18.0",
+            "4.18.1"
+          ],
+          "versions_truncated": false,
+          "version_count": 117,
+          "description": "Lodash modular utilities.",
+          "first_release_at": "2012-04-23T16:37:11.912000+00:00",
+          "last_modified_at": "2026-12-04T01:01:01.104000+00:00",
+          "selected_version_published_at": "2021-02-20T15:42:16.891000+00:00",
+          "deprecated": null,
+          "deprecation_scope": "assessed_version",
+          "repository_url": null
+        },
+        "evidence": [
+          {
+            "source": "registry.npmjs.org",
+            "source_url": "https://registry.npmjs.org/lodash",
+            "verified_at": "2026-12-04T13:11:56.137827Z",
+            "http_status": 200,
+            "response_sha256": "cea21bed9a713fe810c57112dacaae11b33ebd02ddd99116ac16a42bae2cdd0a",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "matched",
+        "assessed_version": "4.17.21",
+        "scope": "exact_version",
+        "advisories": [
+          {
+            "advisory_id": "GHSA-r5fr-rjxr-66jc",
+            "aliases": [
+              "CVE-2026-4800"
+            ],
+            "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+            "references": [
+              "https://github.com/lodash/lodash/security/advisories/GHSA-r5fr-rjxr-66jc",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-4800",
+              "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c",
+              "https://cna.openjsf.org/security-advisories.html",
+              "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+              "https://github.com/lodash/lodash"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "lodash",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/lodash"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "4.0.0"
+                      },
+                      {
+                        "fixed": "4.18.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+              }
+            ],
+            "fixed_versions": [
+              "4.18.0"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
+                "verified_at": "2026-12-04T13:11:56.590827Z",
+                "http_status": 200,
+                "response_sha256": "21c90cc1206bb618143414dc76f6b71040eb452cf78ae4c2a2e02e6b7459dd9a",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-r5fr-rjxr-66jc",
+                  "queried_version": "4.17.21",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-xxjr-mmjv-4gpg",
+            "aliases": [
+              "CVE-2025-13465"
+            ],
+            "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+            "references": [
+              "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg",
+              "https://nvd.nist.gov/vuln/detail/CVE-2025-13465",
+              "https://github.com/lodash/lodash/commit/edadd452146f7e4bad4ea684e955708931d84d81",
+              "https://access.redhat.com/errata/RHSA-2026:41941",
+              "https://access.redhat.com/errata/RHSA-2026:41928",
+              "https://access.redhat.com/errata/RHSA-2026:41064",
+              "https://access.redhat.com/errata/RHSA-2026:40984",
+              "https://access.redhat.com/errata/RHSA-2026:40945",
+              "https://access.redhat.com/errata/RHSA-2026:40138",
+              "https://access.redhat.com/errata/RHSA-2026:40118",
+              "https://access.redhat.com/errata/RHSA-2026:3962",
+              "https://access.redhat.com/errata/RHSA-2026:3960",
+              "https://access.redhat.com/errata/RHSA-2026:3958",
+              "https://access.redhat.com/errata/RHSA-2026:3884",
+              "https://access.redhat.com/errata/RHSA-2026:3874",
+              "https://access.redhat.com/errata/RHSA-2026:3870",
+              "https://access.redhat.com/errata/RHSA-2026:3869",
+              "https://access.redhat.com/errata/RHSA-2026:3825",
+              "https://access.redhat.com/errata/RHSA-2026:3782",
+              "https://access.redhat.com/errata/RHSA-2026:3710",
+              "https://access.redhat.com/errata/RHSA-2026:36882",
+              "https://access.redhat.com/errata/RHSA-2026:36651",
+              "https://access.redhat.com/errata/RHSA-2026:34608",
+              "https://access.redhat.com/errata/RHSA-2026:3422",
+              "https://access.redhat.com/errata/RHSA-2026:34100",
+              "https://security.access.redhat.com/data/csaf/v2/vex/2025/cve-2025-13465.json",
+              "https://github.com/lodash/lodash",
+              "https://cna.openjsf.org/security-advisories.html",
+              "https://cert-portal.siemens.com/productcert/html/ssa-253495.html",
+              "https://bugzilla.redhat.com/show_bug.cgi",
+              "https://access.redhat.com/security/cve/CVE-2025-13465",
+              "https://access.redhat.com/errata/RHSA-2026:9848",
+              "https://access.redhat.com/errata/RHSA-2026:8229",
+              "https://access.redhat.com/errata/RHSA-2026:8218",
+              "https://access.redhat.com/errata/RHSA-2026:6567",
+              "https://access.redhat.com/errata/RHSA-2026:6497",
+              "https://access.redhat.com/errata/RHSA-2026:6288",
+              "https://access.redhat.com/errata/RHSA-2026:6192",
+              "https://access.redhat.com/errata/RHSA-2026:57487",
+              "https://access.redhat.com/errata/RHSA-2026:5636",
+              "https://access.redhat.com/errata/RHSA-2026:5633",
+              "https://access.redhat.com/errata/RHSA-2026:4782",
+              "https://access.redhat.com/errata/RHSA-2026:4630",
+              "https://access.redhat.com/errata/RHSA-2026:4467",
+              "https://access.redhat.com/errata/RHSA-2026:4466",
+              "https://access.redhat.com/errata/RHSA-2026:4423",
+              "https://access.redhat.com/errata/RHSA-2026:41944",
+              "https://access.redhat.com/errata/RHSA-2026:24331",
+              "https://access.redhat.com/errata/RHSA-2026:21658",
+              "https://access.redhat.com/errata/RHSA-2026:2149",
+              "https://access.redhat.com/errata/RHSA-2026:2148",
+              "https://access.redhat.com/errata/RHSA-2026:2147",
+              "https://access.redhat.com/errata/RHSA-2026:2145",
+              "https://access.redhat.com/errata/RHSA-2026:2119",
+              "https://access.redhat.com/errata/RHSA-2026:2078",
+              "https://access.redhat.com/errata/RHSA-2026:20088",
+              "https://access.redhat.com/errata/RHSA-2026:20042",
+              "https://access.redhat.com/errata/RHSA-2026:19712",
+              "https://access.redhat.com/errata/RHSA-2026:18868",
+              "https://access.redhat.com/errata/RHSA-2026:18480",
+              "https://access.redhat.com/errata/RHSA-2026:1845",
+              "https://access.redhat.com/errata/RHSA-2026:17469",
+              "https://access.redhat.com/errata/RHSA-2026:15091",
+              "https://access.redhat.com/errata/RHSA-2026:14871",
+              "https://access.redhat.com/errata/RHSA-2026:14870",
+              "https://access.redhat.com/errata/RHSA-2026:14774",
+              "https://access.redhat.com/errata/RHSA-2026:13829",
+              "https://access.redhat.com/errata/RHSA-2026:13548",
+              "https://access.redhat.com/errata/RHSA-2026:13542",
+              "https://access.redhat.com/errata/RHSA-2026:11414",
+              "https://access.redhat.com/errata/RHSA-2026:33371",
+              "https://access.redhat.com/errata/RHSA-2026:33154",
+              "https://access.redhat.com/errata/RHSA-2026:3087",
+              "https://access.redhat.com/errata/RHSA-2026:2990",
+              "https://access.redhat.com/errata/RHSA-2026:2984",
+              "https://access.redhat.com/errata/RHSA-2026:2926",
+              "https://access.redhat.com/errata/RHSA-2026:2900",
+              "https://access.redhat.com/errata/RHSA-2026:2819",
+              "https://access.redhat.com/errata/RHSA-2026:2818",
+              "https://access.redhat.com/errata/RHSA-2026:2817",
+              "https://access.redhat.com/errata/RHSA-2026:2816",
+              "https://access.redhat.com/errata/RHSA-2026:2694",
+              "https://access.redhat.com/errata/RHSA-2026:2675",
+              "https://access.redhat.com/errata/RHSA-2026:2672",
+              "https://access.redhat.com/errata/RHSA-2026:2661",
+              "https://access.redhat.com/errata/RHSA-2026:2651",
+              "https://access.redhat.com/errata/RHSA-2026:25089",
+              "https://access.redhat.com/errata/RHSA-2026:2484",
+              "https://access.redhat.com/errata/RHSA-2026:2469",
+              "https://access.redhat.com/errata/RHSA-2026:2465",
+              "https://access.redhat.com/errata/RHSA-2026:2462",
+              "https://access.redhat.com/errata/RHSA-2026:2452",
+              "https://access.redhat.com/errata/RHSA-2026:2438"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "lodash",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/lodash"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "4.0.0"
+                      },
+                      {
+                        "fixed": "4.17.23"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+              }
+            ],
+            "fixed_versions": [
+              "4.17.23"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg",
+                "verified_at": "2026-12-04T13:11:56.590827Z",
+                "http_status": 200,
+                "response_sha256": "21c90cc1206bb618143414dc76f6b71040eb452cf78ae4c2a2e02e6b7459dd9a",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-xxjr-mmjv-4gpg",
+                  "queried_version": "4.17.21",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "api.osv.dev",
+            "source_url": "https://api.osv.dev/v1/query",
+            "verified_at": "2026-12-04T13:11:56.590827Z",
+            "http_status": 200,
+            "response_sha256": "21c90cc1206bb618143414dc76f6b71040eb452cf78ae4c2a2e02e6b7459dd9a",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/lodash",
+              "verified_at": "2026-12-04T13:11:56.137827Z",
+              "http_status": 200,
+              "response_sha256": "cea21bed9a713fe810c57112dacaae11b33ebd02ddd99116ac16a42bae2cdd0a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_exists",
+          "severity": "info",
+          "explanation": "The declared exact version is listed in current registry metadata.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/lodash",
+              "verified_at": "2026-12-04T13:11:56.137827Z",
+              "http_status": 200,
+              "response_sha256": "cea21bed9a713fe810c57112dacaae11b33ebd02ddd99116ac16a42bae2cdd0a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Availability of release files and their security are separate checks.",
+          "recommended_action": "Review exact-version advisories and release restrictions.",
+          "rule_id": "version.exists"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-r5fr-rjxr-66jc for declared exact version 4.17.21: lodash vulnerable to Code Injection via `_.template` imports key names",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
+              "verified_at": "2026-12-04T13:11:56.590827Z",
+              "http_status": 200,
+              "response_sha256": "21c90cc1206bb618143414dc76f6b71040eb452cf78ae4c2a2e02e6b7459dd9a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-r5fr-rjxr-66jc",
+                "queried_version": "4.17.21",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-xxjr-mmjv-4gpg for declared exact version 4.17.21: Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg",
+              "verified_at": "2026-12-04T13:11:56.590827Z",
+              "http_status": 200,
+              "response_sha256": "21c90cc1206bb618143414dc76f6b71040eb452cf78ae4c2a2e02e6b7459dd9a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-xxjr-mmjv-4gpg",
+                "queried_version": "4.17.21",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "npm",
+        "name": "lodash",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.4173463824797815,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+        "out_of_range_features": [
+          "nearest_anchor_distance",
+          "anchor_jaro_winkler"
+        ],
+        "cache_hit": false,
+        "processing_ms": 11.369999963790178
+      },
+      "partial_failure": false
+    }
+  ],
+  "processing_duration_ms": 3766.8257000041194,
+  "partial_failure": false,
+  "warnings": [],
+  "report_expires_at": null,
+  "persistence": {
+    "status": "saved",
+    "saved_at": "2026-12-04T13:11:58.586024+00:00"
+  },
+  "retrieved_from_history": false,
+  "limitations": [
+    "Static bounded inventory and evidenced graph; no package installation or complete dependency resolution.",
+    "No matching known advisory does not prove safety.",
+    "Source imports alone do not identify installed versions.",
+    "Experimental ML scores are naming-pattern indicators, never overall security probabilities."
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "unique_browser_scenarios": 51,
+  "passed": 51,
+  "unresolved_failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "scenarios": [
+    {
+      "title": "light: automated accessibility and keyboard checks",
+      "file": "accessibility.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "dark: automated accessibility and keyboard checks",
+      "file": "accessibility.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "touch controls, reduced motion and graphics fallback retain usable content",
+      "file": "accessibility.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 390px light",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 390px dark",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 768px light",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 768px dark",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 1440px light",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "candidate complete-function SHAP and research sections 1440px dark",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "named scan retains its ID, private history and original export",
+      "file": "ml-advanced.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 390px light",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 390px dark",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 768px light",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 768px dark",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 1440px light",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real stored ML, SHAP interaction and API 1440px dark",
+      "file": "ml.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "real browser login, restore, saved history, original evidence, exports, scan, delete and logout",
+      "file": "phase4.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "authenticated pages fit 390px viewport",
+      "file": "phase4.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "authenticated pages fit 768px viewport",
+      "file": "phase4.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "authenticated pages fit 1440px viewport",
+      "file": "phase4.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "changes a real account password, signs in with it and restores the fixture password",
+      "file": "phase4.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "recorded research, expandable metrics and screenshot 390px light",
+      "file": "research.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "recorded research, expandable metrics and screenshot 390px dark",
+      "file": "research.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "recorded research, expandable metrics and screenshot 1440px light",
+      "file": "research.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "recorded research, expandable metrics and screenshot 1440px dark",
+      "file": "research.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "320px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "320px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "360px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "360px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "375px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "375px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "390px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "390px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "414px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "414px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "768px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "768px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1024px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1024px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1440px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1440px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1920px light: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "1920px dark: complete page and interaction audit",
+      "file": "responsive.spec.js",
+      "record": "phase7-regression-browser.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 390px light",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 390px dark",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 768px light",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 768px dark",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 1440px light",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "project source graph, filters, lazy SHAP and coverage 1440px dark",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "manifest, lockfile, multiple uploads, ZIP, SBOM and private history comparison",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    },
+    {
+      "title": "public GitHub URL form returns a stored commit-pinned snapshot",
+      "file": "project.spec.js",
+      "record": "phase7-project-browser-final.json",
+      "status": "passed"
+    }
+  ],
+  "earlier_corrected_attempts": [
+    "phase7-project-browser.json",
+    "phase7-project-final-flows.json"
+  ]
+}

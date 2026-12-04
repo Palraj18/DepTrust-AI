@@ -43,7 +43,7 @@ export function HistoryPage() {
       <div><label htmlFor="history-category" className="sr-only">Filter findings</label><NativeSelect id="history-category" value={filters.category} onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value, offset: 0 }))}><option value="">All findings</option><option value="vulnerable">Known vulnerabilities</option><option value="malicious">Reported malicious</option><option value="missing">Missing packages</option><option value="partial">Incomplete checks</option></NativeSelect></div>
       <Button type="submit" variant="outline"><Search className="h-4 w-4" />Search</Button>
     </form></CardContent></Card>
-    <ScanComparison ids={compareIds} clear={() => setCompareIds([])} />
+    <ScanComparison key={compareIds.join(":")} ids={compareIds} clear={() => setCompareIds([])} />
     {exportError && <Alert variant="error" title="SBOM export unavailable">{exportError}</Alert>}
     {deleted && <Alert variant="success" title="Scan deleted">The report has been removed from your account.</Alert>}
     {history.isError && <Alert variant="error" title="History unavailable" action={<Button onClick={() => history.refetch()}>Retry</Button>}>{history.error.message}</Alert>}

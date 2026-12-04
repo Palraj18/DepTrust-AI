@@ -16,12 +16,12 @@ export function AdvancedScanner({ onSuccessReport }) {
     try {
       let result;
       const options = { scan_name: name.trim() || undefined, strategy };
-      if (mode === 'github') result = await apiRequest('/api/v1/project/github', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, url, ref: ref || null }), timeoutMs: 150000 });
-      else if (mode === 'source' || mode === 'manifest' || mode === 'lockfile') result = await apiRequest('/api/v1/project/files', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, mode, aliases: aliases.split(',').map((x) => x.trim()).filter(Boolean), files: [{ path, content, language: mode === 'source' ? language : 'auto' }] }), timeoutMs: 150000 });
+      if (mode === 'github') result = await apiRequest('/api/v1/project/github', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, url, ref: ref || null }), timeoutMs: 180000 });
+      else if (mode === 'source' || mode === 'manifest' || mode === 'lockfile') result = await apiRequest('/api/v1/project/files', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...options, mode, aliases: aliases.split(',').map((x) => x.trim()).filter(Boolean), files: [{ path, content, language: mode === 'source' ? language : 'auto' }] }), timeoutMs: 180000 });
       else {
         if (!files.length) throw new Error('Choose supported files or a single project ZIP.');
         const body = new FormData(); files.forEach((file) => body.append('files', file)); body.append('strategy', strategy); if (options.scan_name) body.append('scan_name', options.scan_name); body.append('language', language);
-        result = await apiRequest('/api/v1/project/uploads', { method: 'POST', body, timeoutMs: 150000 });
+        result = await apiRequest('/api/v1/project/uploads', { method: 'POST', body, timeoutMs: 180000 });
       }
       addScanReport(result.data); queries.invalidateQueries({ queryKey: ['history', user?.id] }); queries.invalidateQueries({ queryKey: ['dashboard', user?.id] }); onSuccessReport(result.data);
     } catch (failure) { setError(failure.message); } finally { submitting.current = false; setPending(false); }

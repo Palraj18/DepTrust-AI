@@ -129,6 +129,16 @@ def external(
     e = "PyPI" if language == "python" else "npm"
     name = module
     if language == "python":
+        if len(module) > 214 or not re.fullmatch(
+            r"\.*(?:[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)?", module
+        ):
+            obs.update(
+                module="[invalid module reference redacted]",
+                statement="Unsupported static module literal; no registry dependency inferred.",
+                classification="unresolved_dynamic",
+            )
+            builder.observe(obs)
+            return
         name = module.split(".")[0]
         if module.startswith(".") or name in local:
             obs["classification"] = "local"
@@ -225,14 +235,18 @@ def external(
 def python_source(builder, path, text, paths, aliases):
     tree = ast.parse(text, filename="uploaded.py", type_comments=True)
     local = local_python(paths)
-    imports = {"importlib"}
+    imports = set()
     functions = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for item in node.names:
                 if item.name == "importlib":
                     imports.add(item.asname or "importlib")
-        if isinstance(node, ast.ImportFrom) and node.module == "importlib":
+        if (
+            isinstance(node, ast.ImportFrom)
+            and node.module == "importlib"
+            and node.level == 0
+        ):
             functions.update(
                 a.asname or a.name for a in node.names if a.name == "import_module"
             )

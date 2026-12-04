@@ -138,3 +138,95 @@ def test_worker_deadline_and_large_source_are_explicit(monkeypatch):
         parse_project(
             [{"path": "app.py", "content": "import requests"}], [], Settings()
         )
+
+
+def test_project_graph_redacts_url_credentials_and_nonregistry_yarn_sources():
+    from backend.app.project.worker import parse
+
+    files = [
+        {
+            "path": "package.json",
+            "content": json.dumps(
+                {
+                    "dependencies": {
+                        "private-package": "git+https://user:TEST_PASSWORD@private.example/repo"
+                    }
+                }
+            ),
+        },
+        {
+            "path": "yarn.lock",
+            "content": '__metadata:\n  version: 8\n"private-package@https://user:TEST_PASSWORD@private.example/repo":\n  version: "1.0.0"\n  resolution: "private-package@https://user:TEST_PASSWORD@private.example/repo"\n',
+        },
+    ]
+    graph = parse(
+        {
+            "files": files,
+            "limits": {
+                "components": 1200,
+                "files": 100,
+                "file_bytes": 262144,
+                "total_bytes": 8388608,
+                "memory_bytes": 268435456,
+                "seconds": 8,
+            },
+        }
+    )
+    assert "TEST_PASSWORD" not in json.dumps(graph)
+    assert all(
+        n.get("reference_kind") in {"local", "unsupported"}
+        for n in graph["nodes"]
+        if n["kind"] == "package"
+    )
+
+
+def test_static_python_loader_does_not_retain_url_shaped_module_literals():
+    from backend.app.project.worker import parse
+
+    graph = parse(
+        {
+            "files": [
+                {
+                    "path": "a.py",
+                    "content": '__import__("https://user:TEST_PASSWORD@private.example")',
+                }
+            ],
+            "limits": {
+                "components": 1200,
+                "files": 100,
+                "file_bytes": 262144,
+                "total_bytes": 8388608,
+                "memory_bytes": 268435456,
+                "seconds": 8,
+            },
+        }
+    )
+    assert (
+        "TEST_PASSWORD" not in json.dumps(graph)
+        and graph["imports"][0]["classification"] == "unresolved_dynamic"
+    )
+
+
+def test_direct_input_depth_and_project_root_nodes_share_resource_caps():
+    from backend.app.project.graph import GraphBuilder
+    from backend.app.project.worker import parse
+
+    with pytest.raises(ValueError, match="depth"):
+        parse(
+            {
+                "files": [{"path": "deep/" * 16 + "a.py", "content": "import os"}],
+                "limits": {
+                    "components": 1200,
+                    "files": 100,
+                    "file_bytes": 262144,
+                    "total_bytes": 8388608,
+                    "memory_bytes": 268435456,
+                    "seconds": 8,
+                },
+            }
+        )
+    graph = GraphBuilder(limit=2)
+    graph.root("one")
+    graph.root("two")
+    with pytest.raises(ValueError, match="component limit"):
+        graph.root("three")

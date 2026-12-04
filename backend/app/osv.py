@@ -101,6 +101,7 @@ class OSVClient:
         for dep, row in zip(eligible, rows):
             if (
                 not isinstance(row, dict)
+                or row.get("error")
                 or row.get("next_page_token")
                 or not isinstance(row.get("vulns", []), list)
             ):

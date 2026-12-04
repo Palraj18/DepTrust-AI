@@ -6,11 +6,12 @@ import DependencyGraph from '@/components/results/DependencyGraph';
 import { ScanComparison } from '@/components/results/ScanComparison';
 import { apiRequest } from '@/api/client';
 
+vi.mock('@/hooks/useTheme', () => ({ useTheme: () => ({ resolvedTheme: 'light' }) }));
 vi.mock('@/api/client', () => ({ apiRequest: vi.fn() }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'owner' } }) }));
 vi.mock('@/hooks/useScanSession', () => ({ useScanSession: () => ({ addScanReport: vi.fn() }) }));
 // Canvas geometry is verified in Edge; here test actual filtering and accessible table logic.
-vi.mock('@xyflow/react', () => ({ ReactFlow: ({ children }) => <div>{children}</div>, Background: () => null, Controls: () => null }));
+vi.mock('@xyflow/react', () => ({ ReactFlow: ({ children }) => <div>{children}</div>, Background: () => null, Controls: () => null, Position: { Right: 'right', Left: 'left' } }));
 afterEach(cleanup);
 beforeEach(() => vi.clearAllMocks());
 function scanner(onSuccessReport = vi.fn()) { render(<QueryClientProvider client={new QueryClient()}><AdvancedScanner onSuccessReport={onSuccessReport} /></QueryClientProvider>);return onSuccessReport; }

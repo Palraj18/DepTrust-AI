@@ -48,10 +48,22 @@ def compare_reports(before, after):
         old_ml = [(r.ml or {}).get("model_version") for r in a[key]]
         new_ml = [(r.ml or {}).get("model_version") for r in b[key]]
         old_states = [
-            (r.registry.state, r.registry.version_state, r.vulnerabilities.state, tuple((f.rule_id, str(f.severity)) for f in r.findings)) for r in a[key]
+            (
+                r.registry.state,
+                r.registry.version_state,
+                r.vulnerabilities.state,
+                tuple((f.rule_id, str(f.severity)) for f in r.findings),
+            )
+            for r in a[key]
         ]
         new_states = [
-            (r.registry.state, r.registry.version_state, r.vulnerabilities.state, tuple((f.rule_id, str(f.severity)) for f in r.findings)) for r in b[key]
+            (
+                r.registry.state,
+                r.registry.version_state,
+                r.vulnerabilities.state,
+                tuple((f.rule_id, str(f.severity)) for f in r.findings),
+            )
+            for r in b[key]
         ]
         if (
             old != new

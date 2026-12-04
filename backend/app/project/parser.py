@@ -12,6 +12,7 @@ from ..errors import InputError
 def parse_project(files, aliases, settings):
     limits = {
         "components": settings.project_max_components,
+        "directory_depth": settings.project_directory_depth,
         "files": settings.project_max_files,
         "file_bytes": settings.project_file_bytes,
         "total_bytes": settings.project_uncompressed_bytes,

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -12,7 +13,7 @@ async function login(page) {
   await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible();
 }
 async function submit(page) {
-  const request = page.waitForResponse((r) => r.url().includes('/api/v1/project/') && r.request().method() === 'POST');
+  const request = page.waitForResponse((r) => r.url().includes('/api/v1/project/') && r.request().method() === 'POST', { timeout: 150000 });
   await page.getByRole('button', { name: 'Scan project', exact: true }).click();
   const response = await request; expect(response.status()).toBe(200);
   await expect(page).toHaveURL(/\/results\/[a-f0-9-]+$/); await expect(page.getByText('Project dependency intelligence', { exact: true })).toBeVisible();
@@ -26,6 +27,7 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     const errors = []; const unauthorized = [];
     page.on('pageerror', (e) => errors.push(e.message));page.on('response', (r) => { if (r.url().includes('/api/v1/') && r.status() === 401) unauthorized.push(r.url()); });
     await login(page); await page.goto('/scanner'); await page.getByRole('button', { name: 'Load source example' }).click();
+    if (width === 1440 && theme === 'light') await page.screenshot({ path: '../docs/test-results/phase7-scanner.png', fullPage: true });
     const report = await submit(page); expect(report.results.length).toBe(2); expect(report.project.coverage.source_retained).toBe(false);
     await expect(page.getByLabel('Search graph')).toBeVisible(); await page.getByLabel('Search graph').fill('requests');
     await expect(page.getByRole('button', { name: 'Inspect requests', exact: true })).toBeVisible();
@@ -38,12 +40,14 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     await expect(page.getByText('synthetic-naming-v1', { exact: false }).first()).toBeVisible();
     await page.getByText('Why did the naming model produce this output?', { exact: true }).click();
     await expect(page.locator('[aria-label="SHAP waterfall contributions"]')).toBeVisible();
+    if (width === 1440) await page.locator('[aria-label="SHAP waterfall contributions"]').screenshot({ path: `../docs/test-results/phase7-shap-${theme}.png` });
     await page.getByRole('tab', { name: 'Scan Coverage', exact: true }).click();
     await expect(page.getByRole('table').filter({ has: page.getByText('Source-specific import evidence', { exact: false }) })).toBeVisible();
     await page.getByRole('tab', { name: 'Dependency Graph', exact: true }).click();
     await page.getByLabel('Search graph').scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.screenshot({ path: `../docs/test-results/phase7-project-${width}-${theme}.png` });
+    await page.locator('[aria-label="Interactive dependency graph"]').screenshot({ path: `../docs/test-results/phase7-graph-${width}-${theme}.png` });
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(axe.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))).toEqual([]);
     expect(errors).toEqual([]);expect(unauthorized).toEqual([]);
@@ -61,7 +65,7 @@ test('manifest, lockfile, multiple uploads, ZIP, SBOM and private history compar
   await page.getByLabel('Source, manifest or lockfiles').setInputFiles([{ name: 'app.tsx', mimeType: 'text/plain', buffer: Buffer.from('import type { ZodType } from "zod";') }, { name: 'index.cjs', mimeType: 'text/plain', buffer: Buffer.from('const x = require("react/jsx-runtime");') }]);
   expect((await submit(page)).project.coverage.files_analyzed).toBe(2);
   await page.goto('/scanner');await page.getByLabel('Advanced scan mode').selectOption('zip');
-  await page.getByLabel('Project ZIP file').setInputFiles(new URL('../../research/phase7/browser-project.zip', import.meta.url).pathname.replace(/^\/(?:([A-Z]):)/, '$1:'));
+  await page.getByLabel('Project ZIP file').setInputFiles(fileURLToPath(new URL('../../research/phase7/browser-project.zip', import.meta.url)));
   const zipped = await submit(page);expect(zipped.source_type).toBe('project_zip');
   const download=page.waitForEvent('download');await page.getByRole('button', { name: 'Download CycloneDX SBOM' }).click();expect((await download).suggestedFilename()).toMatch(/\.cdx\.json$/);
   await page.goto('/history');

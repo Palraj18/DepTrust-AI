@@ -231,8 +231,24 @@ class ProjectPipeline:
                     else None
                 )
                 upgrade["dependency_paths"] = [n["path"] for n in related if n["path"]]
+                graph_names = {n["id"]: n["name"] for n in graph["nodes"]}
+                upgrade["dependency_path_labels"] = [
+                    [graph_names.get(i, i) for i in n["path"]]
+                    for n in related
+                    if n["path"]
+                ]
+                upgrade["introduced_by"] = sorted(
+                    {graph_names[n["path"][1]] for n in related if len(n["path"]) > 2}
+                )
                 upgrade["direct_or_transitive"] = sorted(
-                    {str(n["depth"]) for n in related}
+                    {
+                        "unknown"
+                        if n["depth"] is None
+                        else "direct"
+                        if n["depth"] == 1
+                        else "transitive"
+                        for n in related
+                    }
                 )
             unverified = sum("result_index" not in n for n in nodes)
             parse_partial = (
@@ -253,8 +269,22 @@ class ProjectPipeline:
                 "intelligence": intelligence,
                 "coverage": {
                     "files_analyzed": len(graph["files"]),
+                    "manifest_project_roots": sum(
+                        n["kind"] == "project" and bool(n.get("evidence_files"))
+                        for n in graph["nodes"]
+                    ),
+                    "monorepo_detected": sum(
+                        n["kind"] == "project" and bool(n.get("evidence_files"))
+                        for n in graph["nodes"]
+                    )
+                    > 1,
                     "components": len(nodes),
-                    "verified_unique_identities": len(report.results),
+                    "assessed_unique_identities": len(report.results),
+                    "verified_unique_identities": sum(
+                        r.registry.state in {"exists", "not_found_public"}
+                        and not r.registry.error
+                        for r in report.results
+                    ),
                     "unverified_components": unverified,
                     "unresolved_imports": sum(
                         str(i["classification"]).startswith("unresolved")

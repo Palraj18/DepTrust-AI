@@ -25,7 +25,9 @@
     "requires_python": "!=3.14.1,>=3.12",
     "compatible_wheels": [
       "networkx-3.7-py3-none-any.whl"
-    ]
+    ],
+    "selected_compatible_version": "3.6.1",
+    "selection_reason": "3.7 requires Python >=3.12; existing trained-model environment is Python 3.11."
   },
   "PyYAML": {
     "version": "6.0.4",

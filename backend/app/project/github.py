@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import re
+from pathlib import PurePosixPath
 from urllib.parse import quote, urlsplit
 
 import httpx
@@ -48,6 +49,12 @@ async def snapshot(url, ref, settings, client=None):
                     "GitHub rate limit or access policy blocked this public scan. Retry after the reset window.",
                     code="github_rate_limit",
                     status=429,
+                )
+            if response.status_code == 409:
+                raise InputError(
+                    "Repository has no readable commit; empty repositories cannot be scanned.",
+                    code="empty_repository",
+                    status=422,
                 )
             if response.status_code == 404:
                 raise InputError(
@@ -108,6 +115,9 @@ async def snapshot(url, ref, settings, client=None):
                 path = path_name(path)
             except ValueError:
                 issues.append("Unsafe repository path skipped.")
+                continue
+            if len(PurePosixPath(path).parts) > settings.project_directory_depth:
+                issues.append("Repository path depth limit reached.")
                 continue
             if not allowed(path):
                 ignored += 1
@@ -196,6 +206,12 @@ async def snapshot(url, ref, settings, client=None):
                 },
             ) as owned:
                 return await collect(owned)
+    except (ValueError, TypeError, KeyError, AttributeError):
+        raise InputError(
+            "GitHub returned incomplete or malformed metadata.",
+            code="invalid_repository_metadata",
+            status=503,
+        ) from None
     except (httpx.HTTPError, TimeoutError):
         raise InputError(
             "GitHub snapshot exceeded its network/time budget. No arbitrary URL was fetched.",

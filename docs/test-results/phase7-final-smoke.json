@@ -1,0 +1,9 @@
+{
+  "backend_version": "0.7.0",
+  "active_model": "synthetic-naming-v1",
+  "backend_health": true,
+  "frontend_http": 200,
+  "anonymous_project_request_rejected": true,
+  "advanced_api_registered": true,
+  "fixture_accounts_removed": true
+}

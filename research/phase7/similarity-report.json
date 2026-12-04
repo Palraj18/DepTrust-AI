@@ -1,0 +1,428 @@
+{
+  "schema_version": 2,
+  "project": {
+    "schema_version": 1,
+    "scan_type": "files",
+    "repository": null,
+    "archive": null,
+    "graph": {
+      "schema_version": 1,
+      "nodes": [
+        {
+          "id": "d9227412928f248d9c6cfac8",
+          "kind": "package",
+          "name": "reqct",
+          "ecosystem": "npm",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "app.js",
+          "instance": "source:reqct",
+          "roles": [
+            "direct"
+          ],
+          "contexts": [
+            {
+              "file": "app.js",
+              "line": 1,
+              "statement": "module import reqct",
+              "requested": "",
+              "declared_name": "reqct",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:npm/reqct",
+          "depth": 1,
+          "path": [
+            "root:source-project",
+            "d9227412928f248d9c6cfac8"
+          ],
+          "result_index": 0,
+          "security_state": "version_unresolved",
+          "ml_state": "uncertain"
+        },
+        {
+          "id": "root:source-project",
+          "kind": "project",
+          "name": "Project",
+          "file": "source-project",
+          "ecosystem": null,
+          "version": null,
+          "roles": [],
+          "depth": 0,
+          "path": [
+            "root:source-project"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "root:source-project",
+          "target": "d9227412928f248d9c6cfac8",
+          "relation": "source_import",
+          "roles": [
+            "direct"
+          ],
+          "requested": ""
+        }
+      ],
+      "cycles": [],
+      "imports": [
+        {
+          "file": "app.js",
+          "line": 1,
+          "module": "reqct",
+          "type_only": false,
+          "statement": "module import reqct",
+          "classification": "external",
+          "provider_candidates": [],
+          "component_id": "d9227412928f248d9c6cfac8"
+        }
+      ],
+      "issues": [],
+      "files": [
+        {
+          "path": "app.js",
+          "bytes": 27,
+          "sha256": "e8fee8e7748ccf23c11601cbfe7d309f7814279bfa22701ee5a94ce8fed6b9e5",
+          "status": "parsed"
+        }
+      ],
+      "limitations": [
+        "Relationships come only from declarations/imports/lockfiles; this is not a package-manager resolver.",
+        "Unreachable packages have unknown depth, not invented root relationships."
+      ],
+      "parse_duration_ms": 0.0,
+      "worker_memory_limit_applied": true
+    },
+    "conflicts": [],
+    "intelligence": {
+      "suggestions": [
+        {
+          "result_index": 0,
+          "original": "reqct",
+          "name": "react",
+          "ecosystem": "npm",
+          "damerau_levenshtein": 1,
+          "levenshtein": 1,
+          "jaro_winkler": 0.8933333333333333,
+          "bigram_jaccard": 0.3333333333333333,
+          "prefix_similarity": 0.4,
+          "suffix_similarity": 0.4,
+          "token_similarity": 0.8,
+          "provenance": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04",
+          "explanation": "Close spelling under bounded same-ecosystem edit/similarity checks; resemblance is not maliciousness or a replacement recommendation.",
+          "registry_state": "exists",
+          "verified_at": "2026-12-04T13:11:52.611815+00:00"
+        }
+      ],
+      "upgrades": [],
+      "partial": false,
+      "similarity_checks": 1,
+      "upgrade_checks": 0,
+      "limits": {
+        "similarity_checks": 12,
+        "upgrade_checks": 6
+      }
+    },
+    "coverage": {
+      "files_analyzed": 1,
+      "components": 1,
+      "verified_unique_identities": 1,
+      "unverified_components": 0,
+      "unresolved_imports": 0,
+      "partial": false,
+      "source_retained": false,
+      "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+    }
+  },
+  "scan_name": "Phase7 controlled similarity",
+  "scan_id": "74b18384-42bb-41f5-aa1b-75ee924334b7",
+  "scanned_at": "2026-12-04T13:11:52.599458Z",
+  "scanner_version": "0.2.0",
+  "strategy": "hybrid",
+  "ai_generated_origin": false,
+  "origin_limitations": "AI origin is caller-declared, not independently authenticated. Absence does not prove hallucination.",
+  "source_type": "files",
+  "source_sha256": "ead8fd208aa87be4182c2af9756ee521e15ce03b4d5f66273b32ee69ecc3dbaf",
+  "summary": {
+    "total_dependencies": 1,
+    "total_declarations": 1,
+    "registry": {
+      "exists": 1
+    },
+    "versions": {
+      "unresolved": 1
+    },
+    "vulnerable_dependencies": 0,
+    "reported_malicious_dependencies": 0,
+    "unique_advisories": 0,
+    "suspicious_findings": 2,
+    "uncertain_findings": 1,
+    "unsupported_dependencies": 0,
+    "partial_failures": 0
+  },
+  "results": [
+    {
+      "dependency": {
+        "ecosystem": "npm",
+        "name": "reqct",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "app.js",
+            "declared_name": "reqct",
+            "requested": "",
+            "line": 1,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "unresolved",
+        "error": null,
+        "metadata": {
+          "name": "reqct",
+          "latest_version": "0.0.1-security",
+          "matched_version": null,
+          "available_versions": [
+            "0.0.1-security"
+          ],
+          "versions_truncated": false,
+          "version_count": 1,
+          "description": "security holding package",
+          "first_release_at": "2019-07-24T17:21:54.323000+00:00",
+          "last_modified_at": "2022-05-15T19:52:34.136000+00:00",
+          "selected_version_published_at": null,
+          "deprecated": null,
+          "deprecation_scope": "latest_metadata_only",
+          "repository_url": null
+        },
+        "evidence": [
+          {
+            "source": "registry.npmjs.org",
+            "source_url": "https://registry.npmjs.org/reqct",
+            "verified_at": "2026-12-04T13:11:51.940431Z",
+            "http_status": 200,
+            "response_sha256": "83f4932098bc09922a2e5f78596b32e45e2e66aa95b9a222faaf9b7225b209d8",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/reqct",
+              "verified_at": "2026-12-04T13:11:51.940431Z",
+              "http_status": 200,
+              "response_sha256": "83f4932098bc09922a2e5f78596b32e45e2e66aa95b9a222faaf9b7225b209d8",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T13:11:52.599458Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        },
+        {
+          "finding_type": "suspicious_indicator",
+          "severity": "low",
+          "explanation": "Only one release is listed in the inspected registry metadata.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/reqct",
+              "verified_at": "2026-12-04T13:11:51.940431Z",
+              "http_status": 200,
+              "response_sha256": "83f4932098bc09922a2e5f78596b32e45e2e66aa95b9a222faaf9b7225b209d8",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "rule_engine",
+              "source_url": null,
+              "verified_at": "2026-12-04T13:11:52.599458Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "contribution": 5,
+                "rules_version": "metadata-rules-1",
+                "first_release_at": "2019-07-24T17:21:54.323000+00:00",
+                "version_count": 1,
+                "reference_names": null,
+                "recent_release_days": null
+              }
+            }
+          ],
+          "confidence_limitations": "This weak metadata signal is not proof of maliciousness; surviving-upload timestamps can underestimate project age.",
+          "recommended_action": "Verify the intended package and publisher manually; do not auto-replace it.",
+          "rule_id": "heuristic.single_release"
+        },
+        {
+          "finding_type": "suspicious_indicator",
+          "severity": "low",
+          "explanation": "The name is one edit from a member of the small curated reference vocabulary.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/reqct",
+              "verified_at": "2026-12-04T13:11:51.940431Z",
+              "http_status": 200,
+              "response_sha256": "83f4932098bc09922a2e5f78596b32e45e2e66aa95b9a222faaf9b7225b209d8",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "rule_engine",
+              "source_url": null,
+              "verified_at": "2026-12-04T13:11:52.599458Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "contribution": 15,
+                "rules_version": "metadata-rules-1",
+                "first_release_at": "2019-07-24T17:21:54.323000+00:00",
+                "version_count": 1,
+                "reference_names": [
+                  "react",
+                  "react-dom",
+                  "lodash",
+                  "express",
+                  "axios",
+                  "typescript"
+                ],
+                "recent_release_days": null
+              }
+            }
+          ],
+          "confidence_limitations": "This weak metadata signal is not proof of maliciousness; surviving-upload timestamps can underestimate project age.",
+          "recommended_action": "Verify the intended package and publisher manually; do not auto-replace it.",
+          "rule_id": "heuristic.similar_name"
+        }
+      ],
+      "risk_score": {
+        "value": 20,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": true,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 5,
+          "similar_name": 15
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "npm",
+        "name": "reqct",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.511635527103173,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+        "out_of_range_features": [
+          "nearest_anchor_distance"
+        ],
+        "cache_hit": false,
+        "processing_ms": 8.066499955020845
+      },
+      "partial_failure": false
+    }
+  ],
+  "processing_duration_ms": 3195.237499952782,
+  "partial_failure": false,
+  "warnings": [
+    "Some declarations do not identify an exact version; their vulnerability coverage is unresolved."
+  ],
+  "report_expires_at": null,
+  "persistence": {
+    "status": "saved",
+    "saved_at": "2026-12-04T13:11:54.194378+00:00"
+  },
+  "retrieved_from_history": false,
+  "limitations": [
+    "Static bounded inventory and evidenced graph; no package installation or complete dependency resolution.",
+    "No matching known advisory does not prove safety.",
+    "Source imports alone do not identify installed versions.",
+    "Experimental ML scores are naming-pattern indicators, never overall security probabilities."
+  ]
+}

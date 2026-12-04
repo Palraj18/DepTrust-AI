@@ -1,6 +1,6 @@
-# Phase 5 frontend API contract
+# Frontend API contract
 
-Backend version **0.5.0**, API prefix **`/api/v1`**. The unchanged scanner core identifies its rule/report format as 0.2.0. Local base URL: `http://127.0.0.1:8000`. The generated [OpenAPI schema](openapi.json) is the authoritative field/type contract; the running schema is `/openapi.json`, Swagger `/docs`, ReDoc `/redoc`.
+Backend version **0.7.0**, API prefix **`/api/v1`**. The unchanged scanner core identifies its rule/report format as 0.2.0. Local base URL: `http://127.0.0.1:8000`. The generated [OpenAPI schema](openapi.json) is the authoritative field/type contract; the running schema is `/openapi.json`, Swagger `/docs`, ReDoc `/redoc`.
 
 ## Integration boundary
 
@@ -145,3 +145,22 @@ The inference service admits two jobs/process, serializes its model/SHAP access,
 Candidate output adds `calibrated`, `calibration_scope` and optional SHAP group totals. For the selected Linear SVM, `shap.scale` states final calibrated log-odds; `base_value + sum(contributions) = model_output`, and sigmoid(model_output) = final_probability = synthetic_variant_probability. `output_transform` explicitly indicates sigmoid. Do not plot these contributions as percentage points. A version/schema mismatch yields unavailable; no fake probability is substituted. Active status can include a sanitized fallback_reason after an unavailable requested candidate; explicit rollback clears it.
 
 Manual/manifest JSON and upload form requests accept optional `scan_name`:1?80 trimmed characters, no control characters. It is persisted in the immutable original JSON report, returned as the same optional field in private history/detail and included in authorized CSV/JSON exports. Old reports remain unnamed and compatible. There is no rename/overwrite-evidence endpoint and no database ownership policy change. IDs and original verification timestamps are unchanged; CSV names retain formula escaping.
+
+
+## Phase 7 project APIs
+
+All routes below require the existing verified Supabase identity. Missing ownership returns 404 without disclosing whether another account owns the report.
+
+| Method/path | Input | Success |
+|---|---|---|
+| `POST /api/v1/project/files` | Version 1 `ProjectRequest`, `mode` source/files/manifest/lockfile, files with safe path/content/language, aliases and existing scan options | Schema-version-2 `ScanReport` with optional project graph/coverage/intelligence |
+| `POST /api/v1/project/uploads` | Multipart repeated `files`, strategy, optional scan_name/language; one ZIP separately | Same report; ZIP is inspected in memory |
+| `POST /api/v1/project/github` | Public repository `url`, optional branch/tag `ref`, existing options | Commit-pinned report or explicit input/quota/upstream error |
+| `GET /api/v1/scans/{scan_id}/graph` | Owned UUID | Stored evidenced graph; explicit empty graph for older reports |
+| `GET /api/v1/scans/{scan_id}/sbom.json` | Owned UUID | Schema-validated CycloneDX 1.6 JSON attachment |
+| `POST /api/v1/scans/compare` | Owned UUIDs `before`, `after` | Dependency changes and separate evidence/model/graph changes |
+| `POST /api/v1/scans/{scan_id}/packages/{result_index}/explain` | Owned report/index | Genuine on-demand active-model SHAP, `original_report_changed:false` |
+
+History source filters additionally accept `source_code`, `files`, `project_zip`, `github`, `manifest`, `lockfile`. Old reports default to schema version 1 and need no rewrite. New report.project includes graph, coverage, repository/archive metadata, conflicts and bounded intelligence. The graph retains exact instances and import observations; registry assessment indices deduplicate identities. Unknown versions and unassessed graph components remain explicit.
+
+These are synchronous bounded endpoints. The frontend uses a three-minute request timeout; browser disconnect is not guaranteed server cancellation. Parser, repository/network and input resource failures use sanitized typed errors (400/408/413/422/429/503 as applicable). Malformed supported files can return a saved partial report with file issues. No raw source is retained in a saved report. See the generated OpenAPI schema and [architecture](PHASE_7_SCANNING_ARCHITECTURE.md).

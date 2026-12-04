@@ -1,6 +1,7 @@
 """Evidence-only graph builder: distinct instances, unresolved edges and stable identity."""
 
 import hashlib
+import re
 from collections import defaultdict
 from pathlib import PurePosixPath
 
@@ -8,6 +9,13 @@ import networkx as nx
 from packageurl import PackageURL
 
 from ..parsers import npm_dependency, python_dependency
+
+
+def reference_text(value):
+    text = str(value)
+    if re.search(r"://|git\+|(?:file|link|portal|patch):|\\", text):
+        return "[non-registry reference redacted]"
+    return text
 
 
 class GraphBuilder:
@@ -29,7 +37,9 @@ class GraphBuilder:
     def project_root(self, path, ecosystem, name=None):
         key = (ecosystem, str(PurePosixPath(path).parent))
         if key not in self.project_roots:
-            self.project_roots[key] = self.root(path, name)
+            self.project_roots[key] = self.root(
+                path, name, identity="project:" + ecosystem + ":" + key[1]
+            )
         ident = self.project_roots[key]
         if name:
             self.nodes[ident]["name"] = str(name)[:100]
@@ -41,16 +51,34 @@ class GraphBuilder:
     def issue(self, path, reason, line=None, kind="limitation"):
         if len(self.issues) < 500:
             self.issues.append(
-                {"file": path, "line": line, "kind": kind, "message": reason[:250]}
+                {
+                    "file": path,
+                    "line": line,
+                    "kind": kind,
+                    "message": re.sub(
+                        r"(?:https?|git\+https?|ssh|file)://\S+",
+                        "[URL redacted]",
+                        reason,
+                    )[:250],
+                }
             )
 
-    def root(self, path, name=None):
-        ident = "root:" + path
+    def root(self, path, name=None, *, identity=None):
+        ident = identity or "root:" + path
         if ident not in self.nodes:
+            if len(self.nodes) >= self.limit:
+                raise ValueError("Dependency graph component limit exceeded")
             self.nodes[ident] = {
                 "id": ident,
                 "kind": "project",
-                "name": str(name or PurePosixPath(path).parent or "Project")[:100],
+                "name": str(
+                    name
+                    or (
+                        str(PurePosixPath(path).parent)
+                        if str(PurePosixPath(path).parent) != "."
+                        else "Project"
+                    )
+                )[:100],
                 "file": path,
                 "ecosystem": None,
                 "version": None,
@@ -101,7 +129,7 @@ class GraphBuilder:
                 "requested": dep.requested,
                 "reference_kind": dep.reference_kind,
                 "file": file,
-                "instance": instance,
+                "instance": reference_text(instance),
                 "roles": [],
                 "contexts": [],
                 "purl": PackageURL(
@@ -135,7 +163,7 @@ class GraphBuilder:
 
     def edge(self, source, target, relation="declared", role="direct", requested=""):
         key = (source, target, relation)
-        if len(self.edges) > self.limit * 8:
+        if key not in self.edges and len(self.edges) >= self.limit * 8:
             raise ValueError("Dependency edge limit exceeded")
         if key not in self.edges:
             self.edges[key] = {
@@ -143,7 +171,7 @@ class GraphBuilder:
                 "target": target,
                 "relation": relation,
                 "roles": [],
-                "requested": str(requested)[:256],
+                "requested": reference_text(requested)[:256],
             }
         if role not in self.edges[key]["roles"]:
             self.edges[key]["roles"].append(role)

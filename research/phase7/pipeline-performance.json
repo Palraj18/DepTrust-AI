@@ -1,0 +1,59 @@
+{
+  "method": "Cold per-repetition HTTP cache and ASGI lifespan, real isolated parsing/graph/inference, synthetic zero-delay registry/OSV and in-memory persistence; first run includes model load. No SHAP eagerly computed. Not live network or production throughput.",
+  "sizes": [
+    {
+      "components": 3,
+      "input_bytes": 270,
+      "repetitions": [
+        {
+          "wall_ms": 1066.45,
+          "pipeline_ms": 971.14
+        },
+        {
+          "wall_ms": 773.06,
+          "pipeline_ms": 736.36
+        },
+        {
+          "wall_ms": 771.88,
+          "pipeline_ms": 728.84
+        }
+      ]
+    },
+    {
+      "components": 40,
+      "input_bytes": 2920,
+      "repetitions": [
+        {
+          "wall_ms": 1246.45,
+          "pipeline_ms": 1207.92
+        },
+        {
+          "wall_ms": 957.34,
+          "pipeline_ms": 902.84
+        },
+        {
+          "wall_ms": 902.54,
+          "pipeline_ms": 850.0
+        }
+      ]
+    },
+    {
+      "components": 100,
+      "input_bytes": 7240,
+      "repetitions": [
+        {
+          "wall_ms": 1942.7,
+          "pipeline_ms": 1854.98
+        },
+        {
+          "wall_ms": 1254.3,
+          "pipeline_ms": 1161.86
+        },
+        {
+          "wall_ms": 971.95,
+          "pipeline_ms": 893.09
+        }
+      ]
+    }
+  ]
+}
