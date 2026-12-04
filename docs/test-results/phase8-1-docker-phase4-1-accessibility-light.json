@@ -1,0 +1,46 @@
+[
+  {
+    "path": "/",
+    "violations": []
+  },
+  {
+    "path": "/auth/login",
+    "violations": []
+  },
+  {
+    "path": "/auth/register",
+    "violations": []
+  },
+  {
+    "path": "/auth/forgot-password",
+    "violations": []
+  },
+  {
+    "path": "/help",
+    "violations": []
+  },
+  {
+    "path": "/research",
+    "violations": []
+  },
+  {
+    "path": "/dashboard",
+    "violations": []
+  },
+  {
+    "path": "/scanner",
+    "violations": []
+  },
+  {
+    "path": "/history",
+    "violations": []
+  },
+  {
+    "path": "/account",
+    "violations": []
+  },
+  {
+    "path": "/settings",
+    "violations": []
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "docker_restart_command": "passed with redirected logs",
+  "powershell_native_stderr_exit_handling": "fixed; actual exit code enforced",
+  "readiness_after_restart": {
+    "ready": true,
+    "database": true,
+    "model": true,
+    "worker": true,
+    "cache": true,
+    "cache_optional": true,
+    "broker": true
+  },
+  "active_model": "synthetic-naming-v1",
+  "fixture_credentials_file_absent": true
+}

@@ -11,14 +11,25 @@ from backend.app.config import ROOT, Settings
 
 def main(action):
     settings = Settings()
-    fixtures = json.loads((ROOT / "backend/.phase4-test-accounts.json").read_text())[
-        "accounts"
-    ]
-    assert len(fixtures) == 2 and all(
-        a["email"].startswith("phase4-") and a["email"].endswith("@example.test")
-        for a in fixtures
-    )
-    ids = {a["id"] for a in fixtures}
+    fixture_file = ROOT / "backend/.phase4-test-accounts.json"
+    if fixture_file.exists():
+        fixtures = json.loads(fixture_file.read_text())["accounts"]
+        assert len(fixtures) == 2 and all(
+            a["email"].startswith("phase4-") and a["email"].endswith("@example.test")
+            for a in fixtures
+        )
+        ids = {a["id"] for a in fixtures}
+    else:
+        assert action == "after"
+        cleanup = json.loads(
+            (ROOT / "docs/test-results/phase8-1-cleanup.json").read_text()
+        )
+        assert (
+            cleanup["project_ref"] == "kwkyzvpiuqieoyxiinxe"
+            and cleanup["remote_account_404_verified"]
+        )
+        ids = set(cleanup["removed_fixture_ids"])
+        assert len(ids) == 2
     result = {}
     with httpx.Client(
         base_url=settings.supabase_url,

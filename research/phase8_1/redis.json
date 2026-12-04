@@ -4,8 +4,9 @@
     "authenticated_cache_and_broker_ping",
     "cross_client_miss_put_hit_ttl",
     "actual_expiration",
+    "cross_client_singleflight_waits_and_reuses_result",
     "distributed_atomic_rate_limit_and_expiry",
     "durable_broker_aof_noeviction"
   ],
-  "passed": 5
+  "passed": 6
 }

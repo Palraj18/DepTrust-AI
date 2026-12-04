@@ -1,0 +1,44 @@
+{
+  "mode": "native Windows, Docker project containers stopped",
+  "startup": "passed",
+  "restart": "passed",
+  "readiness": {
+    "ready": true,
+    "database": true,
+    "model": true,
+    "worker": true,
+    "cache": false,
+    "cache_optional": true,
+    "broker": null
+  },
+  "active_model": "synthetic-naming-v1",
+  "services": [
+    {
+      "id": 26664,
+      "name": "backend",
+      "started": "2026-12-04T22:54:13.8664535Z",
+      "marker": "backend.app.main:app",
+      "frontend_port": 5173,
+      "worker_port": 9101,
+      "api_port": 8000
+    },
+    {
+      "id": 30176,
+      "name": "worker",
+      "started": "2026-12-04T22:54:13.9222502Z",
+      "marker": "backend.app.jobs.worker",
+      "frontend_port": 5173,
+      "worker_port": 9101,
+      "api_port": 8000
+    },
+    {
+      "id": 5560,
+      "name": "frontend",
+      "started": "2026-12-04T22:54:13.9554939Z",
+      "marker": "vite/bin/vite.js",
+      "frontend_port": 5173,
+      "worker_port": 9101,
+      "api_port": 8000
+    }
+  ]
+}

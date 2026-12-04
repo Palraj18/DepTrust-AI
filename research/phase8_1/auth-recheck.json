@@ -1,0 +1,11 @@
+{
+  "additional_probe": "one ad hoc SHAP request returned 401; its error body was not retained",
+  "independent_recheck": {
+    "immediate_private_access_status": 200,
+    "two_second_delayed_private_access_status": 200,
+    "actual_rf_shap_status": 200,
+    "host_container_clock_difference_seconds": 0.025
+  },
+  "reproducible_regression": false,
+  "authorization_logic_modified": false
+}

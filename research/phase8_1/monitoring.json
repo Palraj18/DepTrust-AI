@@ -1,0 +1,485 @@
+{
+  "protected_prometheus": true,
+  "targets": [
+    {
+      "scrapePool": "deptrust-api",
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-12-04T23:26:43.478768776Z"
+    },
+    {
+      "scrapePool": "deptrust-worker",
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-12-04T23:26:43.314310728Z"
+    }
+  ],
+  "queries": {
+    "availability": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "backend:8000",
+          "job": "deptrust-api"
+        },
+        "value": [
+          1796426809.232,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "worker:9101",
+          "job": "deptrust-worker"
+        },
+        "value": [
+          1796426809.232,
+          "1"
+        ]
+      }
+    ],
+    "worker_availability": [
+      {
+        "metric": {
+          "__name__": "deptrust_workers_available",
+          "instance": "backend:8000",
+          "job": "deptrust-api"
+        },
+        "value": [
+          1796426809.244,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_workers_available",
+          "instance": "worker:9101",
+          "job": "deptrust-worker"
+        },
+        "value": [
+          1796426809.244,
+          "0"
+        ]
+      }
+    ],
+    "queue_states": [
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "queued"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "running"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "retrying"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "completed"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "completed_partial"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "failed"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "cancellation_requested"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "cancelled"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_jobs",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "state": "expired"
+        },
+        "value": [
+          1796426809.255,
+          "0"
+        ]
+      }
+    ],
+    "model_availability": [
+      {
+        "metric": {
+          "__name__": "deptrust_model_available",
+          "instance": "backend:8000",
+          "job": "deptrust-api",
+          "service": "api"
+        },
+        "value": [
+          1796426809.263,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "deptrust_model_available",
+          "instance": "worker:9101",
+          "job": "deptrust-worker",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.263,
+          "1"
+        ]
+      }
+    ],
+    "ml_shap_observation_counts": [
+      {
+        "metric": {
+          "operation": "inference",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.273,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "service": "api"
+        },
+        "value": [
+          1796426809.273,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.273,
+          "1"
+        ]
+      }
+    ],
+    "ml_shap_observed_mean_seconds": [
+      {
+        "metric": {
+          "operation": "inference",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.284,
+          "0.020008109499940474"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "service": "api"
+        },
+        "value": [
+          1796426809.284,
+          "0.17440422250001575"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.284,
+          "0.031183376000171847"
+        ]
+      }
+    ],
+    "job_duration_observations": [
+      {
+        "metric": {},
+        "value": [
+          1796426809.294,
+          "9"
+        ]
+      }
+    ],
+    "cache_operations": [
+      {
+        "metric": {
+          "outcome": "miss",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.307,
+          "22"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "hit",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.307,
+          "12"
+        ]
+      },
+      {
+        "metric": {
+          "outcome": "ml_hit",
+          "service": "worker"
+        },
+        "value": [
+          1796426809.307,
+          "6"
+        ]
+      }
+    ],
+    "http_responses": [
+      {
+        "metric": {
+          "status": "200"
+        },
+        "value": [
+          1796426809.316,
+          "363"
+        ]
+      },
+      {
+        "metric": {
+          "status": "202"
+        },
+        "value": [
+          1796426809.316,
+          "9"
+        ]
+      },
+      {
+        "metric": {
+          "status": "403"
+        },
+        "value": [
+          1796426809.316,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "status": "401"
+        },
+        "value": [
+          1796426809.316,
+          "1"
+        ]
+      }
+    ],
+    "api_latency_buckets": [
+      {
+        "metric": {
+          "le": "0.005"
+        },
+        "value": [
+          1796426809.323,
+          "167"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.01"
+        },
+        "value": [
+          1796426809.323,
+          "177"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.025"
+        },
+        "value": [
+          1796426809.323,
+          "179"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.05"
+        },
+        "value": [
+          1796426809.323,
+          "180"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.075"
+        },
+        "value": [
+          1796426809.323,
+          "181"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.1"
+        },
+        "value": [
+          1796426809.323,
+          "181"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.25"
+        },
+        "value": [
+          1796426809.323,
+          "183"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.5"
+        },
+        "value": [
+          1796426809.323,
+          "250"
+        ]
+      },
+      {
+        "metric": {
+          "le": "0.75"
+        },
+        "value": [
+          1796426809.323,
+          "251"
+        ]
+      },
+      {
+        "metric": {
+          "le": "1.0"
+        },
+        "value": [
+          1796426809.323,
+          "254"
+        ]
+      },
+      {
+        "metric": {
+          "le": "2.5"
+        },
+        "value": [
+          1796426809.323,
+          "366"
+        ]
+      },
+      {
+        "metric": {
+          "le": "5.0"
+        },
+        "value": [
+          1796426809.323,
+          "368"
+        ]
+      },
+      {
+        "metric": {
+          "le": "7.5"
+        },
+        "value": [
+          1796426809.323,
+          "368"
+        ]
+      },
+      {
+        "metric": {
+          "le": "10.0"
+        },
+        "value": [
+          1796426809.323,
+          "371"
+        ]
+      },
+      {
+        "metric": {
+          "le": "+Inf"
+        },
+        "value": [
+          1796426809.323,
+          "374"
+        ]
+      }
+    ]
+  },
+  "grafana_dashboards_render_verified": 5,
+  "no_matching_error_series": "No data panels are retained when no matching error series was recorded; no fake zero observations are injected."
+}

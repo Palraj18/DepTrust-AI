@@ -1,0 +1,10 @@
+{
+  "normal_runtime_restored": true,
+  "native_services_stopped": true,
+  "startup_shutdown_and_recreation": "passed; named volumes retained",
+  "accepted_load_jobs_still_completed_after_recreation": 26,
+  "active_model": "synthetic-naming-v1",
+  "preview_model": "synthetic-naming-v2",
+  "preview_shap_additivity_error": 1.1102230246251565e-16,
+  "preview_and_reconciliation_seconds": 3.7969999999986612
+}

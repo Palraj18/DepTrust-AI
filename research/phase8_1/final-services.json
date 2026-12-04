@@ -1,0 +1,212 @@
+[
+  {
+    "Command": "\"python -m uvicorn b\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:53 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "6e3cfc58c1cc",
+    "Image": "deptrust-backend:0.8.1",
+    "Labels": "desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/metrics_token,desktop.docker.io/mounts/2/SourceKind=hostFile,desktop.docker.io/mounts/2/Target=/run/secrets/redis_cache_url,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.project=deptrust-local,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,desktop.docker.io/mounts/2/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_cache_url,desktop.docker.io/mounts/4/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/supabase_secret_key,desktop.docker.io/mounts/4/SourceKind=hostFile,desktop.docker.io/mounts/3/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/supabase_publishable_key,desktop.docker.io/mounts/3/Target=/run/secrets/supabase_publishable_key,desktop.docker.io/mounts/4/Target=/run/secrets/supabase_secret_key,desktop.docker.io/ports/8000/tcp=127.0.0.1:8000,desktop.docker.io/mounts/0/Target=/run/secrets/metrics_token,desktop.docker.io/binds/1/Target=/app/models,com.docker.compose.config-hash=b9a3d320136115d7ac9e8c5ed412e10c5f6d3a5482c1fb2a706c911258928d21,com.docker.compose.depends_on=redis-broker:service_healthy:false,redis-cache:service_healthy:false,com.docker.compose.oneoff=False,com.docker.compose.service=backend,desktop.docker.io/mounts/0/SourceKind=hostFile,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,desktop.docker.io/mounts/1/Target=/run/secrets/redis_broker_url,com.docker.compose.container-number=1,com.docker.compose.image=sha256:226d80bcb8af4c8a1962c6a1423debc38502ff6b29f4461e26dbcfc0999f6ed7,desktop.docker.io/mounts/1/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_broker_url,desktop.docker.io/mounts/3/SourceKind=hostFile,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI,desktop.docker.io/mounts/1/SourceKind=hostFile,com.docker.compose.version=5.8.1,desktop.docker.io/binds/1/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\models,desktop.docker.io/ports.scheme=v2",
+    "LocalVolumes": "1",
+    "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-backend-1",
+    "Names": "deptrust-local-backend-1",
+    "Networks": "deptrust-local_app,deptrust-local_intelligence,deptrust-local_monitoring",
+    "Ports": "127.0.0.1:8000->8000/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8000,
+        "PublishedPort": 8000,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "backend",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"nginx -g 'daemon of\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:54 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "67d4a5e76d01",
+    "Image": "deptrust-local-frontend",
+    "Labels": "maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,com.docker.compose.config-hash=6849b65d4bf41f5c1e48275f3ced2264778470ccd2e7544a3703f347fcceee49,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI,com.docker.compose.service=frontend,com.docker.compose.image=sha256:40972316304881d46e1e8efce532b2dbdd11dd44b5a2f1c364dbbae3e4c533af,com.docker.compose.project=deptrust-local,com.docker.compose.version=5.8.1,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=127.0.0.1:5173",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "deptrust-local-frontend-1",
+    "Names": "deptrust-local-frontend-1",
+    "Networks": "deptrust-local_app",
+    "Ports": "127.0.0.1:5173->8080/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8080,
+        "PublishedPort": 5173,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "frontend",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"/run.sh\"",
+    "CreatedAt": "2026-12-05 04:38:53 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "08e689acd8af",
+    "Image": "grafana/grafana:13.0@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb",
+    "Labels": "com.docker.compose.config-hash=10d116f4ea74a4a35c1adbc80e8efce4c97e3b4454232416e312f84559a609d7,com.docker.compose.project=deptrust-local,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,desktop.docker.io/binds/1/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/grafana-datasource.yml,desktop.docker.io/binds/3/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\grafana\\dashboards,desktop.docker.io/mounts/0/Target=/run/secrets/grafana_password,com.docker.compose.image=sha256:f53020c55c86ec2268395b616c784f3c9dce3afd9bb6842587f49f19e299f470,com.docker.compose.service=grafana,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/1/Target=/etc/grafana/provisioning/datasources/deptrust.yml,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/3000/tcp=127.0.0.1:13000,com.docker.compose.container-number=1,com.docker.compose.version=5.8.1,desktop.docker.io/binds/0/Target=/etc/grafana/provisioning/dashboards,desktop.docker.io/binds/3/SourceKind=hostFile,desktop.docker.io/binds/3/Target=/var/lib/grafana/dashboards,desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/grafana_password,desktop.docker.io/mounts/0/SourceKind=hostFile,com.docker.compose.depends_on=monitoring-init:service_completed_successfully:false,prometheus:service_started:false,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI,desktop.docker.io/binds/0/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\grafana\\provisioning\\dashboards,desktop.docker.io/binds/0/SourceKind=hostFile,maintainer=Grafana Labs <hello@grafana.com>,org.opencontainers.image.source=https://github.com/grafana/grafana",
+    "LocalVolumes": "1",
+    "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-grafana-1",
+    "Names": "deptrust-local-grafana-1",
+    "Networks": "deptrust-local_monitoring,deptrust-local_monitoring-ui",
+    "Ports": "127.0.0.1:13000->3000/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 3000,
+        "PublishedPort": 13000,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "grafana",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"/bin/prometheus --c\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:53 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "23d424c4f999",
+    "Image": "prom/prometheus:v3.13.6-distroless@sha256:87693aa00ec4c4460b9ee0d24ae687a456c6c05a3969a6ef094e5252789fd1e7",
+    "Labels": "desktop.docker.io/binds/1/Target=/etc/prometheus/prometheus.yml,desktop.docker.io/binds/2/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/prometheus-web.yml,org.opencontainers.image.authors=The Prometheus Authors,org.opencontainers.image.title=Prometheus,com.docker.compose.service=prometheus,desktop.docker.io/binds/1/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\prometheus.yml,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/metrics_token,org.opencontainers.image.url=https://github.com/prometheus/prometheus,org.opencontainers.image.vendor=Prometheus,org.opencontainers.image.description=The Prometheus monitoring system and time series database,org.opencontainers.image.licenses=Apache License 2.0,org.opencontainers.image.source=https://github.com/prometheus/prometheus,com.docker.compose.container-number=1,com.docker.compose.project=deptrust-local,desktop.docker.io/binds/0/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\prometheus-client.yml,desktop.docker.io/binds/2/Target=/etc/prometheus/web.yml,desktop.docker.io/mounts/1/SourceKind=hostFile,desktop.docker.io/mounts/1/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/prometheus_password,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,desktop.docker.io/binds/0/Target=/etc/prometheus/client.yml,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/run/secrets/metrics_token,org.opencontainers.image.documentation=https://prometheus.io/docs,com.docker.compose.depends_on=monitoring-init:service_completed_successfully:false,desktop.docker.io/binds/0/SourceKind=hostFile,desktop.docker.io/mounts/1/Target=/run/secrets/prometheus_password,desktop.docker.io/ports.scheme=v2,io.prometheus.image.variant=distroless,com.docker.compose.config-hash=bfff45dceacf485deb87a5c23f7374cfdc78b8fab04acc8a7e6ba9b03b5d953b,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,com.docker.compose.version=5.8.1,desktop.docker.io/ports/9090/tcp=127.0.0.1:9090,com.docker.compose.image=sha256:52bcbb98f90564414aa77838e40483d745c10c4311a792dc5ad906d47f19fe5b,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI",
+    "LocalVolumes": "1",
+    "Mounts": "deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-prometheus-1",
+    "Names": "deptrust-local-prometheus-1",
+    "Networks": "deptrust-local_monitoring-ui,deptrust-local_monitoring",
+    "Ports": "127.0.0.1:9090->9090/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 9090,
+        "PublishedPort": 9090,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "prometheus",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"docker-entrypoint.s\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:52 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "26b853ae7b5c",
+    "Image": "redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894",
+    "Labels": "com.docker.compose.config-hash=0afd48a3cbc41a96d92d5239c3ddb9b91cd9076440a9ee62d1f63c9e1442f7a5,com.docker.compose.depends_on=,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,com.docker.compose.container-number=1,com.docker.compose.image=sha256:5eae7f4f36fac395870e5f58e964159756eea403b83c10d128ef6b216b63e227,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/run/secrets/redis_password,com.docker.compose.oneoff=False,com.docker.compose.project=deptrust-local,com.docker.compose.version=5.8.1,desktop.docker.io/binds/1/Target=/etc/redis/redis.conf,com.docker.compose.service=redis-broker,desktop.docker.io/binds/1/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\redis-broker.conf,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_password,desktop.docker.io/ports.scheme=v2",
+    "LocalVolumes": "1",
+    "Mounts": "deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-redis-broker-1",
+    "Names": "deptrust-local-redis-broker-1",
+    "Networks": "deptrust-local_intelligence",
+    "Ports": "6379/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 6379,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "redis-broker",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"docker-entrypoint.s\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:52 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "526046609d44",
+    "Image": "redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894",
+    "Labels": "com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.service=redis-cache,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.image=sha256:5eae7f4f36fac395870e5f58e964159756eea403b83c10d128ef6b216b63e227,com.docker.compose.project=deptrust-local,com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,com.docker.compose.version=5.8.1,desktop.docker.io/binds/1/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\redis-cache.conf,desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_password,com.docker.compose.config-hash=5dd2ded398ae1bb893d55729a030643f381828e6feadab57aeeffbb294cd204c,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/0/Target=/run/secrets/redis_password,desktop.docker.io/ports.scheme=v2,desktop.docker.io/binds/1/Target=/etc/redis/redis.conf,com.docker.compose.depends_on=,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI",
+    "LocalVolumes": "1",
+    "Mounts": "deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-redis-cache-1",
+    "Names": "deptrust-local-redis-cache-1",
+    "Networks": "deptrust-local_intelligence",
+    "Ports": "6379/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 6379,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "redis-cache",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  },
+  {
+    "Command": "\"celery -A backend.a\u00e2\u20ac\u00a6\"",
+    "CreatedAt": "2026-12-05 04:38:54 +0530 IST",
+    "Engine": "",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "7eba97a56920",
+    "Image": "deptrust-local-worker",
+    "Labels": "com.docker.compose.project.config_files=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\compose.yml,desktop.docker.io/mounts/4/SourceKind=hostFile,com.docker.compose.config-hash=64ac1320ba3be9f55884cc993b2e806c4ed8e61ec9fccf926f9df088f65d20e2,com.docker.compose.project=deptrust-local,com.docker.compose.project.environment_file=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\infra\\.env,desktop.docker.io/mounts/0/Target=/run/secrets/metrics_token,desktop.docker.io/mounts/2/Target=/run/secrets/redis_cache_url,desktop.docker.io/mounts/4/Target=/run/secrets/supabase_secret_key,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.service=worker,desktop.docker.io/binds/1/Target=/app/models,com.docker.compose.project.working_dir=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI,desktop.docker.io/ports.scheme=v2,com.docker.compose.version=5.8.1,desktop.docker.io/binds/1/Source=C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\models,desktop.docker.io/mounts/0/SourceKind=hostFile,desktop.docker.io/mounts/1/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_broker_url,desktop.docker.io/mounts/2/SourceKind=hostFile,desktop.docker.io/mounts/3/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/supabase_publishable_key,desktop.docker.io/mounts/1/Target=/run/secrets/redis_broker_url,desktop.docker.io/mounts/3/SourceKind=hostFile,desktop.docker.io/mounts/3/Target=/run/secrets/supabase_publishable_key,com.docker.compose.image=sha256:8187492003bf6ca5025ad5d61d4875c50a117ca5766afb0200575994be4b6123,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/mounts/1/SourceKind=hostFile,desktop.docker.io/mounts/2/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/redis_cache_url,desktop.docker.io/mounts/4/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/supabase_secret_key,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,desktop.docker.io/mounts/0/Source=C:/Users/Gautam/AppData/Local/DepTrust-AI/543539c1cefd/infra-secrets/metrics_token",
+    "LocalVolumes": "1",
+    "Mounts": "/run/desktop/m\u00e2\u20ac\u00a6,deptrust-local\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6,/run/desktop/m\u00e2\u20ac\u00a6",
+    "Name": "deptrust-local-worker-1",
+    "Names": "deptrust-local-worker-1",
+    "Networks": "deptrust-local_app,deptrust-local_intelligence,deptrust-local_monitoring",
+    "Ports": "8000/tcp",
+    "Project": "deptrust-local",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 8000,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "29 minutes ago",
+    "Service": "worker",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 3 minutes (healthy)"
+  }
+]

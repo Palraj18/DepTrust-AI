@@ -1,7 +1,7 @@
 # Phase 8.1 infrastructure testing
 
 Verification date: 2026-12-05 (Asia/Kolkata). Source baseline: `66cf5bb`.
-Final totals are recorded in PHASE_8_1_REPORT.md after verification finishes.
+Final verified totals are recorded in PHASE_8_1_REPORT.md.
 
 ## Evidence boundaries
 
@@ -75,3 +75,12 @@ Use `backend.scripts.phase8_1_live` for real scans/controlled admission runs and
 `backend.scripts.phase8_1_faults` only with the explicit integration override.
 Substantial load never uses public registry APIs. These reserved accounts and
 their temporary data must be removed after browser/integration tests.
+
+## Final verification
+
+The final report records 292 backend, 58 frontend, 3 registry and 63 unique browser
+cases passing after corrections. All four actual-infrastructure load tiers ran.
+Temporary accounts and associated private records/inputs/fixture audit rows were
+removed; non-fixture data fingerprints matched. Both targets are healthy and five
+Grafana screenshots were checked after chart rendering. An extra ad hoc Auth 401
+was not reproducible in immediate/delayed rechecks; see auth-recheck.json.

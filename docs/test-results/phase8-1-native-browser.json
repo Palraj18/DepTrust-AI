@@ -1,0 +1,1853 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "phase4.spec.js",
+      "responsive.spec.js",
+      "research.spec.js",
+      "ml.spec.js",
+      "ml-advanced.spec.js",
+      "project.spec.js"
+    ],
+    "configFile": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/test-results-phase8-1-native",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results-phase8-1-native",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "channel": "msedge",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "reducedMotion": "reduce"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/test-results/phase8-1-native-browser.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ml-advanced.spec.js",
+      "file": "ml-advanced.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "candidate complete-function SHAP and research sections 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:33:33.115Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-e10f6295d2c266528130",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "candidate complete-function SHAP and research sections 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18219,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:33:59.801Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-86b3427e7bd841e8ee40",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "candidate complete-function SHAP and research sections 768px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:34:18.062Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-7cf414e59162548fbfdf",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "candidate complete-function SHAP and research sections 768px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:34:34.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-3c8bc94f7b810f50dfbb",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "candidate complete-function SHAP and research sections 1440px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21107,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:34:48.964Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-3de2c801522904e3d026",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "candidate complete-function SHAP and research sections 1440px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:35:10.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-ecc6e96773e83671eb99",
+          "file": "ml-advanced.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "named scan retains its ID, private history and original export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:35:32.457Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "adbb4c81451f80b6075d-0fe2ed2d48030ee176a0",
+          "file": "ml-advanced.spec.js",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ml.spec.js",
+      "file": "ml.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real stored ML, SHAP interaction and API 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:35:46.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-9830fdee0959492c651d",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "real stored ML, SHAP interaction and API 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:36:08.346Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-51bd4f0125614096e06a",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "real stored ML, SHAP interaction and API 768px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:36:25.840Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-08ccaef7c2fa7ef1e17d",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "real stored ML, SHAP interaction and API 768px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:36:41.956Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-5e5d45045c6df6fd4c43",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "real stored ML, SHAP interaction and API 1440px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23804,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:36:56.848Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-c75131bf9973261cd9d0",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "real stored ML, SHAP interaction and API 1440px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18937,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:37:20.690Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "896fa710f3dfde7f6aab-4edf43969b0212048b40",
+          "file": "ml.spec.js",
+          "line": 8,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "phase4.spec.js",
+      "file": "phase4.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real browser login, restore, saved history, original evidence, exports, scan, delete and logout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:37:39.763Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e94de60819f71340d926-41431a08b756c63e2f44",
+          "file": "phase4.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "authenticated pages fit 390px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10659,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:16.362Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e94de60819f71340d926-6541771f374b6a0829d8",
+          "file": "phase4.spec.js",
+          "line": 70,
+          "column": 3
+        },
+        {
+          "title": "authenticated pages fit 768px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12146,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:27.040Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e94de60819f71340d926-e51db34b4d76ef45cdc2",
+          "file": "phase4.spec.js",
+          "line": 70,
+          "column": 3
+        },
+        {
+          "title": "authenticated pages fit 1440px viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:39.214Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e94de60819f71340d926-d327520d7fa63eee4f36",
+          "file": "phase4.spec.js",
+          "line": 70,
+          "column": 3
+        },
+        {
+          "title": "changes a real account password, signs in with it and restores the fixture password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:38:51.486Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e94de60819f71340d926-32e6602e6417357f9aa6",
+          "file": "phase4.spec.js",
+          "line": 81,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "project.spec.js",
+      "file": "project.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22879,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:08.832Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-55b30c211388c436ea29",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:31.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-c3cc82931c16039a1bff",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 768px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:39:54.692Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-bcf685f6de518a83ed79",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 768px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:40:13.535Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-66f1c364d6a1f515c905",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 1440px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:40:33.990Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-189bd4d61c25a2b481af",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 1440px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:40:56.237Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-64a789cb50be6bfb481a",
+          "file": "project.spec.js",
+          "line": 24,
+          "column": 3
+        },
+        {
+          "title": "manifest, lockfile, multiple uploads, ZIP, SBOM and private history comparison",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 44058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:41:18.128Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-dd8fba7058a2f7686c34",
+          "file": "project.spec.js",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "public GitHub URL form returns a stored commit-pinned snapshot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:42:02.226Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-f68893285b175184484a",
+          "file": "project.spec.js",
+          "line": 78,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "research.spec.js",
+      "file": "research.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "recorded research, expandable metrics and screenshot 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:42:16.229Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e463cc1672fadd07ed9-9ef280085a06f583e0d2",
+          "file": "research.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "recorded research, expandable metrics and screenshot 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14774,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:42:26.762Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e463cc1672fadd07ed9-128cb8114eda0815a4e8",
+          "file": "research.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "recorded research, expandable metrics and screenshot 1440px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13048,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:42:41.596Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e463cc1672fadd07ed9-a36be822b3c6e6da47b1",
+          "file": "research.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "recorded research, expandable metrics and screenshot 1440px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12077,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:42:54.737Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0e463cc1672fadd07ed9-b659c7b327347fa603fe",
+          "file": "research.spec.js",
+          "line": 5,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "responsive.spec.js",
+      "file": "responsive.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "320px light: complete page and interaction audit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19813,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js:70:22",
+                    "location": {
+                      "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                      "column": 22,
+                      "line": 70
+                    },
+                    "snippet": " \u001b[90m 68 |\u001b[39m     }\n \u001b[90m 69 |\u001b[39m     expect(errors)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 70 |\u001b[39m     expect(failures)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 71 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 72 |\u001b[39m }\n \u001b[90m 73 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                        "column": 22,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  68 |     }\n  69 |     expect(errors).toEqual([]);\n> 70 |     expect(failures).toEqual([]);\n     |                      ^\n  71 |   });\n  72 | }\n  73 |\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js:70:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:43:06.955Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results-phase8-1-native\\responsive-320px-light-complete-page-and-interaction-audit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                    "column": 22,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-79a0b0e2d7457560ccec",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "320px dark: complete page and interaction audit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21424,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js:70:22",
+                    "location": {
+                      "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                      "column": 22,
+                      "line": 70
+                    },
+                    "snippet": " \u001b[90m 68 |\u001b[39m     }\n \u001b[90m 69 |\u001b[39m     expect(errors)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 70 |\u001b[39m     expect(failures)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 71 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 72 |\u001b[39m }\n \u001b[90m 73 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                        "column": 22,
+                        "line": 70
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -   1\u001b[39m\n\u001b[31m+ Received  + 124\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"populated-results\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"overflow\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 133,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect check-manifest\",\u001b[39m\n\u001b[31m+         \"width\": 133,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"border-t border-[var(--border-subtle)]\",\u001b[39m\n\u001b[31m+         \"client\": 620,\u001b[39m\n\u001b[31m+         \"tag\": \"TR\",\u001b[39m\n\u001b[31m+         \"text\": \"coverageUnresolved1uncertainInspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 620,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 61,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"1\",\u001b[39m\n\u001b[31m+         \"width\": 61,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 149,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"uncertain\",\u001b[39m\n\u001b[31m+         \"width\": 149,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"p-2\",\u001b[39m\n\u001b[31m+         \"client\": 177,\u001b[39m\n\u001b[31m+         \"tag\": \"TD\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 177,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"cursor-pointer underline\",\u001b[39m\n\u001b[31m+         \"client\": 98,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Inspect coverage\",\u001b[39m\n\u001b[31m+         \"width\": 98,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"flex gap-2\",\u001b[39m\n\u001b[31m+         \"client\": 246,\u001b[39m\n\u001b[31m+         \"tag\": \"DIV\",\u001b[39m\n\u001b[31m+         \"text\": \"Previous componentsNext components\",\u001b[39m\n\u001b[31m+         \"width\": 286,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"classes\": \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] border border-[var(--border-strong)] bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] h-8 px-3 text-xs\",\u001b[39m\n\u001b[31m+         \"client\": 125,\u001b[39m\n\u001b[31m+         \"tag\": \"BUTTON\",\u001b[39m\n\u001b[31m+         \"text\": \"Next components\",\u001b[39m\n\u001b[31m+         \"width\": 125,\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"path\": \"package-drawer\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  68 |     }\n  69 |     expect(errors).toEqual([]);\n> 70 |     expect(failures).toEqual([]);\n     |                      ^\n  71 |   });\n  72 | }\n  73 |\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js:70:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:43:29.484Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results-phase8-1-native\\responsive-320px-dark-complete-page-and-interaction-audit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\responsive.spec.js",
+                    "column": 22,
+                    "line": 70
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-82b8c2338149397cbe3e",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "360px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:43:54.039Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-c5e086a162c13cd8d4c0",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "360px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17754,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:44:17.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-e7780596c84b17cfb818",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "375px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:44:35.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-f409d3730a5409894011",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "375px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:44:51.304Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-c6e29b645169fafc1c70",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "390px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:45:07.813Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-413585d9091d460b6d51",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "390px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:45:25.560Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-08d96813a556b99bc0bd",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "414px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12442,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:45:41.595Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-f7b9cd48f6f86f78f7e4",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "414px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12730,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:45:54.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-fcb8809ede98c866f427",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "768px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:46:06.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-8a92762bf04ca7606745",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "768px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19985,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:46:22.332Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-6cf0b2df551e82afb3cb",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1024px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:46:42.408Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-9c3d67f71a912d33bca5",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1024px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:47:03.488Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-aecce72f9c2490eed9b6",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1440px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:47:24.961Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-c721f91206b9f9497837",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1440px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:47:47.333Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-cd7916f41c71eb9e31c4",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1920px light: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16584,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:48:06.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-b1a5a38cb0e7873c220d",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "1920px dark: complete page and interaction audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T22:48:23.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68833bfb7a01a66a4f98-f078b00fe75916ae3515",
+          "file": "responsive.spec.js",
+          "line": 22,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T22:33:28.644Z",
+    "duration": 908949.673,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -43,6 +43,15 @@ test('five provisioned Grafana dashboards use the real authenticated Prometheus 
       const data = await dashboard.json();
       await page.goto(`${grafana}/d/deptrust-${i}?from=now-30m&to=now`);
       await expect(page.getByText(data.dashboard.title, { exact: true }).first()).toBeVisible();
+      const panels = page.getByTestId('data-testid panel content');
+      await expect(panels).toHaveCount(data.dashboard.panels.length);
+      for (const panel of await panels.all()) {
+        await expect.poll(async () => await panel.locator('canvas').count() > 0 || (await panel.innerText()).trim() === 'No data', { timeout: 15000 }).toBe(true);
+      }
+      await expect(page.locator('canvas').first()).toBeVisible();
+      for (const error of await page.getByTestId('data-testid Panel data error message').all()) {
+        await expect(error).toHaveText('No data');
+      }
       await expect(page.getByText('Panel plugin not found', { exact: false })).toHaveCount(0);
       await page.screenshot({ path: `../docs/test-results/phase8-1-grafana-${i}.png`, fullPage: true });
     }

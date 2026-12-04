@@ -17,6 +17,15 @@ $recordPath = Join-Path $runtime 'processes.json'
 $selectedServices = if ($Service -eq 'all') { @('backend','worker','frontend') } else { @($Service) }
 New-Item -ItemType Directory -Path $runtime -Force | Out-Null
 Set-Location -LiteralPath $projectRoot
+function InvokeDocker {
+  # PowerShell 5.1 represents redirected native stderr as ErrorRecord objects,
+  # including successful Compose progress. Flatten those records and judge the
+  # command using its actual exit code; retain failures as terminating errors.
+  $ErrorActionPreference = 'Continue'
+  & docker @args 2>&1 | ForEach-Object { $_.ToString() }
+  $dockerExitCode = $LASTEXITCODE
+  if ($dockerExitCode -ne 0) { throw "Docker exited with code $dockerExitCode. Inspect the command output." }
+}
 function OwnedProcess($record) {
   $process = Get-Process -Id $record.id -ErrorAction SilentlyContinue
   if (!$process) { return $null }
@@ -104,7 +113,7 @@ switch ($Action) {
     node --version
     npm --version
     wsl --list --verbose
-    if (Get-Command docker -ErrorAction SilentlyContinue) { docker version; docker compose version } else { Write-Host 'Docker is not installed. See docs/PHASE_8_DOCKER_GUIDE.md.' }
+    if (Get-Command docker -ErrorAction SilentlyContinue) { docker version; InvokeDocker compose version } else { Write-Host 'Docker is not installed. See docs/PHASE_8_DOCKER_GUIDE.md.' }
     Get-NetTCPConnection -State Listen | Where-Object LocalPort -in @(8000,5173,9101,9090,3000) | Select-Object LocalAddress,LocalPort,OwningProcess
   }
   'start' { StartNative }
@@ -141,20 +150,20 @@ switch ($Action) {
       $lines | Set-Content -LiteralPath $composeEnv -Encoding UTF8
       if (!$NoBuild) {
         foreach ($image in @('backend','worker','frontend')) {
-          docker compose --env-file infra/.env build $image
+          InvokeDocker compose --env-file infra/.env build $image
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
         }
       }
-      if ($Monitoring) { docker compose --env-file infra/.env --profile monitoring up --no-build -d } else { docker compose --env-file infra/.env up --no-build -d }
+      if ($Monitoring) { InvokeDocker compose --env-file infra/.env --profile monitoring up --no-build -d --wait } else { InvokeDocker compose --env-file infra/.env up --no-build -d --wait }
     } finally { foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key,$previous[$key],'Process') } }
   }
-  'docker-stop' { docker compose --env-file infra/.env --profile monitoring down }
-  'docker-restart' { docker compose --env-file infra/.env --profile monitoring restart }
-  'docker-status' { docker compose --env-file infra/.env --profile monitoring ps }
-  'docker-logs' { docker compose --env-file infra/.env --profile monitoring logs --tail 50 }
+  'docker-stop' { InvokeDocker compose --env-file infra/.env --profile monitoring down }
+  'docker-restart' { InvokeDocker compose --env-file infra/.env --profile monitoring restart }
+  'docker-status' { InvokeDocker compose --env-file infra/.env --profile monitoring ps }
+  'docker-logs' { InvokeDocker compose --env-file infra/.env --profile monitoring logs --tail 50 }
   'monitoring-start' {
     if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024 -lt 1GB) { throw 'At least 1 GiB available host RAM is required to start monitoring.' }
-    docker compose --env-file infra/.env --profile monitoring up --no-build -d prometheus grafana
+    InvokeDocker compose --env-file infra/.env --profile monitoring up --no-build -d --wait prometheus grafana
   }
-  'monitoring-stop' { docker compose --env-file infra/.env --profile monitoring stop grafana prometheus }
+  'monitoring-stop' { InvokeDocker compose --env-file infra/.env --profile monitoring stop grafana prometheus }
 }

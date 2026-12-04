@@ -110,3 +110,32 @@ test('trusted fixture administrator sees real overview, job filtering, user sear
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(axe.violations.map((r) => r.id)).toEqual([]);
 });
+
+test('real job polling continues during SSE failure and reconnects with authorization', async ({ page }) => {
+  test.setTimeout(150000);
+  let firstFailure = 0;
+  const polls = [];
+  const recovered = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/v1/jobs') && request.method() === 'GET') polls.push(Date.now());
+  });
+  await page.route('**/api/v1/jobs/*/events', async (route) => {
+    if (!firstFailure) firstFailure = Date.now();
+    if (Date.now() - firstFailure < 8000) await route.abort('failed');
+    else { recovered.push(Boolean(route.request().headers().authorization)); await route.continue(); }
+  });
+  await login(page); await page.goto('/scanner');
+  await page.getByLabel(/Run this scan in the background/).check();
+  await page.locator('#pkg-name-0').fill('@types/is-number');
+  await page.locator('#pkg-ver-0').fill('3.0.0');
+  const queued = page.waitForResponse((response) => response.url().endsWith('/api/v1/jobs/manual') && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Scan Packages', exact: true }).click();
+  const response = await queued; expect(response.status()).toBe(202); const job = await response.json();
+  await expect(page.getByText(/reconnecting; polling remains active/)).toBeVisible();
+  await expect.poll(() => recovered.length, { timeout: 30000 }).toBeGreaterThan(0);
+  expect(recovered.every(Boolean)).toBe(true);
+  expect(polls.some((at) => at >= firstFailure + 4000)).toBe(true);
+  const article = page.locator('article').filter({ hasText: '#' + job.id.slice(0, 8) });
+  await expect(article.getByRole('link', { name: 'Open completed report' })).toBeVisible({ timeout: 100000 });
+  await page.screenshot({ path: `../docs/test-results/${screenshotPrefix}phase8-polling-reconnect.png`, fullPage: true });
+});

@@ -1,0 +1,710 @@
+{
+  "scope": "real Auth/PG/Redis/Celery; explicit synthetic public upstream fixture",
+  "concurrent_clients": 5,
+  "distinct_accounts": 2,
+  "submission_requests": 5,
+  "statuses": {
+    "202": 5
+  },
+  "admission_seconds": 2.0,
+  "submission_rps": 2.5,
+  "median_seconds": 1.6719999999986612,
+  "p95_seconds": 2.0,
+  "accepted": 5,
+  "terminal": {
+    "completed": 5
+  },
+  "pending_retry": 0,
+  "queue_wait_seconds": [
+    8.083927,
+    9.019147,
+    9.863478,
+    10.593416,
+    11.94403
+  ],
+  "job_completion_seconds": [
+    8.67449,
+    9.572959,
+    10.466657,
+    11.156408,
+    12.509441
+  ],
+  "public_cache_hit_delta": 10.0,
+  "public_cache_miss_delta": 0,
+  "public_cache_hit_ratio": 1.0,
+  "resource_samples": [
+    {
+      "elapsed_seconds": 2.4840000000003783,
+      "host_available_bytes": 2198204416,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.15%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "22.36%",
+          "MemUsage": "229MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "81.6kB / 117kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.59MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "48.02%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.85%",
+          "MemUsage": "315.9MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "152kB / 136kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.75%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.27%",
+          "MemUsage": "262.1MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.19%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.78%",
+          "MemUsage": "83.62MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "64.7kB / 10.9kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.23%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.64%",
+          "MemUsage": "10.83MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "13.4kB / 3.56kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.76%",
+          "MemUsage": "16.33MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "63.7kB / 21.6kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 6.609000000000378,
+      "host_available_bytes": 2196631552,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.08%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "22.37%",
+          "MemUsage": "229.1MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "83.5kB / 131kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.59MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.15%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.84%",
+          "MemUsage": "315.8MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "194kB / 174kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.74%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.30%",
+          "MemUsage": "262.3MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.19%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.81%",
+          "MemUsage": "83.74MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "75.8kB / 11.8kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.70%",
+          "MemUsage": "10.95MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "15.6kB / 4.05kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.17%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.84%",
+          "MemUsage": "16.43MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "66.6kB / 22.5kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 10.656000000000859,
+      "host_available_bytes": 2201858048,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "4.97%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "22.41%",
+          "MemUsage": "229.4MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "100kB / 144kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.59MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.16%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.82%",
+          "MemUsage": "315.6MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "228kB / 216kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.70%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.27%",
+          "MemUsage": "262.1MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.23%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.77%",
+          "MemUsage": "83.61MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "86.3kB / 12.7kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "3.54%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.92%",
+          "MemUsage": "11.37MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "17.2kB / 4.4kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.22%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.73%",
+          "MemUsage": "16.3MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "72.2kB / 24.7kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 14.79700000000048,
+      "host_available_bytes": 2204626944,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "8.67%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "22.91%",
+          "MemUsage": "234.6MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "222kB / 240kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.95%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.29%",
+          "MemUsage": "2.934MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.18%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.82%",
+          "MemUsage": "315.6MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "261kB / 251kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.54%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.27%",
+          "MemUsage": "262.1MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.19%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.78%",
+          "MemUsage": "83.63MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "86.4kB / 12.8kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.18%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.71%",
+          "MemUsage": "10.97MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "25.1kB / 20.1kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.21%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.73%",
+          "MemUsage": "16.29MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "88.7kB / 31.1kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 18.936999999999898,
+      "host_available_bytes": 2179457024,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.13%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "23.07%",
+          "MemUsage": "236.3MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "256kB / 265kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.11%",
+          "MemUsage": "2.707MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.17%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.84%",
+          "MemUsage": "315.8MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "272kB / 262kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.61%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.27%",
+          "MemUsage": "262.1MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.42%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.78%",
+          "MemUsage": "83.63MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "97.7kB / 13.7kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.10%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.70%",
+          "MemUsage": "10.95MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "27.4kB / 24kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.75%",
+          "MemUsage": "16.32MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "95.6kB / 34.6kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 23.061999999999898,
+      "host_available_bytes": 2010193920,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.10%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "23.06%",
+          "MemUsage": "236.2MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "258kB / 279kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.586MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "2.05%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.84%",
+          "MemUsage": "315.8MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "276kB / 265kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.82%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "68.50%",
+          "MemUsage": "263.1MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.26%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.91%",
+          "MemUsage": "84.12MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "97.7kB / 13.7kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.19%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.71%",
+          "MemUsage": "10.96MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "27.4kB / 24kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.26%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.85%",
+          "MemUsage": "16.45MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "98.1kB / 35.2kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 27.186999999999898,
+      "host_available_bytes": 2043084800,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.07%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "23.06%",
+          "MemUsage": "236.1MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "264kB / 285kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.586MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.14%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.84%",
+          "MemUsage": "315.8MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "278kB / 277kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.68%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "63.71%",
+          "MemUsage": "244.6MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.18%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.94%",
+          "MemUsage": "84.23MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "108kB / 14.5kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.17%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "5.77%",
+          "MemUsage": "11.08MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "27.4kB / 24kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.15%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.95%",
+          "MemUsage": "16.57MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "101kB / 35.9kB",
+          "PIDs": "7"
+        }
+      ]
+    },
+    {
+      "elapsed_seconds": 31.23400000000038,
+      "host_available_bytes": 2052853760,
+      "containers": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.20%",
+          "Container": "c86794f582589e35278425adad3170789284943cd8eff6cd371f2b61fdee4404",
+          "ID": "c86794f58258",
+          "MemPerc": "23.06%",
+          "MemUsage": "236.1MiB / 1GiB",
+          "Name": "deptrust-local-worker-1",
+          "NetIO": "265kB / 289kB",
+          "PIDs": "5"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.00%",
+          "Container": "3ad712afff2590a0f2f9b6b86b703850916c2891f7bf725d7d2faffe03ef4a01",
+          "ID": "3ad712afff25",
+          "MemPerc": "2.02%",
+          "MemUsage": "2.586MiB / 128MiB",
+          "Name": "deptrust-local-frontend-1",
+          "NetIO": "998B / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.13%",
+          "Container": "befac932a08918f4e6257de5cd40003ae563ad1e6ca41c9ef3db069731a06e9e",
+          "ID": "befac932a089",
+          "MemPerc": "30.83%",
+          "MemUsage": "315.7MiB / 1GiB",
+          "Name": "deptrust-local-backend-1",
+          "NetIO": "278kB / 277kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.86%",
+          "Container": "c1e4efc4f4e4829b4f3f196d6e3f02fe5f17db91dc9578bfb59fa83b78cd8393",
+          "ID": "c1e4efc4f4e4",
+          "MemPerc": "63.65%",
+          "MemUsage": "244.4MiB / 384MiB",
+          "Name": "deptrust-local-grafana-1",
+          "NetIO": "3.6kB / 252B",
+          "PIDs": "23"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.19%",
+          "Container": "bba1874985cdbce849a8615f9b3ad71620f9d6ea1b8686e6505dda70c98d605e",
+          "ID": "bba1874985cd",
+          "MemPerc": "21.84%",
+          "MemUsage": "83.88MiB / 384MiB",
+          "Name": "deptrust-local-prometheus-1",
+          "NetIO": "108kB / 14.6kB",
+          "PIDs": "8"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.15%",
+          "Container": "e9fc5a90b8199644008a41ae7b00e76e1ec27e5c9221b96b712fc21d6ea2a015",
+          "ID": "e9fc5a90b819",
+          "MemPerc": "6.01%",
+          "MemUsage": "11.54MiB / 192MiB",
+          "Name": "deptrust-local-redis-cache-1",
+          "NetIO": "27.4kB / 24kB",
+          "PIDs": "7"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.22%",
+          "Container": "f2ed7758b60c42ad139cb656352aaa4fa4dab2ebdbcfa929533a306ec84eb59a",
+          "ID": "f2ed7758b60c",
+          "MemPerc": "12.98%",
+          "MemUsage": "16.61MiB / 128MiB",
+          "Name": "deptrust-local-redis-broker-1",
+          "NetIO": "104kB / 37kB",
+          "PIDs": "7"
+        }
+      ]
+    }
+  ],
+  "total_seconds": 31.686999999999898,
+  "job_ids": [
+    "dce0763d-ab2e-4d0c-a781-fa975f0a896c",
+    "8e8bbc44-917d-4126-906c-746332e59635",
+    "ebd7a4e0-c6d3-442f-a86b-5e9e0d6bd25f",
+    "676230f3-a50f-4f3f-a4e5-e4fe3475f248",
+    "56e08d91-1d91-4982-bb07-a45ffa1935e1"
+  ],
+  "production_capacity_claim": false
+}

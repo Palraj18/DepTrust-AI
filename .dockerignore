@@ -8,7 +8,9 @@
 **/.pytest_cache
 **/.ruff_cache
 **/test-results
+**/test-results-*
 **/playwright-report
+**/playwright-report-*
 **/*.log
 **/.env
 **/.env.*

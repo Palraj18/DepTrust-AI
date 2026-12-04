@@ -1,0 +1,6 @@
+{
+  "redirected_restart": "passed",
+  "status": "passed",
+  "intentional_nonzero_exit_rejected": true,
+  "application_business_logic_changed": false
+}

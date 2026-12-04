@@ -107,3 +107,7 @@ synthetic naming indicator is not a real-world malicious-package detector.
 Final Git/archive identifiers, measured tests and remaining limitations are in
 PHASE_8_1_REPORT.md. Restore only into a separate directory after verifying the
 archive manifest; credentials and dependency installations are intentionally absent.
+
+PowerShell 5.1 redirected Docker progress is handled as text; actual nonzero exit
+codes still fail. Startup waits for container health. Restart/status and native
+startup/restart/stop were verified. The final report links all monitoring screenshots.

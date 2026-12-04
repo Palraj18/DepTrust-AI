@@ -1,0 +1,62 @@
+[
+  {
+    "clients": 1,
+    "accepted": 1,
+    "completed": 1,
+    "throttled": 0,
+    "rps": 0.485,
+    "median_s": 2.063,
+    "p95_s": 2.063,
+    "queue_median_s": 1.947,
+    "completion_median_s": 2.635,
+    "cache_hit_ratio": 0.0,
+    "minimum_host_available_mib": 2131.9,
+    "max_sampled_container_mib": 948.1,
+    "max_sampled_container_cpu_percent": 78.74
+  },
+  {
+    "clients": 5,
+    "accepted": 5,
+    "completed": 5,
+    "throttled": 0,
+    "rps": 2.5,
+    "median_s": 1.672,
+    "p95_s": 2.0,
+    "queue_median_s": 9.863,
+    "completion_median_s": 10.467,
+    "cache_hit_ratio": 1.0,
+    "minimum_host_available_mib": 1917.1,
+    "max_sampled_container_mib": 929.2,
+    "max_sampled_container_cpu_percent": 49.48
+  },
+  {
+    "clients": 10,
+    "accepted": 10,
+    "completed": 10,
+    "throttled": 0,
+    "rps": 4.354,
+    "median_s": 1.922,
+    "p95_s": 2.281,
+    "queue_median_s": 13.307,
+    "completion_median_s": 13.9,
+    "cache_hit_ratio": 1.0,
+    "minimum_host_available_mib": 1802.4,
+    "max_sampled_container_mib": 935.5,
+    "max_sampled_container_cpu_percent": 59.45
+  },
+  {
+    "clients": 25,
+    "accepted": 10,
+    "completed": 10,
+    "throttled": 15,
+    "rps": 5.654,
+    "median_s": 3.312,
+    "p95_s": 3.813,
+    "queue_median_s": 8.993,
+    "completion_median_s": 9.647,
+    "cache_hit_ratio": 1.0,
+    "minimum_host_available_mib": 2491.7,
+    "max_sampled_container_mib": 932.3,
+    "max_sampled_container_cpu_percent": 120.47
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "frontend_tests_passed": 58,
+  "test_files_passed": 9,
+  "command": "npm --prefix frontend test -- --maxWorkers=1 --reporter=json --outputFile=../docs/test-results/phase8-1-frontend.json",
+  "observed_summary": "9 files passed; 58 tests passed; duration 38.31s",
+  "source_log_sha256": "c4661804147acd5b3446b1e1c40b336b3e743a2972d1f14d6f5beb14ea220323",
+  "note": "Summary extracted from the saved test output."
+}

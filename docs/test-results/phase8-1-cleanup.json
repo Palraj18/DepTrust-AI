@@ -1,0 +1,26 @@
+{
+  "verified_on_local_date": "2026-12-05",
+  "verified_at_utc": "2026-12-04T23:24:05.616539+00:00",
+  "project_ref": "kwkyzvpiuqieoyxiinxe",
+  "removed_fixture_accounts": 2,
+  "removed_fixture_ids": [
+    "0e35e258-9536-478b-a826-b455319ad249",
+    "83f3077e-fb70-4652-88dc-eef2c9246e0e"
+  ],
+  "global_sessions_signed_out": true,
+  "remote_account_404_verified": true,
+  "fixture_jobs_reports_access_rows_remaining": 0,
+  "fixture_profile_rows_remaining": 0,
+  "profiles_verification": "Verified by read-only Supabase CLI query against the intended project",
+  "fixture_input_files_remaining": 0,
+  "fixture_input_files_removed": 0,
+  "fixture_audit_rows_removed": 2,
+  "non_fixture_audits_preserved": true,
+  "private_fixture_credentials_file_removed": true,
+  "non_fixture_account_set_unchanged": true,
+  "non_fixture_accounts_preserved": 1,
+  "non_fixture_id_set_sha256": "e9ec3b65b56123b3c28a0fa90035fd7b457363d091234a315d5960147e5644ff",
+  "known_credential_scan_source_files": 896,
+  "known_credential_scan_build_files": 66,
+  "credential_scan": "passed; intentionally public build publishable key permitted"
+}
