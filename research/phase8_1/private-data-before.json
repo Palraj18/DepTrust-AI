@@ -1,0 +1,10 @@
+{
+  "scan_reports": {
+    "non_fixture_rows": 6,
+    "sha256": "5fa12e61df2f28feb068c7c036bd2fe1eaacc52786b7df292539a6a78de54371"
+  },
+  "account_access": {
+    "non_fixture_rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

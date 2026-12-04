@@ -4,14 +4,38 @@ Never selected by application settings or reachable through a runtime endpoint.
 Use only with infra/compose.integration.yml and reserved example.test accounts.
 """
 
-import httpx
+import asyncio
 
+import httpx
+from fastapi import Request
+
+from backend.app.auth import require_user
+from backend.app.errors import InputError
 from backend.app.main import create_app
 from backend.tests.conftest import default_handler
 
 
 def fixture_app():
-    return create_app(transport=httpx.MockTransport(default_handler))
+    async def handler(request):
+        if (
+            request.url.host == "registry.npmjs.org"
+            and "phase8-1-slow" in request.url.path
+        ):
+            await asyncio.sleep(15)
+        return default_handler(request)
+
+    application = create_app(transport=httpx.MockTransport(handler))
+
+    async def fixture_user(request: Request):
+        user = await require_user(request, None)
+        if not user.email.startswith("phase4-") or not user.email.endswith(
+            "@example.test"
+        ):
+            raise InputError("Reserved integration accounts only.", status=403)
+        return user
+
+    application.dependency_overrides[require_user] = fixture_user
+    return application
 
 
 app = fixture_app()

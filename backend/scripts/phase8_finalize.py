@@ -77,6 +77,8 @@ def main(phase="8"):
     ids = {a["id"] for a in accounts}
     store = InputStore(settings.job_input_dir)
     removed_inputs = 0
+    removed_fixture_audits = 0
+    non_fixture_audits_preserved = None
     with httpx.Client(
         base_url=settings.supabase_url, timeout=30, trust_env=False
     ) as remote:
@@ -123,6 +125,38 @@ def main(phase="8"):
         assert response.json() == [], (
             "Fixture work is still active; finish or cancel it before cleanup"
         )
+
+        if phase == "8-1":
+            # Cleanup authorization covers only the positively identified fixtures.
+            # Preserve every audit record whose actor is not one of those accounts.
+            before_audit = remote.get(
+                "/rest/v1/operational_audit",
+                headers=headers,
+                params={"select": "id,actor", "order": "id", "limit": 10000},
+            )
+            before_audit.raise_for_status()
+            assert len(before_audit.json()) < 10000, (
+                "Refuse an incomplete audit preservation check"
+            )
+            other_audits = {
+                row["id"] for row in before_audit.json() if row["actor"] not in ids
+            }
+            deleted_audit = remote.delete(
+                "/rest/v1/operational_audit",
+                headers={**headers, "Prefer": "return=representation"},
+                params={"actor": "in.(" + ",".join(sorted(ids)) + ")", "select": "id"},
+            )
+            deleted_audit.raise_for_status()
+            removed_fixture_audits = len(deleted_audit.json())
+            after_audit = remote.get(
+                "/rest/v1/operational_audit",
+                headers=headers,
+                params={"select": "id,actor", "order": "id", "limit": 10000},
+            )
+            after_audit.raise_for_status()
+            assert all(row["actor"] not in ids for row in after_audit.json())
+            assert {row["id"] for row in after_audit.json()} == other_audits
+            non_fixture_audits_preserved = True
 
         for account in accounts:
             if account["id"] not in remaining:
@@ -200,6 +234,8 @@ def main(phase="8"):
         "profiles_verification": "requires separate read-only SQL because Data API access is intentionally revoked",
         "fixture_input_files_remaining": 0,
         "fixture_input_files_removed": removed_inputs,
+        "fixture_audit_rows_removed": removed_fixture_audits,
+        "non_fixture_audits_preserved": non_fixture_audits_preserved,
         "private_fixture_credentials_file_removed": True,
         "non_fixture_account_set_unchanged": True,
         "non_fixture_accounts_preserved": len(before_other),

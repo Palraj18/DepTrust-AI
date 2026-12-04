@@ -1,6 +1,6 @@
 # DepTrust AI
 
-Current application: **0.8.0**. Phase 8 adds durable private background jobs, authenticated live progress, cancellation/retry, trusted administration, PostgreSQL resource limits, public Redis caching, Linux Celery/Compose configuration and protected monitoring. The native Windows worker uses the existing Supabase project. Docker/Redis runtime verification remains blocked until the documented local prerequisites are installed. See the [Phase 8 report](docs/PHASE_8_REPORT.md), [architecture](docs/PHASE_8_ARCHITECTURE.md), [startup/Docker guide](docs/PHASE_8_DOCKER_GUIDE.md), [testing](docs/PHASE_8_TESTING.md) and [handoff](docs/PHASE_8_HANDOFF.md). All Phase 7 scanning and frozen ML/research artifacts are preserved.
+Current application: **0.8.1**. Phase 8.1 runs the existing durable-job framework on actual Docker, Redis and Celery infrastructure, with protected Prometheus and Grafana monitoring. See the [Phase 8.1 report](docs/PHASE_8_1_REPORT.md), [infrastructure verification](docs/PHASE_8_1_INFRASTRUCTURE_TESTING.md), [measured performance](docs/PHASE_8_1_PERFORMANCE_REPORT.md) and [startup/handoff](docs/PHASE_8_1_HANDOFF.md). The native Windows workflow, existing Supabase project, private history, scanning modes and all 25 frozen model/dataset files are preserved. Historical Phase 8 results remain in the [Phase 8 report](docs/PHASE_8_REPORT.md).
 
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 

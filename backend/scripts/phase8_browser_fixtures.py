@@ -12,10 +12,12 @@ from backend.app.jobs.storage import InputStore
 from backend.app.models import utcnow
 
 
-async def main():
+async def main(fixture=None):
     settings = Settings()
-    account = json.loads((ROOT / "backend/.phase4-test-accounts.json").read_text())["accounts"][0]
-    assert account["email"].endswith("example.test")
+    fixture = fixture or json.loads((ROOT / "backend/.phase4-test-accounts.json").read_text())
+    assert fixture["project_ref"] == "kwkyzvpiuqieoyxiinxe"
+    account = fixture["accounts"][0]
+    assert account["email"].startswith("phase4-") and account["email"].endswith("@example.test")
     async with httpx.AsyncClient(timeout=15, trust_env=False) as client:
         headers = {"apikey": settings.supabase_secret_key.get_secret_value()}
         response = await client.get(settings.supabase_url + "/auth/v1/admin/users/" + account["id"], headers=headers)

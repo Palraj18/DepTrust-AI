@@ -1,0 +1,49 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "atomic_idempotent_submission_and_conflict",
+      "passed": true
+    },
+    {
+      "check": "job_status_sse_result_cancel_retry_and_admin_isolation",
+      "passed": true
+    },
+    {
+      "check": "real_native_worker_transactional_report_and_input_cleanup",
+      "passed": true,
+      "state": "completed"
+    },
+    {
+      "check": "authenticated_terminal_sse_snapshot",
+      "passed": true
+    },
+    {
+      "check": "queued_and_running_cancellation_prevent_publication",
+      "passed": true
+    },
+    {
+      "check": "stale_lease_recovery_and_duplicate_delivery_fencing",
+      "passed": true
+    },
+    {
+      "check": "manual_retry_preserves_original_attempt_history",
+      "passed": true
+    },
+    {
+      "check": "trusted_rbac_confirmation_disable_enforcement_private_reports_and_audit",
+      "passed": true
+    },
+    {
+      "check": "background_validated_sbom_and_genuine_active_model_shap",
+      "passed": true
+    },
+    {
+      "check": "protected_low_cardinality_metrics",
+      "passed": true
+    }
+  ],
+  "native_process_verified": true,
+  "redis_docker_verified": false,
+  "fixture_accounts": "retained for browser tests; remove with phase4_live --cleanup afterward"
+}

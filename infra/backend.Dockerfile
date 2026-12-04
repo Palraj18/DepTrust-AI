@@ -4,6 +4,9 @@ ENV PATH=/opt/venv/bin:$PATH
 RUN python -m venv /opt/venv
 COPY backend/requirements.lock.txt /tmp/requirements.lock.txt
 RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.lock.txt
+COPY backend/requirements-container.lock.txt /tmp/requirements-container.lock.txt
+# Include Linux-only transitive dependencies without changing frozen ML versions.
+RUN pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements-container.lock.txt && pip check
 
 FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS runtime
 ENV PATH=/opt/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1

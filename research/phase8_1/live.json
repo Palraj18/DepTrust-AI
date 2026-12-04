@@ -1,0 +1,55 @@
+{
+  "scope": "actual Docker, Auth, Postgres, Redis, Celery and public registries",
+  "checks": [
+    {
+      "check": "real_auth_readiness_admin_denial",
+      "passed": true
+    },
+    {
+      "check": "manual_celery_idempotency_owner_isolation",
+      "passed": true,
+      "job_id": "e0dbbe96-5613-4cad-a571-918dc31c455b",
+      "terminal": "completed",
+      "observed": [
+        "completed"
+      ],
+      "result_present": false
+    },
+    {
+      "check": "manifest_celery_idempotency_owner_isolation",
+      "passed": true,
+      "job_id": "9e80ddfa-71d0-4693-9929-b0015ba80b03",
+      "terminal": "completed",
+      "observed": [
+        "completed",
+        "running"
+      ],
+      "result_present": false
+    },
+    {
+      "check": "project_celery_idempotency_owner_isolation",
+      "passed": true,
+      "job_id": "c9ba893f-34fd-44f2-81c7-8cecae3414e3",
+      "terminal": "completed",
+      "observed": [
+        "completed",
+        "running"
+      ],
+      "result_present": false
+    },
+    {
+      "check": "queued_sbom",
+      "passed": true,
+      "job_id": "742b0720-4e80-47aa-ba93-02d800e80032"
+    },
+    {
+      "check": "queued_explain",
+      "passed": true,
+      "job_id": "9430e4cb-2c60-4076-8dbe-ce05e114b04c"
+    },
+    {
+      "check": "stored_project_graph",
+      "passed": true
+    }
+  ]
+}

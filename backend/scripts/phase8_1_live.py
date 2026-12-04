@@ -10,11 +10,14 @@ import asyncio
 import json
 import secrets
 import statistics
+import subprocess
 import time
 from collections import Counter
+from datetime import datetime
 from uuid import uuid4
 
 import httpx
+import psutil
 
 from backend.app.config import ROOT, Settings
 
@@ -206,9 +209,61 @@ async def live(base):
 
 async def load(base, concurrency):
     settings = Settings()
+    assert (
+        psutil.virtual_memory().available >= (1.5 if concurrency == 25 else 1) * 1024**3
+    ), "Insufficient available RAM for this controlled run"
     timings, statuses, jobs = [], Counter(), []
+    samples = []
+    stop = asyncio.Event()
+
+    async def sample():
+        while not stop.is_set():
+            raw = await asyncio.to_thread(
+                subprocess.run,
+                ["docker", "stats", "--no-stream", "--format", "{{json .}}"],
+                capture_output=True,
+                text=True,
+            )
+            samples.append(
+                {
+                    "elapsed_seconds": time.monotonic() - sampling_started,
+                    "host_available_bytes": psutil.virtual_memory().available,
+                    "containers": [
+                        json.loads(line)
+                        for line in raw.stdout.splitlines()
+                        if line.strip()
+                    ],
+                }
+            )
+            try:
+                await asyncio.wait_for(stop.wait(), timeout=2)
+            except TimeoutError:
+                pass
+
+    async def cache_counters(client):
+        password = (
+            (settings.job_input_dir.parent / "infra-secrets/prometheus_password")
+            .read_text()
+            .strip()
+        )
+        values = {}
+        for outcome in ["hit", "miss"]:
+            response = await client.get(
+                "http://127.0.0.1:9090/api/v1/query",
+                auth=("deptrust", password),
+                params={
+                    "query": 'sum(deptrust_cache_total{outcome="' + outcome + '"})'
+                },
+            )
+            data = checked(response)["data"]["result"]
+            values[outcome] = float(data[0]["value"][1]) if data else 0
+        return values
+
+    sampling_started = time.monotonic()
+    sampler = asyncio.create_task(sample())
     async with httpx.AsyncClient(timeout=60, trust_env=False) as client:
         _, auth = await accounts(client, settings)
+        before_cache = await cache_counters(client)
         started = time.monotonic()
 
         async def submit(index):
@@ -241,6 +296,21 @@ async def load(base, concurrency):
         assert sum(counts.values()) == len(jobs)
         assert not counts["failed"] and not counts["expired"]
         ordered = sorted(timings)
+        # Allow one full actual Prometheus scrape so counter deltas include this run.
+        await asyncio.sleep(16)
+        after_cache = await cache_counters(client)
+        stop.set()
+        await sampler
+        hit = max(0, after_cache["hit"] - before_cache["hit"])
+        miss = max(0, after_cache["miss"] - before_cache["miss"])
+
+        def seconds(row, end, start):
+            return (
+                datetime.fromisoformat(row[end]) - datetime.fromisoformat(row[start])
+            ).total_seconds()
+
+        queue_wait = [seconds(row, "started_at", "created_at") for row, _ in finals]
+        completion = [seconds(row, "completed_at", "created_at") for row, _ in finals]
         return {
             "scope": "real Auth/PG/Redis/Celery; explicit synthetic public upstream fixture",
             "concurrent_clients": concurrency,
@@ -256,6 +326,12 @@ async def load(base, concurrency):
             "accepted": len(jobs),
             "terminal": dict(counts),
             "pending_retry": 0,
+            "queue_wait_seconds": queue_wait,
+            "job_completion_seconds": completion,
+            "public_cache_hit_delta": hit,
+            "public_cache_miss_delta": miss,
+            "public_cache_hit_ratio": hit / (hit + miss) if hit + miss else None,
+            "resource_samples": samples,
             "total_seconds": time.monotonic() - started,
             "job_ids": [j for j, _ in jobs],
             "production_capacity_claim": False,

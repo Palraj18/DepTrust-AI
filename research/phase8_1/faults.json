@@ -1,0 +1,45 @@
+{
+  "actual_infrastructure": true,
+  "external_upstreams": "explicit synthetic public fixtures",
+  "clock_or_lease_deadlines_modified": false,
+  "checks": [
+    {
+      "check": "broker_outage_durable_outbox_recovery_and_cancel",
+      "passed": true,
+      "recovered": "17e26786-d454-4dd5-8a49-0da31fd12111",
+      "cancelled": "d886cbfc-315f-4159-8621-004d7dff8cd2"
+    },
+    {
+      "check": "cache_outage_bounded_fallback",
+      "passed": true,
+      "job_id": "5cb8bedd-0dfe-439f-a5fc-af7058b456ca"
+    },
+    {
+      "check": "real_worker_crash_expired_lease_retry_stale_finish_fenced",
+      "passed": true,
+      "job_id": "8a18c184-e622-4d20-a551-3404300ac4ed",
+      "attempts": 2,
+      "observed": [
+        "completed",
+        "retrying",
+        "running"
+      ],
+      "reports": 1
+    },
+    {
+      "check": "running_cancel_stale_finish_fenced",
+      "passed": true,
+      "reports": 0
+    },
+    {
+      "check": "graceful_worker_shutdown_finishes_once_restart",
+      "passed": true,
+      "job_id": "9c896e96-0f7b-4e00-82c7-b848dfc5ec93",
+      "reports": 1
+    },
+    {
+      "check": "duplicate_and_unknown_actual_celery_delivery_no_duplicate_effect",
+      "passed": true
+    }
+  ]
+}

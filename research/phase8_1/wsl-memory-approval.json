@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "explicit_user_approval": "Approve the 4 GiB WSL cap",
+  "setting": "[wsl2] memory=4GB",
+  "other_settings_changed": false,
+  "configuration_previously_existed": false,
+  "backup": "not needed; configuration was absent",
+  "configuration_sha256": "86b4866e6632e80478552001f5ce99d7f2e4a0540f8e89de7c387e57fa04c50e",
+  "docker_containers_stopped_before_restart": true,
+  "only_installed_distribution": "docker-desktop",
+  "activation": "WSL shut down safely; verify effective Docker memory at next startup",
+  "effective_docker_memory_bytes": 4108668928,
+  "effective_cap_verified": true
+}

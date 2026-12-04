@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const fixture = new URL('../../backend/.phase4-test-accounts.json', import.meta.url);
+const screenshotPrefix = process.env.DEPTRUST_SCREENSHOT_PREFIX || '';
 test.skip(process.env.DEPTRUST_LIVE_BROWSER !== '1' || !fs.existsSync(fixture), 'Reserved live accounts required.');
 async function login(page, index = 0) {
   const account = JSON.parse(fs.readFileSync(fixture, 'utf8')).accounts[index];
@@ -34,7 +35,7 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     expect(streams.some((r) => r.hasAuthorization)).toBe(true);
     expect(streams.every((r) => !r.url.includes('?'))).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: `../docs/test-results/phase8-jobs-${width}-${theme}.png`, fullPage: true });
+    await page.screenshot({ path: `../docs/test-results/${screenshotPrefix}phase8-jobs-${width}-${theme}.png`, fullPage: true });
     const axe = await new AxeBuilder({ page }).include('#background-jobs').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(axe.violations.map((r) => r.id)).toEqual([]);
     await article.getByRole('link', { name: 'Open completed report' }).click();
@@ -93,7 +94,7 @@ test('trusted fixture administrator sees real overview, job filtering, user sear
   await login(page, 1); await page.goto('/admin');
   await expect(page.getByRole('heading', { name: 'Administration', exact: true })).toBeVisible();
   await expect(page.getByText('Registered users', { exact: true })).toBeVisible();
-  await page.screenshot({ path: '../docs/test-results/phase8-admin-mobile.png', fullPage: true });
+  await page.screenshot({ path: `../docs/test-results/${screenshotPrefix}phase8-admin-mobile.png`, fullPage: true });
   await page.getByRole('button', { name: 'jobs', exact: true }).click();
   await page.getByLabel('Operational job status').selectOption('cancelled');
   await page.getByRole('button', { name: 'users', exact: true }).click();

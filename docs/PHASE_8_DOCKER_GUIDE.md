@@ -1,85 +1,104 @@
-# Phase 8 local Docker and Windows guide
+# Local Docker and Windows guide (Phase 8.1)
 
-Docker is optional. The verified native workflow uses the existing Python environment, Node/Vite, Supabase and the durable PostgreSQL polling worker. Linux containers provide Celery/Redis and optional monitoring. Nothing in this phase deploys the application.
+Version 0.8.1 uses Docker Desktop, real Redis/Celery and the existing hosted
+Supabase project. The native Windows polling worker remains supported. The
+historical Phase 8 installation blocker is resolved; see PHASE_8_1_REPORT.md for
+actual verification and PHASE_8_1_HANDOFF.md for complete operating instructions.
 
-## Current machine and manual prerequisites
+## Start locally
 
-The inspected laptop has approximately 15.68 GiB RAM, 12 physical/16 logical CPU cores and 79.84 GiB free onC at initial audit. WSL reports default version 2 but no Linux distribution. Docker Desktop, Engine, Compose and a Redis server are absent. WMI reports both a present hypervisor and firmware virtualization false; this mixed result is not sufficient reason to change BIOS settings automatically.
-
-1. Save work and connect power. Download **Docker Desktop for Windows, x86-64** from the [official installation guide](https://docs.docker.com/desktop/setup/install/windows-install/).
-2. Review the current Windows/WSL system requirements in that guide. Run `wsl --version` and `wsl --status` in a local terminal. If Docker requests a WSL update, run `wsl --update` yourself. Install/enable Windows features or restart only when you choose to do so; this repository does not do it automatically. Docker Desktop manages its own WSL backend; a separate Ubuntu account/distribution is not needed just to run these containers.
-3. Run the installer interactively, select the **WSL 2 backend**, then start Docker Desktop. Use Linux containers. Complete any requested restart manually. A Docker account is not needed for this local project.
-4. In a fresh PowerShell terminal, verify:
+Run from the project root in PowerShell with Docker Desktop running:
 
 ```powershell
-docker version
-docker compose version
-docker info --format '{{.OSType}}'
+./scripts/deptrust.ps1 docker-start
+./scripts/deptrust.ps1 docker-status
+./scripts/deptrust.ps1 monitoring-start
 ```
 
-The last command should print `linux`. If firmware virtualization is still reported unavailable by Docker, inspect Windows Task Manager's CPU virtualization indicator and follow the manufacturer's instructions yourself. Do not change BIOS based only on the WMI result above.
+The first command builds backend, worker and frontend sequentially. Existing
+images can be started with `docker-start -NoBuild`. Builds require at least 3 GiB
+available host RAM; subsequent startup requires at least 1 GiB. Monitoring has a
+separate memory check. API and the one solo worker each have 1 GiB and one CPU.
+Node image builds also bound V8 heap and compiler threads.
 
-## Native mode
+The user explicitly approved a 4 GiB WSL memory cap during Phase 8.1 after repeated
+memory pressure. No CPU, swap or other WSL setting was changed. The approval and
+effective-memory proof are under research/phase8_1/. Do not make further global
+WSL changes automatically. Close unused applications if memory remains low.
 
-From the repository root, with the already configured ignored environment files:
+| Service | URL |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| API docs | http://127.0.0.1:8000/docs |
+| Readiness | http://127.0.0.1:8000/api/v1/ready |
+| Prometheus (basic auth) | http://127.0.0.1:9090 |
+| Grafana (login) | http://127.0.0.1:13000 |
+
+Windows blocked port 3000; Grafana's container still listens internally on 3000.
+Only loopback host interfaces are published. Redis and worker metrics have no
+host port. Use `-ApiPort` and `-FrontendPort` to select free alternate app ports;
+existing processes are never killed to free a port. Changing the frontend origin
+also requires corresponding exact Supabase callback allowlist entries.
+
+## Stop, restart, logs and native mode
 
 ```powershell
-.\scripts\deptrust.ps1 environment
-.\scripts\deptrust.ps1 start
-.\scripts\deptrust.ps1 status
-.\scripts\deptrust.ps1 logs
-.\scripts\deptrust.ps1 restart -Service backend
-.\scripts\deptrust.ps1 stop
+./scripts/deptrust.ps1 docker-restart
+./scripts/deptrust.ps1 docker-logs
+./scripts/deptrust.ps1 monitoring-stop
+./scripts/deptrust.ps1 docker-stop
+
+# After Docker services are stopped:
+./scripts/deptrust.ps1 start
+./scripts/deptrust.ps1 status
+./scripts/deptrust.ps1 restart
+./scripts/deptrust.ps1 stop
 ```
 
-Open `http://localhost:5173`. The API binds `127.0.0.1:8000`; the protected native worker scrape target binds `127.0.0.1:9101`. Enable `DEPTRUST_JOBS_ENABLED=true`, keep `DEPTRUST_JOB_BACKEND=native` and leave Redis URLs empty. A random backend-only metrics token is configured locally. Preserve existing Supabase keys; do not replace configured files with examples.
+Normal shutdown preserves named volumes. Do not add `-v` or run global volume
+prune. Worker stop permits its bounded active task to finish; PostgreSQL leases
+and reconciliation recover an interrupted process. Stale native PID records do
+not authorize stopping an unrelated reused PID. Startup checks prevent duplicate
+native/container services and occupied ports.
 
-The script detects occupied ports, records process start times and command markers, and refuses to stop an unrelated/reused PID. Windows Python venv launcher children are also checked. `-Service backend|worker|frontend` supports individual starts/stops/restarts. Worker stop is cooperative and waits up to 220 seconds before returning a diagnostic instead of killing a shared worker. A stale `.runtime/processes.json` after power loss can be reviewed against `status`; remove that **record file only** after verifying every recorded process is gone. Do not delete input storage to resolve a process record issue. Application logs are in ignored `.runtime`; previous redirected logs are retained on restart.
+## Secrets, persistence and monitoring
 
-Manual equivalent worker command: `.\.venv\Scripts\python.exe -m backend.app.jobs.worker`. Use only one native worker by default. Do not run Celery natively on Windows; [Celery documents Windows as unsupported](https://docs.celeryq.dev/en/stable/faq.html).
+`backend.scripts.phase8_setup` reuses configured modern Supabase keys and
+privately generated infrastructure credentials in LOCALAPPDATA. `infra/.env`
+contains only the private directory location and non-secret port choices. Images
+exclude environment files, fixture credentials and model/data directories.
+Frozen models are mounted read-only; the private input volume is shared by API
+and worker. No additional PostgreSQL instance or migration reapply is needed.
 
-## Container mode after Docker installation
+Redis broker uses AOF/every-second fsync and no eviction. The separate bounded
+public cache uses LRU. PostgreSQL is authoritative for jobs, attempts, events,
+access, audit and report transactions. Broker messages contain job UUIDs only.
 
-Stop native services first to release 5173/8000/9101. The setup helper creates private random Redis, Prometheus and Grafana credentials in LOCALAPPDATA, protected with a private ACL. `infra/.env` contains only the private directory path. The real secret files are excluded from Git, archives and build contexts.
+Long-running containers run non-root with dropped capabilities, no-new-privileges,
+CPU/RAM/PID limits and rotated logs. A one-shot network-disabled helper has only
+CHOWN capability to initialize monitoring volume-root ownership. Prometheus has
+an explicit writable storage path and retention limits. Monitoring scrape traffic
+uses an isolated bridge; a separate UI bridge permits loopback publishing.
+Grafana disables anonymous signup, telemetry and automatic plugin installation.
 
-```powershell
-.\scripts\deptrust.ps1 stop
-.\.venv\Scripts\python.exe -m backend.scripts.phase8_setup
-docker compose --env-file infra/.env config --quiet
-.\scripts\deptrust.ps1 docker-start
-.\scripts\deptrust.ps1 docker-status
-docker compose --env-file infra/.env logs --tail 50 backend worker
-```
+Read the generated `prometheus_password` or `grafana_password` file locally when
+signing in as `deptrust`. Never paste passwords into chat, image build arguments
+or frontend variables. Application/worker metrics require a separate bearer token.
+Prometheus provisions two authenticated scrape targets and Grafana provisions five
+real dashboards. See the handoff for credentials, admin setup and email callbacks.
 
-Monitoring is optional:
+## Controlled test mode
 
-```powershell
-.\scripts\deptrust.ps1 docker-start -Monitoring
-```
+`infra/compose.integration.yml` is an explicit local test override. It substitutes
+only public registry/OSV responses and permits reserved test accounts after real
+JWT/Auth/account checks. Real PostgreSQL, Redis and Celery remain enabled. Fixture
+cache data uses Redis database 1; normal cache data uses database 0. Never use this
+entrypoint for ordinary user scans. Restore normal services using the base Compose
+file after tests. Reports, source inputs and SHAP are never placed in shared public
+cache. Frozen model/dataset files and historical research evidence are unchanged.
 
-Open the frontend at 5173, Grafana at `http://localhost:3000` and Prometheus at `http://localhost:9090`. Monitoring username is `deptrust`; retrieve the generated password locally from the private setup directory. Do not paste passwords into chats, screenshots or command arguments. Grafana uses a private provisioned Prometheus datasource. Both monitoring ports bind only loopback; Redis has no host port. The API and worker authenticate their separate scrape endpoints with mounted backend-only token files.
-
-Stop without deleting data:
-
-```powershell
-.\scripts\deptrust.ps1 docker-stop
-```
-
-Ordinary shutdown never uses `down -v`, resets Supabase or deletes model/input/report volumes. Restart with the same secret directory and volumes. The setup helper preserves existing credentials; after rotating Supabase keys, update the matching private mounted key files locally and recreate affected services. Do not generate new Redis passwords over a running persisted broker without a planned coordinated rotation.
-
-## Security and resource configuration
-
-All six upstream image references have reviewed immutable digests in `research/phase8/pinned-images.json`; API/worker/frontend builds use pinned images, non-root users and secret-free contexts. ML artifacts are host-mounted read-only. API/worker share a private input volume. Redis broker enables AOF/every-second fsync and no eviction; the separate public cache uses bounded LRU and no persistence. PostgreSQL outbox/state remains authoritative if a broker message is lost.
-
-Services drop Linux capabilities, enable no-new-privileges, limit CPUs/RAM/PIDs and rotate container logs. Native application boundary remains loopback-only; container mode explicitly permits only its configured internal hosts/subnets. Forwarded IP headers never authorize users. Backend image includes only required OS runtime libraries and caps BLAS/OpenMP thread counts. Images use the existing full Python pins to preserve model compatibility; the research preview dependencies therefore remain in that lock.
-
-The full configured limits total several GiB. Leave adequate RAM for Windows and the browser; use the monitoring profile only when there is headroom. The app and monitoring Docker subnets are 172.29.80.0/24 and 172.29.81.0/24; change both Compose and matching trusted CIDRs if these conflict with local networks.
-
-## Verification still required on this machine
-
-Image builds, `compose config`, Linux wheel resolution, container networking/permissions, broker durability/outage recovery, real Redis TTL/stampede behavior, Prometheus scraping and Grafana rendering **have not run here** because Docker is absent. Static YAML/JSON/security tests do not replace those checks. After installation, verify readiness, queue a scan, refresh progress, cancel/retry, restart a worker and confirm a single saved report. Review `docker compose ps`, protected scrape targets and the five Grafana dashboards. Do not label Phase 8 distributed infrastructure fully verified until these pass.
-
-Redis 8 offers AGPLv3/RSALv2/SSPLv1 licensing choices; Grafana OSS uses AGPLv3. Review their upstream terms before redistribution. This local academic setup uses unmodified published images and does not buy services or create external accounts. Docker Desktop's eligibility/terms are described in its official guide.
-
-
-During final verification another project occupied the default ports. Keep it intact and use `./scripts/deptrust.ps1 start -ApiPort 8010 -FrontendPort 5180` for the current DepTrust checkout. Pass those same ports on individual restarts. The script configures explicit CORS and a validated loopback Vite proxy only for its own child processes. Current password login/scanning were verified on 5180; email-link callbacks require the chosen origin in the existing Supabase redirect allowlist before those email flows are used. Cloud redirect settings and email delivery were not changed/tested here.
+All upstream base images remain digest-pinned. The container dependency lock also
+includes Linux-only transitive dependencies while retaining every frozen ML
+version. Dependency audits and actual build/runtime results are recorded in the
+Phase 8.1 testing report. This is local verification, not a deployment or a
+production capacity/security guarantee.

@@ -20,7 +20,10 @@ Set-Location -LiteralPath $projectRoot
 function OwnedProcess($record) {
   $process = Get-Process -Id $record.id -ErrorAction SilentlyContinue
   if (!$process) { return $null }
-  if ($process.StartTime.ToUniversalTime().ToString('o') -ne $record.started) { throw 'PID was reused. Refusing to stop an unrelated process.' }
+  if ($process.StartTime.ToUniversalTime().ToString('o') -ne $record.started) {
+    Write-Warning 'A stale service PID was reused. The unrelated process is preserved.'
+    return $null
+  }
   $command = (Get-CimInstance Win32_Process -Filter "ProcessId=$($record.id)").CommandLine
   if (!$command.Contains($record.marker)) { throw 'Process identity changed. Refusing to stop it.' }
   return $process
@@ -53,8 +56,9 @@ function StopNative {
 }
 function StartNative {
   if (Get-Command docker -ErrorAction SilentlyContinue) {
-    $runningContainers = @(docker ps --filter 'label=com.docker.compose.project=deptrust-local' --format '{{.Names}}' 2>$null)
-    if ($LASTEXITCODE -eq 0 -and $runningContainers.Count) { throw 'DepTrust Docker services are running. Run docker-stop before starting native services.' }
+    $runningContainers = @()
+    try { $runningContainers = @(docker ps --filter 'label=com.docker.compose.project=deptrust-local' --format '{{.Names}}' 2>$null) } catch { Write-Host 'Docker daemon is unavailable; native service port checks still apply.' }
+    if ($runningContainers.Count) { throw 'DepTrust Docker services are running. Run docker-stop before starting native services.' }
   }
   $existing = @(Records)
   if (@($existing | Where-Object { $selectedServices -contains $_.name }).Count) { throw 'Selected service records exist. Run status or restart first.' }

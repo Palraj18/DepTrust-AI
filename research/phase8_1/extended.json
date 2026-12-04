@@ -1,0 +1,51 @@
+{
+  "scope": "real Docker/Auth/PG/Redis/Celery, actual registry and GitHub APIs",
+  "checks": [
+    {
+      "check": "manual_celery_idempotency_owner_isolation_stored_report",
+      "passed": true
+    },
+    {
+      "check": "manifest_celery_idempotency_owner_isolation_stored_report",
+      "passed": true
+    },
+    {
+      "check": "project_celery_idempotency_owner_isolation_stored_report",
+      "passed": true
+    },
+    {
+      "check": "manifest-upload_real_processing_sse_reconnect_poll_report",
+      "passed": true,
+      "job_id": "533c9d0a-5e5d-4d1b-a738-3ac73c5d93ca",
+      "observed": [
+        "completed",
+        "queued",
+        "running"
+      ],
+      "terminal": "completed",
+      "partial_failure": false
+    },
+    {
+      "check": "uploads_real_processing_sse_reconnect_poll_report",
+      "passed": true,
+      "job_id": "8055fcbd-5d94-402e-bfdd-07867dca467b",
+      "observed": [
+        "completed"
+      ],
+      "terminal": "completed",
+      "partial_failure": false
+    },
+    {
+      "check": "github_real_processing_sse_reconnect_poll_report",
+      "passed": true,
+      "job_id": "501f5dbc-cc5d-4b93-bb1f-1afabf846d1a",
+      "observed": [
+        "completed",
+        "queued",
+        "running"
+      ],
+      "terminal": "completed",
+      "partial_failure": false
+    }
+  ]
+}

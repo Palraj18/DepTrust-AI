@@ -35,6 +35,7 @@ def main():
 
     redis_password = private("redis_password")
     private("redis_cache_url", "redis://:" + redis_password + "@redis-cache:6379/0")
+    private("redis_test_cache_url", "redis://:" + redis_password + "@redis-cache:6379/1")
     private("redis_broker_url", "redis://:" + redis_password + "@redis-broker:6379/0")
     private("supabase_secret_key", settings.supabase_secret_key.get_secret_value())
     private(

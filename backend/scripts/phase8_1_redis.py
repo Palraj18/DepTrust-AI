@@ -41,6 +41,40 @@ async def main():
         await asyncio.sleep(1.2)
         assert await second.get(identity) is None
         checks.append("actual_expiration")
+        cache.ttl = second.ttl = 10
+        acquired = asyncio.Event()
+        release = asyncio.Event()
+
+        async def owner():
+            async with cache.singleflight(identity):
+                acquired.set()
+                await release.wait()
+                await cache.put(
+                    identity,
+                    JsonResult(
+                        {"singleflight": True},
+                        Evidence(
+                            source="npm", source_url="https://registry.npmjs.org/react"
+                        ),
+                        size=23,
+                    ),
+                )
+
+        async def follower():
+            await acquired.wait()
+            async with second.singleflight(identity):
+                assert release.is_set()
+                result = await second.get(identity)
+                assert result is not None and result.data == {"singleflight": True}
+
+        owning = asyncio.create_task(owner())
+        following = asyncio.create_task(follower())
+        await acquired.wait()
+        await asyncio.sleep(0.2)
+        assert not following.done()
+        release.set()
+        await asyncio.gather(owning, following)
+        checks.append("cross_client_singleflight_waits_and_reuses_result")
         assert await cache.rate(rate_identity, 2) is True
         assert await second.rate(rate_identity, 2) is True
         assert await cache.rate(rate_identity, 2) is False

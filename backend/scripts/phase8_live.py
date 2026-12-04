@@ -18,7 +18,9 @@ from backend.app.main import create_app
 from backend.tests.conftest import default_handler
 
 
-async def main():
+async def main(phase="8"):
+    if phase not in {"8", "8-1"}:
+        raise ValueError("Unknown verification phase")
     settings = Settings()
     fixture = json.loads((ROOT / "backend/.phase4-test-accounts.json").read_text())
     accounts = fixture["accounts"]
@@ -403,11 +405,18 @@ async def main():
             "redis_docker_verified": False,
             "fixture_accounts": "retained for browser tests; remove with phase4_live --cleanup afterward",
         }
-        (ROOT / "docs/test-results/phase8-live.json").write_text(
+        report_name = (
+            "phase8-live.json" if phase == "8" else "phase8-1-authorization-live.json"
+        )
+        (ROOT / "docs/test-results" / report_name).write_text(
             json.dumps(result, indent=2)
         )
         print(json.dumps({"passed_groups": len(checks), "all_passed": True}))
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    asyncio.run(main(parser.parse_args().phase))

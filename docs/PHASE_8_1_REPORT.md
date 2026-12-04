@@ -20,7 +20,7 @@ Resource safeguards include one solo Celery worker, 1 GiB limits for API and wor
 separate optional monitoring, bounded logs, private Redis networks, sequential
 builds, and startup memory/port/native-process checks. An initial build was paused
 when available host memory fell below 1 GiB, and resumed after memory exceeded
-4 GiB. No unrelated application was stopped and no WSL setting was changed.
+4 GiB. No unrelated application was stopped. The user subsequently approved only a 4 GiB WSL memory cap; no other WSL setting was changed.
 
 Evidence is saved under `research/phase8_1/` and `docs/test-results/phase8-1-*`.
 Historical Phase 8 evidence remains separate and is not relabeled as real

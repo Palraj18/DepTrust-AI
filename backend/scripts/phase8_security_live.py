@@ -9,7 +9,9 @@ import httpx
 from backend.app.config import ROOT, Settings
 
 
-async def main():
+async def main(phase="8"):
+    if phase not in {"8", "8-1"}:
+        raise ValueError("Unknown verification phase")
     settings = Settings()
     fixtures = json.loads((ROOT / "backend/.phase4-test-accounts.json").read_text())[
         "accounts"
@@ -161,12 +163,13 @@ async def main():
                 "passed": True,
             }
         )
-    (ROOT / "docs/test-results/phase8-security-live.json").write_text(
+    (ROOT / f"docs/test-results/phase{phase}-security-live.json").write_text(
         json.dumps(
             {
                 "all_passed": True,
                 "checks": checks,
-                "real_postgres_and_native_worker": True,
+                "real_postgres": True,
+                "worker_backend": "containerized_celery" if phase == "8-1" else "native",
             },
             indent=2,
         )
@@ -175,4 +178,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    asyncio.run(main(parser.parse_args().phase))

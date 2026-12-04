@@ -211,6 +211,25 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+  monitoring-init:
+    image: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    profiles: [monitoring]
+    init: true
+    restart: 'no'
+    user: 0:0
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: *id001
+    pids_limit: 32
+    mem_limit: 64m
+    cpus: 0.25
+    logging: *id003
+    command: [python, -c, "import os; os.chown('/prometheus',65534,65534); os.chown('/grafana',472,472)"]
+    volumes:
+      - prometheus-data:/prometheus
+      - grafana-data:/grafana
   prometheus:
     init: true
     restart: unless-stopped
@@ -228,6 +247,7 @@ services:
     - --web.config.file=/etc/prometheus/web.yml
     - --storage.tsdb.retention.time=7d
     - --storage.tsdb.retention.size=256MB
+    - --storage.tsdb.path=/prometheus
     secrets:
     - metrics_token
     - prometheus_password
@@ -240,8 +260,12 @@ services:
     - 127.0.0.1:9090:9090
     networks:
     - monitoring
+    - monitoring-ui
     mem_limit: 384m
     cpus: 0.5
+    depends_on:
+      monitoring-init:
+        condition: service_completed_successfully
     healthcheck:
       test:
       - CMD
@@ -272,6 +296,9 @@ services:
       GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
       GF_ANALYTICS_REPORTING_ENABLED: 'false'
       GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GF_PLUGINS_PREINSTALL_AUTO_UPDATE: 'false'
     secrets:
     - grafana_password
     volumes:
@@ -280,13 +307,17 @@ services:
     - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
     - ${DEPTRUST_INFRA_SECRET_DIR}/grafana-datasource.yml:/etc/grafana/provisioning/datasources/deptrust.yml:ro
     ports:
-    - 127.0.0.1:3000:3000
+    - 127.0.0.1:${DEPTRUST_GRAFANA_PORT:-13000}:3000
     networks:
     - monitoring
+    - monitoring-ui
     mem_limit: 384m
     cpus: 0.5
     depends_on:
-    - prometheus
+      monitoring-init:
+        condition: service_completed_successfully
+      prometheus:
+        condition: service_started
     healthcheck:
       test:
       - CMD
@@ -334,3 +365,4 @@ networks:
     ipam:
       config:
       - subnet: 172.29.81.0/24
+  monitoring-ui: {}

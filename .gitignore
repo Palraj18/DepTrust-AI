@@ -50,6 +50,7 @@ service-account*.json
 /scan-report.csv
 /backend/.phase4-test-accounts.json
 /frontend/test-results/
+/frontend/test-results-*/
 /frontend/playwright-report/
 /frontend/.auth/
 *.zip
