@@ -31,6 +31,6 @@ export async function watchJob(id, signal, onState, onConnection) {
       if (signal.aborted) return;
       onConnection('polling');
     }
-    await new Promise((resolve) => { const timer = setTimeout(resolve, 3000); signal.addEventListener('abort', () => { clearTimeout(timer); resolve(); }, { once: true }); });
+    await new Promise((resolve) => { const done = () => { clearTimeout(timer); signal.removeEventListener('abort', done); resolve(); }; const timer = setTimeout(done, 3000); signal.addEventListener('abort', done, { once: true }); if (signal.aborted) done(); });
   }
 }

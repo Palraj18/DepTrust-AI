@@ -27,7 +27,7 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     const errors = []; const unauthorized = [];
     page.on('pageerror', (e) => errors.push(e.message));page.on('response', (r) => { if (r.url().includes('/api/v1/') && r.status() === 401) unauthorized.push(r.url()); });
     await login(page); await page.goto('/scanner'); await page.getByRole('button', { name: 'Load source example' }).click();
-    if (width === 1440 && theme === 'light') await page.screenshot({ path: '../docs/test-results/phase7-scanner.png', fullPage: true });
+    if (width === 1440 && theme === 'light') await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-scanner.png`, fullPage: true });
     const report = await submit(page); expect(report.results.length).toBe(2); expect(report.project.coverage.source_retained).toBe(false);
     await expect(page.getByLabel('Search graph')).toBeVisible(); await page.getByLabel('Search graph').fill('requests');
     await expect(page.getByRole('button', { name: 'Inspect requests', exact: true })).toBeVisible();
@@ -71,7 +71,7 @@ test('manifest, lockfile, multiple uploads, ZIP, SBOM and private history compar
   await page.goto('/history');
   for (const id of ids) await page.getByLabel(`Compare scan ${id.slice(0, 8)}`).check();
   await page.getByRole('button', { name: 'Compare selected scans (2/2)' }).click();await expect(page.getByRole('region', { name: 'Scan comparison results' })).toBeVisible();
-  await page.screenshot({ path: '../docs/test-results/phase7-comparison.png', fullPage: true });
+  await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-comparison.png`, fullPage: true });
   await page.getByLabel('Scan source').selectOption('project_zip');await expect(page.locator('article').first()).toBeVisible();expect(await page.locator('article').count()).toBeGreaterThan(0);
 });
 
@@ -79,5 +79,5 @@ test('public GitHub URL form returns a stored commit-pinned snapshot', async ({ 
   test.setTimeout(180000); await login(page);await page.goto('/scanner');await page.getByLabel('Advanced scan mode').selectOption('github');
   await page.getByLabel('Public GitHub repository URL').fill('https://github.com/pypa/sampleproject');
   const report=await submit(page);expect(report.project.repository.commit).toMatch(/^[a-f0-9]{40}$/);expect(report.persistence.status).toBe('saved');
-  await page.getByRole('tab', { name: 'Scan Coverage', exact: true }).click();await page.screenshot({ path: '../docs/test-results/phase7-github.png', fullPage: true });
+  await page.getByRole('tab', { name: 'Scan Coverage', exact: true }).click();await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ''}phase7-github.png`, fullPage: true });
 });

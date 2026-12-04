@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     project_upgrade_checks: int = Field(6, ge=0, le=20)
     project_intelligence_seconds: float = Field(20, ge=1, le=40)
     worker_metrics_host: Literal["127.0.0.1", "0.0.0.0"] = "127.0.0.1"
-    worker_metrics_port: int = Field(9101,ge=1024,le=65535)
+    worker_metrics_port: int = Field(9101, ge=1024, le=65535)
     jobs_enabled: bool = False
     job_backend: Literal["native", "celery"] = "native"
     job_input_dir: Path = Field(
@@ -84,6 +84,30 @@ class Settings(BaseSettings):
     supabase_secret_key: SecretStr = SecretStr("")
     supabase_timeout_seconds: float = Field(10, ge=1, le=30)
     jwks_cache_seconds: int = Field(300, ge=30, le=600)
+
+    @model_validator(mode="before")
+    @classmethod
+    def mounted_secrets(cls, values):
+        values = dict(values)
+        for field in (
+            "supabase_secret_key",
+            "supabase_publishable_key",
+            "metrics_token",
+            "redis_cache_url",
+            "redis_broker_url",
+        ):
+            path = os.getenv("DEPTRUST_" + field.upper() + "_FILE")
+            if path:
+                try:
+                    raw = Path(path).read_bytes()
+                    if len(raw) > 8192:
+                        raise ValueError()
+                    values[field] = raw.decode("utf-8").strip()
+                except (OSError, ValueError):
+                    raise ValueError(
+                        "A configured secret file is unavailable or invalid"
+                    ) from None
+        return values
 
     @field_validator("supabase_url")
     @classmethod

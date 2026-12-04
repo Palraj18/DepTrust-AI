@@ -37,8 +37,8 @@ async def readiness(app):
                         },
                     )
                     database = response.is_success
-        except (InputError,httpx.HTTPError,ValueError,KeyError):
-            database=False
+        except (InputError, httpx.HTTPError, ValueError, KeyError):
+            database = False
         cache = await app.state.public_cache.ping()
         if settings.job_backend == "celery":
             try:
@@ -48,7 +48,7 @@ async def readiness(app):
                     socket_connect_timeout=1,
                 ) as client:
                     broker = bool(await client.ping())
-            except (RedisError,ValueError):
+            except (RedisError, ValueError):
                 broker = False
         model = bool(get_active_model().status().get("available"))
         data = {

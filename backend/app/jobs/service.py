@@ -82,8 +82,15 @@ class JobService:
     async def get(self, user, job):
         return self.public(await self.repo.command("get", user.user_id, str(job)))
 
-    async def list(self, user):
-        return [self.public(r) for r in await self.repo.command("list", user.user_id)]
+    async def list(self, user, *, limit=100, offset=0, state="", query=""):
+        return [
+            self.public(r)
+            for r in await self.repo.command(
+                "list",
+                user.user_id,
+                data={"limit": limit, "offset": offset, "state": state, "query": query},
+            )
+        ]
 
     async def cancel(self, user, job):
         row = await self.repo.command("cancel", user.user_id, str(job))

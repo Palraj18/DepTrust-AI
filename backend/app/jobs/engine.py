@@ -13,6 +13,7 @@ from ..errors import InputError
 from ..ml.lifecycle import get_active_model
 from ..ml.routes import NamingInput, assess, capacity
 from ..models import ManifestScanRequest, ManualScanRequest, ScanReport, Strategy
+from ..operations.inference import public_prediction
 from ..operations.metrics import JOB_TIME, JOBS, ML_TIME, SERVICE, WAIT
 from ..parsers import parse_manifest, parse_manual
 from ..project.github import snapshot
@@ -114,15 +115,8 @@ async def execute_input(app, row, payload):
                         "local",
                         "unsupported",
                     }:
-                        start = perf_counter()
-                        result.ml = await run_in_threadpool(
-                            model.predict,
-                            result.dependency.ecosystem.value,
-                            result.dependency.name,
-                            False,
-                        )
-                        ML_TIME.labels(SERVICE, "inference").observe(
-                            perf_counter() - start
+                        result.ml = await public_prediction(
+                            app.state.public_cache, model, result
                         )
                     await progress("ml_inference", increment=1)
         return report, None

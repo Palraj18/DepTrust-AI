@@ -35,7 +35,7 @@ class PublicCache:
         return "deptrust:public:v1:" + hashlib.sha256(identity.encode()).hexdigest()
 
     async def get(self, identity):
-        if self.client is None:
+        if self.client is None or self.ttl <= 0:
             return None
         try:
             raw = await self.client.get(self.key(identity))
@@ -48,8 +48,8 @@ class PublicCache:
             data = json.loads(raw)
             e = Evidence.model_validate(data["evidence"])
             e.cached = True
-            e.cache_age_seconds = max(0, (utcnow() - e.verified_at).total_seconds())
-            if e.cache_age_seconds > self.ttl:
+            e.cache_age_seconds = (utcnow() - e.verified_at).total_seconds()
+            if e.cache_age_seconds < 0 or e.cache_age_seconds > self.ttl:
                 raise ValueError()
             result = JsonResult(data["data"], e, data.get("error"), data["size"])
             if result.error not in (None, "not_found"):
@@ -62,7 +62,11 @@ class PublicCache:
             return None
 
     async def put(self, identity, result):
-        if self.client is None or (not result.ok and result.error != "not_found"):
+        if (
+            self.client is None
+            or self.ttl <= 0
+            or (not result.ok and result.error != "not_found")
+        ):
             return
         raw = json.dumps(
             {
@@ -96,8 +100,8 @@ class PublicCache:
                     try:
                         owned = bool(await self.client.set(key, token, nx=True, ex=10))
                         if not owned:
-                            # Wait briefly for another process; never wait indefinitely on dead owners.
-                            for _ in range(5):
+                            # Bounded by the Redis lease. Dead owners cannot block indefinitely.
+                            for _ in range(100):
                                 await asyncio.sleep(0.1)
                                 if not await self.client.exists(key):
                                     break
@@ -139,6 +143,8 @@ class PublicCache:
         if self.client is None:
             return
         async for key in self.client.scan_iter(match="deptrust:public:v1:*", count=100):
+            await self.client.delete(key)
+        async for key in self.client.scan_iter(match="deptrust:ml:v1:*", count=100):
             await self.client.delete(key)
 
     async def ping(self):

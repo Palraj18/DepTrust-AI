@@ -13,6 +13,7 @@ from ..auth import Identity, require_user
 from ..errors import InputError
 from ..ml.routes import NamingInput, assess
 from ..models import ScanName, ScanReport, Strategy
+from ..operations.admission import scan_user
 from .comparison import compare_reports
 from .github import snapshot
 from .safety import read_zip
@@ -30,7 +31,7 @@ def pipeline(request):
 async def scan_files(
     payload: ProjectRequest,
     request: Request,
-    user: Annotated[Identity, Depends(require_user)],
+    user: Annotated[Identity, Depends(scan_user)],
 ):
     kinds = {
         "source": "source_code",
@@ -49,7 +50,7 @@ async def scan_files(
 @router.post("/api/v1/project/uploads", response_model=ScanReport)
 async def scan_uploads(
     request: Request,
-    user: Annotated[Identity, Depends(require_user)],
+    user: Annotated[Identity, Depends(scan_user)],
     files: Annotated[list[UploadFile], File()],
     strategy: Annotated[Strategy, Form()] = Strategy.hybrid,
     scan_name: Annotated[ScanName | None, Form()] = None,
@@ -80,7 +81,7 @@ async def scan_uploads(
 async def scan_repository(
     payload: RepositoryRequest,
     request: Request,
-    user: Annotated[Identity, Depends(require_user)],
+    user: Annotated[Identity, Depends(scan_user)],
 ):
     pipe = pipeline(request)
     async with pipe.admission():

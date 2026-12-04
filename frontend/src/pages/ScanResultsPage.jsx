@@ -1,4 +1,5 @@
 import { ProjectInsights } from '@/components/results/ProjectInsights';
+import { ArtifactJobs } from '@/components/jobs/ArtifactJobs';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -237,6 +238,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
         downloadingFormat={downloadingFormat}
       />
 
+      <ArtifactJobs key={report.scan_id} report={report} />
       {report.project && <ProjectInsights report={report} />}
       {/* Unified Scan Tabs — Everything in One Place */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>

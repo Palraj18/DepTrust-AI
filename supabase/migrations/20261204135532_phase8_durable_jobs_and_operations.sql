@@ -89,6 +89,14 @@ grant all on all tables in schema deptrust_private to service_role;
 create function deptrust_private.job_revision() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
  if tg_op='UPDATE' then
+  if (old.id,old.user_id,old.idempotency_key,old.input_sha256,old.input_ref,old.kind) is distinct from (new.id,new.user_id,new.idempotency_key,new.input_sha256,new.input_ref,new.kind) then raise exception 'immutable_job_identity' using errcode='22023';end if;
+  if old.state<>new.state and not (
+   (old.state='queued' and new.state in ('running','cancelled','expired')) or
+   (old.state='retrying' and new.state in ('running','cancelled','expired')) or
+   (old.state='running' and new.state in ('retrying','completed','completed_partial','failed','cancellation_requested','cancelled','expired')) or
+   (old.state='cancellation_requested' and new.state='cancelled')
+  ) then raise exception 'invalid_job_transition' using errcode='22023';end if;
+  if new.total is not null and new.processed>new.total then raise exception 'invalid_job_progress' using errcode='22023';end if;
   if (old.state,old.stage,old.processed,old.total,old.report_id) is distinct from (new.state,new.stage,new.processed,new.total,new.report_id) then new.version:=old.version+1; end if;
   new.updated_at:=now();
  end if;
@@ -142,6 +150,7 @@ begin
   if p_op='reconcile' then
    delete from deptrust_private.rate_windows where window_start<now()-interval '1 day';
    delete from public.worker_heartbeats where last_seen<now()-interval '7 days';
+   delete from public.operational_audit where at<now()-interval '90 days';
    delete from public.scan_jobs where created_at<now()-interval '30 days' and state in ('completed','completed_partial','cancelled','expired','failed');
    return jsonb_build_object('ok',true);
   end if;
@@ -150,7 +159,7 @@ begin
   select count(*) into count_value from public.scan_jobs where state in ('running','cancellation_requested');
   select value into limit_value from public.operational_settings where key='global_running';if count_value>=limit_value then return 'null'::jsonb;end if;
   select * into j from public.scan_jobs q where q.state in ('queued','retrying') and q.available_at<=now() and q.expires_at>now() and (p_job is null or q.id=p_job)
-   and deptrust_private.account_allowed(q.user_id) and not exists(select 1 from public.scan_jobs a where a.user_id=q.user_id and a.state in ('running','cancellation_requested'))
+   and deptrust_private.account_allowed(q.user_id) and (select count(*) from public.scan_jobs a where a.user_id=q.user_id and a.state in ('running','cancellation_requested'))<(select value from public.operational_settings where key='per_user_running')
    order by q.created_at for update skip locked limit 1;
   if not found then return 'null'::jsonb;end if;
   lease:=gen_random_uuid();update public.scan_jobs set state='running',stage='validating',attempts=attempts+1,started_at=coalesce(started_at,now()),worker_id=worker,lease_token=lease,lease_expires_at=now()+interval '45 seconds',error_code=null where id=j.id returning * into j;
@@ -165,7 +174,7 @@ begin
  if p_op='deliveries' then return coalesce((select jsonb_agg(id) from(select id from public.scan_jobs where state in ('queued','retrying') and available_at<=now() and expires_at>now() and (delivered_at is null or delivered_at<now()-interval '30 seconds') order by created_at limit 10)t),'[]');end if;
  if p_op='delivered' then update public.scan_jobs set delivered_at=now() where id=p_job and state in ('queued','retrying');return '{}';end if;
  if p_op='get' then select * into j from public.scan_jobs where id=p_job and user_id=p_user;if not found then raise exception 'job_not_found' using errcode='P0002';end if;return to_jsonb(j);end if;
- if p_op='list' then return coalesce((select jsonb_agg(to_jsonb(t)) from(select * from public.scan_jobs where user_id=p_user order by created_at desc,id desc limit 100)t),'[]');end if;
+ if p_op='list' then return coalesce((select jsonb_agg(to_jsonb(t)) from(select * from public.scan_jobs where user_id=p_user and (coalesce(p_data->>'state','')='' or state=p_data->>'state') and (coalesce(p_data->>'query','')='' or position(lower(left(p_data->>'query',80)) in lower(coalesce(scan_name,'')||id::text||kind))>0) order by created_at desc,id desc limit least(100,greatest(1,coalesce((p_data->>'limit')::int,100))) offset least(10000,greatest(0,coalesce((p_data->>'offset')::int,0))))t),'[]');end if;
  if p_op='cancel' then
   select * into j from public.scan_jobs where id=p_job and user_id=p_user for update;if not found then raise exception 'job_not_found' using errcode='P0002';end if;
   if j.state in ('queued','retrying','running') then update public.scan_jobs set state=case when j.state='running' then 'cancellation_requested' else 'cancelled' end,stage='cancellation_requested' where id=j.id returning * into j;end if;return to_jsonb(j);
@@ -174,6 +183,7 @@ begin
   perform pg_advisory_xact_lock(18741608);select * into j from public.scan_jobs where id=p_job and user_id=p_user for update;
   if not found then raise exception 'job_not_found' using errcode='P0002';end if;
   if j.state<>'failed' or j.expires_at<=now() or j.error_code not in ('transient_failure','worker_shutdown','lease_expired','scan_timeout') then raise exception 'job_not_retryable' using errcode='22023';end if;
+  if (select count(*) from public.scan_jobs where state in ('running','queued','retrying','cancellation_requested'))>=(select value from public.operational_settings where key='queue_limit') then raise exception 'queue_full';end if;
   if exists(select 1 from public.scan_jobs where user_id=p_user and state in ('running','queued','retrying','cancellation_requested')) then raise exception 'user_job_limit';end if;
   insert into public.scan_jobs(user_id,idempotency_key,input_sha256,input_ref,kind,scan_name,source_report_id,expires_at) values(j.user_id,gen_random_uuid(),j.input_sha256,j.input_ref,j.kind,j.scan_name,j.source_report_id,j.expires_at) returning * into j;return to_jsonb(j);
  end if;
@@ -233,6 +243,7 @@ begin
   if p_data->>'confirmed'<>'true' or p_data->>'confirmed' is null then raise exception 'confirmation_required' using errcode='22023';end if;
   if not exists(select 1 from auth.users where id=p_target) then raise exception 'account_not_found' using errcode='P0002';end if;
   perform pg_advisory_xact_lock(18741609);
+  if not exists(select 1 from public.account_access where user_id=p_actor and role='admin' and not disabled) then raise exception 'admin_required' using errcode='42501';end if;
   if p_target=p_actor and (p_op='disable' or (p_op='role' and p_data->>'role'<>'admin')) then raise exception 'self_lockout_denied' using errcode='22023';end if;
   if p_op='role' and p_data->>'role' not in ('user','admin') then raise exception 'invalid_role' using errcode='22023';end if;
   insert into public.account_access(user_id) values(p_target) on conflict do nothing;
@@ -249,4 +260,17 @@ begin
 end;$$;
 revoke all on function public.deptrust_admin_command(uuid,text,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.deptrust_admin_command(uuid,text,uuid,jsonb) to service_role;
+
+create function public.deptrust_provision_admin(p_target uuid,p_confirmed boolean default false) returns jsonb
+language plpgsql security definer set search_path='' as $$
+begin
+ if not p_confirmed then raise exception 'confirmation_required' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(18741609);
+ if not deptrust_private.account_allowed(p_target) then raise exception 'account_not_eligible' using errcode='42501';end if;
+ insert into public.account_access(user_id,role) values(p_target,'admin') on conflict(user_id) do update set role='admin',updated_at=now();
+ insert into public.operational_audit(action,target) values('trusted_operator_admin_provision',p_target);
+ return jsonb_build_object('ok',true);
+end;$$;
+revoke all on function public.deptrust_provision_admin(uuid,boolean) from public,anon,authenticated;
+grant execute on function public.deptrust_provision_admin(uuid,boolean) to service_role;
 commit;

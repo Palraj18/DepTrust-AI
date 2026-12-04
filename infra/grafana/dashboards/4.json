@@ -1,0 +1,59 @@
+{
+  "uid": "deptrust-4",
+  "title": "DepTrust - Machine learning",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "deptrust",
+    "actual-metrics"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Inference and SHAP duration",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum by (operation)(rate(deptrust_ml_duration_seconds_sum[5m])) / clamp_min(sum by (operation)(rate(deptrust_ml_duration_seconds_count[5m])),0.001)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Trusted active model available",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "deptrust_model_available",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

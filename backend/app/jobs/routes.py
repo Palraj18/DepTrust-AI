@@ -128,6 +128,7 @@ async def manifest_upload(
     file: Annotated[UploadFile, File()],
     manifest_type: Annotated[Literal["package.json", "requirements.txt"], Form()],
     strategy: Annotated[Strategy, Form()] = Strategy.hybrid,
+    ai_generated_origin: Annotated[bool, Form()] = False,
     scan_name: Annotated[ScanName | None, Form()] = None,
     idempotency_key: Key = None,
 ):
@@ -145,6 +146,7 @@ async def manifest_upload(
         manifest_type=manifest_type,
         content=content,
         strategy=strategy,
+        ai_generated_origin=ai_generated_origin,
         scan_name=scan_name,
     )
     parse_manifest(manifest_type, content, request.app.state.settings)
@@ -178,8 +180,12 @@ async def jobs(
     user: User,
     state: str = Query("", max_length=30),
     q: str = Query("", max_length=80),
+    limit: int = Query(100, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=10000),
 ):
-    rows = await service(request).list(user)
+    rows = await service(request).list(
+        user, limit=limit, offset=offset, state=state, query=q
+    )
     return {
         "items": [
             r
@@ -187,8 +193,10 @@ async def jobs(
             if (not state or r["state"] == state)
             and (not q or q.casefold() in (r.get("scan_name") or r["id"]).casefold())
         ],
-        "limit": 100,
-        "note": "Latest100 owned jobs; completed private reports remain in scan history.",
+        "limit": limit,
+        "offset": offset,
+        "has_more": len(rows) == limit,
+        "note": "Owned jobs; completed private reports remain in scan history.",
     }
 
 
@@ -341,7 +349,17 @@ async def metrics(request: Request):
         raise InputError("Metrics authorization required.", status=401)
     if request.app.state.jobs is not None:
         stats = await service(request).repo.command("statistics")
-        for state, count in stats["jobs"].items():
-            QUEUE.labels(state).set(count)
+        for state in (
+            "queued",
+            "running",
+            "retrying",
+            "completed",
+            "completed_partial",
+            "failed",
+            "cancellation_requested",
+            "cancelled",
+            "expired",
+        ):
+            QUEUE.labels(state).set(stats["jobs"].get(state, 0))
         WORKERS.set(stats["available_workers"])
     return Response(scrape(), media_type="text/plain; version=0.0.4; charset=utf-8")

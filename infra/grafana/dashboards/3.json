@@ -1,0 +1,101 @@
+{
+  "uid": "deptrust-3",
+  "title": "DepTrust - Cache and services",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "deptrust",
+    "actual-metrics"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Redis cache hit ratio",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(deptrust_cache_total{outcome=\"hit\"}[5m])) / clamp_min(sum(rate(deptrust_cache_total{outcome=~\"hit|miss\"}[5m])),0.001)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Cache misses",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(deptrust_cache_total{outcome=\"miss\"}[5m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "External duration by origin",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "sum by (origin)(rate(deptrust_external_duration_seconds_sum[5m])) / clamp_min(sum by (origin)(rate(deptrust_external_duration_seconds_count[5m])),0.001)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Registry rate-limit events",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "sum by (origin)(rate(deptrust_external_errors_total{reason=\"rate_limited\"}[5m]))",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

@@ -31,6 +31,7 @@ from .models import (
     ScanReport,
     Strategy,
 )
+from .operations.admission import scan_user
 from .operations.cache import PublicCache
 from .operations.metrics import MetricsMiddleware
 from .parsers import parse_manifest, parse_manual
@@ -164,7 +165,6 @@ def create_app(
     from .jobs.routes import router as jobs_router
 
     app.include_router(jobs_router)
-    app.add_middleware(MetricsMiddleware)
     app.add_middleware(LocalBoundary, settings=settings)
     app.add_middleware(RequestLimits, settings=settings)
     app.add_middleware(
@@ -180,6 +180,8 @@ def create_app(
         ],
         expose_headers=["X-Request-ID", "Retry-After"],
     )
+
+    app.add_middleware(MetricsMiddleware)
 
     @app.exception_handler(InputError)
     async def handle_input(_request: Request, exc: InputError):
@@ -262,7 +264,7 @@ def create_app(
     async def scan_packages(
         payload: ManualScanRequest,
         request: Request,
-        user: Annotated[Identity, Depends(require_user)],
+        user: Annotated[Identity, Depends(scan_user)],
     ):
         dependencies = parse_manual(payload.packages, settings)
         return await complete_scan(
@@ -280,7 +282,7 @@ def create_app(
     async def scan_manifest(
         payload: ManifestScanRequest,
         request: Request,
-        user: Annotated[Identity, Depends(require_user)],
+        user: Annotated[Identity, Depends(scan_user)],
     ):
         dependencies = parse_manifest(payload.manifest_type, payload.content, settings)
         return await complete_scan(
@@ -297,7 +299,7 @@ def create_app(
     @app.post("/api/v1/scans/uploads", response_model=ScanReport, tags=["Scans"])
     async def scan_upload(
         request: Request,
-        user: Annotated[Identity, Depends(require_user)],
+        user: Annotated[Identity, Depends(scan_user)],
         file: Annotated[UploadFile, File()],
         manifest_type: Annotated[Literal["package.json", "requirements.txt"], Form()],
         strategy: Annotated[Strategy, Form()] = Strategy.hybrid,

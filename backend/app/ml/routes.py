@@ -10,9 +10,10 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
-from backend.app.auth import Identity, require_user
+from backend.app.auth import Identity
 from backend.app.config import ROOT
 from backend.app.errors import InputError
+from backend.app.operations.admission import scan_user
 
 from .features import normalize
 from .lifecycle import get_active_model as get_model
@@ -138,12 +139,12 @@ async def assess(body, user, explanation, provider=get_model):
 
 
 @router.post("/predict", response_model=NamingOutput)
-async def predict(body: NamingInput, user: Annotated[Identity, Depends(require_user)]):
+async def predict(body: NamingInput, user: Annotated[Identity, Depends(scan_user)]):
     return await assess(body, user, False)
 
 
 @router.post("/explain", response_model=NamingOutput)
-async def explain(body: NamingInput, user: Annotated[Identity, Depends(require_user)]):
+async def explain(body: NamingInput, user: Annotated[Identity, Depends(scan_user)]):
     return await assess(body, user, True)
 
 
@@ -166,6 +167,6 @@ async def enrich_scan(report):
 
 
 @router.post("/candidate/explain", response_model=NamingOutput)
-async def candidate_explain(body: NamingInput, user: Annotated[Identity, Depends(require_user)]):
+async def candidate_explain(body: NamingInput, user: Annotated[Identity, Depends(scan_user)]):
     from .lifecycle import get_candidate_model
     return await assess(body, user, True, get_candidate_model)

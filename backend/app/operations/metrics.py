@@ -79,6 +79,12 @@ QUEUE = Gauge(
 WORKERS = Gauge(
     "deptrust_workers_available", "Workers with recent heartbeat", registry=registry
 )
+MODEL = Gauge(
+    "deptrust_model_available",
+    "Trusted active model availability",
+    ["service"],
+    registry=registry,
+)
 WAIT = Histogram(
     "deptrust_queue_wait_seconds",
     "Time from queued creation to worker claim",
@@ -86,12 +92,15 @@ WAIT = Histogram(
     registry=registry,
 )
 SERVICE = os.getenv("DEPTRUST_SERVICE", "api")
+PROCESS = psutil.Process()
 
 
 def scrape():
-    process = psutil.Process()
-    RSS.labels(SERVICE).set(process.memory_info().rss)
-    CPU.labels(SERVICE).set(process.cpu_percent())
+    from ..ml.lifecycle import get_active_model
+
+    MODEL.labels(SERVICE).set(bool(get_active_model().status().get("available")))
+    RSS.labels(SERVICE).set(PROCESS.memory_info().rss)
+    CPU.labels(SERVICE).set(PROCESS.cpu_percent())
     return generate_latest(registry)
 
 
@@ -115,5 +124,11 @@ class MetricsMiddleware:
             return await self.app(scope, receive, capture)
         finally:
             route = getattr(scope.get("route"), "path", "unmatched")
-            HTTP_COUNT.labels(SERVICE, route, scope["method"], str(status)).inc()
+            method = (
+                scope["method"]
+                if scope["method"]
+                in {"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"}
+                else "OTHER"
+            )
+            HTTP_COUNT.labels(SERVICE, route, method, str(status)).inc()
             HTTP_TIME.labels(SERVICE, route).observe(perf_counter() - start)

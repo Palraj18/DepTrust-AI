@@ -11,21 +11,31 @@
     "Celery UUID-only delivery/outbox relay",
     "shared Redis public cache and PG-backed rate limits",
     "authenticated fetch-SSE endpoints",
-    "low-cardinality process metrics"
+    "low-cardinality process metrics",
+    "responsive job management and trusted admin UI",
+    "pinned non-root Docker/Celery/Redis/Prometheus/Grafana configuration",
+    "native Windows service scripts",
+    "registry-confirmed model-version-aware public inference cache",
+    "distributed legacy scan admission"
   ],
   "verification_pending": [
-    "new lifecycle/cache/security tests",
-    "real native worker/Supabase integration",
-    "frontend job management and admin views",
-    "Docker/monitoring provisioning",
-    "load tests",
-    "full regression suites",
-    "documentation/final checkpoint"
+    "remaining live browser scenarios",
+    "multi-user controlled load after browser releases memory",
+    "final documentation and archive"
   ],
   "external_blockers": [
     "Docker Desktop/Engine/Compose absent",
     "WSL2 default but no Linux distribution",
     "no Redis server; real Celery/Redis/Grafana container runs unavailable"
   ],
-  "preserved_active_model": "synthetic-naming-v1"
+  "preserved_active_model": "synthetic-naming-v1",
+  "verification_completed": [
+    "270 original backend regressions",
+    "15 new worker/storage/cache tests",
+    "58 frontend tests and ESLint",
+    "10 live durable job groups",
+    "3 direct RLS/artifact revocation groups",
+    "actual auth and immutable history integration",
+    "Python and npm advisory audits"
+  ]
 }

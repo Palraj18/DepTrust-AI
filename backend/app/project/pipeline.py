@@ -13,6 +13,7 @@ from ..jobs.progress import progress
 from ..ml.lifecycle import get_active_model
 from ..ml.routes import capacity
 from ..models import Context, Dependency, Ecosystem, Strategy
+from ..operations.inference import public_prediction
 from ..upstream import ScanBudget, scan_budget
 from .intelligence import enrich, identity
 from .parser import parse_project
@@ -65,7 +66,11 @@ class ProjectPipeline:
             graph = await run_in_threadpool(
                 parse_project, files, options.get("aliases", []), self.settings
             )
-            await progress("dependency_graph_constructed", total=len(graph["nodes"]))
+            await progress(
+                "dependency_graph_constructed",
+                total=len(graph["nodes"]),
+                increment=len(graph["nodes"]),
+            )
             nodes = [n for n in graph["nodes"] if n["kind"] == "package"]
             unique = {}
             index_for = {}
@@ -143,22 +148,17 @@ class ProjectPipeline:
                 await progress("ml_inference", total=len(report.results))
                 if not capacity.locked():
                     async with capacity:
-
-                        def predict():
-                            model = get_active_model()
-                            for item in report.results:
-                                if item.dependency.reference_kind not in {
-                                    "invalid",
-                                    "local",
-                                    "unsupported",
-                                }:
-                                    item.ml = model.predict(
-                                        item.dependency.ecosystem.value,
-                                        item.dependency.name,
-                                        False,
-                                    )
-
-                        await run_in_threadpool(predict)
+                        model = get_active_model()
+                        for item in report.results:
+                            if item.dependency.reference_kind not in {
+                                "invalid",
+                                "local",
+                                "unsupported",
+                            }:
+                                item.ml = await public_prediction(
+                                    self.scanner.osv.http.distributed_cache, model, item
+                                )
+                        await progress("ml_inference", increment=len(report.results))
                 else:
                     for item in report.results:
                         item.ml = {
