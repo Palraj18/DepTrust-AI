@@ -165,6 +165,8 @@ class ScanSummary(Model):
 
 
 class ScanReport(Model):
+    schema_version: int = 1
+    project: dict[str, Any] | None = None
     scan_name: ScanName | None = None
     scan_id: UUID = Field(default_factory=uuid4)
     scanned_at: datetime = Field(default_factory=utcnow)

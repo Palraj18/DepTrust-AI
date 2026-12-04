@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,6 +25,9 @@ export function AuthPage({ mode = 'login' }) {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [title, description, action] = LABELS[mode];
+  useEffect(() => {
+    if (['login', 'register'].includes(mode) && !loading && user) navigate(safeNext(params.get('next')), { replace: true });
+  }, [loading, user, mode, navigate, params]);
   const submit = async (event) => {
     event.preventDefault(); setError(null); setSuccess(null);
     if (!configured) return;
@@ -40,7 +43,7 @@ export function AuthPage({ mode = 'login' }) {
       if (mode === 'reset') response = await client.auth.updateUser({ password });
       if (response.error) throw response.error;
       setPassword(''); setConfirmation('');
-      if (mode === 'login' || (mode === 'register' && response.data?.session)) navigate(safeNext(params.get('next')), { replace: true });
+      if (mode === 'login' || (mode === 'register' && response.data?.session)) setSuccess('Verifying your session?');
       else if (mode === 'register') setSuccess('Check your inbox to verify your email, then return here to sign in.');
       else if (mode === 'forgot') setSuccess('If an account exists for this address, a reset link has been sent. Open it in this browser.');
       else setSuccess('Your password has been updated. You can return to your workspace.');

@@ -1,0 +1,829 @@
+{
+  "schema_version": 2,
+  "project": {
+    "schema_version": 1,
+    "scan_type": "source_code",
+    "repository": null,
+    "archive": null,
+    "graph": {
+      "schema_version": 1,
+      "nodes": [
+        {
+          "id": "836f2ab59ebfe8438c8a4659",
+          "kind": "package",
+          "name": "requests",
+          "ecosystem": "PyPI",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "app.py",
+          "instance": "source:requests",
+          "roles": [
+            "direct"
+          ],
+          "contexts": [
+            {
+              "file": "app.py",
+              "line": 1,
+              "statement": "import requests",
+              "requested": "",
+              "declared_name": "requests",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:pypi/requests",
+          "depth": 1,
+          "path": [
+            "root:source-project",
+            "836f2ab59ebfe8438c8a4659"
+          ],
+          "result_index": 0,
+          "security_state": "version_unresolved",
+          "ml_state": "uncertain"
+        },
+        {
+          "id": "root:source-project",
+          "kind": "project",
+          "name": ".",
+          "file": "source-project",
+          "ecosystem": null,
+          "version": null,
+          "roles": [],
+          "depth": 0,
+          "path": [
+            "root:source-project"
+          ]
+        },
+        {
+          "id": "fed2dd61e8be93101449cd87",
+          "kind": "package",
+          "name": "pillow",
+          "ecosystem": "PyPI",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "app.py",
+          "instance": "source:Pillow",
+          "roles": [
+            "direct"
+          ],
+          "contexts": [
+            {
+              "file": "app.py",
+              "line": 2,
+              "statement": "from PIL import Image",
+              "requested": "",
+              "declared_name": "Pillow",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:pypi/pillow",
+          "depth": 1,
+          "path": [
+            "root:source-project",
+            "fed2dd61e8be93101449cd87"
+          ],
+          "result_index": 1,
+          "security_state": "version_unresolved",
+          "ml_state": "uncertain"
+        }
+      ],
+      "edges": [
+        {
+          "source": "root:source-project",
+          "target": "836f2ab59ebfe8438c8a4659",
+          "relation": "source_import",
+          "roles": [
+            "direct"
+          ],
+          "requested": ""
+        },
+        {
+          "source": "root:source-project",
+          "target": "fed2dd61e8be93101449cd87",
+          "relation": "source_import",
+          "roles": [
+            "direct"
+          ],
+          "requested": ""
+        }
+      ],
+      "cycles": [],
+      "imports": [
+        {
+          "file": "app.py",
+          "line": 1,
+          "module": "requests",
+          "type_only": false,
+          "statement": "import requests",
+          "classification": "external_curated_mapping",
+          "provider_candidates": [
+            "requests"
+          ],
+          "component_id": "836f2ab59ebfe8438c8a4659"
+        },
+        {
+          "file": "app.py",
+          "line": 2,
+          "module": "PIL",
+          "type_only": false,
+          "statement": "from PIL import Image",
+          "classification": "external_curated_mapping",
+          "provider_candidates": [
+            "Pillow"
+          ],
+          "component_id": "fed2dd61e8be93101449cd87"
+        },
+        {
+          "file": "app.py",
+          "line": 3,
+          "module": "os",
+          "type_only": false,
+          "statement": "import os",
+          "classification": "standard_library",
+          "provider_candidates": []
+        },
+        {
+          "file": "app.py",
+          "line": 4,
+          "module": "unknown_distribution_name",
+          "type_only": false,
+          "statement": "import unknown_distribution_name",
+          "classification": "unresolved_distribution",
+          "provider_candidates": [
+            "unknown_distribution_name"
+          ]
+        }
+      ],
+      "issues": [],
+      "files": [
+        {
+          "path": "app.py",
+          "bytes": 81,
+          "sha256": "7bfec88a2044d9023e397a5c04d429aacb8d74ec39bfcd1dd1a981e34b92ea76",
+          "status": "parsed"
+        }
+      ],
+      "limitations": [
+        "Relationships come only from declarations/imports/lockfiles; this is not a package-manager resolver.",
+        "Unreachable packages have unknown depth, not invented root relationships."
+      ],
+      "parse_duration_ms": 0.0,
+      "worker_memory_limit_applied": true
+    },
+    "conflicts": [],
+    "intelligence": {
+      "suggestions": [],
+      "upgrades": [],
+      "partial": false,
+      "similarity_checks": 0,
+      "upgrade_checks": 0,
+      "limits": {
+        "similarity_checks": 12,
+        "upgrade_checks": 6
+      }
+    },
+    "coverage": {
+      "files_analyzed": 1,
+      "components": 2,
+      "verified_unique_identities": 2,
+      "unverified_components": 0,
+      "unresolved_imports": 1,
+      "partial": true,
+      "source_retained": false,
+      "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+    }
+  },
+  "scan_name": "Phase7 verification source",
+  "scan_id": "6de193a8-101f-4ab9-8fe6-ada20762b150",
+  "scanned_at": "2026-12-04T12:45:05.860390Z",
+  "scanner_version": "0.2.0",
+  "strategy": "hybrid",
+  "ai_generated_origin": false,
+  "origin_limitations": "AI origin is caller-declared, not independently authenticated. Absence does not prove hallucination.",
+  "source_type": "source_code",
+  "source_sha256": "21c318b4d01482d5b60e303620038fb9a9530bc1518e6154b3c45a7be3ea1b81",
+  "summary": {
+    "total_dependencies": 2,
+    "total_declarations": 2,
+    "registry": {
+      "exists": 2
+    },
+    "versions": {
+      "unresolved": 2
+    },
+    "vulnerable_dependencies": 0,
+    "reported_malicious_dependencies": 0,
+    "unique_advisories": 0,
+    "suspicious_findings": 0,
+    "uncertain_findings": 2,
+    "unsupported_dependencies": 0,
+    "partial_failures": 0
+  },
+  "results": [
+    {
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "requests",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "app.py",
+            "declared_name": "requests",
+            "requested": "",
+            "line": 1,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "unresolved",
+        "error": null,
+        "metadata": {
+          "name": "requests",
+          "latest_version": "2.34.2",
+          "matched_version": null,
+          "available_versions": [
+            "0.0.1",
+            "0.10.0",
+            "0.10.1",
+            "0.10.2",
+            "0.10.3",
+            "0.10.4",
+            "0.10.6",
+            "0.10.7",
+            "0.10.8",
+            "0.11.1",
+            "0.11.2",
+            "0.12.0",
+            "0.12.01",
+            "0.12.1",
+            "0.13.0",
+            "0.13.1",
+            "0.13.2",
+            "0.13.3",
+            "0.13.4",
+            "0.13.5",
+            "0.13.6",
+            "0.13.7",
+            "0.13.8",
+            "0.13.9",
+            "0.14.0",
+            "0.14.1",
+            "0.14.2",
+            "0.2.0",
+            "0.2.1",
+            "0.2.2",
+            "0.2.3",
+            "0.2.4",
+            "0.3.0",
+            "0.3.1",
+            "0.3.2",
+            "0.3.3",
+            "0.3.4",
+            "0.4.0",
+            "0.4.1",
+            "0.5.0",
+            "0.5.1",
+            "0.6.0",
+            "0.6.1",
+            "0.6.2",
+            "0.6.3",
+            "0.6.4",
+            "0.6.5",
+            "0.6.6",
+            "0.7.0",
+            "0.7.1",
+            "0.7.2",
+            "0.7.3",
+            "0.7.4",
+            "0.7.5",
+            "0.7.6",
+            "0.8.0",
+            "0.8.1",
+            "0.8.2",
+            "0.8.3",
+            "0.8.4",
+            "0.8.5",
+            "0.8.6",
+            "0.8.7",
+            "0.8.8",
+            "0.8.9",
+            "0.9.0",
+            "0.9.1",
+            "0.9.2",
+            "0.9.3",
+            "1.0.0",
+            "1.0.1",
+            "1.0.2",
+            "1.0.3",
+            "1.0.4",
+            "1.1.0",
+            "1.2.0",
+            "1.2.1",
+            "1.2.2",
+            "1.2.3",
+            "2.0.0",
+            "2.0.1",
+            "2.1.0",
+            "2.10.0",
+            "2.11.0",
+            "2.11.1",
+            "2.12.0",
+            "2.12.1",
+            "2.12.2",
+            "2.12.3",
+            "2.12.4",
+            "2.12.5",
+            "2.13.0",
+            "2.14.0",
+            "2.14.1",
+            "2.14.2",
+            "2.15.0",
+            "2.15.1",
+            "2.16.0",
+            "2.16.1",
+            "2.16.2",
+            "2.16.3",
+            "2.16.4",
+            "2.16.5",
+            "2.17.0",
+            "2.17.1",
+            "2.17.2",
+            "2.17.3",
+            "2.18.0",
+            "2.18.1",
+            "2.18.2",
+            "2.18.3",
+            "2.18.4",
+            "2.19.0",
+            "2.19.1",
+            "2.2.0",
+            "2.2.1",
+            "2.20.0",
+            "2.20.1",
+            "2.21.0",
+            "2.22.0",
+            "2.23.0",
+            "2.24.0",
+            "2.25.0",
+            "2.25.1",
+            "2.26.0",
+            "2.27.0",
+            "2.27.1",
+            "2.28.0",
+            "2.28.1",
+            "2.28.2",
+            "2.29.0",
+            "2.3.0",
+            "2.30.0",
+            "2.31.0",
+            "2.32.0",
+            "2.32.1",
+            "2.32.2",
+            "2.32.3",
+            "2.32.4",
+            "2.32.5",
+            "2.33.0",
+            "2.33.1",
+            "2.34.0",
+            "2.34.0.dev1",
+            "2.34.1",
+            "2.34.2",
+            "2.4.0",
+            "2.4.1",
+            "2.4.2",
+            "2.4.3",
+            "2.5.0",
+            "2.5.1",
+            "2.5.2",
+            "2.5.3",
+            "2.6.0",
+            "2.6.1",
+            "2.6.2",
+            "2.7.0",
+            "2.8.0",
+            "2.8.1",
+            "2.9.0",
+            "2.9.1",
+            "2.9.2"
+          ],
+          "versions_truncated": false,
+          "version_count": 163,
+          "description": "Python HTTP for Humans.",
+          "first_release_at": "2011-02-14T08:49:42.641660+00:00",
+          "latest_observed_upload_at": "2026-05-14T19:25:27.735762+00:00",
+          "repository_url": "https://github.com/psf/requests",
+          "requires_python": ">=3.10",
+          "selected_version_has_files": null,
+          "selected_version_yanked": null,
+          "timestamp_limitations": "Earliest surviving file upload is a lower-confidence proxy for project age; deleted releases are unavailable."
+        },
+        "evidence": [
+          {
+            "source": "pypi.org",
+            "source_url": "https://pypi.org/pypi/requests/json",
+            "verified_at": "2026-12-04T12:45:05.551076Z",
+            "http_status": 200,
+            "response_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/requests/json",
+              "verified_at": "2026-12-04T12:45:05.551076Z",
+              "http_status": 200,
+              "response_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T12:45:05.670162Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "PyPI",
+        "name": "requests",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.4316715738764871,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+        "out_of_range_features": [
+          "nearest_anchor_distance",
+          "anchor_jaro_winkler"
+        ],
+        "cache_hit": false,
+        "processing_ms": 4.876099992543459
+      },
+      "partial_failure": false
+    },
+    {
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "pillow",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "app.py",
+            "declared_name": "pillow",
+            "requested": "",
+            "line": 2,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "unresolved",
+        "error": null,
+        "metadata": {
+          "name": "pillow",
+          "latest_version": "13.0.0",
+          "matched_version": null,
+          "available_versions": [
+            "1.0",
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7.0",
+            "1.7.1",
+            "1.7.2",
+            "1.7.3",
+            "1.7.4",
+            "1.7.5",
+            "1.7.6",
+            "1.7.7",
+            "1.7.8",
+            "10.0.0",
+            "10.0.1",
+            "10.1.0",
+            "10.2.0",
+            "10.3.0",
+            "10.4.0",
+            "11.0.0",
+            "11.1.0",
+            "11.2.1",
+            "11.3.0",
+            "12.0.0",
+            "12.1.0",
+            "12.1.1",
+            "12.2.0",
+            "12.3.0",
+            "13.0.0",
+            "2.0.0",
+            "2.1.0",
+            "2.2.0",
+            "2.2.1",
+            "2.2.2",
+            "2.3.0",
+            "2.3.1",
+            "2.3.2",
+            "2.4.0",
+            "2.5.0",
+            "2.5.1",
+            "2.5.2",
+            "2.5.3",
+            "2.6.0",
+            "2.6.1",
+            "2.6.2",
+            "2.7.0",
+            "2.8.0",
+            "2.8.1",
+            "2.8.2",
+            "2.9.0",
+            "3.0.0",
+            "3.1.0",
+            "3.1.0.rc1",
+            "3.1.0rc1",
+            "3.1.1",
+            "3.1.2",
+            "3.2.0",
+            "3.3.0",
+            "3.3.1",
+            "3.3.2",
+            "3.3.3",
+            "3.4.0",
+            "3.4.1",
+            "3.4.2",
+            "4.0.0",
+            "4.1.0",
+            "4.1.1",
+            "4.2.0",
+            "4.2.1",
+            "4.3.0",
+            "5.0.0",
+            "5.1.0",
+            "5.2.0",
+            "5.3.0",
+            "5.4.0",
+            "5.4.0.dev0",
+            "5.4.1",
+            "6.0.0",
+            "6.1.0",
+            "6.2.0",
+            "6.2.1",
+            "6.2.2",
+            "7.0.0",
+            "7.1.0",
+            "7.1.1",
+            "7.1.2",
+            "7.2.0",
+            "8.0.0",
+            "8.0.1",
+            "8.1.0",
+            "8.1.1",
+            "8.1.2",
+            "8.2.0",
+            "8.3.0",
+            "8.3.1",
+            "8.3.2",
+            "8.4.0",
+            "9.0.0",
+            "9.0.1",
+            "9.1.0",
+            "9.1.1",
+            "9.2.0",
+            "9.3.0",
+            "9.4.0",
+            "9.5.0"
+          ],
+          "versions_truncated": false,
+          "version_count": 108,
+          "description": "Python Imaging Library (fork)",
+          "first_release_at": "2010-07-31T06:23:55.860541+00:00",
+          "latest_observed_upload_at": "2026-10-16T22:18:09.718711+00:00",
+          "repository_url": "https://github.com/python-pillow/Pillow",
+          "requires_python": ">=3.11",
+          "selected_version_has_files": null,
+          "selected_version_yanked": null,
+          "timestamp_limitations": "Earliest surviving file upload is a lower-confidence proxy for project age; deleted releases are unavailable."
+        },
+        "evidence": [
+          {
+            "source": "pypi.org",
+            "source_url": "https://pypi.org/pypi/pillow/json",
+            "verified_at": "2026-12-04T12:45:05.552078Z",
+            "http_status": 200,
+            "response_sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/pillow/json",
+              "verified_at": "2026-12-04T12:45:05.552078Z",
+              "http_status": 200,
+              "response_sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T12:45:05.860390Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "PyPI",
+        "name": "pillow",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.5328251196329596,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 4.439599986653775
+      },
+      "partial_failure": false
+    }
+  ],
+  "processing_duration_ms": 1108.5478000459261,
+  "partial_failure": true,
+  "warnings": [
+    "Some declarations do not identify an exact version; their vulnerability coverage is unresolved.",
+    "Project coverage is partial. Review file/import limits and unresolved relationships."
+  ],
+  "report_expires_at": null,
+  "persistence": {
+    "status": "saved",
+    "saved_at": "2026-12-04T12:45:06.856443+00:00"
+  },
+  "retrieved_from_history": false,
+  "limitations": [
+    "Static bounded inventory and evidenced graph; no package installation or complete dependency resolution.",
+    "No matching known advisory does not prove safety.",
+    "Source imports alone do not identify installed versions.",
+    "Experimental ML scores are naming-pattern indicators, never overall security probabilities."
+  ]
+}

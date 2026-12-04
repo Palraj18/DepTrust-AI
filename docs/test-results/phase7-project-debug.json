@@ -1,0 +1,153 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "project.spec.js",
+      "--grep",
+      "390px light",
+      "--max-failures=1"
+    ],
+    "configFile": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/test-results/phase7-project-debug",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results\\phase7-project-debug",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "channel": "msedge",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "reducedMotion": "reduce"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/test-results/phase7-project-debug.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "project.spec.js",
+      "file": "project.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "project source graph, filters, lazy SHAP and coverage 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10264,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:48:53.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6a20988b37df4bd30373-55b30c211388c436ea29",
+          "file": "project.spec.js",
+          "line": 23,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:48:52.820Z",
+    "duration": 11853.145,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

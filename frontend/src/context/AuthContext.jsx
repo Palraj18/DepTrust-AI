@@ -13,32 +13,42 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let mounted = true;
+    let validation = null;
     const clear = () => {
       generation.current += 1;
+      validation = null;
       sessionRef.current = null;
       queryClient.cancelQueries();
       queryClient.clear();
       if (mounted) setState({ session: null, loading: false, error: null });
     };
-    const accept = async (session) => {
+    const accept = (session) => {
+      if (!session) { clear(); return Promise.resolve(); }
+      if (sessionRef.current?.access_token === session.access_token && sessionRef.current?.user.id === session.user.id) return Promise.resolve();
+      if (validation?.token === session.access_token && validation.generation === generation.current) return validation.promise;
       const requestGeneration = ++generation.current;
-      if (!session) { clear(); return; }
-      const { data, error } = await client.auth.getUser();
-      if (!mounted || requestGeneration !== generation.current) return;
-      if (error || data.user?.id !== session.user.id || !data.user?.email_confirmed_at || data.user?.is_anonymous) {
-        sessionRef.current = null;
-        queryClient.clear();
-        setState({ session: null, loading: false, error: 'Your session could not be verified. Please sign in again.' });
-        return;
-      }
-      if (sessionRef.current?.user.id !== data.user.id) queryClient.clear();
-      sessionRef.current = { ...session, user: data.user };
-      setState({ session: sessionRef.current, loading: false, error: null });
+      const promise = (async () => {
+        const { data, error } = await client.auth.getUser(session.access_token);
+        if (!mounted || requestGeneration !== generation.current) return;
+        if (error || data.user?.id !== session.user.id || !data.user?.email_confirmed_at || data.user?.is_anonymous) {
+          sessionRef.current = null;
+          queryClient.clear();
+          setState({ session: null, loading: false, error: 'Your session could not be verified. Please sign in again.' });
+          return;
+        }
+        if (sessionRef.current?.user.id !== data.user.id) queryClient.clear();
+        sessionRef.current = { ...session, user: data.user };
+        setState({ session: sessionRef.current, loading: false, error: null });
+      })();
+      validation = { token: session.access_token, promise, generation: requestGeneration };
+      return promise;
     };
     setAccessTokenProvider(async () => {
-      if (!sessionRef.current || !client) return null;
-      const { data } = await client.auth.getSession();
-      return data.session?.user.id === sessionRef.current?.user.id ? data.session.access_token : null;
+      if (!client) return null;
+      const { data, error } = await client.auth.getSession();
+      if (error || !data.session) return null;
+      await accept(data.session);
+      return data.session.user.id === sessionRef.current?.user.id && data.session.access_token === sessionRef.current?.access_token ? sessionRef.current.access_token : null;
     });
     if (!client) {
       queueMicrotask(clear);
@@ -53,6 +63,7 @@ export function AuthProvider({ children }) {
     const { data: listener } = client.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT') { clear(); return; }
       if (event === 'INITIAL_SESSION') return; // getSession above handles initial restore.
+      if (['SIGNED_IN', 'TOKEN_REFRESHED'].includes(event) && session?.access_token && (session.access_token === validation?.token || session.access_token === sessionRef.current?.access_token)) return;
       generation.current += 1;
       if (session?.user.id !== sessionRef.current?.user.id) {
         sessionRef.current = null;
@@ -63,7 +74,8 @@ export function AuthProvider({ children }) {
       const eventGeneration = generation.current;
       queueMicrotask(() => { if (mounted && generation.current === eventGeneration) void accept(session); });
     });
-    const unauthorized = () => {
+    const unauthorized = (event) => {
+      if (event.detail?.token && event.detail.token !== sessionRef.current?.access_token) return;
       clear();
       void client.auth.signOut({ scope: 'local' });
     };

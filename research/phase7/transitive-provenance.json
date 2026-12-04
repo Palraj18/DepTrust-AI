@@ -1,0 +1,71 @@
+{
+  "scope": "Controlled partial lock excerpt; other registry-declared edges intentionally excluded. Not a complete install graph.",
+  "registry_metadata": [
+    {
+      "url": "https://registry.npmjs.org/express/4.17.1",
+      "name": "express",
+      "version": "4.17.1",
+      "dependencies": {
+        "qs": "6.7.0",
+        "depd": "~1.1.2",
+        "etag": "~1.8.1",
+        "send": "0.17.1",
+        "vary": "~1.1.2",
+        "debug": "2.6.9",
+        "fresh": "0.5.2",
+        "cookie": "0.4.0",
+        "accepts": "~1.3.7",
+        "methods": "~1.1.2",
+        "type-is": "~1.6.18",
+        "parseurl": "~1.3.3",
+        "statuses": "~1.5.0",
+        "encodeurl": "~1.0.2",
+        "proxy-addr": "~2.0.5",
+        "body-parser": "1.19.0",
+        "escape-html": "~1.0.3",
+        "on-finished": "~2.3.0",
+        "safe-buffer": "5.1.2",
+        "utils-merge": "1.0.1",
+        "content-type": "~1.0.4",
+        "finalhandler": "~1.1.2",
+        "range-parser": "~1.2.1",
+        "serve-static": "1.14.1",
+        "array-flatten": "1.1.1",
+        "path-to-regexp": "0.1.7",
+        "setprototypeof": "1.1.1",
+        "cookie-signature": "1.0.6",
+        "merge-descriptors": "1.0.1",
+        "content-disposition": "0.5.3"
+      },
+      "license": "MIT",
+      "dist_integrity": "sha512-mHJ9O79RqluphRrcw2X/GTh3k9tVv8YcoyY4Kkh4WDMUYKRZUq0h1o0w2rrrxBqM7VoeUVqgb27xlEMXTnYt4g=="
+    },
+    {
+      "url": "https://registry.npmjs.org/body-parser/1.19.0",
+      "name": "body-parser",
+      "version": "1.19.0",
+      "dependencies": {
+        "qs": "6.7.0",
+        "depd": "~1.1.2",
+        "bytes": "3.1.0",
+        "debug": "2.6.9",
+        "type-is": "~1.6.17",
+        "raw-body": "2.4.0",
+        "iconv-lite": "0.4.24",
+        "http-errors": "1.7.2",
+        "on-finished": "~2.3.0",
+        "content-type": "~1.0.4"
+      },
+      "license": "MIT",
+      "dist_integrity": "sha512-dhEPs72UPbDnAQJ9ZKMNTP6ptJaionhP5cBb541nXPlW60Jepo9RV/a4fX4XWW9CuFNK22krhrj1+rgzifNCsw=="
+    },
+    {
+      "url": "https://registry.npmjs.org/qs/6.7.0",
+      "name": "qs",
+      "version": "6.7.0",
+      "dependencies": {},
+      "license": "BSD-3-Clause",
+      "dist_integrity": "sha512-VCdBRNFTX1fyE7Nb6FYoURo/SPe62QCaAyzJvUjwRaIsc+NePBEniHlvxFmmX56+HZphIGtV0XeCirBtpDrTyQ=="
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "deptrust-ai-frontend",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,6 +20,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@supabase/supabase-js": "2.120.0",
     "@tanstack/react-query": "^5.108.4",
+    "@xyflow/react": "13.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.87.0",

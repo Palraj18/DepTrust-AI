@@ -1,3 +1,4 @@
+import { AdvancedScanner } from '@/components/scanner/AdvancedScanner';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FileCode2, FileText, HelpCircle, PackagePlus, Upload } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
@@ -108,6 +109,7 @@ export function ScannerPage() {
           </Tabs>
         </CardContent>
       </Card>
+      <AdvancedScanner onSuccessReport={handleScanSuccess} />
     </div>
   );
 }

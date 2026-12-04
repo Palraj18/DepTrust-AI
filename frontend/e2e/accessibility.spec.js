@@ -25,7 +25,7 @@ for (const theme of ['light', 'dark']) test(`${theme}: automated accessibility a
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
   await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0);
-  fs.writeFileSync(`../docs/test-results/phase4-1-accessibility-${theme}.json`, JSON.stringify(results, null, 2));
+  fs.writeFileSync(`../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase4-1-accessibility-${theme}.json`, JSON.stringify(results, null, 2));
   expect(results.filter((r) => r.violations.length)).toEqual([]);
 });
 

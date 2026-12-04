@@ -1,0 +1,140 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6564ac0a-5d1e-4f01-872c-3ef04872fe8e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T12:45:31.499496+00:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "scan:98c1d02b-b125-4cb0-82be-6f8e7357bb25",
+      "name": "Phase7 public sampleproject"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "DepTrust AI",
+          "version": "0.7.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "deptrust:scan_id",
+        "value": "98c1d02b-b125-4cb0-82be-6f8e7357bb25"
+      },
+      {
+        "name": "deptrust:observed_at",
+        "value": "2026-12-04T12:45:20.665172+00:00"
+      },
+      {
+        "name": "deptrust:coverage",
+        "value": "{\"components\": 3, \"files_analyzed\": 6, \"outbound_disclosure\": \"Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services.\", \"partial\": true, \"source_retained\": false, \"unresolved_imports\": 1, \"unverified_components\": 0, \"verified_unique_identities\": 3}"
+      },
+      {
+        "name": "deptrust:limitations",
+        "value": "Declared/lock-evidenced inventory only; source imports have no inferred installed version. No full package-manager resolution, installation or execution."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "f869fec7157fa2303bfaa240",
+      "name": "peppercorn",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "unresolved declaration; no installed version inferred"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "direct"
+        }
+      ],
+      "purl": "pkg:pypi/peppercorn"
+    },
+    {
+      "type": "library",
+      "bom-ref": "96dddc65890785efddc8da80",
+      "name": "check-manifest",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "unresolved declaration; no installed version inferred"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "optional"
+        }
+      ],
+      "purl": "pkg:pypi/check-manifest"
+    },
+    {
+      "type": "library",
+      "bom-ref": "6651f59c20368eea5ed3a609",
+      "name": "coverage",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "unresolved declaration; no installed version inferred"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "pyproject.toml"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "optional"
+        }
+      ],
+      "purl": "pkg:pypi/coverage"
+    },
+    {
+      "type": "application",
+      "bom-ref": "root:pyproject.toml",
+      "name": "sampleproject"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "f869fec7157fa2303bfaa240",
+      "dependsOn": []
+    },
+    {
+      "ref": "96dddc65890785efddc8da80",
+      "dependsOn": []
+    },
+    {
+      "ref": "6651f59c20368eea5ed3a609",
+      "dependsOn": []
+    },
+    {
+      "ref": "root:pyproject.toml",
+      "dependsOn": [
+        "6651f59c20368eea5ed3a609",
+        "96dddc65890785efddc8da80",
+        "f869fec7157fa2303bfaa240"
+      ]
+    },
+    {
+      "ref": "scan:98c1d02b-b125-4cb0-82be-6f8e7357bb25",
+      "dependsOn": [
+        "root:pyproject.toml"
+      ]
+    }
+  ]
+}

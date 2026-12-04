@@ -7,6 +7,7 @@ import { AuthContext } from '@/context/contextStore';
 import { useAuth } from '@/hooks/useAuth';
 import { AuthPage } from '@/pages/AuthPage';
 import { safeNext } from '@/auth/supabase';
+import { setAccessTokenProvider } from '@/api/client';
 
 const mock = vi.hoisted(() => ({ listener: null, auth: { getSession: vi.fn(), getUser: vi.fn(),
   onAuthStateChange: vi.fn(), signOut: vi.fn(), signInWithPassword: vi.fn(), signUp: vi.fn(),
@@ -116,4 +117,27 @@ it('updates the password through Auth and clears password fields', async () => {
 });
 it.each(['https://evil.example', '//evil.example', '/\\evil.example', '/auth/callback'])('blocks external and authentication-loop return paths: %s', (url) => {
   expect(safeNext(url)).toBe('/dashboard');
+});
+
+
+it('coalesces duplicate sign-in events and private requests until exact-token validation completes', async () => {
+  const lookup = deferred(); mock.auth.getUser.mockReturnValueOnce(lookup.promise);
+  mountProvider(); await waitFor(() => expect(mock.auth.getUser).toHaveBeenCalledTimes(1));
+  const provide = setAccessTokenProvider.mock.calls.at(-1)[0];
+  let completed = false; const pending = provide().then((token) => { completed = true; return token; });
+  await act(async () => { mock.listener('SIGNED_IN', session(a)); mock.listener('TOKEN_REFRESHED', session(a)); });
+  expect(completed).toBe(false); expect(mock.auth.getUser).toHaveBeenCalledTimes(1);
+  expect(mock.auth.getUser).toHaveBeenCalledWith('test-account-a');
+  await act(async () => lookup.resolve({ data: { user: a } }));
+  expect(await pending).toBe('test-account-a'); await screen.findByText('account-a');
+});
+
+it('ignores an old-token unauthorized response after a validated token refresh', async () => {
+  mountProvider(); await screen.findByText('account-a');
+  await act(async () => mock.listener('TOKEN_REFRESHED', { ...session(a), access_token: 'refreshed-token' }));
+  await waitFor(() => expect(mock.auth.getUser).toHaveBeenCalledWith('refreshed-token'));
+  await act(async () => window.dispatchEvent(new CustomEvent('deptrust:unauthorized', { detail: { token: 'test-account-a' } })));
+  expect(screen.getByText('account-a')).toBeInTheDocument(); expect(mock.auth.signOut).not.toHaveBeenCalled();
+  await act(async () => window.dispatchEvent(new CustomEvent('deptrust:unauthorized', { detail: { token: 'refreshed-token' } })));
+  await screen.findByText('signed out');
 });

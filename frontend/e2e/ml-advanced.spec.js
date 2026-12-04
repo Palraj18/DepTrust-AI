@@ -21,12 +21,12 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     await section.locator('[aria-label="SHAP waterfall contributions"] button').first().click();
     await expect(section.getByRole('status')).toContainText('not malicious intent');
     await section.getByLabel('Visible SHAP factors').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `../docs/test-results/phase6-1-individual-${width}-${theme}.png` });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase6-1-individual-${width}-${theme}.png` });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     const violations = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
     await page.getByRole('link', { name: 'Overview', exact: true }).last().click();
-    await page.screenshot({ path: `../docs/test-results/phase6-1-dashboard-${width}-${theme}.png` });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase6-1-dashboard-${width}-${theme}.png` });
     const active = await page.evaluate(async () => (await fetch('/api/v1/ml/status')).json()); expect(active.model_version).toBe('synthetic-naming-v1');
   });
 }

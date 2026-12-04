@@ -1,0 +1,844 @@
+{
+  "schema_version": 2,
+  "project": {
+    "schema_version": 1,
+    "scan_type": "github",
+    "repository": {
+      "url": "https://github.com/pypa/sampleproject",
+      "ref": "main",
+      "commit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+      "tree_sha": "c7d439931f56fa21023a7a0e615b91f5699c1827",
+      "public": true,
+      "files_fetched": 6,
+      "bytes_fetched": 8817,
+      "tree_entries": 17,
+      "ignored_files": 6,
+      "partial": false,
+      "limitations": []
+    },
+    "archive": null,
+    "graph": {
+      "schema_version": 1,
+      "nodes": [
+        {
+          "id": "root:pyproject.toml",
+          "kind": "project",
+          "name": "sampleproject",
+          "file": "pyproject.toml",
+          "ecosystem": null,
+          "version": null,
+          "roles": [],
+          "evidence_files": [
+            "pyproject.toml"
+          ],
+          "depth": 0,
+          "path": [
+            "root:pyproject.toml"
+          ]
+        },
+        {
+          "id": "f869fec7157fa2303bfaa240",
+          "kind": "package",
+          "name": "peppercorn",
+          "ecosystem": "PyPI",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "pyproject.toml",
+          "instance": "declared:.:peppercorn",
+          "roles": [
+            "direct"
+          ],
+          "contexts": [
+            {
+              "file": "pyproject.toml",
+              "line": 1,
+              "statement": null,
+              "requested": "",
+              "declared_name": "peppercorn",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:pypi/peppercorn",
+          "depth": 1,
+          "path": [
+            "root:pyproject.toml",
+            "f869fec7157fa2303bfaa240"
+          ],
+          "result_index": 2,
+          "security_state": "version_unresolved",
+          "ml_state": "naming_indicator"
+        },
+        {
+          "id": "96dddc65890785efddc8da80",
+          "kind": "package",
+          "name": "check-manifest",
+          "ecosystem": "PyPI",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "pyproject.toml",
+          "instance": "declared:.:check-manifest",
+          "roles": [
+            "optional"
+          ],
+          "contexts": [
+            {
+              "file": "pyproject.toml",
+              "line": 1,
+              "statement": null,
+              "requested": "",
+              "declared_name": "check-manifest",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:pypi/check-manifest",
+          "depth": 1,
+          "path": [
+            "root:pyproject.toml",
+            "96dddc65890785efddc8da80"
+          ],
+          "result_index": 1,
+          "security_state": "version_unresolved",
+          "ml_state": "uncertain"
+        },
+        {
+          "id": "6651f59c20368eea5ed3a609",
+          "kind": "package",
+          "name": "coverage",
+          "ecosystem": "PyPI",
+          "version": null,
+          "requested": "",
+          "reference_kind": "unversioned",
+          "file": "pyproject.toml",
+          "instance": "declared:.:coverage",
+          "roles": [
+            "optional"
+          ],
+          "contexts": [
+            {
+              "file": "pyproject.toml",
+              "line": 1,
+              "statement": null,
+              "requested": "",
+              "declared_name": "coverage",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:pypi/coverage",
+          "depth": 1,
+          "path": [
+            "root:pyproject.toml",
+            "6651f59c20368eea5ed3a609"
+          ],
+          "result_index": 0,
+          "security_state": "uncertain",
+          "ml_state": "uncertain"
+        }
+      ],
+      "edges": [
+        {
+          "source": "root:pyproject.toml",
+          "target": "f869fec7157fa2303bfaa240",
+          "relation": "declared",
+          "roles": [
+            "direct"
+          ],
+          "requested": ""
+        },
+        {
+          "source": "root:pyproject.toml",
+          "target": "96dddc65890785efddc8da80",
+          "relation": "declared",
+          "roles": [
+            "optional"
+          ],
+          "requested": ""
+        },
+        {
+          "source": "root:pyproject.toml",
+          "target": "6651f59c20368eea5ed3a609",
+          "relation": "declared",
+          "roles": [
+            "optional"
+          ],
+          "requested": ""
+        }
+      ],
+      "cycles": [],
+      "imports": [
+        {
+          "file": "noxfile.py",
+          "line": 13,
+          "module": "os",
+          "type_only": false,
+          "statement": "import os",
+          "classification": "standard_library",
+          "provider_candidates": []
+        },
+        {
+          "file": "noxfile.py",
+          "line": 15,
+          "module": "nox",
+          "type_only": false,
+          "statement": "import nox",
+          "classification": "unresolved_distribution",
+          "provider_candidates": [
+            "nox"
+          ]
+        },
+        {
+          "file": "tests/test_simple.py",
+          "line": 5,
+          "module": "unittest",
+          "type_only": false,
+          "statement": "import unittest",
+          "classification": "standard_library",
+          "provider_candidates": []
+        },
+        {
+          "file": "tests/test_simple.py",
+          "line": 7,
+          "module": "sample.simple",
+          "type_only": false,
+          "statement": "from sample.simple import add_one",
+          "classification": "local",
+          "provider_candidates": []
+        }
+      ],
+      "issues": [],
+      "files": [
+        {
+          "path": "noxfile.py",
+          "bytes": 1463,
+          "sha256": "8802c3389a6387d3dd3046836de60da613fdf8821c455475c01e7cfe98126423",
+          "status": "parsed"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 6684,
+          "sha256": "e4ce3af8b9396db683e4f967f09562cd2b61017f3c9b31ef7eb810cb24c6d206",
+          "status": "parsed",
+          "format_version": null
+        },
+        {
+          "path": "src/sample/__init__.py",
+          "bytes": 111,
+          "sha256": "78952151cc8ec61f2cc1f983660ad4ba0a415676c859291b671726c13e46983c",
+          "status": "parsed"
+        },
+        {
+          "path": "src/sample/simple.py",
+          "bytes": 43,
+          "sha256": "8d0c6032edb0ba3579f8457b4881c362721f121989033c729f65caa98962081d",
+          "status": "parsed"
+        },
+        {
+          "path": "tests/__init__.py",
+          "bytes": 99,
+          "sha256": "248b362a48c6baa1a477073b33f3cae6a9f5f4a01883f7f0f90d974094ae5f98",
+          "status": "parsed"
+        },
+        {
+          "path": "tests/test_simple.py",
+          "bytes": 417,
+          "sha256": "a6e7e6eb5be79c975dcbda6dfa87ab53b8806ec1297b07a710bc01ba889ec76a",
+          "status": "parsed"
+        }
+      ],
+      "limitations": [
+        "Relationships come only from declarations/imports/lockfiles; this is not a package-manager resolver.",
+        "Unreachable packages have unknown depth, not invented root relationships."
+      ],
+      "parse_duration_ms": 0.0,
+      "worker_memory_limit_applied": true
+    },
+    "conflicts": [],
+    "intelligence": {
+      "suggestions": [],
+      "upgrades": [],
+      "partial": false,
+      "similarity_checks": 0,
+      "upgrade_checks": 0,
+      "limits": {
+        "similarity_checks": 12,
+        "upgrade_checks": 6
+      }
+    },
+    "coverage": {
+      "files_analyzed": 6,
+      "components": 3,
+      "verified_unique_identities": 3,
+      "unverified_components": 0,
+      "unresolved_imports": 1,
+      "partial": true,
+      "source_retained": false,
+      "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+    }
+  },
+  "scan_name": "Phase7 public sampleproject",
+  "scan_id": "98c1d02b-b125-4cb0-82be-6f8e7357bb25",
+  "scanned_at": "2026-12-04T12:45:20.665172Z",
+  "scanner_version": "0.2.0",
+  "strategy": "hybrid",
+  "ai_generated_origin": false,
+  "origin_limitations": "AI origin is caller-declared, not independently authenticated. Absence does not prove hallucination.",
+  "source_type": "github",
+  "source_sha256": "31ff95f77f6b78607f3ad6598c4eb6ebb447a872d4ff3a184fca79b5675c226b",
+  "summary": {
+    "total_dependencies": 3,
+    "total_declarations": 3,
+    "registry": {
+      "unknown": 1,
+      "exists": 2
+    },
+    "versions": {
+      "unknown": 1,
+      "unresolved": 2
+    },
+    "vulnerable_dependencies": 0,
+    "reported_malicious_dependencies": 0,
+    "unique_advisories": 0,
+    "suspicious_findings": 0,
+    "uncertain_findings": 5,
+    "unsupported_dependencies": 0,
+    "partial_failures": 1
+  },
+  "results": [
+    {
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "coverage",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "pyproject.toml",
+            "declared_name": "coverage",
+            "requested": "",
+            "line": 1,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "unknown",
+        "version_state": "unknown",
+        "error": "response_too_large",
+        "metadata": {},
+        "evidence": [
+          {
+            "source": "pypi.org",
+            "source_url": "https://pypi.org/pypi/coverage/json",
+            "verified_at": "2026-12-04T12:45:20.352180Z",
+            "http_status": 200,
+            "response_sha256": null,
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {}
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "insufficient_evidence",
+          "severity": "medium",
+          "explanation": "Package existence could not be verified because the registry did not return usable evidence.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/coverage/json",
+              "verified_at": "2026-12-04T12:45:20.352180Z",
+              "http_status": 200,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {}
+            }
+          ],
+          "confidence_limitations": "Unknown is not confirmed absence or a safety verdict.",
+          "recommended_action": "Retry verification before installing this dependency.",
+          "rule_id": "registry.unknown"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T12:45:20.665172Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        },
+        {
+          "finding_type": "insufficient_evidence",
+          "severity": "info",
+          "explanation": "The heuristic index is unavailable because required metadata is missing or the package could not be assessed.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/coverage/json",
+              "verified_at": "2026-12-04T12:45:20.352180Z",
+              "http_status": 200,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {}
+            }
+          ],
+          "confidence_limitations": "Missing inputs are not scored as zero; no weights are redistributed.",
+          "recommended_action": "Review available evidence and unresolved checks directly.",
+          "rule_id": "heuristic.incomplete"
+        }
+      ],
+      "risk_score": {
+        "value": null,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": null,
+        "evidence_complete": false,
+        "contributions": {
+          "recent_release": null,
+          "single_release": null,
+          "similar_name": null
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "PyPI",
+        "name": "coverage",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.4747858141842014,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 6.70430000172928
+      },
+      "partial_failure": true
+    },
+    {
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "check-manifest",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "pyproject.toml",
+            "declared_name": "check-manifest",
+            "requested": "",
+            "line": 1,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "unresolved",
+        "error": null,
+        "metadata": {
+          "name": "check-manifest",
+          "latest_version": "0.51",
+          "matched_version": null,
+          "available_versions": [
+            "0.10",
+            "0.11",
+            "0.12",
+            "0.13",
+            "0.14",
+            "0.15",
+            "0.16",
+            "0.17",
+            "0.18",
+            "0.19",
+            "0.20",
+            "0.21",
+            "0.22",
+            "0.23",
+            "0.24",
+            "0.25",
+            "0.26",
+            "0.27",
+            "0.28",
+            "0.29",
+            "0.30",
+            "0.31",
+            "0.32",
+            "0.33",
+            "0.34",
+            "0.35",
+            "0.36",
+            "0.37",
+            "0.38",
+            "0.39",
+            "0.40",
+            "0.41",
+            "0.42",
+            "0.43",
+            "0.44",
+            "0.45",
+            "0.46",
+            "0.47",
+            "0.48",
+            "0.49",
+            "0.50",
+            "0.51",
+            "0.7",
+            "0.8",
+            "0.9"
+          ],
+          "versions_truncated": false,
+          "version_count": 45,
+          "description": "Check MANIFEST.in in a Python source package for completeness",
+          "first_release_at": "2013-03-05T16:45:21.274399+00:00",
+          "latest_observed_upload_at": "2025-10-15T11:15:48.007179+00:00",
+          "repository_url": null,
+          "requires_python": ">=3.8",
+          "selected_version_has_files": null,
+          "selected_version_yanked": null,
+          "timestamp_limitations": "Earliest surviving file upload is a lower-confidence proxy for project age; deleted releases are unavailable."
+        },
+        "evidence": [
+          {
+            "source": "pypi.org",
+            "source_url": "https://pypi.org/pypi/check-manifest/json",
+            "verified_at": "2026-12-04T12:45:20.353678Z",
+            "http_status": 200,
+            "response_sha256": "fbc1786e851d4dcbc0ddc72f27f6a6977b7f1eb57a576231c0c4b254a271eb1a",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/check-manifest/json",
+              "verified_at": "2026-12-04T12:45:20.353678Z",
+              "http_status": 200,
+              "response_sha256": "fbc1786e851d4dcbc0ddc72f27f6a6977b7f1eb57a576231c0c4b254a271eb1a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T12:45:20.429950Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "PyPI",
+        "name": "check-manifest",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.4602252883361334,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 5.798099969979376
+      },
+      "partial_failure": false
+    },
+    {
+      "dependency": {
+        "ecosystem": "PyPI",
+        "name": "peppercorn",
+        "requested": "",
+        "exact_version": null,
+        "reference_kind": "unversioned",
+        "contexts": [
+          {
+            "source": "pyproject.toml",
+            "declared_name": "peppercorn",
+            "requested": "",
+            "line": 1,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "unresolved",
+        "error": null,
+        "metadata": {
+          "name": "peppercorn",
+          "latest_version": "0.6",
+          "matched_version": null,
+          "available_versions": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.4",
+            "0.5",
+            "0.6"
+          ],
+          "versions_truncated": false,
+          "version_count": 6,
+          "description": "A library for converting a token stream into a data structure for use in web form posts",
+          "first_release_at": "2010-03-23T05:56:23.045505+00:00",
+          "latest_observed_upload_at": "2018-08-24T06:27:14.096997+00:00",
+          "repository_url": null,
+          "requires_python": "",
+          "selected_version_has_files": null,
+          "selected_version_yanked": null,
+          "timestamp_limitations": "Earliest surviving file upload is a lower-confidence proxy for project age; deleted releases are unavailable."
+        },
+        "evidence": [
+          {
+            "source": "pypi.org",
+            "source_url": "https://pypi.org/pypi/peppercorn/json",
+            "verified_at": "2026-12-04T12:45:20.354918Z",
+            "http_status": 200,
+            "response_sha256": "c8db5917a7693c72707250e6cce1cf37d86477d8e0b98a5923e2d44dd3e14cff",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "version_unresolved",
+        "assessed_version": null,
+        "scope": "none",
+        "advisories": [],
+        "evidence": [],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "pypi.org",
+              "source_url": "https://pypi.org/pypi/peppercorn/json",
+              "verified_at": "2026-12-04T12:45:20.354918Z",
+              "http_status": 200,
+              "response_sha256": "c8db5917a7693c72707250e6cce1cf37d86477d8e0b98a5923e2d44dd3e14cff",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_unresolved",
+          "severity": "medium",
+          "explanation": "No single installed version is established by this declaration; exact-version vulnerability analysis was not performed.",
+          "evidence": [
+            {
+              "source": "manifest_parser",
+              "source_url": null,
+              "verified_at": "2026-12-04T12:45:20.645437Z",
+              "http_status": null,
+              "response_sha256": null,
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "reference_kind": "unversioned"
+              }
+            }
+          ],
+          "confidence_limitations": "A range or tag cannot identify the installed version; latest was not substituted.",
+          "recommended_action": "Provide an exact version from an independently obtained lockfile or environment inventory.",
+          "rule_id": "version.unresolved"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "PyPI",
+        "name": "peppercorn",
+        "state": "naming_indicator",
+        "synthetic_variant_probability": 0.6136191884438613,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 4.561999987345189
+      },
+      "partial_failure": false
+    }
+  ],
+  "processing_duration_ms": 1077.0004999940284,
+  "partial_failure": true,
+  "warnings": [
+    "Some service checks failed or exceeded their budget. Inspect partial results before acting.",
+    "Some declarations do not identify an exact version; their vulnerability coverage is unresolved.",
+    "Project coverage is partial. Review file/import limits and unresolved relationships."
+  ],
+  "report_expires_at": null,
+  "persistence": {
+    "status": "saved",
+    "saved_at": "2026-12-04T12:45:21.675818+00:00"
+  },
+  "retrieved_from_history": false,
+  "limitations": [
+    "Static bounded inventory and evidenced graph; no package installation or complete dependency resolution.",
+    "No matching known advisory does not prove safety.",
+    "Source imports alone do not identify installed versions.",
+    "Experimental ML scores are naming-pattern indicators, never overall security probabilities."
+  ]
+}

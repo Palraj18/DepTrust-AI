@@ -1,0 +1,3506 @@
+{
+  "version": "registry-reference-1",
+  "references": [
+    {
+      "ecosystem": "PyPI",
+      "name": "accelerate",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aerich",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aio-pika",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aioboto3",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiobotocore",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiocache",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiofiles",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiokafka",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiolimiter",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aioquic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aioredis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aioschedule",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiosmtplib",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aiosqlite",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "alembic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "amqtt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "anomalib",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "anyio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "apscheduler",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "arcgis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aredis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ariadne",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "arq",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "async-broadcast",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "async-redisgraph",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "async-scheduler",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "asyncio-mqtt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "asyncorm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "asyncpg",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "asynq",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "auth0-python",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "authfusion",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "authlib",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aws-cdk-aws-ec2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aws-cdk-core",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aws-lambda-powertools",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "backoff",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "backpressure",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "bcrypt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "beanie",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "borb",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "boto3",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "broadcaster",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "bson",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "celery",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "chroma",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "chromadb",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "chronotask",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "cloud-storage",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "cryptography",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ctransformers",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dash",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dash-bootstrap-components",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "databases",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "diffusers",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "diffuzers",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "docker",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dramatiq",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "easyocr",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "edgedb",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "elastic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "elasticsearch",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "email-validator",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "esmerald",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "faiss-cpu",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-cache",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-htmx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-jwt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-jwt-auth",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-limiter",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-mail",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-oauth2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-socketio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-users",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-users-db-sqlalchemy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-utils",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-websocket-pubsub",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fastapi-websocket-streamer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "feedparser",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fido2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "flair",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "flet",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "flexx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "folium",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fpdf2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "geoalchemy2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "geopandas",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "geopy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "gino",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "gmqtt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "google-auth",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "google-auth-oauthlib",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "google-cloud-storage",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "gptqmodel",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "graphene",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "graphitorm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "graphql-ws",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "h2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "h3",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "httpx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "httpx-oauth",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "httpx-sse",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "huggingface-hub",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "hypercorn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "idpyoidc",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "importlib-metadata",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "inference",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "inferkit",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "jax",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "jinja2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "kafka-python",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lancedb",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "langchain",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "langchain-chroma",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "langchain-openai",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "leafmap",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lightstep",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "litestar",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "litestar-graphql",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "litestar-vite",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "litestar-websockets",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "llama-cpp-python",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "llama-index",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "llm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "logfire",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "loguru",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mangum",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "marqo",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "minio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "morpher-embeddings",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "motor",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "msgspec",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nats",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nats-py",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nebula-framework",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nebula-web",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "neo4j",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "networkx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nicegui",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nltk",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "numpy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "odmantic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "oic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "onnxruntime",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "onnxruntime-gpu",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "openai",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-api",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-distro",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-exporter-otlp",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-exporter-prometheus",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-aioredis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-asgi",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-asyncpg",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-celery",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-fastapi",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-httpx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-litestar",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-openai",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-redis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-sqlalchemy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-starlette",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-starlite",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-instrumentation-tortoiseorm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opentelemetry-sdk",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "optimum",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ormar",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ormdantic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "paho-mqtt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pandas",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "panel",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "passlib",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pdfkit",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "piccolo",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "piccolo-admin",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "piccolo-api",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pika",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow-avif-plugin",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow-heif",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow-simd",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pinecone",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pinecone-client",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "playwright",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "plotly",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "plotpy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "polars",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "prefect",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "prisma",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "prometheus-client",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "prometheus-fastapi-instrumentator",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "psycopg",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "psycopg-pool",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "psycopg2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "psycopg2-binary",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pulumi",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pulumi-aws",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pulumi-azure-native",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "py-webauthn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "py2js",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydantic",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydantic-extra-types",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydeck",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyjwt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pynecone",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyod",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyoidc",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyoneer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyop",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyopenssl",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pytest",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python-dotenv",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python-jose",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python-multipart",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python-socketio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyvis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pywebauthn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pywebio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pywebsocketx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pywebui",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "qdrant-client",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "quart",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rapids",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "reactive",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "redis",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "redis-async",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "redis-async-client",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "redis-om",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "reflex",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rejson",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "reportlab",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rio-ui",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "river",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rocketry",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "schedule",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "scikit-learn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sentence-transformers",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sentiment-analyzer-lightning",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "shapely",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "shiny",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sqlmodel",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sse-starlette",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "stability-sdk",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "stable-diffusion",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "stardb-orm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "starlette",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "starlette-prometheus",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "starlite",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "staticmap",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "strawberry",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "strawberry-graphql",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "strawman",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "streamlit",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "streamy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "streamz",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "stripe",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "structlog",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "surrealdb",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "taskiq",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "taskiq-postgres",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tenacity",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "text-generation",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "textblob",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tiktoken",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "timely",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tokenguard",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "torch",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "torchvision",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tortoise",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tortoise-orm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "transformers",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tritonclient",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "trustme",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tweepy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "typing-extensions",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ultralytics",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "unstructured",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "uvicorn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "uvloop",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "vadersentiment",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "vllm",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "voila",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "wavesocket",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "weasyprint",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "weaviate",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "weaviate-client",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "webauthn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "websockets",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "websockets3",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ws4py",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "wsproto",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "wsx",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "y-py",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lodash",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "express",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "axios",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vue",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nuxt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "svelte",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "angular",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rxjs",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minimist",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cac",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "inquirer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prompts",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "enquirer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "execa",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cross-spawn",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "shelljs",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rimraf",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "glob",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fast-glob",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chokidar",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "watchpack",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "semver",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minimatch",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "picomatch",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ignore",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fs-extra",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "graceful-fs",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mkdirp",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tar",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "yauzl",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "yazl",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "adm-zip",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "archiver",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sharp",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jimp",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "canvas",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "autoprefixer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sass",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "less",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "stylus",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lucide-react",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "three",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "recharts",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "d3",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "echarts",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chart.js",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "socket.io",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ws",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fastify",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "koa",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hapi",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "restify",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cors",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "helmet",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "morgan",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cookie",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "body-parser",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsonwebtoken",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jose",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "bcrypt",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "bcryptjs",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "argon2",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "passport",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oauth",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oauth2-server",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "multer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "formidable",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "busboy",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "undici",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node-fetch",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "got",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ky",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "superagent",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "supertest",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cheerio",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "linkedom",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "parse5",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sanitize-html",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dompurify",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "marked",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "markdown-it",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prismjs",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "highlight.js",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "katex",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mathjax",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "puppeteer",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "selenium-webdriver",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@radix-ui/react-dialog",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@radix-ui/react-select",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-query",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-table",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@supabase/supabase-js",
+      "source": "Frozen Phase6 factual registry identity check; MIT-derived PyPI selection and original npm seed selection; reference snapshot2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "electron",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "relational-schema",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@statoscope/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lab-work-2",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/pg",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mock-http-server",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@argos-ci/playwright",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@ez4/docs-database",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "fordfulkerson-prueba",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@luigi-project/testing-utilities",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@turbo/darwin-arm64",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "date-math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "docpluck",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "odoo14-addon-ssi-transaction-date-duration-mixin",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydea",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rectokens",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@newrelic/security-agent",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pgsql-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@shopify/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript/native-preview",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@arkstack/database",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "buffer-to-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "acorn",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-what",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ring-client-api",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@apm-js-collab/code-transformer",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "httpxy",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsonc-eslint-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "duplexify",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@frogbotai/piece-math-helper",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "methods",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "labeled-stream-splicer",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "libratone",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/stream-chain",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/stream-to-promise",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-element-queries",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jasmine-core",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "leonardo-module-vis-relational",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@ljharb/through",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@opentelemetry/instrumentation-router",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@optique/testing",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cf",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "emberjs-build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@math-blocks/testing",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fcal",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-postgresql-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-mongodb-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@voxgig/build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pytation",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "json-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dmdb",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cmake-ts",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "loki",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "merge-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aioease",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dns-over-http-resolver",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@gql2ts/language-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@turbo/linux-64",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ccres-labelling-tools",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@acemir/cssom",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "promptguard-proxy",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "y-mongodb-provider",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/cli-color",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "gpuheater",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jstransformer-uglify-css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "arglite",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@socketsecurity/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@stacksjs/build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "nun-db-py",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@npmcli/query",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@stripe/cli-linux-x64",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/experimental-ct-core",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ankit-db",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@payloadcms/db-sqlite",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@pulumi/docker-build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "sampledoc",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-shorthand-properties",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@remix-run/csp-middleware",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "connord",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@opentelemetry/instrumentation-express",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lex-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "windmouse",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "deep-diff-patch",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@lakutata/security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nice2dev/ui-math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@verii/math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nrwl/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nestjs/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "midas-peakfit",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@carbon/ibm-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@closeio/backbone-testing-library",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "farsitools",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "patchmatch-cython",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pycopy-http-cookies",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unlighthouse/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@usebruno/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ory-pydantic-ai",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@build-tracker/api-client",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ngx-indexed-db",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@adlc/build-gate",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "minicpmo-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@oxc-parser/binding-linux-s390x-gnu",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "math-utils-2d",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@farcaster/miniapp-sdk",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyintelligence",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ip-reporter",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@sap/hana-project-explorer",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@graphiql/toolkit",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tryghost/database-info",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@pipeworx/mcp-security-feeds",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "kuest-py-builder-signing-sdk",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-in-js-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "apollo-link-batch-http",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "bob-db-swan",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@remix-run/data-table-mysql",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "esniff",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@modelcontextprotocol/client",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-rules",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "matterbridge-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rushstack/rush-amazon-s3-build-cache-plugin",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "replicad-opencascadejs",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fparser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rdfxml-streaming-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "math-expression-evaluator",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@percy/selenium-webdriver",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nice2dev/ui-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "upvertex-storage",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "geom-converter",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "routx",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "antistock-api",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oci-databasemanagement",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@pooltogether/fixed-point",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webapi-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@aws-sdk/util-arn-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "morpheus-torch",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "looker-loader",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "micromark-extension-math-2",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tolgee/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@mcpjam/sdk",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/angular",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@cap-js/sqlite",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rehype-katex-svelte",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@expo/image-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "splunk-otel-util-genai-evals",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-security-rules",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hsts",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "normalize.css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "stream-chunks",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "capsule-hermes",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "thr33p",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "opencart-cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-enzyme",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@reown/appkit-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cli-high",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mailman-schema",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tursodatabase/database-linux-x64-gnu",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "gulp-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@loopback/build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "codetree-rag",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "xchangebyte",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minify-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "exframe-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pydomino",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@bacons/xcode",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http-status",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@cslug/security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lunar-converter",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/preset-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/http-server",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "caltech-change-form",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "superduper-sklearn",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "knmi-py",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "clean-css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "purism",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "stream-to-pull-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@digitalbazaar/http-client",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "jos",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@sveltejs/acorn-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "afwf-github",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "multi-sort-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "domwrap",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "weixin-python",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lightcone-cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "winrt-windows-media-dialprotocol",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@shaderfrog/glsl-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "osaic",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pseudocode-pygments-lexer",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "strict-url-sanitise",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@slingr/financial-arithmetic-functions",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tsdown/css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cli-welcome",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "date-arithmetic",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyfs-mina",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "collective-uploadify",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "aibaba-ai-openai",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "trpc-ui",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-plugin-syntax-hermes-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "security-context",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hfmath",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oxc-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@scalar/api-client",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "timekeeper",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@cloudflare/util-http-file",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "artillery",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "secure-filters",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "perfact-api-wh",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dw-client",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@webref/css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular-builders/custom-webpack",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "igap-bot",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "smol-toml",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "strip-css-comments",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@galacticcouncil/math-staking",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "datemath-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typedoc",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "prism-tool",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@asyncapi/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "tryhackme-mcp",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nomicfoundation/hardhat-chai-matchers",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "qirtoqasm",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "expo-dev-launcher",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "hiver-py",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "numstudents",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "odoo14-addon-l10n-et-report-hr-leave",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@eggjs/security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@formkit/vue",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "minicli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "oclif",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "bsm",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@joshwooding/vite-plugin-react-docgen-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "starfield",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "style-to-object",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@wordpress/build",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@oxc-parser/binding-android-arm64",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "saxs-analysis",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@dskripchenko/math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "digg3",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@csstools/postcss-color-function",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "bootty-bin-linux-arm64-gnu",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "lydiamfcalc",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cssom",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "gulp-clean-css",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@sifxt/math-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "jupytercad-salome",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "consolechars",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "geotolktools",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@solana/rpc-transport-http",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@markuplint/cli-utils",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chai-http",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@axiljs/security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-functions-list",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@handlebars/parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@scalar/openapi-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyicloudreminders",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "apg-lite",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "llmock",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pgsql-ast-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "batch-football-data",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@pie-lib/math-input",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "neo4j-driver-bolt-connection",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@locker/shared-url",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "xml-parser",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@turnkey/http",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript-eslint/project-service",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@aws-amplify/cli-core",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ck-recursive-dataclass",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "warehouse",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript/native-preview-linux-arm64",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rxdb",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lowdb",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-jwt-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@fontsource/noto-sans-math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@workflow/world-testing",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@unocss/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "python-piwik",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "langium-cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mesa-sir",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@asyncapi/modelina-cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dismisstress",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "csv-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@graphql-codegen/typescript-operations",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "scrapy-mock",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "trxtools",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@e2b/cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ts-morph",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "database",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prosemirror-math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "geojson-stream",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cdktf-cli",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "surquest-utils-scrappers-grocery",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tslint-angular-security",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@darabonba/typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mutation-testing-report-schema",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pyredlock",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vantasdk/vanta-mcp-server",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "surorm",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rstest/browser-react",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@nocobase/app-plugin-database-explorer",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "threejs-math",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "numly",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@cspell/dict-typescript",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "hotfn",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dsh-security-audit",
+      "source": "Original Phase6.1 official registry factual observation2026-12-04"
+    }
+  ],
+  "limitations": "Listed name facts are not benign/malware labels. Each displayed suggestion is reverified live; no popularity-only replacement recommendation."
+}

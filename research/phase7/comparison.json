@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "before_id": "6de193a8-101f-4ab9-8fe6-ada20762b150",
+  "after_id": "6856ec72-6029-44bb-a599-5b617e0a5b88",
+  "before_time": "2026-12-04T12:45:05.860390+00:00",
+  "after_time": "2026-12-04T12:45:08.861900+00:00",
+  "added": [
+    {
+      "ecosystem": "npm",
+      "name": "body-parser",
+      "versions": [
+        "1.19.0"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "express",
+      "versions": [
+        "4.17.1"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "qs",
+      "versions": [
+        "6.7.0"
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "ecosystem": "PyPI",
+      "name": "pillow",
+      "versions": [
+        ""
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "requests",
+      "versions": [
+        ""
+      ]
+    }
+  ],
+  "updated": [],
+  "evidence_changes": [],
+  "graph_edges_added": [
+    [
+      "ba60d889e47fd768cc5f6737",
+      "170dc696273172dfc11021f7",
+      "6.7.0",
+      "lock_dependency"
+    ],
+    [
+      "d9d06c59eb26368eafa24a13",
+      "ba60d889e47fd768cc5f6737",
+      "1.19.0",
+      "lock_dependency"
+    ],
+    [
+      "root:package-lock.json",
+      "d9d06c59eb26368eafa24a13",
+      "4.17.1",
+      "manifest_lock"
+    ]
+  ],
+  "graph_edges_removed": [
+    [
+      "root:source-project",
+      "836f2ab59ebfe8438c8a4659",
+      null,
+      "source_import"
+    ],
+    [
+      "root:source-project",
+      "fed2dd61e8be93101449cd87",
+      null,
+      "source_import"
+    ]
+  ],
+  "limitations": [
+    "Only identities covered by both reports are comparable; partial coverage may resemble removal.",
+    "Registry/advisory observations and model versions can change independently of dependency files."
+  ]
+}

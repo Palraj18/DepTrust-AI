@@ -4,6 +4,7 @@ import {
   apiRequest,
   isAllowedLoopbackBaseUrl,
   setRuntimeApiBaseUrl,
+  setAccessTokenProvider,
 } from '@/api/client';
 
 describe('API Client', () => {
@@ -15,6 +16,7 @@ describe('API Client', () => {
 
   afterEach(() => {
     globalThis.fetch = originalFetch;
+    setAccessTokenProvider(null);
     vi.restoreAllMocks();
   });
 
@@ -69,4 +71,11 @@ describe('API Client', () => {
       code: 'invalid_response_format',
     });
   });
+});
+
+
+it('blocks a private request without a verified session before any network request', async () => {
+  const fetch = vi.spyOn(globalThis, 'fetch');setAccessTokenProvider(async () => null);
+  try { await expect(apiRequest('/api/v1/project/files', { method: 'POST' })).rejects.toMatchObject({ code: 'auth_not_ready' }); expect(fetch).not.toHaveBeenCalled(); }
+  finally { setAccessTokenProvider(null);fetch.mockRestore(); }
 });

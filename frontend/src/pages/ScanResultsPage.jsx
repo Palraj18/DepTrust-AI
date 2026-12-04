@@ -1,3 +1,4 @@
+import { ProjectInsights } from '@/components/results/ProjectInsights';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -236,6 +237,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
         downloadingFormat={downloadingFormat}
       />
 
+      {report.project && <ProjectInsights report={report} />}
       {/* Unified Scan Tabs — Everything in One Place */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="w-full justify-start">

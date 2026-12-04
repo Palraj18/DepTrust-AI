@@ -1,0 +1,114 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:e4c843e1-3d64-4f60-9143-e217f2b64c9e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T12:45:24.240519+00:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "scan:6de193a8-101f-4ab9-8fe6-ada20762b150",
+      "name": "Phase7 verification source"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "DepTrust AI",
+          "version": "0.7.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "deptrust:scan_id",
+        "value": "6de193a8-101f-4ab9-8fe6-ada20762b150"
+      },
+      {
+        "name": "deptrust:observed_at",
+        "value": "2026-12-04T12:45:05.860390+00:00"
+      },
+      {
+        "name": "deptrust:coverage",
+        "value": "{\"components\": 2, \"files_analyzed\": 1, \"outbound_disclosure\": \"Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services.\", \"partial\": true, \"source_retained\": false, \"unresolved_imports\": 1, \"unverified_components\": 0, \"verified_unique_identities\": 2}"
+      },
+      {
+        "name": "deptrust:limitations",
+        "value": "Declared/lock-evidenced inventory only; source imports have no inferred installed version. No full package-manager resolution, installation or execution."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "836f2ab59ebfe8438c8a4659",
+      "name": "requests",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "unresolved declaration; no installed version inferred"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "app.py"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "direct"
+        }
+      ],
+      "purl": "pkg:pypi/requests"
+    },
+    {
+      "type": "library",
+      "bom-ref": "fed2dd61e8be93101449cd87",
+      "name": "pillow",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "unresolved declaration; no installed version inferred"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "app.py"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "direct"
+        }
+      ],
+      "purl": "pkg:pypi/pillow"
+    },
+    {
+      "type": "application",
+      "bom-ref": "root:source-project",
+      "name": "."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "836f2ab59ebfe8438c8a4659",
+      "dependsOn": []
+    },
+    {
+      "ref": "fed2dd61e8be93101449cd87",
+      "dependsOn": []
+    },
+    {
+      "ref": "root:source-project",
+      "dependsOn": [
+        "836f2ab59ebfe8438c8a4659",
+        "fed2dd61e8be93101449cd87"
+      ]
+    },
+    {
+      "ref": "scan:6de193a8-101f-4ab9-8fe6-ada20762b150",
+      "dependsOn": [
+        "root:source-project"
+      ]
+    }
+  ]
+}

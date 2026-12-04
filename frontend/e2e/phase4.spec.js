@@ -74,7 +74,7 @@ for (const width of [390, 768, 1440]) {
       await page.goto(path); await expect(page.locator('main')).toBeVisible();
       await page.waitForTimeout(250); await noOverflow(page);
     }
-    await page.screenshot({ path: `../docs/test-results/phase4-settings-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase4-settings-${width}.png`, fullPage: true });
   });
 }
 

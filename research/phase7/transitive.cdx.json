@@ -1,0 +1,208 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:f12f1243-7ff4-4b16-8000-6d08ed33ffb8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T12:45:26.988078+00:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "scan:6856ec72-6029-44bb-a599-5b617e0a5b88",
+      "name": "Phase7 verification transitive"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "DepTrust AI",
+          "version": "0.7.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "deptrust:scan_id",
+        "value": "6856ec72-6029-44bb-a599-5b617e0a5b88"
+      },
+      {
+        "name": "deptrust:observed_at",
+        "value": "2026-12-04T12:45:08.861900+00:00"
+      },
+      {
+        "name": "deptrust:coverage",
+        "value": "{\"components\": 3, \"files_analyzed\": 1, \"outbound_disclosure\": \"Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services.\", \"partial\": true, \"source_retained\": false, \"unresolved_imports\": 0, \"unverified_components\": 0, \"verified_unique_identities\": 3}"
+      },
+      {
+        "name": "deptrust:limitations",
+        "value": "Declared/lock-evidenced inventory only; source imports have no inferred installed version. No full package-manager resolution, installation or execution."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "d9d06c59eb26368eafa24a13",
+      "name": "express",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "resolved/declared exact"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "package-lock.json"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "resolved"
+        },
+        {
+          "name": "deptrust:license_source",
+          "value": "Unverified lockfile declaration"
+        },
+        {
+          "name": "deptrust:hash_source",
+          "value": "Declared lockfile integrity; package bytes were not downloaded"
+        }
+      ],
+      "version": "4.17.1",
+      "purl": "pkg:npm/express@4.17.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "98727d3bbf51aa5ba9851adcc365ff19387793db55bfc61ca326382a487858331460a45952ad21d68d30dabaebc41a8ced5a1e515aa06f6ef19443174e762de2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ba60d889e47fd768cc5f6737",
+      "name": "body-parser",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "resolved/declared exact"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "package-lock.json"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "resolved"
+        },
+        {
+          "name": "deptrust:license_source",
+          "value": "Unverified lockfile declaration"
+        },
+        {
+          "name": "deptrust:hash_source",
+          "value": "Declared lockfile integrity; package bytes were not downloaded"
+        }
+      ],
+      "version": "1.19.0",
+      "purl": "pkg:npm/body-parser@1.19.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "76110fb3bd943db0e701027d64a30d4cfea9b496a2a2784fe5c05be78d675cf956eb425ea68f5157f6b87d7e17596f42b8534adb692b86b8f5fab83389f342b3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "170dc696273172dfc11021f7",
+      "name": "qs",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "deptrust:version_evidence",
+          "value": "resolved/declared exact"
+        },
+        {
+          "name": "deptrust:file",
+          "value": "package-lock.json"
+        },
+        {
+          "name": "deptrust:roles",
+          "value": "resolved"
+        },
+        {
+          "name": "deptrust:license_source",
+          "value": "Unverified lockfile declaration"
+        },
+        {
+          "name": "deptrust:hash_source",
+          "value": "Declared lockfile integrity; package bytes were not downloaded"
+        }
+      ],
+      "version": "6.7.0",
+      "purl": "pkg:npm/qs@6.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "54274144d1535f57f213b35be85628511a3f48f7bad9009a032cc9bd48f045a22c73e35e3c112788796fc459a65f9ebe1d9a61206b55d177828ab06da43ad3c9"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "root:package-lock.json",
+      "name": "controlled-partial-excerpt"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "d9d06c59eb26368eafa24a13",
+      "dependsOn": [
+        "ba60d889e47fd768cc5f6737"
+      ]
+    },
+    {
+      "ref": "ba60d889e47fd768cc5f6737",
+      "dependsOn": [
+        "170dc696273172dfc11021f7"
+      ]
+    },
+    {
+      "ref": "170dc696273172dfc11021f7",
+      "dependsOn": []
+    },
+    {
+      "ref": "root:package-lock.json",
+      "dependsOn": [
+        "d9d06c59eb26368eafa24a13"
+      ]
+    },
+    {
+      "ref": "scan:6856ec72-6029-44bb-a599-5b617e0a5b88",
+      "dependsOn": [
+        "root:package-lock.json"
+      ]
+    }
+  ]
+}

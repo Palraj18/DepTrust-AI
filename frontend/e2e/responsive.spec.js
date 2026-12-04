@@ -46,7 +46,7 @@ for (const width of widths) for (const theme of ['light', 'dark']) {
     await menu.locator('div').first().evaluate((el) => { el.textContent = 'a-very-long-student-account-address-for-responsive-audit@example.test'; });
     const bounds = await menu.boundingBox();
     if (bounds.x < 0 || bounds.x + bounds.width > width + 1) failures.push({ path: 'account-menu', bounds });
-    if ([320, 768, 1440].includes(width)) await page.screenshot({ path: `../docs/test-results/phase4-1-menu-after-${width}-${theme}.png`, fullPage: true });
+    if ([320, 768, 1440].includes(width)) await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase4-1-menu-after-${width}-${theme}.png`, fullPage: true });
     await page.keyboard.press('Escape');
     await expect(menu).not.toBeVisible();
     await expect(page.getByLabel('My account menu', { exact: true })).toBeFocused();

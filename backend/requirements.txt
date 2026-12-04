@@ -7,3 +7,13 @@ pydantic-settings==2.16.4
 packaging==26.4
 python-multipart==0.0.34
 PyJWT[crypto]==2.15.1
+
+# Phase 7 bounded static analysis and schema-validated exports.
+tree-sitter==0.27.0
+tree-sitter-javascript==0.25.0
+tree-sitter-typescript==0.23.2
+networkx==3.6.1
+PyYAML==6.0.4
+semantic-version==2.10.0
+packageurl-python==0.17.6
+jsonschema==4.26.0

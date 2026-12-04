@@ -1,0 +1,38 @@
+[
+  {
+    "files": 3,
+    "bytes": 81,
+    "components": 3,
+    "wall_ms": [
+      837.04,
+      900.34,
+      769.58
+    ],
+    "memory_limit_applied": true,
+    "method": "isolated parser incl process startup; controlled generated identifiers, no network"
+  },
+  {
+    "files": 40,
+    "bytes": 1110,
+    "components": 40,
+    "wall_ms": [
+      805.09,
+      761.48,
+      753.03
+    ],
+    "memory_limit_applied": true,
+    "method": "isolated parser incl process startup; controlled generated identifiers, no network"
+  },
+  {
+    "files": 100,
+    "bytes": 2790,
+    "components": 100,
+    "wall_ms": [
+      767.94,
+      755.77,
+      794.08
+    ],
+    "memory_limit_applied": true,
+    "method": "isolated parser incl process startup; controlled generated identifiers, no network"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "phase": 7,
+  "status": "implementation and verification in progress",
+  "preserved_active_model": "synthetic-naming-v1",
+  "completed": [
+    "Phase6.1 checkpoint aa75d34 and before-phase7.zip",
+    "Bounded subprocess source/manifest/lock parsers",
+    "Secure ZIP and pinned GitHub snapshot intake",
+    "Evidence graph, similarity, verified upgrades, conflicts, CycloneDX export, owner comparison",
+    "Frontend scanner/graph/history/explanations integration",
+    "Remote source-type-only constraint migration applied",
+    "63 parser/security tests passing",
+    "41 original frontend tests passing"
+  ],
+  "pending": [
+    "Expanded integration and auth race tests",
+    "Actual registry/GitHub/Supabase examples",
+    "Browser scenarios and screenshots",
+    "Performance measurements",
+    "Full lint/tests/build",
+    "Final documentation/version/checkpoint"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "scan_id": "6de193a8-101f-4ab9-8fe6-ada20762b150",
+  "result_index": 0,
+  "assessment": {
+    "schema_version": 1,
+    "available": true,
+    "fallback_reason": null,
+    "error": null,
+    "model_version": "synthetic-naming-v1",
+    "algorithm": "Random Forest",
+    "target": "generated naming variant versus unaltered registry-listed reference",
+    "experimental": true,
+    "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+    "ecosystem": "PyPI",
+    "name": "requests",
+    "state": "uncertain",
+    "synthetic_variant_probability": 0.4316715738764871,
+    "threshold": 0.5,
+    "abstention_half_width": 0.1,
+    "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+    "limitations": [
+      "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+      "A registry-listed reference is not a benign label; generated variants can also be registered.",
+      "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+      "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+      "Family-heldout synthetic evaluation is not independent real-world validation.",
+      "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+      "No case is declared safe or malicious from this model."
+    ],
+    "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+    "out_of_range_features": [
+      "nearest_anchor_distance",
+      "anchor_jaro_winkler"
+    ],
+    "shap": {
+      "method": "TreeExplainer interventional",
+      "scale": "synthetic-positive probability",
+      "base_value": 0.49591562925168936,
+      "model_output": 0.4316715738764871,
+      "additivity_error": 8.383450600391029e-10,
+      "contributions": [
+        {
+          "feature": "name_length",
+          "value": 8.0,
+          "contribution": -0.0008798086225851875
+        },
+        {
+          "feature": "entropy_bits",
+          "value": 2.5,
+          "contribution": 0.0020975320185243618
+        },
+        {
+          "feature": "digit_ratio",
+          "value": 0.0,
+          "contribution": 0.0016654115233905031
+        },
+        {
+          "feature": "separator_ratio",
+          "value": 0.0,
+          "contribution": 0.0014754433004782186
+        },
+        {
+          "feature": "hyphen_count",
+          "value": 0.0,
+          "contribution": 0.0004901932979919366
+        },
+        {
+          "feature": "underscore_count",
+          "value": 0.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "token_count",
+          "value": 1.0,
+          "contribution": 0.000666776048092288
+        },
+        {
+          "feature": "longest_token",
+          "value": 8.0,
+          "contribution": -0.002819247900333721
+        },
+        {
+          "feature": "unique_character_ratio",
+          "value": 0.75,
+          "contribution": 0.00523631852638573
+        },
+        {
+          "feature": "vowel_ratio",
+          "value": 0.375,
+          "contribution": -0.013901858075314522
+        },
+        {
+          "feature": "adjacent_repeat_count",
+          "value": 0.0,
+          "contribution": -0.024272602664495935
+        },
+        {
+          "feature": "triple_repeat",
+          "value": 0.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nearest_anchor_distance",
+          "value": 0.0,
+          "contribution": -0.031827687168515695
+        },
+        {
+          "feature": "anchor_jaro_winkler",
+          "value": 1.0,
+          "contribution": -0.002717774513257609
+        },
+        {
+          "feature": "starts_py",
+          "value": 0.0,
+          "contribution": 0.00032695532718207687
+        },
+        {
+          "feature": "ends_utils",
+          "value": 0.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "scope_present",
+          "value": 0.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "scope_length",
+          "value": 0.0,
+          "contribution": 0.0
+        },
+        {
+          "feature": "ecosystem_npm",
+          "value": 0.0,
+          "contribution": 0.00021629436560033355
+        }
+      ],
+      "summary": "nearest anchor distance decreased the model score; adjacent repeat count decreased the model score; vowel ratio decreased the model score",
+      "limitations": "SHAP explains this model relative to its training background. It is not causal proof or evidence of malicious intent."
+    },
+    "cache_hit": false,
+    "processing_ms": 16.935099964030087
+  },
+  "original_report_changed": false,
+  "note": "On-demand naming explanation for this stored identity. Registry/advisory timestamps retain their original values."
+}

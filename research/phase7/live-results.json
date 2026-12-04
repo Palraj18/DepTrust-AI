@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "check": "source",
+      "passed": true,
+      "wall_ms": 3029.25,
+      "processing_ms": 1108.5478000459261,
+      "components": 2
+    },
+    {
+      "check": "transitive",
+      "passed": true,
+      "wall_ms": 5525.45,
+      "processing_ms": 4162.572400004137,
+      "components": 3
+    },
+    {
+      "check": "zip_scan_saved",
+      "passed": true,
+      "ignored_files": 1
+    },
+    {
+      "check": "github_public_snapshot",
+      "passed": true,
+      "commit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+      "coverage": {
+        "files_analyzed": 6,
+        "components": 3,
+        "verified_unique_identities": 3,
+        "unverified_components": 0,
+        "unresolved_imports": 1,
+        "partial": true,
+        "source_retained": false,
+        "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+      },
+      "wall_ms": 6256.22
+    },
+    {
+      "check": "owner_graph_sbom_comparison_shap_cross_account_denied",
+      "passed": true,
+      "reports": 4
+    }
+  ],
+  "all_passed": true
+}

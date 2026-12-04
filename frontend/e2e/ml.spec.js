@@ -29,13 +29,13 @@ for (const width of [390, 768, 1440]) for (const theme of ['light', 'dark']) {
     await page.locator('[aria-label="SHAP waterfall contributions"] button').first().click();
     await expect(page.getByRole('status').filter({ hasText: 'not malicious intent' })).toBeVisible();
     await page.getByLabel('Visible SHAP factors').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `../docs/test-results/phase6-shap-${width}-${theme}.png`, fullPage: false });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase6-shap-${width}-${theme}.png`, fullPage: false });
     const violations = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
     await page.keyboard.press('Escape');
     await page.goto('/research'); await expect(page.getByText('Random Forest (selected)', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.screenshot({ path: `../docs/test-results/phase6-models-${width}-${theme}.png`, fullPage: true });
+    await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase6-models-${width}-${theme}.png`, fullPage: true });
     expect(errors).toEqual([]);
   });
 }

@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="DEPTRUST_", env_file=ROOT / ".env", extra="ignore", hide_input_in_errors=True
+        env_prefix="DEPTRUST_",
+        env_file=ROOT / ".env",
+        extra="ignore",
+        hide_input_in_errors=True,
     )
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -32,6 +35,21 @@ class Settings(BaseSettings):
     report_ttl_seconds: float = Field(1800, ge=1, le=86_400)
     max_reports: int = Field(128, ge=1, le=1024)
     max_report_bytes: int = Field(33_554_432, ge=1024, le=134_217_728)
+    max_active_requests: int = Field(16, ge=4, le=64)
+    project_request_bytes: int = Field(8_388_608, ge=1_048_576, le=16_777_216)
+    project_zip_bytes: int = Field(4_194_304, ge=1024, le=8_388_608)
+    project_uncompressed_bytes: int = Field(8_388_608, ge=1024, le=33_554_432)
+    project_file_bytes: int = Field(262144, ge=1024, le=1048576)
+    project_max_files: int = Field(100, ge=1, le=200)
+    project_archive_entries: int = Field(3000, ge=1, le=10000)
+    project_directory_depth: int = Field(15, ge=1, le=40)
+    project_max_components: int = Field(1200, ge=10, le=5000)
+    project_memory_bytes: int = Field(268435456, ge=100663296, le=536870912)
+    project_parse_seconds: float = Field(8, ge=1, le=20)
+    project_active_scans: int = Field(2, ge=1, le=4)
+    project_suggestion_checks: int = Field(12, ge=0, le=30)
+    project_upgrade_checks: int = Field(6, ge=0, le=20)
+    project_intelligence_seconds: float = Field(20, ge=1, le=40)
     rules_enabled: bool = True
     recent_release_days: int = Field(30, ge=1, le=365)
     recent_release_weight: int = Field(10, ge=0, le=100)
@@ -48,14 +66,20 @@ class Settings(BaseSettings):
     @classmethod
     def intended_project_only(cls, value: str) -> str:
         if value.rstrip("/") != "https://kwkyzvpiuqieoyxiinxe.supabase.co":
-            raise ValueError("Only the intended DepTrust-AI Supabase project is supported")
+            raise ValueError(
+                "Only the intended DepTrust-AI Supabase project is supported"
+            )
         return value.rstrip("/")
 
     @field_validator("supabase_publishable_key", "supabase_secret_key")
     @classmethod
     def modern_keys_only(cls, value: SecretStr, info) -> SecretStr:
         raw = value.get_secret_value()
-        prefix = "sb_publishable_" if info.field_name == "supabase_publishable_key" else "sb_secret_"
+        prefix = (
+            "sb_publishable_"
+            if info.field_name == "supabase_publishable_key"
+            else "sb_secret_"
+        )
         if raw and not raw.startswith(prefix):
             raise ValueError("Use the appropriate modern Supabase API key")
         return value
@@ -70,7 +94,12 @@ class Settings(BaseSettings):
             if (
                 parsed.scheme not in {"http", "https"}
                 or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
-                or parsed.path or parsed.query or parsed.fragment or parsed.username
+                or parsed.path
+                or parsed.query
+                or parsed.fragment
+                or parsed.username
             ):
-                raise ValueError("Phase 2 permits explicit loopback frontend origins only")
+                raise ValueError(
+                    "Phase 2 permits explicit loopback frontend origins only"
+                )
         return origins

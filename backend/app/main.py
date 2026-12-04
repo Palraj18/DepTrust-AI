@@ -30,6 +30,8 @@ from .models import (
 )
 from .parsers import parse_manifest, parse_manual
 from .private_scans import PrivateScans
+from .project.pipeline import ProjectPipeline
+from .project.routes import router as project_router
 from .reports import export_csv
 from .research import research_summary
 from .service import Scanner
@@ -60,6 +62,7 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
             application.state.token_verifier = TokenVerifier(identity_client, settings)
             application.state.history = history_repository or SupabaseHistory(identity_client, settings)
             application.state.private_scans = PrivateScans(application.state.history, settings)
+            application.state.project_scanner = ProjectPipeline(application.state.scanner, application.state.private_scans, settings)
             yield
 
     app = FastAPI(
@@ -72,6 +75,7 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
     )
     app.state.settings = settings
     app.include_router(ml_router)
+    app.include_router(project_router)
     app.add_middleware(LocalBoundary, settings=settings)
     app.add_middleware(RequestLimits, settings=settings)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False,
@@ -159,7 +163,7 @@ def create_app(settings: Settings | None = None, *, transport: httpx.AsyncBaseTr
     async def history(request: Request, user: Annotated[Identity, Depends(require_user)],
                       limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0, le=100000),
                       q: str = Query("", max_length=128),
-                      source: Literal["", "manual", "package.json", "requirements.txt"] = "",
+                      source: Literal["", "manual", "package.json", "requirements.txt", "source_code", "files", "project_zip", "github", "manifest", "lockfile"] = "",
                       category: Literal["", "vulnerable", "malicious", "missing", "partial"] = ""):
         return await request.app.state.history.list(user, limit=limit, offset=offset, query=q, source=source, category=category)
 

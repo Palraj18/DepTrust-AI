@@ -1,0 +1,2842 @@
+{
+  "schema_version": 2,
+  "project": {
+    "schema_version": 1,
+    "scan_type": "lockfile",
+    "repository": null,
+    "archive": null,
+    "graph": {
+      "schema_version": 1,
+      "nodes": [
+        {
+          "id": "root:package-lock.json",
+          "kind": "project",
+          "name": "controlled-partial-excerpt",
+          "file": "package-lock.json",
+          "ecosystem": null,
+          "version": null,
+          "roles": [],
+          "evidence_files": [
+            "package-lock.json"
+          ],
+          "depth": 0,
+          "path": [
+            "root:package-lock.json"
+          ]
+        },
+        {
+          "id": "d9d06c59eb26368eafa24a13",
+          "kind": "package",
+          "name": "express",
+          "ecosystem": "npm",
+          "version": "4.17.1",
+          "requested": "4.17.1",
+          "reference_kind": "exact",
+          "file": "package-lock.json",
+          "instance": "node_modules/express",
+          "roles": [
+            "resolved"
+          ],
+          "contexts": [
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "4.17.1",
+              "declared_name": "express",
+              "extras": [],
+              "marker": null
+            },
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "4.17.1",
+              "declared_name": "express",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:npm/express@4.17.1",
+          "declared_integrity": "sha512-mHJ9O79RqluphRrcw2X/GTh3k9tVv8YcoyY4Kkh4WDMUYKRZUq0h1o0w2rrrxBqM7VoeUVqgb27xlEMXTnYt4g==",
+          "declared_license": "MIT",
+          "depth": 1,
+          "path": [
+            "root:package-lock.json",
+            "d9d06c59eb26368eafa24a13"
+          ],
+          "result_index": 0,
+          "security_state": "vulnerable",
+          "ml_state": "uncertain"
+        },
+        {
+          "id": "ba60d889e47fd768cc5f6737",
+          "kind": "package",
+          "name": "body-parser",
+          "ecosystem": "npm",
+          "version": "1.19.0",
+          "requested": "1.19.0",
+          "reference_kind": "exact",
+          "file": "package-lock.json",
+          "instance": "node_modules/body-parser",
+          "roles": [
+            "resolved"
+          ],
+          "contexts": [
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "1.19.0",
+              "declared_name": "body-parser",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:npm/body-parser@1.19.0",
+          "declared_integrity": "sha512-dhEPs72UPbDnAQJ9ZKMNTP6ptJaionhP5cBb541nXPlW60Jepo9RV/a4fX4XWW9CuFNK22krhrj1+rgzifNCsw==",
+          "declared_license": "MIT",
+          "depth": 2,
+          "path": [
+            "root:package-lock.json",
+            "d9d06c59eb26368eafa24a13",
+            "ba60d889e47fd768cc5f6737"
+          ],
+          "result_index": 1,
+          "security_state": "vulnerable",
+          "ml_state": "uncertain"
+        },
+        {
+          "id": "170dc696273172dfc11021f7",
+          "kind": "package",
+          "name": "qs",
+          "ecosystem": "npm",
+          "version": "6.7.0",
+          "requested": "6.7.0",
+          "reference_kind": "exact",
+          "file": "package-lock.json",
+          "instance": "node_modules/qs",
+          "roles": [
+            "resolved"
+          ],
+          "contexts": [
+            {
+              "file": "package-lock.json",
+              "line": null,
+              "statement": null,
+              "requested": "6.7.0",
+              "declared_name": "qs",
+              "extras": [],
+              "marker": null
+            }
+          ],
+          "purl": "pkg:npm/qs@6.7.0",
+          "declared_integrity": "sha512-VCdBRNFTX1fyE7Nb6FYoURo/SPe62QCaAyzJvUjwRaIsc+NePBEniHlvxFmmX56+HZphIGtV0XeCirBtpDrTyQ==",
+          "declared_license": "BSD-3-Clause",
+          "depth": 3,
+          "path": [
+            "root:package-lock.json",
+            "d9d06c59eb26368eafa24a13",
+            "ba60d889e47fd768cc5f6737",
+            "170dc696273172dfc11021f7"
+          ],
+          "result_index": 2,
+          "security_state": "vulnerable",
+          "ml_state": "uncertain"
+        }
+      ],
+      "edges": [
+        {
+          "source": "d9d06c59eb26368eafa24a13",
+          "target": "ba60d889e47fd768cc5f6737",
+          "relation": "lock_dependency",
+          "roles": [
+            "transitive"
+          ],
+          "requested": "1.19.0"
+        },
+        {
+          "source": "ba60d889e47fd768cc5f6737",
+          "target": "170dc696273172dfc11021f7",
+          "relation": "lock_dependency",
+          "roles": [
+            "transitive"
+          ],
+          "requested": "6.7.0"
+        },
+        {
+          "source": "root:package-lock.json",
+          "target": "d9d06c59eb26368eafa24a13",
+          "relation": "manifest_lock",
+          "roles": [
+            "direct"
+          ],
+          "requested": "4.17.1"
+        }
+      ],
+      "cycles": [],
+      "imports": [],
+      "issues": [],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "bytes": 753,
+          "sha256": "0e712ce154705b7270c4cb417979e93f03d341bbdadb4661dbec56636f28a39b",
+          "status": "parsed",
+          "format_version": 3
+        }
+      ],
+      "limitations": [
+        "Relationships come only from declarations/imports/lockfiles; this is not a package-manager resolver.",
+        "Unreachable packages have unknown depth, not invented root relationships."
+      ],
+      "parse_duration_ms": 0.0,
+      "worker_memory_limit_applied": true
+    },
+    "conflicts": [],
+    "intelligence": {
+      "suggestions": [],
+      "upgrades": [
+        {
+          "result_index": 0,
+          "package": "express",
+          "from_version": "4.17.1",
+          "candidate_version": "4.19.2",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": false,
+          "original_advisory_ids": [
+            "GHSA-qw6h-vgh9-j6wx",
+            "GHSA-rv95-896h-c2vc"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-qw6h-vgh9-j6wx"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/express",
+              "verified_at": "2026-12-04T12:45:08.160582Z",
+              "http_status": 200,
+              "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+              "cached": true,
+              "cache_age_seconds": 0.734012,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:08.895597Z",
+              "http_status": 200,
+              "response_sha256": "74276b8c6c4de620dd207751b659a029fa8a506426fceafbc5e60daf545b8eb1",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13"
+            ]
+          ],
+          "direct_or_transitive": [
+            "1"
+          ]
+        },
+        {
+          "result_index": 0,
+          "package": "express",
+          "from_version": "4.17.1",
+          "candidate_version": "5.0.0-beta.3",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": true,
+          "original_advisory_ids": [
+            "GHSA-qw6h-vgh9-j6wx",
+            "GHSA-rv95-896h-c2vc"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-qw6h-vgh9-j6wx"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/express",
+              "verified_at": "2026-12-04T12:45:08.160582Z",
+              "http_status": 200,
+              "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+              "cached": true,
+              "cache_age_seconds": 1.223312,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:09.383894Z",
+              "http_status": 200,
+              "response_sha256": "74276b8c6c4de620dd207751b659a029fa8a506426fceafbc5e60daf545b8eb1",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13"
+            ]
+          ],
+          "direct_or_transitive": [
+            "1"
+          ]
+        },
+        {
+          "result_index": 0,
+          "package": "express",
+          "from_version": "4.17.1",
+          "candidate_version": "5.0.0",
+          "candidate_exists": true,
+          "advisory_state": "no_known_advisories",
+          "verified_no_matching_advisories": true,
+          "major_change": true,
+          "original_advisory_ids": [
+            "GHSA-qw6h-vgh9-j6wx",
+            "GHSA-rv95-896h-c2vc"
+          ],
+          "remaining_advisory_ids": [],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/express",
+              "verified_at": "2026-12-04T12:45:08.160582Z",
+              "http_status": 200,
+              "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+              "cached": true,
+              "cache_age_seconds": 1.729085,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:09.890573Z",
+              "http_status": 200,
+              "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13"
+            ]
+          ],
+          "direct_or_transitive": [
+            "1"
+          ]
+        },
+        {
+          "result_index": 1,
+          "package": "body-parser",
+          "from_version": "1.19.0",
+          "candidate_version": "1.20.3",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": false,
+          "original_advisory_ids": [
+            "GHSA-27r3-jxmh-p828",
+            "GHSA-qwcr-r2fm-qrc7",
+            "GHSA-v422-hmwv-36x6"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-27r3-jxmh-p828",
+            "GHSA-v422-hmwv-36x6"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/body-parser",
+              "verified_at": "2026-12-04T12:45:08.162583Z",
+              "http_status": 200,
+              "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+              "cached": true,
+              "cache_age_seconds": 2.101338,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:10.263921Z",
+              "http_status": 200,
+              "response_sha256": "a4863e273f1642219cdfdd7685f5446b69328bf0c81a120e5813951d6d767ab9",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13",
+              "ba60d889e47fd768cc5f6737"
+            ]
+          ],
+          "direct_or_transitive": [
+            "2"
+          ]
+        },
+        {
+          "result_index": 1,
+          "package": "body-parser",
+          "from_version": "1.19.0",
+          "candidate_version": "2.3.0",
+          "candidate_exists": true,
+          "advisory_state": "matched",
+          "verified_no_matching_advisories": false,
+          "major_change": true,
+          "original_advisory_ids": [
+            "GHSA-27r3-jxmh-p828",
+            "GHSA-qwcr-r2fm-qrc7",
+            "GHSA-v422-hmwv-36x6"
+          ],
+          "remaining_advisory_ids": [
+            "GHSA-27r3-jxmh-p828"
+          ],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/body-parser",
+              "verified_at": "2026-12-04T12:45:08.162583Z",
+              "http_status": 200,
+              "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+              "cached": true,
+              "cache_age_seconds": 2.534319,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:10.696902Z",
+              "http_status": 200,
+              "response_sha256": "1c4e9091546f09afa99ccb18ea0901610bea11c61bed7739338fa83415fbee1d",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13",
+              "ba60d889e47fd768cc5f6737"
+            ]
+          ],
+          "direct_or_transitive": [
+            "2"
+          ]
+        },
+        {
+          "result_index": 1,
+          "package": "body-parser",
+          "from_version": "1.19.0",
+          "candidate_version": "2.4.0",
+          "candidate_exists": true,
+          "advisory_state": "no_known_advisories",
+          "verified_no_matching_advisories": true,
+          "major_change": true,
+          "original_advisory_ids": [
+            "GHSA-27r3-jxmh-p828",
+            "GHSA-qwcr-r2fm-qrc7",
+            "GHSA-v422-hmwv-36x6"
+          ],
+          "remaining_advisory_ids": [],
+          "declared_constraint_compatible": false,
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/body-parser",
+              "verified_at": "2026-12-04T12:45:08.162583Z",
+              "http_status": 200,
+              "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+              "cached": true,
+              "cache_age_seconds": 2.948319,
+              "details": {
+                "attempts": 1
+              }
+            },
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://api.osv.dev/v1/query",
+              "verified_at": "2026-12-04T12:45:11.110902Z",
+              "http_status": 200,
+              "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "recommendation": "Manually review this verified boundary and test compatibility. No guarantee of overall safety or absence of undisclosed vulnerabilities.",
+          "dependency_paths": [
+            [
+              "root:package-lock.json",
+              "d9d06c59eb26368eafa24a13",
+              "ba60d889e47fd768cc5f6737"
+            ]
+          ],
+          "direct_or_transitive": [
+            "2"
+          ]
+        }
+      ],
+      "partial": true,
+      "similarity_checks": 0,
+      "upgrade_checks": 6,
+      "limits": {
+        "similarity_checks": 12,
+        "upgrade_checks": 6
+      }
+    },
+    "coverage": {
+      "files_analyzed": 1,
+      "components": 3,
+      "verified_unique_identities": 3,
+      "unverified_components": 0,
+      "unresolved_imports": 0,
+      "partial": true,
+      "source_retained": false,
+      "outbound_disclosure": "Only dependency ecosystem/name and exact version where known are sent to npm, PyPI and OSV. Public GitHub repository metadata/blobs are fetched from api.github.com only. No uploaded source is sent to AI services."
+    }
+  },
+  "scan_name": "Phase7 verification transitive",
+  "scan_id": "6856ec72-6029-44bb-a599-5b617e0a5b88",
+  "scanned_at": "2026-12-04T12:45:08.861900Z",
+  "scanner_version": "0.2.0",
+  "strategy": "hybrid",
+  "ai_generated_origin": false,
+  "origin_limitations": "AI origin is caller-declared, not independently authenticated. Absence does not prove hallucination.",
+  "source_type": "lockfile",
+  "source_sha256": "9e55ee2be64fcc42e5d2d3cd963716f912582e051006450f6dd82ca6ca29507d",
+  "summary": {
+    "total_dependencies": 3,
+    "total_declarations": 4,
+    "registry": {
+      "exists": 3
+    },
+    "versions": {
+      "exists": 3
+    },
+    "vulnerable_dependencies": 3,
+    "reported_malicious_dependencies": 0,
+    "unique_advisories": 10,
+    "suspicious_findings": 0,
+    "uncertain_findings": 0,
+    "unsupported_dependencies": 0,
+    "partial_failures": 0
+  },
+  "results": [
+    {
+      "dependency": {
+        "ecosystem": "npm",
+        "name": "express",
+        "requested": "4.17.1",
+        "exact_version": "4.17.1",
+        "reference_kind": "exact",
+        "contexts": [
+          {
+            "source": "package-lock.json",
+            "declared_name": "express",
+            "requested": "4.17.1",
+            "line": null,
+            "extras": [],
+            "marker": null
+          },
+          {
+            "source": "package-lock.json",
+            "declared_name": "express",
+            "requested": "4.17.1",
+            "line": null,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "exists",
+        "error": null,
+        "metadata": {
+          "name": "express",
+          "latest_version": "5.3.0",
+          "matched_version": "4.17.1",
+          "available_versions": [
+            "1.0.0",
+            "1.0.1",
+            "0.14.1",
+            "0.14.0",
+            "1.0.2",
+            "1.0.3",
+            "1.0.4",
+            "1.0.5",
+            "1.0.6",
+            "1.0.7",
+            "1.0.8",
+            "2.0.0",
+            "2.1.0",
+            "2.1.1",
+            "2.2.0",
+            "2.2.1",
+            "2.2.2",
+            "2.3.0",
+            "2.3.1",
+            "2.3.2",
+            "2.3.3",
+            "2.3.4",
+            "2.3.5",
+            "2.3.6",
+            "2.3.7",
+            "2.3.8",
+            "2.3.9",
+            "2.3.10",
+            "2.3.11",
+            "2.3.12",
+            "2.4.0",
+            "2.4.1",
+            "2.4.2",
+            "2.4.3",
+            "2.4.4",
+            "2.4.5",
+            "2.4.6",
+            "2.4.7",
+            "2.5.0",
+            "2.5.1",
+            "2.5.2",
+            "2.5.3",
+            "2.5.4",
+            "2.5.5",
+            "2.5.6",
+            "2.5.7",
+            "2.5.8",
+            "2.5.9",
+            "2.5.10",
+            "2.5.11",
+            "3.0.0",
+            "3.0.1",
+            "3.0.2",
+            "3.0.3",
+            "3.0.4",
+            "3.0.5",
+            "3.0.6",
+            "3.1.0",
+            "3.1.1",
+            "3.1.2",
+            "3.2.0",
+            "3.2.1",
+            "3.2.2",
+            "3.2.3",
+            "3.2.4",
+            "3.2.5",
+            "3.2.6",
+            "3.3.0",
+            "3.3.1",
+            "3.3.2",
+            "3.3.3",
+            "3.3.4",
+            "3.3.5",
+            "3.3.6",
+            "3.0.0-rc3",
+            "1.0.0-beta2",
+            "1.0.0-rc",
+            "2.0.0-beta3",
+            "1.0.0-beta",
+            "3.0.0-alpha4",
+            "2.0.0-beta",
+            "1.0.0-rc3",
+            "3.0.0-rc5",
+            "2.0.0-rc",
+            "2.0.0-beta2",
+            "2.0.0-rc2",
+            "1.0.0-rc4",
+            "2.0.0-rc3",
+            "3.0.0-beta4",
+            "3.0.0-alpha3",
+            "3.0.0-alpha1",
+            "1.0.0-rc2",
+            "3.0.0-alpha2",
+            "3.0.0-beta7",
+            "3.0.0-beta3",
+            "3.0.0-beta1",
+            "3.0.0-alpha5",
+            "3.0.0-beta2",
+            "3.0.0-rc2",
+            "3.0.0-beta6",
+            "3.0.0-rc4",
+            "3.0.0-rc1",
+            "3.3.7",
+            "3.3.8",
+            "3.4.0",
+            "3.4.1",
+            "3.4.2",
+            "3.4.3",
+            "3.4.4",
+            "3.4.5",
+            "3.4.6",
+            "3.4.7",
+            "3.4.8",
+            "4.0.0-rc1",
+            "4.0.0-rc2",
+            "3.5.0",
+            "4.0.0-rc3",
+            "4.0.0-rc4",
+            "3.5.1",
+            "4.0.0",
+            "3.5.2",
+            "4.1.0",
+            "4.1.1",
+            "3.5.3",
+            "4.1.2",
+            "3.6.0",
+            "4.2.0",
+            "3.7.0",
+            "3.8.0",
+            "4.3.0",
+            "4.3.1",
+            "3.8.1",
+            "4.3.2",
+            "3.9.0",
+            "4.4.0",
+            "4.4.1",
+            "3.10.0",
+            "3.10.1",
+            "3.10.2",
+            "3.10.3",
+            "3.10.4",
+            "4.4.2",
+            "3.10.5",
+            "4.4.3",
+            "3.11.0",
+            "4.4.4",
+            "3.12.0",
+            "3.12.1",
+            "4.4.5",
+            "3.13.0",
+            "4.5.0",
+            "4.5.1",
+            "3.14.0",
+            "4.6.0",
+            "4.6.1",
+            "3.15.0",
+            "4.7.0",
+            "3.15.1",
+            "4.7.1",
+            "3.15.2",
+            "4.7.2",
+            "4.7.3",
+            "3.15.3",
+            "4.7.4",
+            "3.16.0",
+            "4.8.0",
+            "3.16.1",
+            "4.8.1",
+            "3.16.2",
+            "4.8.2",
+            "3.16.3",
+            "3.16.4",
+            "4.8.3",
+            "3.16.5",
+            "3.16.6",
+            "4.8.4",
+            "3.16.7",
+            "4.8.5",
+            "3.16.8",
+            "4.8.6",
+            "3.16.9",
+            "4.8.7",
+            "3.16.10",
+            "4.8.8",
+            "3.17.0",
+            "3.17.1",
+            "4.9.0",
+            "3.17.2",
+            "4.9.1",
+            "4.9.2",
+            "3.17.3",
+            "4.9.3",
+            "3.17.4",
+            "4.9.4",
+            "3.17.5",
+            "4.9.5",
+            "3.17.6",
+            "3.17.7",
+            "4.9.6",
+            "4.9.7",
+            "3.17.8",
+            "4.9.8",
+            "3.18.0",
+            "3.18.1",
+            "4.10.0",
+            "3.18.2",
+            "4.10.1",
+            "5.0.0-alpha.1",
+            "3.18.3",
+            "4.10.2",
+            "3.18.4",
+            "4.10.3",
+            "4.10.4",
+            "4.10.5",
+            "3.18.5",
+            "3.18.6",
+            "4.10.6",
+            "4.10.7",
+            "3.19.0",
+            "4.10.8",
+            "4.11.0",
+            "3.19.1",
+            "4.11.1",
+            "3.19.2",
+            "4.11.2",
+            "3.20.0",
+            "4.12.0",
+            "3.20.1",
+            "4.12.1",
+            "4.12.2",
+            "3.20.2",
+            "4.12.3",
+            "3.20.3",
+            "4.12.4",
+            "3.21.0",
+            "4.13.0",
+            "3.21.1",
+            "4.13.1",
+            "5.0.0-alpha.2",
+            "3.21.2",
+            "4.13.2",
+            "4.13.3",
+            "4.13.4",
+            "4.14.0",
+            "4.14.1",
+            "5.0.0-alpha.3",
+            "4.15.0",
+            "5.0.0-alpha.4",
+            "4.15.1",
+            "4.15.2",
+            "5.0.0-alpha.5",
+            "4.15.3",
+            "4.15.4",
+            "4.15.5",
+            "5.0.0-alpha.6",
+            "4.16.0",
+            "4.16.1",
+            "4.16.2",
+            "4.16.3",
+            "4.16.4",
+            "5.0.0-alpha.7",
+            "4.17.0",
+            "4.17.1",
+            "5.0.0-alpha.8",
+            "4.17.2",
+            "5.0.0-beta.1",
+            "4.17.3",
+            "4.18.0",
+            "4.18.1",
+            "4.18.2",
+            "4.18.3",
+            "4.19.0",
+            "4.19.1",
+            "5.0.0-beta.2",
+            "4.19.2",
+            "5.0.0-beta.3",
+            "4.20.0",
+            "5.0.0",
+            "4.21.0",
+            "4.21.1",
+            "5.0.1",
+            "4.21.2",
+            "5.1.0",
+            "4.22.0",
+            "5.2.0",
+            "5.2.1",
+            "4.22.1",
+            "4.22.2",
+            "4.22.3",
+            "5.3.0"
+          ],
+          "versions_truncated": false,
+          "version_count": 290,
+          "description": "Fast, unopinionated, minimalist web framework",
+          "first_release_at": "2010-12-29T19:38:25.450000+00:00",
+          "last_modified_at": "2026-11-07T17:35:30.254000+00:00",
+          "selected_version_published_at": "2019-05-26T04:25:34.606000+00:00",
+          "deprecated": null,
+          "deprecation_scope": "assessed_version",
+          "repository_url": null
+        },
+        "evidence": [
+          {
+            "source": "registry.npmjs.org",
+            "source_url": "https://registry.npmjs.org/express",
+            "verified_at": "2026-12-04T12:45:08.160582Z",
+            "http_status": 200,
+            "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "matched",
+        "assessed_version": "4.17.1",
+        "scope": "exact_version",
+        "advisories": [
+          {
+            "advisory_id": "GHSA-qw6h-vgh9-j6wx",
+            "aliases": [
+              "CVE-2024-43796"
+            ],
+            "summary": "express vulnerable to XSS via response.redirect()",
+            "references": [
+              "https://github.com/expressjs/express/security/advisories/GHSA-qw6h-vgh9-j6wx",
+              "https://nvd.nist.gov/vuln/detail/CVE-2024-43796",
+              "https://github.com/expressjs/express/commit/54271f69b511fea198471e6ff3400ab805d6b553",
+              "https://github.com/expressjs/express"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "express",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/express"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "4.20.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "express",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/express"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "5.0.0-alpha.1"
+                      },
+                      {
+                        "fixed": "5.0.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:L"
+              }
+            ],
+            "fixed_versions": [
+              "4.20.0",
+              "5.0.0"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx",
+                "verified_at": "2026-12-04T12:45:08.301323Z",
+                "http_status": 200,
+                "response_sha256": "80c167a44c54480d547aac3ed7c400a2393e01e8ef85bc5ba1e6bb8c9e0a48c2",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-qw6h-vgh9-j6wx",
+                  "queried_version": "4.17.1",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-rv95-896h-c2vc",
+            "aliases": [
+              "CVE-2024-29041"
+            ],
+            "summary": "Express.js Open Redirect in malformed URLs",
+            "references": [
+              "https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc",
+              "https://nvd.nist.gov/vuln/detail/CVE-2024-29041",
+              "https://github.com/koajs/koa/issues/1800",
+              "https://github.com/expressjs/express/pull/5539",
+              "https://github.com/expressjs/express/commit/0867302ddbde0e9463d0564fea5861feb708c2dd",
+              "https://github.com/expressjs/express/commit/0b746953c4bd8e377123527db11f9cd866e39f94",
+              "https://expressjs.com/en/4x/api.html",
+              "https://github.com/expressjs/express"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "express",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/express"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "4.19.2"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "express",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/express"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "5.0.0-alpha.1"
+                      },
+                      {
+                        "fixed": "5.0.0-beta.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              }
+            ],
+            "fixed_versions": [
+              "4.19.2",
+              "5.0.0-beta.3"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+                "verified_at": "2026-12-04T12:45:08.301323Z",
+                "http_status": 200,
+                "response_sha256": "80c167a44c54480d547aac3ed7c400a2393e01e8ef85bc5ba1e6bb8c9e0a48c2",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-rv95-896h-c2vc",
+                  "queried_version": "4.17.1",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "api.osv.dev",
+            "source_url": "https://api.osv.dev/v1/query",
+            "verified_at": "2026-12-04T12:45:08.301323Z",
+            "http_status": 200,
+            "response_sha256": "80c167a44c54480d547aac3ed7c400a2393e01e8ef85bc5ba1e6bb8c9e0a48c2",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/express",
+              "verified_at": "2026-12-04T12:45:08.160582Z",
+              "http_status": 200,
+              "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_exists",
+          "severity": "info",
+          "explanation": "The declared exact version is listed in current registry metadata.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/express",
+              "verified_at": "2026-12-04T12:45:08.160582Z",
+              "http_status": 200,
+              "response_sha256": "9d72d20bed90fb09764c9c52f68321efd88702669d1e2e1959f6ac138399cd7a",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Availability of release files and their security are separate checks.",
+          "recommended_action": "Review exact-version advisories and release restrictions.",
+          "rule_id": "version.exists"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-qw6h-vgh9-j6wx for declared exact version 4.17.1: express vulnerable to XSS via response.redirect()",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx",
+              "verified_at": "2026-12-04T12:45:08.301323Z",
+              "http_status": 200,
+              "response_sha256": "80c167a44c54480d547aac3ed7c400a2393e01e8ef85bc5ba1e6bb8c9e0a48c2",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-qw6h-vgh9-j6wx",
+                "queried_version": "4.17.1",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-rv95-896h-c2vc for declared exact version 4.17.1: Express.js Open Redirect in malformed URLs",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+              "verified_at": "2026-12-04T12:45:08.301323Z",
+              "http_status": 200,
+              "response_sha256": "80c167a44c54480d547aac3ed7c400a2393e01e8ef85bc5ba1e6bb8c9e0a48c2",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-rv95-896h-c2vc",
+                "queried_version": "4.17.1",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "npm",
+        "name": "express",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.580633808047707,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+        "out_of_range_features": [
+          "nearest_anchor_distance",
+          "anchor_jaro_winkler"
+        ],
+        "cache_hit": false,
+        "processing_ms": 5.075699998997152
+      },
+      "partial_failure": false
+    },
+    {
+      "dependency": {
+        "ecosystem": "npm",
+        "name": "body-parser",
+        "requested": "1.19.0",
+        "exact_version": "1.19.0",
+        "reference_kind": "exact",
+        "contexts": [
+          {
+            "source": "package-lock.json",
+            "declared_name": "body-parser",
+            "requested": "1.19.0",
+            "line": null,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "exists",
+        "error": null,
+        "metadata": {
+          "name": "body-parser",
+          "latest_version": "2.4.0",
+          "matched_version": "1.19.0",
+          "available_versions": [
+            "1.0.0",
+            "1.0.1",
+            "1.0.2",
+            "1.1.0",
+            "1.1.1",
+            "1.1.2",
+            "1.2.0",
+            "1.2.1",
+            "1.2.2",
+            "1.3.0",
+            "1.3.1",
+            "1.4.0",
+            "1.4.1",
+            "1.4.2",
+            "1.4.3",
+            "1.5.0",
+            "1.5.1",
+            "1.5.2",
+            "1.6.0",
+            "1.6.1",
+            "1.6.2",
+            "1.6.3",
+            "1.6.4",
+            "1.6.5",
+            "1.6.6",
+            "1.6.7",
+            "1.7.0",
+            "1.8.0",
+            "1.8.1",
+            "1.8.2",
+            "1.8.3",
+            "1.8.4",
+            "1.9.0",
+            "1.9.1",
+            "1.9.2",
+            "1.9.3",
+            "1.10.0",
+            "1.10.1",
+            "1.10.2",
+            "1.11.0",
+            "1.12.0",
+            "1.12.1",
+            "1.12.2",
+            "1.12.3",
+            "1.12.4",
+            "1.13.0",
+            "1.13.1",
+            "1.13.2",
+            "1.13.3",
+            "1.14.0",
+            "1.14.1",
+            "1.14.2",
+            "1.15.0",
+            "1.15.1",
+            "1.15.2",
+            "1.16.0",
+            "1.16.1",
+            "1.17.0",
+            "1.17.1",
+            "1.17.2",
+            "1.18.0",
+            "1.18.1",
+            "1.18.2",
+            "1.18.3",
+            "1.19.0",
+            "1.19.1",
+            "2.0.0-beta.1",
+            "1.19.2",
+            "1.20.0",
+            "1.20.1",
+            "1.20.2",
+            "2.0.0-beta.2",
+            "1.20.3",
+            "2.0.0",
+            "2.0.1",
+            "2.0.2",
+            "2.1.0",
+            "2.2.0",
+            "2.2.1",
+            "1.20.4",
+            "2.2.2",
+            "1.20.5",
+            "2.3.0",
+            "1.20.6",
+            "1.20.8",
+            "1.20.9",
+            "2.4.0"
+          ],
+          "versions_truncated": false,
+          "version_count": 87,
+          "description": "Node.js body parsing middleware",
+          "first_release_at": "2014-01-06T08:25:15.060000+00:00",
+          "last_modified_at": "2026-10-22T11:39:39.132000+00:00",
+          "selected_version_published_at": "2019-04-26T03:31:23.981000+00:00",
+          "deprecated": null,
+          "deprecation_scope": "assessed_version",
+          "repository_url": null
+        },
+        "evidence": [
+          {
+            "source": "registry.npmjs.org",
+            "source_url": "https://registry.npmjs.org/body-parser",
+            "verified_at": "2026-12-04T12:45:08.162583Z",
+            "http_status": 200,
+            "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "matched",
+        "assessed_version": "1.19.0",
+        "scope": "exact_version",
+        "advisories": [
+          {
+            "advisory_id": "GHSA-27r3-jxmh-p828",
+            "aliases": [
+              "CVE-2026-111181"
+            ],
+            "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+            "references": [
+              "https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-111181",
+              "https://github.com/expressjs/body-parser/commit/1260c3845f54502a05a87594f09a334786bb34d7",
+              "https://github.com/expressjs/body-parser/commit/f7075eae3a84c3473ab4bf0a777da28db208e916",
+              "https://cna.openjsf.org/security-advisories.html",
+              "https://github.com/expressjs/body-parser",
+              "https://github.com/expressjs/body-parser/releases/tag/1.20.9",
+              "https://github.com/expressjs/body-parser/releases/tag/v2.4.0"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "body-parser",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/body-parser"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "2.0.0"
+                      },
+                      {
+                        "fixed": "2.4.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "body-parser",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/body-parser"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "1.20.9"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            ],
+            "fixed_versions": [
+              "1.20.9",
+              "2.4.0"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828",
+                "verified_at": "2026-12-04T12:45:08.247105Z",
+                "http_status": 200,
+                "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-27r3-jxmh-p828",
+                  "queried_version": "1.19.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-qwcr-r2fm-qrc7",
+            "aliases": [
+              "CVE-2024-45590"
+            ],
+            "summary": "body-parser vulnerable to denial of service when url encoding is enabled",
+            "references": [
+              "https://github.com/expressjs/body-parser/security/advisories/GHSA-qwcr-r2fm-qrc7",
+              "https://nvd.nist.gov/vuln/detail/CVE-2024-45590",
+              "https://github.com/expressjs/body-parser/commit/b2695c4450f06ba3b0ccf48d872a229bb41c9bce",
+              "https://github.com/expressjs/body-parser"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "body-parser",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/body-parser"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "1.20.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+              }
+            ],
+            "fixed_versions": [
+              "1.20.3"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7",
+                "verified_at": "2026-12-04T12:45:08.247105Z",
+                "http_status": 200,
+                "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-qwcr-r2fm-qrc7",
+                  "queried_version": "1.19.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-v422-hmwv-36x6",
+            "aliases": [
+              "CVE-2026-12590"
+            ],
+            "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+            "references": [
+              "https://github.com/expressjs/body-parser/security/advisories/GHSA-v422-hmwv-36x6",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-12590",
+              "https://github.com/expressjs/body-parser/pull/698",
+              "https://github.com/expressjs/body-parser/pull/741",
+              "https://github.com/expressjs/body-parser/commit/2322e111cc321413ec2b7b76d01be533d3de9d7d",
+              "https://github.com/expressjs/body-parser/commit/3492672eee593d5c158f239b6e9115498a5dbeac",
+              "https://cna.openjsf.org/security-advisories.html",
+              "https://github.com/expressjs/body-parser",
+              "https://github.com/expressjs/body-parser/releases/tag/1.20.6",
+              "https://github.com/expressjs/body-parser/releases/tag/v2.3.0"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "body-parser",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/body-parser"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "1.20.6"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "body-parser",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/body-parser"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "2.0.0"
+                      },
+                      {
+                        "fixed": "2.3.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              }
+            ],
+            "fixed_versions": [
+              "1.20.6",
+              "2.3.0"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6",
+                "verified_at": "2026-12-04T12:45:08.247105Z",
+                "http_status": 200,
+                "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-v422-hmwv-36x6",
+                  "queried_version": "1.19.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "api.osv.dev",
+            "source_url": "https://api.osv.dev/v1/query",
+            "verified_at": "2026-12-04T12:45:08.247105Z",
+            "http_status": 200,
+            "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/body-parser",
+              "verified_at": "2026-12-04T12:45:08.162583Z",
+              "http_status": 200,
+              "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_exists",
+          "severity": "info",
+          "explanation": "The declared exact version is listed in current registry metadata.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/body-parser",
+              "verified_at": "2026-12-04T12:45:08.162583Z",
+              "http_status": 200,
+              "response_sha256": "c00c7e1ada88b0c9aa60cc640f769e465024f080bf3f7458c5215df6c6a614e0",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Availability of release files and their security are separate checks.",
+          "recommended_action": "Review exact-version advisories and release restrictions.",
+          "rule_id": "version.exists"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-27r3-jxmh-p828 for declared exact version 1.19.0: body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828",
+              "verified_at": "2026-12-04T12:45:08.247105Z",
+              "http_status": 200,
+              "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-27r3-jxmh-p828",
+                "queried_version": "1.19.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-qwcr-r2fm-qrc7 for declared exact version 1.19.0: body-parser vulnerable to denial of service when url encoding is enabled",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7",
+              "verified_at": "2026-12-04T12:45:08.247105Z",
+              "http_status": 200,
+              "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-qwcr-r2fm-qrc7",
+                "queried_version": "1.19.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-v422-hmwv-36x6 for declared exact version 1.19.0: body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6",
+              "verified_at": "2026-12-04T12:45:08.247105Z",
+              "http_status": 200,
+              "response_sha256": "2832f294632f6618606fcde10d21ee0bd5d3c5ecdaae6af8efe0c4faa92fd244",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-v422-hmwv-36x6",
+                "queried_version": "1.19.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "npm",
+        "name": "body-parser",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.4423984460075293,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 4.628200025763363
+      },
+      "partial_failure": false
+    },
+    {
+      "dependency": {
+        "ecosystem": "npm",
+        "name": "qs",
+        "requested": "6.7.0",
+        "exact_version": "6.7.0",
+        "reference_kind": "exact",
+        "contexts": [
+          {
+            "source": "package-lock.json",
+            "declared_name": "qs",
+            "requested": "6.7.0",
+            "line": null,
+            "extras": [],
+            "marker": null
+          }
+        ],
+        "diagnostic": null
+      },
+      "registry": {
+        "state": "exists",
+        "version_state": "exists",
+        "error": null,
+        "metadata": {
+          "name": "qs",
+          "latest_version": "6.17.1",
+          "matched_version": "6.7.0",
+          "available_versions": [
+            "0.0.1",
+            "0.0.2",
+            "0.0.3",
+            "0.0.4",
+            "0.0.5",
+            "0.0.6",
+            "0.0.7",
+            "0.1.0",
+            "0.2.0",
+            "0.3.0",
+            "0.3.1",
+            "0.3.2",
+            "0.4.0",
+            "0.4.1",
+            "0.4.2",
+            "0.5.0",
+            "0.5.1",
+            "0.5.2",
+            "0.5.3",
+            "0.5.4",
+            "0.5.5",
+            "0.5.6",
+            "0.6.0",
+            "0.6.1",
+            "0.6.2",
+            "0.6.3",
+            "0.6.4",
+            "0.6.5",
+            "0.6.6",
+            "1.0.0",
+            "1.0.1",
+            "1.0.2",
+            "1.1.0",
+            "1.2.0",
+            "1.2.1",
+            "1.2.2",
+            "2.0.0",
+            "2.1.0",
+            "2.2.0",
+            "2.2.1",
+            "2.2.2",
+            "2.2.3",
+            "2.2.4",
+            "2.2.5",
+            "2.3.0",
+            "2.3.1",
+            "2.3.2",
+            "2.3.3",
+            "2.4.0",
+            "2.4.1",
+            "2.4.2",
+            "3.0.0",
+            "3.1.0",
+            "4.0.0",
+            "5.0.0",
+            "5.1.0",
+            "5.2.0",
+            "6.0.0",
+            "6.0.1",
+            "6.0.2",
+            "6.1.0",
+            "6.2.0",
+            "5.2.1",
+            "6.2.1",
+            "6.3.0",
+            "6.3.1",
+            "6.1.1",
+            "6.0.3",
+            "6.2.2",
+            "6.4.0",
+            "6.3.2",
+            "6.2.3",
+            "6.1.2",
+            "6.0.4",
+            "6.5.0",
+            "6.5.1",
+            "6.5.2",
+            "6.6.0",
+            "6.7.0",
+            "6.8.0",
+            "6.9.0",
+            "6.9.1",
+            "6.9.2",
+            "6.8.1",
+            "6.7.1",
+            "6.7.2",
+            "6.8.2",
+            "6.9.3",
+            "6.9.4",
+            "6.9.5",
+            "6.9.6",
+            "6.10.0",
+            "6.10.1",
+            "6.10.2",
+            "6.2.4",
+            "6.3.3",
+            "6.4.1",
+            "6.5.3",
+            "6.6.1",
+            "6.7.3",
+            "6.8.3",
+            "6.9.7",
+            "6.10.3",
+            "6.10.4",
+            "6.10.5",
+            "6.11.0",
+            "6.11.1",
+            "6.11.2",
+            "6.12.0",
+            "6.12.1",
+            "6.12.2",
+            "6.12.3",
+            "6.13.0",
+            "6.13.1",
+            "6.14.0",
+            "6.14.1",
+            "6.14.2",
+            "6.13.2",
+            "6.12.4",
+            "6.11.3",
+            "6.10.6",
+            "6.9.8",
+            "6.8.4",
+            "6.7.4",
+            "6.6.2",
+            "6.5.4",
+            "6.4.2",
+            "6.3.4",
+            "6.2.5",
+            "6.1.3",
+            "6.0.5",
+            "6.0.6",
+            "6.1.4",
+            "6.2.6",
+            "6.3.5",
+            "6.4.3",
+            "6.5.5",
+            "6.6.3",
+            "6.7.5",
+            "6.8.5",
+            "6.9.9",
+            "6.10.7",
+            "6.11.4",
+            "6.12.5",
+            "6.13.3",
+            "6.15.0",
+            "6.15.1",
+            "6.15.2",
+            "6.15.3",
+            "6.16.0",
+            "6.16.1",
+            "6.17.0",
+            "6.12.6",
+            "6.13.4",
+            "6.14.3",
+            "6.15.4",
+            "6.16.2",
+            "6.17.1"
+          ],
+          "versions_truncated": false,
+          "version_count": 158,
+          "description": "A querystring parser that supports nesting and arrays, with a depth limit",
+          "first_release_at": "2011-02-04T04:40:23.617000+00:00",
+          "last_modified_at": "2026-10-28T23:41:47.644000+00:00",
+          "selected_version_published_at": "2019-03-22T20:48:51.184000+00:00",
+          "deprecated": null,
+          "deprecation_scope": "assessed_version",
+          "repository_url": null
+        },
+        "evidence": [
+          {
+            "source": "registry.npmjs.org",
+            "source_url": "https://registry.npmjs.org/qs",
+            "verified_at": "2026-12-04T12:45:08.163583Z",
+            "http_status": 200,
+            "response_sha256": "03261c517cdced57ef13a78a4ba239744bed17165505d3e11735eba43f0baf78",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "vulnerabilities": {
+        "state": "matched",
+        "assessed_version": "6.7.0",
+        "scope": "exact_version",
+        "advisories": [
+          {
+            "advisory_id": "GHSA-4mjr-xmp4-gh2g",
+            "aliases": [
+              "CVE-2026-82417"
+            ],
+            "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+            "references": [
+              "https://github.com/ljharb/qs/security/advisories/GHSA-4mjr-xmp4-gh2g",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-82417",
+              "https://github.com/ljharb/qs/commit/e83d321ffafb38cf210683ac31714fce6ce1c6c6",
+              "https://github.com/ljharb/qs"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "2.2.5"
+                      },
+                      {
+                        "fixed": "6.16.0"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+              }
+            ],
+            "fixed_versions": [
+              "6.16.0"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g",
+                "verified_at": "2026-12-04T12:45:08.265320Z",
+                "http_status": 200,
+                "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-4mjr-xmp4-gh2g",
+                  "queried_version": "6.7.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-6pq8-jhm2-2vcw",
+            "aliases": [
+              "CVE-2026-110816"
+            ],
+            "summary": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+            "references": [
+              "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-110816",
+              "https://github.com/ljharb/qs/commit/a952e7519338ef0cfb25694a2988848f93333727",
+              "https://github.com/ljharb/qs",
+              "https://github.com/ljharb/qs/releases/tag/v6.16.1"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.7.0"
+                      },
+                      {
+                        "fixed": "6.16.1"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+              }
+            ],
+            "fixed_versions": [
+              "6.16.1"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw",
+                "verified_at": "2026-12-04T12:45:08.265320Z",
+                "http_status": 200,
+                "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-6pq8-jhm2-2vcw",
+                  "queried_version": "6.7.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-6rw7-vpxm-498p",
+            "aliases": [
+              "CVE-2025-15284"
+            ],
+            "summary": "qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+            "references": [
+              "https://github.com/ljharb/qs/security/advisories/GHSA-6rw7-vpxm-498p",
+              "https://nvd.nist.gov/vuln/detail/CVE-2025-15284",
+              "https://github.com/ljharb/qs/commit/3086902ecf7f088d0d1803887643ac6c03d415b9",
+              "https://github.com/ljharb/qs"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "6.14.1"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              {
+                "type": "CVSS_V4",
+                "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L"
+              }
+            ],
+            "fixed_versions": [
+              "6.14.1"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p",
+                "verified_at": "2026-12-04T12:45:08.265320Z",
+                "http_status": 200,
+                "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-6rw7-vpxm-498p",
+                  "queried_version": "6.7.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-hrpp-h998-j3pp",
+            "aliases": [
+              "CVE-2022-24999"
+            ],
+            "summary": "qs vulnerable to Prototype Pollution",
+            "references": [
+              "https://nvd.nist.gov/vuln/detail/CVE-2022-24999",
+              "https://github.com/ljharb/qs/pull/428",
+              "https://github.com/ljharb/qs/commit/4310742efbd8c03f6495f07906b45213da0a32ec",
+              "https://github.com/ljharb/qs/commit/727ef5d34605108acb3513f72d5435972ed15b68",
+              "https://github.com/ljharb/qs/commit/73205259936317b40f447c5cdb71c5b341848e1b",
+              "https://github.com/ljharb/qs/commit/8b4cc14cda94a5c89341b77e5fe435ec6c41be2d",
+              "https://github.com/ljharb/qs/commit/ba24e74dd17931f825adb52f5633e48293b584e1",
+              "https://github.com/ljharb/qs/commit/e799ba57e573a30c14b67c1889c7c04d508b9105",
+              "https://github.com/ljharb/qs/commit/ed0f5dcbef4b168a8ae299d78b1e4a2e9b1baf1f",
+              "https://github.com/ljharb/qs/commit/f945393cfe442fe8c6e62b4156fd35452c0686ee",
+              "https://github.com/ljharb/qs/commit/fc3682776670524a42e19709ec4a8138d0d7afda",
+              "https://github.com/expressjs/express/releases/tag/4.17.3",
+              "https://github.com/ljharb/qs",
+              "https://github.com/n8tz/CVE-2022-24999",
+              "https://lists.debian.org/debian-lts-announce/2023/01/msg00039.html",
+              "https://security.netapp.com/advisory/ntap-20230908-0005"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.10.0"
+                      },
+                      {
+                        "fixed": "6.10.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.9.0"
+                      },
+                      {
+                        "fixed": "6.9.7"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.8.0"
+                      },
+                      {
+                        "fixed": "6.8.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.7.0"
+                      },
+                      {
+                        "fixed": "6.7.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.6.0"
+                      },
+                      {
+                        "fixed": "6.6.1"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.5.0"
+                      },
+                      {
+                        "fixed": "6.5.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.4.0"
+                      },
+                      {
+                        "fixed": "6.4.1"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.3.0"
+                      },
+                      {
+                        "fixed": "6.3.3"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              },
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "6.2.4"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            ],
+            "fixed_versions": [
+              "6.10.3",
+              "6.2.4",
+              "6.3.3",
+              "6.4.1",
+              "6.5.3",
+              "6.6.1",
+              "6.7.3",
+              "6.8.3",
+              "6.9.7"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp",
+                "verified_at": "2026-12-04T12:45:08.265320Z",
+                "http_status": 200,
+                "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-hrpp-h998-j3pp",
+                  "queried_version": "6.7.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          },
+          {
+            "advisory_id": "GHSA-w7fw-mjwx-w883",
+            "aliases": [
+              "CVE-2026-2391"
+            ],
+            "summary": "qs's arrayLimit bypass in comma parsing allows denial of service",
+            "references": [
+              "https://github.com/ljharb/qs/security/advisories/GHSA-w7fw-mjwx-w883",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-2391",
+              "https://github.com/ljharb/qs/commit/f6a7abff1f13d644db9b05fe4f2c98ada6bf8482",
+              "https://github.com/ljharb/qs"
+            ],
+            "affected": [
+              {
+                "package": {
+                  "name": "qs",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/qs"
+                },
+                "ranges": [
+                  {
+                    "type": "SEMVER",
+                    "events": [
+                      {
+                        "introduced": "6.7.0"
+                      },
+                      {
+                        "fixed": "6.14.2"
+                      }
+                    ]
+                  }
+                ],
+                "versions": []
+              }
+            ],
+            "severity": [
+              {
+                "type": "CVSS_V3",
+                "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              }
+            ],
+            "fixed_versions": [
+              "6.14.2"
+            ],
+            "reported_malicious": false,
+            "malicious_evidence": null,
+            "evidence": [
+              {
+                "source": "api.osv.dev",
+                "source_url": "https://osv.dev/vulnerability/GHSA-w7fw-mjwx-w883",
+                "verified_at": "2026-12-04T12:45:08.265320Z",
+                "http_status": 200,
+                "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+                "cached": false,
+                "cache_age_seconds": 0.0,
+                "details": {
+                  "attempts": 1,
+                  "advisory_id": "GHSA-w7fw-mjwx-w883",
+                  "queried_version": "6.7.0",
+                  "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+                }
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "api.osv.dev",
+            "source_url": "https://api.osv.dev/v1/query",
+            "verified_at": "2026-12-04T12:45:08.265320Z",
+            "http_status": 200,
+            "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+            "cached": false,
+            "cache_age_seconds": 0.0,
+            "details": {
+              "attempts": 1
+            }
+          }
+        ],
+        "error": null
+      },
+      "findings": [
+        {
+          "finding_type": "registry_exists",
+          "severity": "info",
+          "explanation": "The public registry returned a matching package record.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/qs",
+              "verified_at": "2026-12-04T12:45:08.163583Z",
+              "http_status": 200,
+              "response_sha256": "03261c517cdced57ef13a78a4ba239744bed17165505d3e11735eba43f0baf78",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Registry existence does not establish safety, publisher identity or intended functionality.",
+          "recommended_action": "Review version-specific findings and verify this is the intended package.",
+          "rule_id": "registry.exists"
+        },
+        {
+          "finding_type": "version_exists",
+          "severity": "info",
+          "explanation": "The declared exact version is listed in current registry metadata.",
+          "evidence": [
+            {
+              "source": "registry.npmjs.org",
+              "source_url": "https://registry.npmjs.org/qs",
+              "verified_at": "2026-12-04T12:45:08.163583Z",
+              "http_status": 200,
+              "response_sha256": "03261c517cdced57ef13a78a4ba239744bed17165505d3e11735eba43f0baf78",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1
+              }
+            }
+          ],
+          "confidence_limitations": "Availability of release files and their security are separate checks.",
+          "recommended_action": "Review exact-version advisories and release restrictions.",
+          "rule_id": "version.exists"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-4mjr-xmp4-gh2g for declared exact version 6.7.0: qs: Denial of Service via Attacker Controlled isBuffer",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g",
+              "verified_at": "2026-12-04T12:45:08.265320Z",
+              "http_status": 200,
+              "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-4mjr-xmp4-gh2g",
+                "queried_version": "6.7.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-6pq8-jhm2-2vcw for declared exact version 6.7.0: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw",
+              "verified_at": "2026-12-04T12:45:08.265320Z",
+              "http_status": 200,
+              "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-6pq8-jhm2-2vcw",
+                "queried_version": "6.7.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-6rw7-vpxm-498p for declared exact version 6.7.0: qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p",
+              "verified_at": "2026-12-04T12:45:08.265320Z",
+              "http_status": 200,
+              "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-6rw7-vpxm-498p",
+                "queried_version": "6.7.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-hrpp-h998-j3pp for declared exact version 6.7.0: qs vulnerable to Prototype Pollution",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp",
+              "verified_at": "2026-12-04T12:45:08.265320Z",
+              "http_status": 200,
+              "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-hrpp-h998-j3pp",
+                "queried_version": "6.7.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        },
+        {
+          "finding_type": "known_vulnerability",
+          "severity": "high",
+          "explanation": "OSV matched GHSA-w7fw-mjwx-w883 for declared exact version 6.7.0: qs's arrayLimit bypass in comma parsing allows denial of service",
+          "evidence": [
+            {
+              "source": "api.osv.dev",
+              "source_url": "https://osv.dev/vulnerability/GHSA-w7fw-mjwx-w883",
+              "verified_at": "2026-12-04T12:45:08.265320Z",
+              "http_status": 200,
+              "response_sha256": "0307ef03e30c0c3056fb9d6899fbd476244292553d1f605461e8dfedde8b3833",
+              "cached": false,
+              "cache_age_seconds": 0.0,
+              "details": {
+                "attempts": 1,
+                "advisory_id": "GHSA-w7fw-mjwx-w883",
+                "queried_version": "6.7.0",
+                "version_matching": "OSV exact-version query; OSV may normalize/fuzz upstream versions"
+              }
+            }
+          ],
+          "confidence_limitations": "This is an upstream reported finding, not independent malware analysis or proof this dependency was executed. CVSS vectors remain source data.",
+          "recommended_action": "Do not install this version; review the source advisory and any documented fixed boundaries before choosing a replacement.",
+          "rule_id": "advisory.vulnerability"
+        }
+      ],
+      "risk_score": {
+        "value": 0,
+        "maximum": 30,
+        "review_threshold": 20,
+        "review_recommended": false,
+        "evidence_complete": true,
+        "contributions": {
+          "recent_release": 0,
+          "single_release": 0,
+          "similar_name": 0
+        },
+        "interpretation": "Metadata-only heuristic review index; excludes advisory verdicts. Not a probability or a safety verdict.",
+        "rules_version": "metadata-rules-1"
+      },
+      "ml": {
+        "schema_version": 1,
+        "available": true,
+        "fallback_reason": null,
+        "error": null,
+        "model_version": "synthetic-naming-v1",
+        "algorithm": "Random Forest",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "experimental": true,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "ecosystem": "npm",
+        "name": "qs",
+        "state": "uncertain",
+        "synthetic_variant_probability": 0.5152717197217654,
+        "threshold": 0.5,
+        "abstention_half_width": 0.1,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "cache_hit": false,
+        "processing_ms": 4.550799960270524
+      },
+      "partial_failure": false
+    }
+  ],
+  "processing_duration_ms": 4162.572400004137,
+  "partial_failure": true,
+  "warnings": [
+    "Project coverage is partial. Review file/import limits and unresolved relationships."
+  ],
+  "report_expires_at": null,
+  "persistence": {
+    "status": "saved",
+    "saved_at": "2026-12-04T12:45:12.391828+00:00"
+  },
+  "retrieved_from_history": false,
+  "limitations": [
+    "Static bounded inventory and evidenced graph; no package installation or complete dependency resolution.",
+    "No matching known advisory does not prove safety.",
+    "Source imports alone do not identify installed versions.",
+    "Experimental ML scores are naming-pattern indicators, never overall security probabilities."
+  ]
+}

@@ -94,6 +94,9 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
       throw new ApiClientError('The scanner connection is not permitted.', { code: 'invalid_api_target' });
     }
     const token = accessTokenProvider && path !== '/api/v1/health' ? await accessTokenProvider() : null;
+    if (accessTokenProvider && !token && /^\/api\/v1\/(scans|project|account|dashboard|ml\/(predict|explain|candidate))/.test(path)) {
+      throw new ApiClientError('Your session is still being verified or has changed. Wait for sign-in to finish, then retry.', { code: 'auth_not_ready' });
+    }
     const response = await fetch(url, {
       method,
       body,
@@ -107,7 +110,7 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
     const retryAfter = retryAfterRaw ? Number(retryAfterRaw) : null;
 
     if (!response.ok) {
-      if (response.status === 401) window.dispatchEvent(new Event('deptrust:unauthorized'));
+      if (response.status === 401) window.dispatchEvent(new CustomEvent('deptrust:unauthorized', { detail: { token } }));
       let parsedError = null;
       try {
         const text = await response.text();
