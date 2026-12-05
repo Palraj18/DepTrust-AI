@@ -54,6 +54,6 @@ def export_csv(report: ScanReport) -> str:
                 finding.recommended_action, result.risk_score.value, result.partial_failure,
                 (result.ml or {}).get('model_version'), (result.ml or {}).get('state'),
                 (result.ml or {}).get('synthetic_variant_probability'),
-                json.dumps((result.ml or {}).get('shap', {}).get('contributions', [])), report.scan_name,
+                json.dumps(((result.ml or {}).get('shap') or {}).get('contributions', [])), report.scan_name,
             ]])
     return stream.getvalue()

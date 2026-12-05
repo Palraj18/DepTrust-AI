@@ -1,0 +1,28 @@
+{
+  "scope": "Static parser evidence; no packages installed/executed. Other lock readers covered by passing test_project_parsers.py in the 267-test run. Three built-in demo lockfiles additionally scanned live.",
+  "shrinkwrap_alias_checks": [
+    {
+      "format": "npm-shrinkwrap.json",
+      "lockfileVersion": 1,
+      "exact_lodash_parsed": true
+    },
+    {
+      "format": "npm-shrinkwrap.json",
+      "lockfileVersion": 2,
+      "exact_lodash_parsed": true
+    },
+    {
+      "format": "npm-shrinkwrap.json",
+      "lockfileVersion": 3,
+      "exact_lodash_parsed": true
+    }
+  ],
+  "regression_covered_formats": [
+    "package-lock.json v1/v2/v3",
+    "yarn.lock classic/modern",
+    "pnpm-lock.yaml v6/v9",
+    "Pipfile.lock spec6",
+    "poetry.lock",
+    "uv.lock v1"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "environment": "Vite build without private .env files, matching Docker build context",
+  "index_matches_current_build": true,
+  "assets": [
+    {
+      "asset": "/assets/index-D0dVhBC1.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/rolldown-runtime-BLXQ4ufn.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/charts-vendor-DpGEnPDr.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/react-vendor-B3-ApxnX.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/motion-vendor-CGkzwUgg.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/contextStore-BSIozGzV.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/client-IQbF01Xn.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/createLucideIcon-BNiEWpvP.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/dist-aVSJSgf_.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/dist-BGZoviLm.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/index-CzBuVLRG.css",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/DependencyGraph-DHLTVpEp.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/ScannerPage-D-V6e99C.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/ScanResultsPage-CrJy-fRC.js",
+      "matches_current_build": true
+    },
+    {
+      "asset": "/assets/ShapWaterfall-DMuCeSbq.js",
+      "matches_current_build": true
+    }
+  ],
+  "index_comparison": "raw response bytes compared with production index.html"
+}

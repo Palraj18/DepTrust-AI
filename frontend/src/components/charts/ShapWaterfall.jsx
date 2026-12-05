@@ -5,11 +5,11 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 const FEATURE_GLOSSARY = {
   nearest_anchor_distance: {
     label: 'Nearest anchor edit distance',
-    detail: 'Minimum Damerau-Levenshtein character edit distance to the closest high-frequency registry anchor package.',
+    detail: 'Minimum Levenshtein edit distance from the normalized name after the scope to a fixed reference anchor in the same ecosystem. Transposition is not a single edit.',
   },
-  jaro_winkler_similarity: {
+  anchor_jaro_winkler: {
     label: 'Jaro-Winkler name similarity',
-    detail: 'Prefix-weighted string similarity (0 to 1) against known reference package names.',
+    detail: 'Maximum Jaro-Winkler similarity (0 to 1) between the normalized name after the scope and the fixed reference anchors in the same ecosystem.',
   },
   adjacent_repeat_count: {
     label: 'Adjacent character repeat count',
@@ -17,24 +17,35 @@ const FEATURE_GLOSSARY = {
   },
   vowel_ratio: {
     label: 'Vowel character ratio',
-    detail: 'Proportion of alphabetic characters that are vowels, capturing pronounceability vs compressed tokens.',
+    detail: 'Count of a, e, i, o, u divided by all characters in the normalized name after the scope, including digits and separators in the denominator.',
   },
-  unique_char_ratio: {
+  unique_character_ratio: {
     label: 'Unique character ratio',
-    detail: 'Distinct characters divided by package length, indicating lexical diversity or repetitive padding.',
+    detail: 'Distinct characters divided by the length of the normalized name after the scope.',
   },
   longest_token: {
     label: 'Longest token length',
-    detail: 'Character length of the longest contiguous alphanumeric segment separated by hyphens, dots, or underscores.',
+    detail: 'Length of the longest token after splitting the normalized name after the scope on hyphens, dots, or underscores.',
   },
   name_length: {
     label: 'Package name length',
-    detail: 'Total character count of the normalized package identifier.',
+    detail: 'Character count of the normalized package name after removing any npm scope and slash.',
   },
   hyphen_count: {
-    label: 'Separator / hyphen count',
-    detail: 'Frequency of segment delimiters used in compound package names.',
+    label: 'Hyphen count',
+    detail: 'Number of hyphens in the normalized name after the scope; dots and underscores are not counted here.',
   },
+  entropy_bits: { label: 'Character entropy', detail: 'Shannon entropy in bits of the character-frequency distribution in the normalized name after the scope.' },
+  digit_ratio: { label: 'Digit ratio', detail: 'Digit characters divided by all characters in the normalized name after the scope.' },
+  separator_ratio: { label: 'Separator ratio', detail: 'Hyphens, dots, and underscores divided by all characters in the normalized name after the scope.' },
+  underscore_count: { label: 'Underscore count', detail: 'Number of underscores in the normalized name after the scope. PyPI normalization converts underscores and dots to hyphens first.' },
+  token_count: { label: 'Token count', detail: 'Number of tokens from splitting the normalized name after the scope on each hyphen, dot, or underscore, including empty tokens.' },
+  triple_repeat: { label: 'Triple character repeat', detail: '1 if the normalized name after the scope contains the same character at least three times consecutively; otherwise 0.' },
+  starts_py: { label: 'Python-style prefix', detail: '1 if the normalized name after the scope starts with py or python; otherwise 0. This does not verify the ecosystem.' },
+  ends_utils: { label: 'Utility-style suffix', detail: '1 if the normalized name after the scope ends with utils, helper, or tools; otherwise 0.' },
+  scope_present: { label: 'npm scope present', detail: '1 if the normalized identifier starts with @; otherwise 0.' },
+  scope_length: { label: 'npm scope length', detail: 'Length of the npm scope including @ and excluding the slash; 0 for an unscoped name.' },
+  ecosystem_npm: { label: 'npm ecosystem', detail: '1 for npm input and 0 for PyPI input. This is the declared ecosystem, not a property inferred from the spelling.' },
 };
 
 function describeShapFeature(feature = '') {

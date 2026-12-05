@@ -1,0 +1,40 @@
+{
+  "prometheus": {
+    "status": 200,
+    "targets": [
+      {
+        "job": "deptrust-api",
+        "health": "up"
+      },
+      {
+        "job": "deptrust-worker",
+        "health": "up"
+      }
+    ]
+  },
+  "grafana": {
+    "status": 200,
+    "dashboards": [
+      {
+        "title": "DepTrust - Application health",
+        "url": "/d/deptrust-1/deptrust-application-health"
+      },
+      {
+        "title": "DepTrust - Cache and services",
+        "url": "/d/deptrust-3/deptrust-cache-and-services"
+      },
+      {
+        "title": "DepTrust - Infrastructure",
+        "url": "/d/deptrust-5/deptrust-infrastructure"
+      },
+      {
+        "title": "DepTrust - Machine learning",
+        "url": "/d/deptrust-4/deptrust-machine-learning"
+      },
+      {
+        "title": "DepTrust - Workers",
+        "url": "/d/deptrust-2/deptrust-workers"
+      }
+    ]
+  }
+}

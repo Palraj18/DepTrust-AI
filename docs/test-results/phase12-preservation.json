@@ -1,0 +1,17 @@
+{
+  "disposable_accounts_removed": 4,
+  "remote_account_404_verified": true,
+  "private_reports_and_access_unchanged": true,
+  "fingerprints": {
+    "scan_reports": {
+      "rows": 19,
+      "sha256": "1f6451efb9fe764a794f809f16b7969907799d5fac46dfd27390e302e3feaa24"
+    },
+    "account_access": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "fixture_file_removed": true,
+  "batches_cleaned": 2
+}

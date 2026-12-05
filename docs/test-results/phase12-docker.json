@@ -1,0 +1,100 @@
+[
+  {
+    "Service": "backend",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "deptrust-backend:0.8.1",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8000,
+        "PublishedPort": 8000,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "frontend",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "deptrust-local-frontend",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8080,
+        "PublishedPort": 5173,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "grafana",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "grafana/grafana:13.0@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 3000,
+        "PublishedPort": 13000,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "prometheus",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "prom/prometheus:v3.13.6-distroless@sha256:87693aa00ec4c4460b9ee0d24ae687a456c6c05a3969a6ef094e5252789fd1e7",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 9090,
+        "PublishedPort": 9090,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "redis-broker",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 6379,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "redis-cache",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 6379,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "worker",
+    "State": "running",
+    "Health": "healthy",
+    "Image": "deptrust-local-worker",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 8000,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ]
+  }
+]

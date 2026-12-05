@@ -1,0 +1,48 @@
+[
+  {
+    "check": "project_sse_progress",
+    "job_id": "03eb6d91-a8d8-44ad-98eb-39986cf239bf",
+    "observations": [
+      {
+        "state": "queued",
+        "stage": "queued",
+        "processed": 0,
+        "total": null,
+        "version": 1
+      },
+      {
+        "state": "queued",
+        "stage": "queued",
+        "processed": 0,
+        "total": null,
+        "version": 1
+      },
+      {
+        "state": "running",
+        "stage": "validating",
+        "processed": 0,
+        "total": null,
+        "version": 2
+      },
+      {
+        "state": "completed_partial",
+        "stage": "completed",
+        "processed": 12,
+        "total": 14,
+        "version": 5
+      }
+    ],
+    "final": "completed_partial"
+  },
+  {
+    "check": "cancellation_and_retry_guard",
+    "job_id": "e589c0cd-cc83-474a-a543-e990998ab936",
+    "cancel_response_state": "cancelled",
+    "final": "cancelled",
+    "retry_status": 409
+  },
+  {
+    "check": "reverse_account_ownership",
+    "denied": true
+  }
+]

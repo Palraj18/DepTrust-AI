@@ -9,7 +9,8 @@ from pydantic import ValidationError
 from backend.app.cache import BoundedCache
 from backend.app.config import Settings
 from backend.app.main import create_app
-from backend.app.reports import csv_cell
+from backend.app.models import ScanReport
+from backend.app.reports import csv_cell, export_csv
 
 from .conftest import ASGIClient, default_handler, scan
 
@@ -39,6 +40,18 @@ def test_json_and_csv_export_roundtrip(client_factory):
     assert rows[0]["package"] == "'@scope/pkg"
     assert rows[0]["registry_state"] == "exists"
     assert response.headers["content-type"].startswith("text/csv")
+
+
+def test_csv_export_with_prediction_without_shap(client_factory):
+    report = ScanReport.model_validate(scan(client_factory()).json())
+    report.results[0].ml = {
+        "model_version": "synthetic-naming-v1", "state": "uncertain", "shap": None,
+    }
+    rows = list(csv.DictReader(io.StringIO(export_csv(report))))
+    assert rows
+    assert rows[0]["package"] == report.results[0].dependency.name
+    assert rows[0]["ml_state"] == "uncertain"
+    assert rows[0]["ml_shap_contributions"] == "[]"
 
 
 @pytest.mark.parametrize("value", ["=SUM(1,2)", "+cmd", "-cmd", "@scope/pkg", "  =1", "\t=1", "\rfoo", "\n=1"])

@@ -1,0 +1,1437 @@
+{
+  "checked_at": "2026-12-05T19:41:18.205432+00:00",
+  "checks": [
+    {
+      "check": "frozen_models",
+      "matched": 36,
+      "baseline": "phase9-1-completed.zip"
+    },
+    {
+      "check": "readiness",
+      "response": {
+        "ready": true,
+        "database": true,
+        "model": true,
+        "worker": true,
+        "cache": true,
+        "cache_optional": true,
+        "broker": true
+      }
+    },
+    {
+      "check": "unauthenticated_routes_denied",
+      "status": 401
+    },
+    {
+      "check": "manual_hybrid",
+      "status": 200,
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "results": 9,
+      "outcomes": [
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "no_known_advisories"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "package_not_found",
+            "no_known_advisories",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "not_found",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "registry_exists",
+            "version_not_found",
+            "no_known_advisories",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "deptrust-missing-5586c88e9e71",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "package_not_found",
+            "no_known_advisories",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        }
+      ]
+    },
+    {
+      "check": "manual_registry_only",
+      "status": 200,
+      "scan_id": "b6f83f5f-f285-47c6-a2c5-b159e944f216",
+      "results": 9,
+      "outcomes": [
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "not_found",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "deptrust-missing-5586c88e9e71",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        }
+      ]
+    },
+    {
+      "check": "manual_registry_osv",
+      "status": 200,
+      "scan_id": "8b64b8a2-f98f-47d4-a0ec-28a914ae3ab8",
+      "results": 9,
+      "outcomes": [
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "not_found",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "deptrust-missing-5586c88e9e71",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        }
+      ]
+    },
+    {
+      "check": "package.json",
+      "status": 200,
+      "scan_id": "a94cd874-78d9-401c-bd46-fbdd04615e46",
+      "results": 5,
+      "outcomes": [
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "local-example",
+          "registry": "unsupported",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "requirements.txt",
+      "status": 200,
+      "scan_id": "596c944b-ad24-4f65-8c41-2a487346c515",
+      "results": 5,
+      "outcomes": [
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "[unsupported requirement]",
+          "registry": "unsupported",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        }
+      ]
+    },
+    {
+      "check": "manifest_upload",
+      "status": 200,
+      "scan_id": "b48a0d37-6e33-4b51-a683-8e99c41065d7",
+      "results": 5,
+      "outcomes": [
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "local-example",
+          "registry": "unsupported",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "python",
+      "status": 200,
+      "scan_id": "821c5a63-4af8-4e3b-9642-70436e1e26cf",
+      "results": 3,
+      "outcomes": [
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "pillow",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "javascript",
+      "status": 200,
+      "scan_id": "2baa98ad-23ff-4d81-9339-1c69e624ccff",
+      "results": 2,
+      "outcomes": [
+        {
+          "name": "axios",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "typescript",
+      "status": 200,
+      "scan_id": "5162538a-9088-4750-b76e-4e7b5b594211",
+      "results": 2,
+      "outcomes": [
+        {
+          "name": "axios",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "zod",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "pyproject.toml",
+      "status": 200,
+      "scan_id": "6dfbd296-4d8f-494d-822f-981a4970e6c2",
+      "results": 5,
+      "outcomes": [
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "pytest",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        }
+      ]
+    },
+    {
+      "check": "Pipfile",
+      "status": 200,
+      "scan_id": "a6444719-fa39-45a3-a46b-a677103448d9",
+      "results": 4,
+      "outcomes": [
+        {
+          "name": "pytest",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        }
+      ]
+    },
+    {
+      "check": "package-lock.json",
+      "status": 200,
+      "scan_id": "b8d9e175-2f53-4a1a-9cd7-b83cf8dbb91a",
+      "results": 3,
+      "outcomes": [
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        }
+      ]
+    },
+    {
+      "check": "pnpm-lock.yaml",
+      "status": 200,
+      "scan_id": "1956aa1c-3150-4c81-b884-5d18c299ab4b",
+      "results": 2,
+      "outcomes": [
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        }
+      ]
+    },
+    {
+      "check": "Pipfile.lock",
+      "status": 200,
+      "scan_id": "03d87bec-c78e-489e-9374-2b5e31fbaa88",
+      "results": 3,
+      "outcomes": [
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "pytest",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 1,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        }
+      ]
+    },
+    {
+      "check": "multi_file",
+      "status": 200,
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "results": 14,
+      "outcomes": [
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "no_known_advisories"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "local-example",
+          "registry": "unsupported",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked",
+          "finding_types": [
+            "unsupported_reference",
+            "insufficient_evidence"
+          ],
+          "ml_state": null
+        },
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "conditional_dependency",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability",
+            "known_vulnerability"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "package_not_found",
+            "no_known_advisories",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "pytest",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "package_not_found",
+            "no_known_advisories",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "no_known_advisories"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved",
+            "insufficient_evidence"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories",
+          "finding_types": [
+            "registry_exists",
+            "version_exists",
+            "no_known_advisories"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "axios",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        },
+        {
+          "name": "pillow",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved",
+          "finding_types": [
+            "registry_exists",
+            "version_unresolved"
+          ],
+          "ml_state": "uncertain"
+        }
+      ]
+    },
+    {
+      "check": "zip",
+      "status": 200,
+      "scan_id": "e0bd75b1-00c8-4c95-8faa-148a5ecaabad",
+      "results": 14,
+      "outcomes": [
+        {
+          "name": "@types/is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "numpy",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "local-example",
+          "registry": "unsupported",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "not_checked"
+        },
+        {
+          "name": "lodash",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 4,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 5,
+          "vulnerability_state": "matched"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "pytest",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "ai-fast-utils",
+          "registry": "not_found_public",
+          "version": "not_checked",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "fastapi",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "react",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "is-number",
+          "registry": "exists",
+          "version": "exists",
+          "advisories": 0,
+          "vulnerability_state": "no_known_advisories"
+        },
+        {
+          "name": "axios",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "requests",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "pillow",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "github",
+      "status": 200,
+      "scan_id": "9b0e00a6-02f1-4212-b40e-cc279e5ed1ea",
+      "results": 3,
+      "outcomes": [
+        {
+          "name": "coverage",
+          "registry": "unknown",
+          "version": "unknown",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "check-manifest",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        },
+        {
+          "name": "peppercorn",
+          "registry": "exists",
+          "version": "unresolved",
+          "advisories": 0,
+          "vulnerability_state": "version_unresolved"
+        }
+      ]
+    },
+    {
+      "check": "stored_exports_and_ownership",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "graph_nodes": 0,
+      "graph_edges": 0
+    },
+    {
+      "check": "frozen_models",
+      "matched": 36,
+      "baseline": "phase9-1-completed.zip"
+    },
+    {
+      "check": "readiness",
+      "response": {
+        "ready": true,
+        "database": true,
+        "model": true,
+        "worker": true,
+        "cache": true,
+        "cache_optional": true,
+        "broker": true
+      }
+    },
+    {
+      "check": "unauthenticated_routes_denied",
+      "status": 401
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/report.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/report.csv",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/sbom.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "stored_exports_and_ownership",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "graph_nodes": 0,
+      "graph_edges": 0
+    },
+    {
+      "check": "export_response",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "format": "/report.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "format": "/report.csv",
+      "status": 500,
+      "error": {
+        "code": "internal_error",
+        "message": "The request could not be completed."
+      }
+    },
+    {
+      "check": "frozen_models",
+      "matched": 36,
+      "baseline": "phase9-1-completed.zip"
+    },
+    {
+      "check": "readiness",
+      "response": {
+        "ready": true,
+        "database": true,
+        "model": true,
+        "worker": true,
+        "cache": true,
+        "cache_optional": true,
+        "broker": true
+      }
+    },
+    {
+      "check": "unauthenticated_routes_denied",
+      "status": 401
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/report.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/report.csv",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "format": "/sbom.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "stored_exports_and_ownership",
+      "scan_id": "b6eec51b-ce71-4647-8ea1-32a278a8bb88",
+      "graph_nodes": 0,
+      "graph_edges": 0
+    },
+    {
+      "check": "export_response",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "format": "/report.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "format": "/report.csv",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "export_response",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "format": "/sbom.json",
+      "status": 200,
+      "error": null
+    },
+    {
+      "check": "stored_exports_and_ownership",
+      "scan_id": "41109620-285d-4d71-859a-5ef82de5d1d9",
+      "graph_nodes": 18,
+      "graph_edges": 17
+    },
+    {
+      "check": "celery_manual",
+      "id": "5813183f-2222-477f-b225-e4129702b180",
+      "terminal": "completed",
+      "observations": [
+        {
+          "state": "queued",
+          "progress": null,
+          "stage": "queued",
+          "version": 1,
+          "processed": 0,
+          "total": null
+        },
+        {
+          "state": "queued",
+          "progress": null,
+          "stage": "queued",
+          "version": 1,
+          "processed": 0,
+          "total": null
+        },
+        {
+          "state": "running",
+          "progress": null,
+          "stage": "validating",
+          "version": 2,
+          "processed": 0,
+          "total": null
+        },
+        {
+          "state": "completed",
+          "progress": null,
+          "stage": "completed",
+          "version": 4,
+          "processed": 0,
+          "total": null
+        }
+      ]
+    },
+    {
+      "check": "celery_artifacts_explain",
+      "id": "8a20f3ce-359a-4a6e-adc5-ec3b5b7c6837",
+      "terminal": "completed",
+      "observations": [
+        {
+          "state": "queued",
+          "progress": null,
+          "stage": "queued",
+          "version": 1,
+          "processed": 0,
+          "total": null
+        },
+        {
+          "state": "queued",
+          "progress": null,
+          "stage": "queued",
+          "version": 1,
+          "processed": 0,
+          "total": null
+        },
+        {
+          "state": "completed",
+          "progress": null,
+          "stage": "completed",
+          "version": 3,
+          "processed": 0,
+          "total": null
+        }
+      ]
+    },
+    {
+      "check": "genuine_shap",
+      "assessment": {
+        "name": "lodash",
+        "shap": {
+          "scale": "synthetic-positive probability",
+          "method": "TreeExplainer interventional",
+          "summary": "nearest anchor distance decreased the model score; adjacent repeat count decreased the model score; anchor jaro winkler decreased the model score",
+          "base_value": 0.49591562925168936,
+          "limitations": "SHAP explains this model relative to its training background. It is not causal proof or evidence of malicious intent.",
+          "model_output": 0.4173463824797815,
+          "contributions": [
+            {
+              "value": 6.0,
+              "feature": "name_length",
+              "contribution": -0.0038806488421414542
+            },
+            {
+              "value": 2.584962500721156,
+              "feature": "entropy_bits",
+              "contribution": 0.0008131263512041187
+            },
+            {
+              "value": 0.0,
+              "feature": "digit_ratio",
+              "contribution": 0.0012492584364736103
+            },
+            {
+              "value": 0.0,
+              "feature": "separator_ratio",
+              "contribution": 0.0012317554860601376
+            },
+            {
+              "value": 0.0,
+              "feature": "hyphen_count",
+              "contribution": 6.0609829233726487e-05
+            },
+            {
+              "value": 0.0,
+              "feature": "underscore_count",
+              "contribution": 0.0
+            },
+            {
+              "value": 1.0,
+              "feature": "token_count",
+              "contribution": 0.0006649108499914291
+            },
+            {
+              "value": 6.0,
+              "feature": "longest_token",
+              "contribution": -0.003946691091186949
+            },
+            {
+              "value": 1.0,
+              "feature": "unique_character_ratio",
+              "contribution": -0.004632221687643323
+            },
+            {
+              "value": 0.3333333333333333,
+              "feature": "vowel_ratio",
+              "contribution": -0.009750259685006313
+            },
+            {
+              "value": 0.0,
+              "feature": "adjacent_repeat_count",
+              "contribution": -0.020231052774761338
+            },
+            {
+              "value": 0.0,
+              "feature": "triple_repeat",
+              "contribution": 0.0
+            },
+            {
+              "value": 0.0,
+              "feature": "nearest_anchor_distance",
+              "contribution": -0.031117805941903498
+            },
+            {
+              "value": 1.0,
+              "feature": "anchor_jaro_winkler",
+              "contribution": -0.009842968924203888
+            },
+            {
+              "value": 0.0,
+              "feature": "starts_py",
+              "contribution": 0.0006591880337509792
+            },
+            {
+              "value": 0.0,
+              "feature": "ends_utils",
+              "contribution": 0.0
+            },
+            {
+              "value": 0.0,
+              "feature": "scope_present",
+              "contribution": 0.0
+            },
+            {
+              "value": 0.0,
+              "feature": "scope_length",
+              "contribution": 0.0
+            },
+            {
+              "value": 1.0,
+              "feature": "ecosystem_npm",
+              "contribution": 0.00015355343975897995
+            }
+          ],
+          "additivity_error": 2.5153407134936856e-10
+        },
+        "error": null,
+        "state": "uncertain",
+        "reason": "Some name features are outside training ranges; the model output is extrapolative and the assessment abstains.",
+        "target": "generated naming variant versus unaltered registry-listed reference",
+        "algorithm": "Random Forest",
+        "available": true,
+        "cache_hit": false,
+        "ecosystem": "npm",
+        "threshold": 0.5,
+        "limitations": [
+          "Synthetic labels describe generation process, not malware, real typosquatting intent or historical AI hallucination.",
+          "A registry-listed reference is not a benign label; generated variants can also be registered.",
+          "All parent/prefix/scope families and their variants stay together. Independent frozen anchor families never occur as samples.",
+          "Current registry status is acquisition eligibility only and is not a predictive feature. No metadata absence is imputed as zero.",
+          "Family-heldout synthetic evaluation is not independent real-world validation.",
+          "Predicted probabilities have not been independently calibrated; Brier scores are descriptive, not certification.",
+          "No case is declared safe or malicious from this model."
+        ],
+        "experimental": true,
+        "model_version": "synthetic-naming-v1",
+        "processing_ms": 27.381833002436906,
+        "interpretation": "Model output concerns generated naming variants, not overall security or maliciousness.",
+        "schema_version": 1,
+        "fallback_reason": null,
+        "recommended_action": "Verify the intended spelling, publisher and independent registry/advisory findings. Do not auto-install or auto-replace.",
+        "abstention_half_width": 0.1,
+        "out_of_range_features": [
+          "nearest_anchor_distance",
+          "anchor_jaro_winkler"
+        ],
+        "synthetic_variant_probability": 0.4173463824797815
+      }
+    },
+    {
+      "check": "dashboard_matches_history",
+      "total": 18,
+      "metrics": {
+        "totalScans": 18,
+        "registryExists": 79,
+        "vulnerableDeps": 19,
+        "confirmedAbsent": 15,
+        "ecosystemCounts": {
+          "npm": 53,
+          "PyPI": 47
+        },
+        "partialFailures": 11,
+        "unsupportedDeps": 5,
+        "totalDeclarations": 122,
+        "totalDependencies": 100,
+        "uncertainFindings": 63,
+        "suspiciousFindings": 0,
+        "needsReviewPackages": 40,
+        "categoryDistribution": [
+          {
+            "name": "Version Missing",
+            "value": 3
+          },
+          {
+            "name": "Needs Review",
+            "value": 40
+          },
+          {
+            "name": "Vulnerable",
+            "value": 19
+          },
+          {
+            "name": "Not Found",
+            "value": 15
+          },
+          {
+            "name": "Found \u2022 No Known Issues",
+            "value": 23
+          }
+        ],
+        "reportedMaliciousDeps": 0,
+        "uniqueAdvisoriesCount": 10
+      }
+    },
+    {
+      "check": "history_search_and_filter",
+      "matches": 9
+    },
+    {
+      "check": "public_aggregate",
+      "path": "/api/v1/ml/status",
+      "status": 200
+    },
+    {
+      "check": "public_aggregate",
+      "path": "/api/v1/research",
+      "status": 200
+    },
+    {
+      "check": "public_aggregate",
+      "path": "/api/v1/ml/phase9",
+      "status": 200
+    },
+    {
+      "check": "public_aggregate",
+      "path": "/api/v1/ml/phase9-1",
+      "status": 200
+    },
+    {
+      "check": "private_data_preserved",
+      "fingerprints": {
+        "scan_reports": {
+          "rows": 19,
+          "sha256": "1f6451efb9fe764a794f809f16b7969907799d5fac46dfd27390e302e3feaa24"
+        },
+        "account_access": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    {
+      "check": "finished",
+      "browser_fixture_accounts_retained": true
+    }
+  ],
+  "graph_evidence": {
+    "nodes": 18,
+    "edges": 17,
+    "max_depth": 2
+  }
+}
