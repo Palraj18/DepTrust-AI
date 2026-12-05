@@ -6,7 +6,7 @@ Presentation: **12 December 2026**. Phase 12 verifies the completed application;
 
 Both http://localhost:5173/auth/login and http://localhost:5173/auth/register offer **Continue with Google**. This uses the existing hosted Supabase project and the same session, logout, private-history and ownership rules as email login. The first Google login can create a Supabase account; later Google logins use its validated identity. Supabase handles supported identity linking; DepTrust never merges accounts or transfers reports by email address.
 
-For the first manual verification, use the normal laptop browser:
+The user reports successful manual Google authentication, but this handoff does not record the account type, entry page, or post-login steps. Treat this as a user report of successful authentication only: **first-time Google registration, returning-user login, dashboard/session persistence and logout were not separately documented**. For presentation rehearsal, use the normal laptop browser:
 
 1. Open http://localhost:5173/auth/login and click **Continue with Google**.
 2. Choose a Google account and complete any Google consent or verification prompts yourself.
@@ -15,7 +15,7 @@ For the first manual verification, use the normal laptop browser:
 5. Open `/auth/register`, use **Continue with Google** with the same Google account, and confirm you return to the same account and its history. If testing a genuinely first-time account, use a separate account you control; existing users need not be deleted.
 6. To test cancellation, begin Google login and cancel/deny if Google offers that action; the callback shows a safe error with a return-to-sign-in link. Using browser Back from the chooser restores the button so you can retry or use email.
 
-Do not send passwords, tokens, callback codes or the full OAuth URL to the agent. Report only whether these steps worked, or the visible error text. Automated checks stop at the Google handoff; they do not authenticate a Google account or bypass Google's protections. See [Phase 12.1 verification status](PHASE_12_1_REPORT.md) for the manual verification gate.
+Do not send passwords, tokens, callback codes or the full OAuth URL to the agent. Report only whether these steps worked, or the visible error text. Automated checks stop at the Google handoff; successful manual authentication was reported by the user, but the account type and subsequent steps were not recorded. See [Phase 12.1 verification status](PHASE_12_1_REPORT.md) for the distinction between reported authentication and unverified flows. Use an account you have personally verified for the timed demonstration; do not promise first-time registration or automatic linking has been separately tested.
 
 Required configuration stays in the dashboards: Google Cloud project `deptrust-ai`, Web client **DepTrust AI Web Client**, JavaScript origin `http://localhost:5173`, and Google **Authorized redirect URI** `https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback`. Supabase then returns to the existing app callback `http://localhost:5173/auth/callback`. These are two different callback destinations. Keep the Google Client Secret only in Supabase; no Google secret belongs in `.env.local` or the frontend.
 

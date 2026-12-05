@@ -2,7 +2,7 @@
 
 Date: **6 December 2026 (Asia/Kolkata)**. Base: `41a5f20`, tag `phase12-completed`.
 
-**Status: integration implemented; automated checks pass; genuine Google account authentication awaits the user's manual browser interaction.** Do not interpret an enabled provider, a Google redirect or mocked callback tests as a successful Google login. The `phase12-1-completed` tag and final recovery archive are reserved for successful final verification.
+**Status: Phase 12.1 finalized following the user's successful manual Google OAuth verification.** Implementation checkpoint: `d48b036`. Final tag: `phase12-1-completed`; its exact commit is recorded in the recovery manifest. Manual confirmation is distinguished below from prior automated evidence and untested first-time registration.
 
 ## Existing authentication audit
 
@@ -38,7 +38,7 @@ The user configured Google in the hosted Supabase dashboard. A read-only call to
 
 The Google callback is the hosted Supabase endpoint, while the app callback exchanges the returned PKCE code. A Google consent app in Testing can restrict eligible users. No dashboard configuration, nonce checking, redirect allowlist or provider secret was changed by this implementation.
 
-## Verification and remaining manual gate
+## Verification and manual confirmation
 
 Focused checks cover SDK call arguments, both auth pages, pending/duplicate/error behaviour, browser Back, callback cancellation, URL scrubbing, safe destinations, recovery routing, session validation/cache isolation/logout, and SDK PKCE/code-exchange coalescing. Existing backend auth regressions cover cryptographic validation and owner-scoped resources. Browser checks use the actual Docker frontend and actual hosted Supabase provider redirect; Google credentials are never entered automatically.
 
@@ -53,11 +53,31 @@ Focused checks cover SDK call arguments, both auth pages, pending/duplicate/erro
 
 One existing registration test initially exceeded its five-second timeout during concurrent Docker build activity. The focused suite passed after the build, without raising test timeouts. The final run includes an additional email/password fallback regression. Only auth-related tests were run; the full Phase 12 suite was not repeated. The React component review checked hook/event cleanup, synchronous request guards, stable SDK reuse, keyboard accessibility, local logo assets and reduced-motion behaviour.
 
-Bounded test, lint and build output: [phase12-1-checks.txt](test-results/phase12-1-checks.txt). The affected frontend has been rebuilt with `docker compose --env-file infra/.env up -d --no-deps --build frontend`; the existing backend, worker, Redis and monitoring services were not rebuilt. The integration is saved as a reviewable implementation checkpoint while the requested manual Google verification remains pending.
+Bounded test, lint and build output: [phase12-1-checks.txt](test-results/phase12-1-checks.txt). The affected frontend was rebuilt during implementation with `docker compose --env-file infra/.env up -d --no-deps --build frontend`; the existing backend, worker, Redis and monitoring services were not rebuilt. Finalization changes documentation and recovery tooling only; completed tests and service builds were not repeated.
 
-Genuine first-time Google registration, returning login, successful code exchange, Google-session refresh, logout and Google-account report isolation must be checked with real Google account interaction. Automated tests use explicitly labelled fixture identities for those internal regressions; they do not certify Google's end-to-end login. Exact manual steps and configuration troubleshooting are in [DEMO_GUIDE.md](DEMO_GUIDE.md#google-authentication-phase-121).
+The user reported successful manual Google authentication. This recovery handoff does not specify whether the test used a new or existing Google/Supabase account, which auth page was used, or which post-login steps were completed. Attribute only successful authentication to the user's report; no agent-observed session, step-by-step capture, or credentials are retained.
 
-After manual confirmation, update this report with actual outcomes and limitations, save a clean checkpoint tagged `phase12-1-completed`, and verify its recovery archive. Until then the Phase 12 checkpoint remains the last completed checkpoint. No deployment or Phase 13 work is authorized by this phase.
+| Flow | Final evidence and scope |
+| --- | --- |
+| Google authentication | Successful manual authentication reported by the user; account type, entry page, and detailed steps were not recorded |
+| Returning-user login | Not separately established; the account type and entry page used in the manual test were not recorded |
+| Dashboard arrival, session persistence on refresh and logout | Not separately recorded or confirmed in this recovery handoff |
+| First-time registration of a previously nonexistent Google/Supabase user | **Not separately confirmed or claimed passed.** Both buttons use the supported signup-capable OAuth method; the user's report does not establish that a genuinely new account was created |
+| Automatic linking to an existing email/password identity | Supabase-managed; a distinct linking scenario was not separately confirmed |
+| Two real Google accounts attempting to access each other's reports | Not separately manually verified. Existing backend ownership/RLS and cache-isolation regressions remain the evidence; no provider-specific bypass was added |
+| Cancellation/error handling | Prior component and real local-browser cancellation checks; no new manual Google denial scenario claimed |
+
+Manual instructions and configuration troubleshooting remain in [DEMO_GUIDE.md](DEMO_GUIDE.md#google-authentication-phase-121). SMTP delivery and recovery-email round trips remain unverified; Google and Supabase availability and any Google consent-app audience restrictions still apply.
+
+## Final checkpoint, preservation and recovery
+
+Final local tag: **`phase12-1-completed`**. Resolve the exact commit with `git rev-parse phase12-1-completed`. Recovery archive: **`.git/deptrust-checkpoints/phase12-1-completed.zip`**, with adjacent **`phase12-1-completed.integrity.json`** and embedded **`CHECKPOINT-MANIFEST.json`** identifying that same commit.
+
+The existing archive builder now accepts the Phase 12.1 name while retaining the original Phase 12 default. It refuses to overwrite checkpoints, includes tracked source plus the complete frozen Phase 9.1 model/dataset inventory, verifies current frozen hashes, scans known credentials, and checks archive CRC, every member's SHA-256, and Python source syntax. These are recovery-integrity checks, not repeated application tests or model execution.
+
+Finalization made no database, auth-provider, user-account or report mutations. All 36 frozen model artifacts and the baseline's dataset files retain their hashes. Private environment files, hosted database records and secrets remain outside the source/artifact recovery archive and must be preserved separately. Earlier checkpoints and archives remain intact. Current seven-service Docker health and frozen-artifact preservation are recorded in [finalization evidence](test-results/phase12-1-finalization.json); archive integrity results are in the adjacent integrity record.
+
+The application remains ready for the documented local presentation with the limitations above. No deployment, redesign, retraining, new features, or Phase 13 work was performed.
 
 ## Official references reviewed before implementation
 

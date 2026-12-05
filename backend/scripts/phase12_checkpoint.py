@@ -1,4 +1,4 @@
-"""Archive a clean Phase 12 checkpoint and frozen files without credentials.
+"""Archive a clean Phase 12/12.1 checkpoint and frozen files without credentials.
 
 No deploy, push, database backup, dependency installation, or model execution.
 The configured private environment and hosted database are preserved separately.
@@ -16,15 +16,17 @@ from dotenv import dotenv_values
 from backend.app.config import ROOT, Settings
 
 
-def main():
+def main(phase="12"):
+    assert phase in {"12", "12-1"}, "Choose an existing supported completion phase"
+    checkpoint = f"phase{phase}-completed"
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT).decode().strip()
 
     assert not git("status", "--porcelain"), "Commit the reviewed source first"
     commit = git("rev-parse", "HEAD")
-    assert git("rev-parse", "phase12-completed") == commit
+    assert git("rev-parse", checkpoint) == commit
     folder = ROOT / ".git/deptrust-checkpoints"
-    target = folder / "phase12-completed.zip"
+    target = folder / f"{checkpoint}.zip"
     assert not target.exists(), "Never overwrite an existing checkpoint"
     names = set(git("ls-files", "-z").split("\0")) - {""}
     frozen = []
@@ -54,8 +56,8 @@ def main():
         raw = path.read_bytes()
         assert not any(s.encode() in raw for s in secrets if len(s) > 10), name
         records.append({"path": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
-    manifest = {"phase": "12", "created_at": datetime.now(UTC).isoformat(), "commit": commit,
-                "tag": "phase12-completed", "files": records,
+    manifest = {"phase": phase.replace("-", "."), "created_at": datetime.now(UTC).isoformat(), "commit": commit,
+                "tag": checkpoint, "files": records,
                 "frozen_baseline": "phase9-1-completed.zip", "frozen_files": frozen,
                 "private_environment_and_database_included": False}
     with zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -70,12 +72,12 @@ def main():
             if row["path"].endswith(".py"):
                 ast.parse(raw, filename=row["path"])
         assert json.loads(archive.read("CHECKPOINT-MANIFEST.json"))["commit"] == commit
-    proof = {"archive": str(target.relative_to(ROOT)), "commit": commit, "tag": "phase12-completed",
+    proof = {"archive": str(target.relative_to(ROOT)), "commit": commit, "tag": checkpoint,
              "files_verified": len(records), "frozen_files_verified": len(frozen),
              "frozen_models_verified": 36, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
              "bytes": target.stat().st_size, "CRC": "passed", "per_file_sha256": "passed",
              "python_source_parse": "passed", "known_credential_scan": "passed"}
-    (folder / "phase12-completed.integrity.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
+    (folder / f"{checkpoint}.integrity.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
     print(json.dumps(proof, indent=2))
 
 
