@@ -91,11 +91,38 @@
   box-shadow: var(--shadow-elevated), inset 0 1px 0 0 var(--surface-highlight);
 }
 
-/* Spectral Mesh & Masked Coordinate Grid */
+/* Spectral Mesh & Animated Ambient Aurora */
 .bg-spectral-mesh {
   background-image:
     radial-gradient(ellipse 68% 54% at 74% 12%, var(--accent-soft), transparent 72%),
     radial-gradient(ellipse 52% 45% at 18% 82%, var(--accent-ice-soft), transparent 70%);
+}
+
+@keyframes deptrust-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+    opacity: 0.94;
+  }
+}
+
+.bg-aurora-layer {
+  background-image:
+    radial-gradient(45% 42% at 22% 24%, var(--accent-soft), transparent 70%),
+    radial-gradient(42% 44% at 78% 68%, var(--accent-ice-soft), transparent 72%);
+  animation: deptrust-aurora-drift 16s ease-in-out infinite;
+}
+
+.mask-grid-fade {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 95%);
 }
 
 .bg-spatial-grid {

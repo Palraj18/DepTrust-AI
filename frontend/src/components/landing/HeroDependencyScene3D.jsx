@@ -1,22 +1,26 @@
 import { useEffect, useRef } from 'react';
 import {
+  ACESFilmicToneMapping,
   AdditiveBlending,
   AmbientLight,
+  BoxGeometry,
   BufferGeometry,
   Clock,
+  Color,
+  CylinderGeometry,
   DirectionalLight,
   EdgesGeometry,
   Float32BufferAttribute,
   Group,
-  Line,
+  IcosahedronGeometry,
   LineBasicMaterial,
   LineSegments,
   Mesh,
   MeshBasicMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
-  OctahedronGeometry,
   PerspectiveCamera,
+  PMREMGenerator,
   PointLight,
   Points,
   PointsMaterial,
@@ -26,30 +30,48 @@ import {
   ShaderMaterial,
   SphereGeometry,
   TorusGeometry,
+  TubeGeometry,
   Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 export default function HeroDependencyScene3D({
   nodes,
   selectedId,
+  hoveredId,
   onSelectNode,
+  onHoverNode,
   isDark,
   onUnavailable,
 }) {
   const mountRef = useRef(null);
   const labelLayerRef = useRef(null);
   const selectedIdRef = useRef(selectedId);
+  const hoveredIdRef = useRef(hoveredId);
   const onSelectRef = useRef(onSelectNode);
+  const onHoverRef = useRef(onHoverNode);
 
   useEffect(() => {
     selectedIdRef.current = selectedId;
   }, [selectedId]);
 
   useEffect(() => {
+    hoveredIdRef.current = hoveredId;
+  }, [hoveredId]);
+
+  useEffect(() => {
     onSelectRef.current = onSelectNode;
   }, [onSelectNode]);
+
+  useEffect(() => {
+    onHoverRef.current = onHoverNode;
+  }, [onHoverNode]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -68,276 +90,392 @@ export default function HeroDependencyScene3D({
       return undefined;
     }
 
-    const width = container.clientWidth || 560;
-    const height = container.clientHeight || 420;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const rawDpr = window.devicePixelRatio || 1;
+    const width = container.clientWidth || 580;
+    const height = container.clientHeight || 390;
+    const dpr = Math.min(rawDpr, 1.5);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = isDark ? 1.12 : 1.0;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new Scene();
     const aspect = width / height;
-    const camera = new PerspectiveCamera(38, aspect, 0.1, 100);
-    camera.position.set(0, 0.25, aspect < 1 ? 8.6 : 6.9);
+    const camera = new PerspectiveCamera(37, aspect, 0.1, 80);
+    camera.position.set(0, 0.25, aspect < 1 ? 8.8 : 7.0);
 
-    // Three-point studio lighting + spectral rim accents
-    const ambient = new AmbientLight(0xffffff, isDark ? 0.75 : 1.05);
+    // Metallic titanium & glass studio reflections via RoomEnvironment PMREM
+    let envTarget = null;
+    try {
+      const pmrem = new PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envTarget = pmrem.fromScene(roomEnv, 0.04);
+      scene.environment = envTarget.texture;
+      scene.environmentIntensity = isDark ? 0.78 : 0.92;
+      roomEnv.dispose();
+      pmrem.dispose();
+    } catch {
+      // Optional reflection fallback on restricted contexts
+    }
+
+    const ambient = new AmbientLight(0xffffff, isDark ? 0.55 : 0.9);
     scene.add(ambient);
 
-    const keyLight = new DirectionalLight(isDark ? 0xe0e7ff : 0xffffff, 1.8);
-    keyLight.position.set(5, 7, 6);
+    const keyLight = new DirectionalLight(isDark ? 0xe2e8f0 : 0xffffff, 1.65);
+    keyLight.position.set(4.5, 6.5, 5.5);
     scene.add(keyLight);
 
-    const violetRim = new PointLight(isDark ? 0x8b5cf6 : 0x6d28d9, 2.1, 20);
-    violetRim.position.set(-4.2, 2.8, 3.5);
-    scene.add(violetRim);
+    const violetLight = new PointLight(0x8b5cf6, 2.1, 18);
+    violetLight.position.set(-3.8, 2.2, 3.2);
+    scene.add(violetLight);
 
-    const iceRim = new PointLight(0x38bdf8, 1.65, 20);
-    iceRim.position.set(4.2, -3.0, 2.8);
-    scene.add(iceRim);
+    const cyanLight = new PointLight(0x22d3ee, 1.6, 18);
+    cyanLight.position.set(3.8, -2.5, 3.0);
+    scene.add(cyanLight);
 
     const rootGroup = new Group();
     scene.add(rootGroup);
 
-    // Subtle micro telemetry dust
-    const particleCount = 120;
+    // Restrained ambient atmospheric dust (96 points)
+    const particleCount = 96;
     const pPositions = new Float32Array(particleCount * 3);
     const pColors = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i += 1) {
-      pPositions[i * 3] = (Math.random() - 0.5) * 11;
-      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 7.5;
-      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.0;
-      const cyanAccent = i % 4 === 0;
-      pColors[i * 3] = cyanAccent ? 0.35 : 0.72;
-      pColors[i * 3 + 1] = cyanAccent ? 0.8 : 0.65;
+      pPositions[i * 3] = (Math.random() - 0.5) * 10.5;
+      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 7.0;
+      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 5.2 - 1.2;
+      const isCyan = i % 3 === 0;
+      pColors[i * 3] = isCyan ? 0.25 : 0.68;
+      pColors[i * 3 + 1] = isCyan ? 0.85 : 0.62;
       pColors[i * 3 + 2] = 0.98;
     }
     const particleGeo = new BufferGeometry();
     particleGeo.setAttribute('position', new Float32BufferAttribute(pPositions, 3));
     particleGeo.setAttribute('color', new Float32BufferAttribute(pColors, 3));
     const particleMat = new PointsMaterial({
-      size: 0.032,
+      size: 0.028,
       vertexColors: true,
       transparent: true,
-      opacity: isDark ? 0.45 : 0.28,
+      opacity: isDark ? 0.42 : 0.24,
       blending: AdditiveBlending,
       depthWrite: false,
     });
     const particles = new Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // Subtle Fresnel Rim Halo around Security Core
-    const auraGeo = new SphereGeometry(1.16, 32, 32);
-    const auraMat = new ShaderMaterial({
+    // 1. Inner Quantum Circuitry Chamber (Custom GLSL Shader)
+    const circuitGeo = new SphereGeometry(0.46, 36, 36);
+    const circuitMat = new ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColorA: { value: new Color(isDark ? 0x8b5cf6 : 0x6d28d9) },
+        uColorB: { value: new Color(0x22d3ee) },
+      },
+      vertexShader: `
+        varying vec3 vPos;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vPos = position;
+          vNormal = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vView = -mv.xyz;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uColorA;
+        uniform vec3 uColorB;
+        varying vec3 vPos;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vec3 nPos = normalize(vPos);
+          float traceX = abs(fract(nPos.x * 6.0) - 0.5);
+          float traceY = abs(fract(nPos.y * 6.0) - 0.5);
+          float traceZ = abs(fract(nPos.z * 6.0) - 0.5);
+          float grid = smoothstep(0.06, 0.0, min(traceX, min(traceY, traceZ)));
+          float pulse = 0.55 + 0.45 * sin(nPos.y * 10.0 - uTime * 3.2);
+          float fresnel = pow(1.0 - max(dot(normalize(vView), vNormal), 0.0), 2.4);
+          vec3 col = mix(uColorA * 0.45, uColorB * 1.4, grid * pulse + fresnel * 0.65);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    });
+    const circuitCore = new Mesh(circuitGeo, circuitMat);
+    rootGroup.add(circuitCore);
+
+    // 2. Machined Brushed Titanium Chassis (Stator Rings + 6 Radial Sensor Fins)
+    const titaniumMat = new MeshStandardMaterial({
+      color: isDark ? 0x94a3b8 : 0x475569,
+      metalness: 0.92,
+      roughness: 0.22,
+      envMapIntensity: 1.45,
+    });
+    const chassisGroup = new Group();
+    rootGroup.add(chassisGroup);
+
+    const statorGeo = new TorusGeometry(0.66, 0.026, 14, 72);
+    const statorA = new Mesh(statorGeo, titaniumMat);
+    statorA.rotation.x = Math.PI / 2;
+    chassisGroup.add(statorA);
+
+    const statorB = new Mesh(statorGeo, titaniumMat);
+    statorB.rotation.y = Math.PI / 2;
+    chassisGroup.add(statorB);
+
+    const finGeo = new BoxGeometry(0.065, 0.14, 0.18);
+    for (let f = 0; f < 6; f += 1) {
+      const fin = new Mesh(finGeo, titaniumMat);
+      const ang = (f / 6) * Math.PI * 2;
+      fin.position.set(Math.cos(ang) * 0.68, 0, Math.sin(ang) * 0.68);
+      fin.rotation.y = -ang + Math.PI / 2;
+      chassisGroup.add(fin);
+    }
+
+    // 3. Refractive Glass Containment Chamber + Architectural Silver Wireframe
+    const glassShellGeo = new IcosahedronGeometry(0.92, 1);
+    const glassShellMat = new MeshPhysicalMaterial({
+      color: isDark ? 0xa78bfa : 0x7c3aed,
+      transmission: 0.58,
+      thickness: 1.1,
+      ior: 1.54,
+      iridescence: 0.72,
+      iridescenceIOR: 1.32,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      roughness: 0.1,
+      metalness: 0.1,
+      transparent: true,
+      opacity: isDark ? 0.62 : 0.72,
+    });
+    const glassShell = new Mesh(glassShellGeo, glassShellMat);
+    rootGroup.add(glassShell);
+
+    const shellWireGeo = new EdgesGeometry(glassShellGeo);
+    const shellWireMat = new LineBasicMaterial({
+      color: isDark ? 0xc4b5fd : 0x5b21b6,
+      transparent: true,
+      opacity: 0.42,
+    });
+    const shellWire = new LineSegments(shellWireGeo, shellWireMat);
+    glassShell.add(shellWire);
+
+    // 4. Outer Telemetry Gyroscopes & Fresnel Atmospheric Halo
+    const outerGimbalGeo = new TorusGeometry(1.42, 0.01, 12, 96);
+    const outerGimbalMat = new MeshBasicMaterial({
+      color: isDark ? 0xa78bfa : 0x6d28d9,
+      transparent: true,
+      opacity: 0.36,
+    });
+    const outerGimbal = new Mesh(outerGimbalGeo, outerGimbalMat);
+    outerGimbal.rotation.x = Math.PI / 2.35;
+    outerGimbal.rotation.y = 0.28;
+    rootGroup.add(outerGimbal);
+
+    const haloGeo = new SphereGeometry(1.18, 28, 28);
+    const haloMat = new ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
       uniforms: {
-        uColor: { value: [isDark ? 0.58 : 0.44, isDark ? 0.42 : 0.25, 0.98] },
+        uColor: { value: new Color(isDark ? 0x7c3aed : 0x6d28d9) },
         uTime: { value: 0 },
       },
       vertexShader: `
         varying vec3 vNormal;
-        varying vec3 vViewPos;
+        varying vec3 vView;
         void main() {
           vNormal = normalize(normalMatrix * normal);
-          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-          vViewPos = -mvPosition.xyz;
-          gl_Position = projectionMatrix * mvPosition;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vView = -mv.xyz;
+          gl_Position = projectionMatrix * mv;
         }
       `,
       fragmentShader: `
         uniform vec3 uColor;
         uniform float uTime;
         varying vec3 vNormal;
-        varying vec3 vViewPos;
+        varying vec3 vView;
         void main() {
-          vec3 viewDir = normalize(vViewPos);
-          float fresnel = pow(1.0 - max(dot(viewDir, vNormal), 0.0), 3.1);
-          float breath = 0.82 + 0.18 * sin(uTime * 1.4);
-          gl_FragColor = vec4(uColor, fresnel * 0.36 * breath);
+          float fresnel = pow(1.0 - max(dot(normalize(vView), vNormal), 0.0), 3.4);
+          float wave = 0.8 + 0.2 * sin(uTime * 1.5);
+          gl_FragColor = vec4(uColor, fresnel * 0.34 * wave);
         }
       `,
     });
-    const auraMesh = new Mesh(auraGeo, auraMat);
-    rootGroup.add(auraMesh);
-
-    // Faceted Glass Security Core + Geodesic Wireframe + Titanium Kernel
-    const coreGeo = new OctahedronGeometry(0.84, 1);
-    const coreMat = new MeshPhysicalMaterial({
-      color: isDark ? 0x6d28d9 : 0x5b21b6,
-      roughness: 0.14,
-      metalness: 0.28,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      reflectivity: 0.95,
-      transparent: true,
-      opacity: isDark ? 0.72 : 0.8,
-      emissive: isDark ? 0x2e1065 : 0x4c1d95,
-      emissiveIntensity: 0.35,
-    });
-    const coreMesh = new Mesh(coreGeo, coreMat);
-    rootGroup.add(coreMesh);
-
-    const coreEdgesGeo = new EdgesGeometry(coreGeo);
-    const coreEdgesMat = new LineBasicMaterial({
-      color: isDark ? 0xc4b5fd : 0xede9fe,
-      transparent: true,
-      opacity: 0.55,
-    });
-    const coreEdges = new LineSegments(coreEdgesGeo, coreEdgesMat);
-    coreMesh.add(coreEdges);
-
-    const innerKernelGeo = new OctahedronGeometry(0.38, 0);
-    const innerKernelMat = new MeshStandardMaterial({
-      color: isDark ? 0xe2e8f0 : 0xffffff,
-      metalness: 0.92,
-      roughness: 0.16,
-      emissive: 0x7c3aed,
-      emissiveIntensity: 0.45,
-    });
-    const innerKernel = new Mesh(innerKernelGeo, innerKernelMat);
-    rootGroup.add(innerKernel);
-
-    // Precision Gyroscope Telemetry Rings
-    const gyroRing1Geo = new TorusGeometry(1.36, 0.011, 12, 96);
-    const gyroRing1Mat = new MeshBasicMaterial({
-      color: isDark ? 0xa78bfa : 0x6d28d9,
-      transparent: true,
-      opacity: 0.42,
-    });
-    const gyroRing1 = new Mesh(gyroRing1Geo, gyroRing1Mat);
-    gyroRing1.rotation.x = Math.PI / 2.4;
-    gyroRing1.rotation.y = 0.28;
-    rootGroup.add(gyroRing1);
-
-    const gyroRing2Geo = new TorusGeometry(2.62, 0.008, 12, 110);
-    const gyroRing2Mat = new MeshBasicMaterial({
-      color: isDark ? 0x38bdf8 : 0x0284c7,
-      transparent: true,
-      opacity: isDark ? 0.2 : 0.24,
-    });
-    const gyroRing2 = new Mesh(gyroRing2Geo, gyroRing2Mat);
-    gyroRing2.rotation.x = -Math.PI / 2.7;
-    gyroRing2.rotation.y = -0.25;
-    rootGroup.add(gyroRing2);
+    const haloMesh = new Mesh(haloGeo, haloMat);
+    rootGroup.add(haloMesh);
 
     const disposableGeos = [
       particleGeo,
-      auraGeo,
-      coreGeo,
-      coreEdgesGeo,
-      innerKernelGeo,
-      gyroRing1Geo,
-      gyroRing2Geo,
+      circuitGeo,
+      statorGeo,
+      finGeo,
+      glassShellGeo,
+      shellWireGeo,
+      outerGimbalGeo,
+      haloGeo,
     ];
     const disposableMats = [
       particleMat,
-      auraMat,
-      coreMat,
-      coreEdgesMat,
-      innerKernelMat,
-      gyroRing1Mat,
-      gyroRing2Mat,
+      circuitMat,
+      titaniumMat,
+      glassShellMat,
+      shellWireMat,
+      outerGimbalMat,
+      haloMat,
     ];
 
+    // 5. Hexagonal Package Capsule Nodes + Curved Fiber-Optic Conduits
     const clickableMeshes = [];
-    const edgeLines = [];
+    const conduitMeshes = [];
     const pulsePackets = [];
-    const pulseGeo = new SphereGeometry(0.042, 10, 10);
-    disposableGeos.push(pulseGeo);
+    const hexBodyGeo = new CylinderGeometry(0.16, 0.16, 0.24, 6);
+    const hexCapGeo = new CylinderGeometry(0.19, 0.19, 0.036, 6);
+    const hexCageGeo = new EdgesGeometry(new CylinderGeometry(0.21, 0.21, 0.29, 6));
+    const nodeRingGeo = new TorusGeometry(0.32, 0.007, 8, 42);
+    const pulseGeo = new SphereGeometry(0.045, 10, 10);
+    disposableGeos.push(hexBodyGeo, hexCapGeo, hexCageGeo, nodeRingGeo, pulseGeo);
 
-    // Create faceted octahedral crystal nodes + Bezier fiber links
     nodes.forEach((node, idx) => {
-      const nodeGeo = new OctahedronGeometry(0.24, 0);
-      const nodeMat = new MeshPhysicalMaterial({
+      const capsuleGroup = new Group();
+      capsuleGroup.position.set(node.pos[0], node.pos[1], node.pos[2]);
+
+      const coreGlowMat = new MeshPhysicalMaterial({
         color: node.colorHex,
-        roughness: 0.16,
-        metalness: 0.35,
+        roughness: 0.18,
+        metalness: 0.25,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.1,
         emissive: node.colorHex,
-        emissiveIntensity: 0.24,
+        emissiveIntensity: 0.35,
       });
-      const mesh = new Mesh(nodeGeo, nodeMat);
-      mesh.position.set(node.pos[0], node.pos[1], node.pos[2]);
-      mesh.userData = { nodeId: node.id, basePos: [...node.pos] };
-      rootGroup.add(mesh);
-      clickableMeshes.push(mesh);
+      const bodyMesh = new Mesh(hexBodyGeo, coreGlowMat);
+      bodyMesh.userData = { nodeId: node.id };
+      capsuleGroup.add(bodyMesh);
+      clickableMeshes.push(bodyMesh);
 
-      const nodeWireGeo = new EdgesGeometry(nodeGeo);
-      const nodeWireMat = new LineBasicMaterial({
-        color: isDark ? 0xf8fafc : 0xffffff,
+      const topCap = new Mesh(hexCapGeo, titaniumMat);
+      topCap.position.y = 0.135;
+      capsuleGroup.add(topCap);
+
+      const bottomCap = new Mesh(hexCapGeo, titaniumMat);
+      bottomCap.position.y = -0.135;
+      capsuleGroup.add(bottomCap);
+
+      const cageMat = new LineBasicMaterial({
+        color: isDark ? 0xf1f5f9 : 0x1e293b,
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.38,
       });
-      const nodeWire = new LineSegments(nodeWireGeo, nodeWireMat);
-      mesh.add(nodeWire);
+      const cage = new LineSegments(hexCageGeo, cageMat);
+      capsuleGroup.add(cage);
 
-      const gimbalGeo = new TorusGeometry(0.35, 0.007, 8, 48);
-      const gimbalMat = new MeshBasicMaterial({
+      const ringMat = new MeshBasicMaterial({
         color: node.colorHex,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.42,
       });
-      const gimbal = new Mesh(gimbalGeo, gimbalMat);
-      gimbal.rotation.x = Math.PI / 2.2;
-      mesh.add(gimbal);
-      mesh.userData.gimbal = gimbal;
+      const nodeRing = new Mesh(nodeRingGeo, ringMat);
+      nodeRing.rotation.x = Math.PI / 2.25;
+      capsuleGroup.add(nodeRing);
 
-      // Smooth curved optical fiber connecting node to core
+      capsuleGroup.userData = {
+        nodeId: node.id,
+        basePos: [...node.pos],
+        bodyMesh,
+        nodeRing,
+      };
+      rootGroup.add(capsuleGroup);
+
+      // Curved Optical-Fiber Tube Conduit
       const startVec = new Vector3(0, 0, 0);
       const endVec = new Vector3(node.pos[0], node.pos[1], node.pos[2]);
       const midVec = new Vector3(
         node.pos[0] * 0.5,
-        node.pos[1] * 0.5 + (idx % 2 === 0 ? 0.36 : -0.32),
+        node.pos[1] * 0.5 + (idx % 2 === 0 ? 0.34 : -0.32),
         node.pos[2] * 0.5 + 0.35
       );
       const curve = new QuadraticBezierCurve3(startVec, midVec, endVec);
-      const lineGeo = new BufferGeometry().setFromPoints(curve.getPoints(28));
-      const lineMat = new LineBasicMaterial({
+      const tubeGeo = new TubeGeometry(curve, 24, 0.011, 6, false);
+      const tubeMat = new MeshBasicMaterial({
         color: node.colorHex,
         transparent: true,
-        opacity: isDark ? 0.42 : 0.52,
+        opacity: isDark ? 0.36 : 0.46,
       });
-      const line = new Line(lineGeo, lineMat);
-      line.userData = { nodeId: node.id, curve };
-      rootGroup.add(line);
-      edgeLines.push(line);
+      const conduit = new Mesh(tubeGeo, tubeMat);
+      conduit.userData = { nodeId: node.id };
+      rootGroup.add(conduit);
+      conduitMeshes.push(conduit);
 
       const pulseMat = new MeshBasicMaterial({
         color: node.colorHex,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.92,
         blending: AdditiveBlending,
       });
       const pulse = new Mesh(pulseGeo, pulseMat);
-      pulse.userData = { nodeId: node.id, offset: idx * 0.21, curve };
+      pulse.userData = { nodeId: node.id, offset: idx * 0.17, curve };
       rootGroup.add(pulse);
       pulsePackets.push(pulse);
 
-      disposableGeos.push(nodeGeo, nodeWireGeo, gimbalGeo, lineGeo);
-      disposableMats.push(nodeMat, nodeWireMat, gimbalMat, lineMat, pulseMat);
+      disposableGeos.push(tubeGeo);
+      disposableMats.push(coreGlowMat, cageMat, ringMat, tubeMat, pulseMat);
     });
+
+    // Optional Lightweight Selective Bloom on Desktop (auto-disables if slow)
+    const highTierDesktop =
+      width >= 480 &&
+      Number.isInteger(rawDpr) &&
+      (typeof navigator === 'undefined' || !navigator.hardwareConcurrency || navigator.hardwareConcurrency >= 4);
+    let composer = null;
+    let bloomPass = null;
+    let useBloom = false;
+    if (highTierDesktop) {
+      try {
+        composer = new EffectComposer(renderer);
+        composer.setPixelRatio(1);
+        composer.setSize(width, height);
+        composer.addPass(new RenderPass(scene, camera));
+        bloomPass = new UnrealBloomPass(new Vector2(width, height), 0.28, 0.42, 0.78);
+        composer.addPass(bloomPass);
+        composer.addPass(new OutputPass());
+        useBloom = true;
+      } catch {
+        useBloom = false;
+      }
+    }
 
     const raycaster = new Raycaster();
     const pointer = new Vector2(0, 0);
-    let targetRotX = 0.05;
-    let targetRotY = -0.06;
+    let targetRotX = 0.04;
+    let targetRotY = -0.05;
     let isVisible = true;
     let rafId = 0;
+    let slowFrameCount = 0;
 
     const onPointerMove = (e) => {
       const rect = renderer.domElement.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       pointer.set(nx, ny);
-      targetRotY = nx * 0.24;
-      targetRotX = -ny * 0.14;
+      targetRotY = nx * 0.22;
+      targetRotX = -ny * 0.13;
 
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickableMeshes, false);
-      renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+      const hitId = hits.length > 0 ? hits[0].object.userData.nodeId : null;
+      renderer.domElement.style.cursor = hitId ? 'pointer' : 'grab';
+      if (hitId !== hoveredIdRef.current) {
+        onHoverRef.current?.(hitId);
+      }
+    };
+
+    const onPointerLeave = () => {
+      if (hoveredIdRef.current) onHoverRef.current?.(null);
     };
 
     const onClick = (e) => {
@@ -354,6 +492,7 @@ export default function HeroDependencyScene3D({
     };
 
     renderer.domElement.addEventListener('pointermove', onPointerMove);
+    renderer.domElement.addEventListener('pointerleave', onPointerLeave);
     renderer.domElement.addEventListener('click', onClick);
     const onContextLost = (event) => {
       event.preventDefault();
@@ -363,13 +502,15 @@ export default function HeroDependencyScene3D({
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 560;
-      const h = container.clientHeight || 420;
+      const w = container.clientWidth || 580;
+      const h = container.clientHeight || 390;
       const nextAspect = w / h;
       camera.aspect = nextAspect;
-      camera.position.z = nextAspect < 1 ? 8.6 : 6.9;
+      camera.position.z = nextAspect < 1 ? 8.8 : 7.0;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      composer?.setSize(w, h);
+      bloomPass?.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
 
@@ -397,70 +538,80 @@ export default function HeroDependencyScene3D({
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
       if (!isVisible || document.hidden) return;
+      const t0 = performance.now();
       const elapsed = clock.getElapsedTime();
-      const cw = container.clientWidth || 560;
-      const ch = container.clientHeight || 420;
+      const cw = container.clientWidth || 580;
+      const ch = container.clientHeight || 390;
 
-      auraMat.uniforms.uTime.value = elapsed;
-      particles.rotation.y = elapsed * 0.025;
-      particles.rotation.x = Math.sin(elapsed * 0.09) * 0.04;
+      circuitMat.uniforms.uTime.value = elapsed;
+      haloMat.uniforms.uTime.value = elapsed;
+      particles.rotation.y = elapsed * 0.022;
 
-      rootGroup.rotation.y += (targetRotY + Math.sin(elapsed * 0.24) * 0.1 - rootGroup.rotation.y) * 0.05;
+      rootGroup.rotation.y += (targetRotY + Math.sin(elapsed * 0.22) * 0.08 - rootGroup.rotation.y) * 0.05;
       rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.05;
 
-      coreMesh.rotation.y = elapsed * 0.25;
-      coreMesh.rotation.z = elapsed * 0.1;
-      innerKernel.rotation.y = -elapsed * 0.42;
-      innerKernel.rotation.x = elapsed * 0.22;
-      gyroRing1.rotation.z = elapsed * 0.24;
-      gyroRing2.rotation.z = -elapsed * 0.12;
+      chassisGroup.rotation.y = elapsed * 0.28;
+      chassisGroup.rotation.z = Math.sin(elapsed * 0.4) * 0.14;
+      glassShell.rotation.y = -elapsed * 0.18;
+      glassShell.rotation.x = elapsed * 0.1;
+      outerGimbal.rotation.z = elapsed * 0.16;
 
-      clickableMeshes.forEach((mesh, idx) => {
-        const [bx, by, bz] = mesh.userData.basePos;
-        mesh.position.y = by + Math.sin(elapsed * 1.15 + idx * 1.4) * 0.07;
-        mesh.position.x = bx;
-        mesh.position.z = bz;
-        mesh.rotation.y = elapsed * 0.4 + idx;
+      const activeFocusId = hoveredIdRef.current || selectedIdRef.current;
 
-        const isSelected = mesh.userData.nodeId === selectedIdRef.current;
-        const targetScale = isSelected ? 1.32 : 1.0;
+      clickableMeshes.forEach((bodyMesh, idx) => {
+        const grp = bodyMesh.parent;
+        const [bx, by, bz] = grp.userData.basePos;
+        grp.position.y = by + Math.sin(elapsed * 1.15 + idx * 1.35) * 0.065;
+        grp.position.x = bx;
+        grp.position.z = bz;
+        grp.rotation.y = elapsed * 0.45 + idx;
+
+        const isFocused = grp.userData.nodeId === activeFocusId;
+        const targetScale = isFocused ? 1.28 : 1.0;
         scaleTarget.set(targetScale, targetScale, targetScale);
-        mesh.scale.lerp(scaleTarget, 0.14);
-        mesh.material.emissiveIntensity = isSelected ? 0.55 + Math.sin(elapsed * 4) * 0.14 : 0.24;
+        grp.scale.lerp(scaleTarget, 0.14);
+        bodyMesh.material.emissiveIntensity = isFocused ? 0.72 + Math.sin(elapsed * 4) * 0.16 : 0.28;
+        grp.userData.nodeRing.rotation.z = elapsed * (isFocused ? 1.3 : 0.35);
+        grp.userData.nodeRing.material.opacity = isFocused ? 0.92 : 0.34;
 
-        if (mesh.userData.gimbal) {
-          mesh.userData.gimbal.rotation.z = elapsed * (isSelected ? 1.1 : 0.35);
-          mesh.userData.gimbal.material.opacity = isSelected ? 0.92 : 0.32;
-        }
-
-        // Update 2D projected glass node label coordinate with zero React re-renders
-        const chipEl = chipEls.get(mesh.userData.nodeId);
+        const chipEl = chipEls.get(grp.userData.nodeId);
         if (chipEl) {
-          mesh.getWorldPosition(projVec);
+          grp.getWorldPosition(projVec);
           projVec.project(camera);
-          const px = Math.max(58, Math.min(cw - 58, (projVec.x * 0.5 + 0.5) * cw));
-          const py = Math.max(24, Math.min(ch - 24, (-projVec.y * 0.5 + 0.5) * ch + 28));
+          const px = Math.max(54, Math.min(cw - 54, (projVec.x * 0.5 + 0.5) * cw));
+          const py = Math.max(20, Math.min(ch - 26, (-projVec.y * 0.5 + 0.5) * ch + 26));
           chipEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, 0)`;
           chipEl.style.opacity = projVec.z < 1 ? '1' : '0';
         }
       });
 
       pulsePackets.forEach((pulse) => {
-        const isSelected = pulse.userData.nodeId === selectedIdRef.current;
-        const speed = isSelected ? 0.52 : 0.24;
+        const isFocused = pulse.userData.nodeId === activeFocusId;
+        const speed = isFocused ? 0.65 : 0.26;
         const t = 1 - ((elapsed * speed + pulse.userData.offset) % 1);
         pulse.userData.curve.getPoint(t, pulse.position);
-        pulse.material.opacity = isSelected ? 0.95 : 0.45;
-        const s = isSelected ? 1.35 : 0.85;
+        pulse.material.opacity = isFocused ? 0.98 : 0.48;
+        const s = isFocused ? 1.45 : 0.85;
         pulse.scale.set(s, s, s);
       });
 
-      edgeLines.forEach((line) => {
-        const isSelected = line.userData.nodeId === selectedIdRef.current;
-        line.material.opacity = isSelected ? 0.88 : isDark ? 0.24 : 0.32;
+      conduitMeshes.forEach((conduit) => {
+        const isFocused = conduit.userData.nodeId === activeFocusId;
+        conduit.material.opacity = isFocused ? 0.9 : isDark ? 0.24 : 0.34;
       });
 
-      renderer.render(scene, camera);
+      if (useBloom && composer) {
+        composer.render();
+        const frameMs = performance.now() - t0;
+        if (frameMs > 34) {
+          slowFrameCount += 1;
+          if (slowFrameCount > 24) useBloom = false;
+        } else {
+          slowFrameCount = Math.max(0, slowFrameCount - 1);
+        }
+      } else {
+        renderer.render(scene, camera);
+      }
     };
     animate();
 
@@ -470,8 +621,12 @@ export default function HeroDependencyScene3D({
       resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       renderer.domElement.removeEventListener('click', onClick);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      bloomPass?.dispose?.();
+      composer?.dispose?.();
+      envTarget?.dispose?.();
       disposableGeos.forEach((g) => g.dispose());
       disposableMats.forEach((m) => m.dispose());
       renderer.dispose();
@@ -492,18 +647,20 @@ export default function HeroDependencyScene3D({
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {nodes.map((node) => {
-          const active = node.id === selectedId;
+          const active = node.id === (hoveredId || selectedId);
           return (
             <button
               key={node.id}
               type="button"
               tabIndex={-1}
               data-node-chip={node.id}
+              onMouseEnter={() => onHoverRef.current?.(node.id)}
+              onMouseLeave={() => onHoverRef.current?.(null)}
               onClick={() => onSelectRef.current?.(node.id)}
-              className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] backdrop-blur-md transition-colors cursor-pointer ${
+              className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] backdrop-blur-md transition-colors cursor-pointer ${
                 active
                   ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)]/95 text-[var(--text-primary)] font-semibold shadow-lg'
-                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)]/75 text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)]/78 text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {node.shortLabel}
