@@ -22,20 +22,20 @@ export function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-      <div className="surface-glass flex h-14 sm:h-15 items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[var(--border-strong)] px-3 sm:px-4 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center gap-2 min-w-0 shrink-0">
+    <header className="sticky top-2 sm:top-3 z-40 mx-auto w-full max-w-7xl px-2.5 sm:px-6 lg:px-8">
+      <div className="flex h-13 sm:h-15 items-center justify-between gap-1.5 sm:gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/92 px-2.5 sm:px-4 backdrop-blur-xl shadow-[0_14px_34px_-18px_rgba(0,0,0,0.48)] supports-[backdrop-filter]:bg-[var(--bg-canvas)]/84">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden shrink-0"
+            className="lg:hidden h-9 w-9 shrink-0"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open landing navigation"
           >
             <Menu className="h-5 w-5" />
           </Button>
           <Link to="/" className="shrink-0 focus-visible:rounded-lg">
-            <DepTrustLogo size={26} className="[&>div]:hidden min-[440px]:[&>div]:flex" />
+            <DepTrustLogo size={25} className="[&>div]:hidden min-[420px]:[&>div]:flex" />
             <span className="sr-only">DepTrust AI home</span>
           </Link>
         </div>
@@ -62,7 +62,7 @@ export function PublicHeader() {
           )}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <div
             className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/80 px-2.5 py-1 text-[11px]"
             title={
@@ -85,6 +85,7 @@ export function PublicHeader() {
           <Button
             variant="ghost"
             size="icon"
+            className="h-9 w-9 shrink-0"
             onClick={toggleTheme}
             aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} theme`}
           >
@@ -97,9 +98,10 @@ export function PublicHeader() {
             <Link to="/dashboard">Overview</Link>
           </Button>
 
-          <Button asChild size="sm" className="whitespace-nowrap">
+          <Button asChild size="sm" className="whitespace-nowrap px-2.5 sm:px-3.5 text-xs">
             <Link to="/scanner">
-              Start Scan
+              <span className="min-[360px]:hidden">Scan</span>
+              <span className="hidden min-[360px]:inline">Start Scan</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Button>

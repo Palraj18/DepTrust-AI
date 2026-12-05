@@ -87,27 +87,27 @@ const APP_CAPABILITIES = [
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PublicHeader />
 
       <main className="flex-1">
         {/* 1. Cinematic Hero & Realistic 3D Intelligence Core */}
-        <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-spectral-mesh py-6 sm:py-9 lg:py-12">
+        <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-spectral-mesh py-5 sm:py-9 lg:py-12">
           <div className="bg-aurora-layer pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="mask-grid-fade pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
           <div className="noise-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
 
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="relative z-10 mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+            <div className="grid gap-7 sm:gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-6 space-y-4 sm:space-y-5">
                 <MotionDiv
                   initial={{ opacity: 0.7, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.32 }}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--bg-surface)]/85 px-3 py-1 text-xs text-[var(--text-secondary)] backdrop-blur-md shadow-xs"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--bg-surface)]/85 px-3 py-1 text-[11px] sm:text-xs text-[var(--text-secondary)] backdrop-blur-md shadow-xs"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
-                  <span>Explainable Dependency Verification for AI-Generated Code</span>
+                  <span className="leading-snug">Explainable Dependency Verification for AI-Generated Code</span>
                 </MotionDiv>
 
                 <MotionDiv
@@ -115,7 +115,7 @@ export function LandingPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.38, delay: 0.04 }}
                 >
-                  <h1 className="font-display text-[clamp(2.05rem,3.85vw,3.55rem)] font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.07]">
+                  <h1 className="font-display text-[clamp(1.78rem,3.85vw,3.55rem)] font-bold tracking-[-0.035em] text-[var(--text-primary)] leading-[1.08]">
                     Know what your code is{' '}
                     <span className="bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-ice)] bg-clip-text text-transparent">
                       actually installing.
@@ -130,9 +130,9 @@ export function LandingPage() {
                   npm and PyPI registries alongside exact-version OSV advisories statically—never executing code.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap items-stretch min-[420px]:items-center gap-2.5 pt-1">
                   <Magnetic strength={0.12}>
-                    <Button asChild size="lg" className="rounded-full px-5">
+                    <Button asChild size="lg" className="w-full min-[420px]:w-auto rounded-full px-5">
                       <Link to="/scanner">
                         Scan Your Packages
                         <ArrowRight className="h-4 w-4" />
@@ -143,11 +143,11 @@ export function LandingPage() {
                     asChild
                     variant="outline"
                     size="lg"
-                    className="rounded-full px-4 bg-[var(--bg-surface)]/75 backdrop-blur-md"
+                    className="w-full min-[420px]:w-auto rounded-full px-4 bg-[var(--bg-surface)]/75 backdrop-blur-md"
                   >
                     <Link to="/research">Explore Research Observatory</Link>
                   </Button>
-                  <Button asChild variant="ghost" size="sm" className="rounded-full">
+                  <Button asChild variant="ghost" size="sm" className="rounded-full self-start min-[420px]:self-center">
                     <Link to="/help">How to Read Results</Link>
                   </Button>
                 </div>
@@ -174,7 +174,7 @@ export function LandingPage() {
         </section>
 
         {/* 2. The Problem with AI-Generated Dependencies */}
-        <section id="the-problem" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <section id="the-problem" className="scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16">
           <Reveal className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-2">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
@@ -221,7 +221,7 @@ export function LandingPage() {
         <ScrollSupplyChainStory />
 
         {/* 4. Supported npm and PyPI Ecosystems */}
-        <section id="ecosystems" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+        <section id="ecosystems" className="scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-6 lg:grid-cols-12 bento-container">
             <SpotlightCard tilt className="lg:col-span-7 p-6 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -289,8 +289,8 @@ export function LandingPage() {
         </section>
 
         {/* 5. Interactive Dependency Verification Demonstration */}
-        <section id="pipeline" className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/45">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <section id="pipeline" className="scroll-mt-20 sm:scroll-mt-24 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/45">
+          <div className="mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16 grid gap-8 lg:grid-cols-12 lg:items-start">
             <Reveal className="lg:col-span-7">
               <VerificationPipelineDemo />
             </Reveal>
@@ -325,8 +325,8 @@ export function LandingPage() {
         <ResearchHighlightsSection />
 
         {/* 8. Application Capabilities Bento Grid */}
-        <section id="capabilities" className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-8">
+        <section id="capabilities" className="scroll-mt-20 sm:scroll-mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/35">
+          <div className="mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16 space-y-8">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="max-w-2xl space-y-1.5">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
@@ -370,8 +370,8 @@ export function LandingPage() {
         </section>
 
         {/* 9. Final Cinematic Call to Action */}
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <SpotlightCard liquid beam className="p-8 sm:p-12 text-center space-y-5">
+        <section className="mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16">
+          <SpotlightCard liquid beam className="p-6 sm:p-12 text-center space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/35 bg-[var(--accent-soft)] px-3.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
               Ready to Inspect Your Project
             </span>
@@ -382,16 +382,16 @@ export function LandingPage() {
               Submit manual package lists, manifests, lockfiles, source files, ZIP archives, or public
               GitHub repositories—completely static, fast, and transparent.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex flex-col min-[420px]:flex-row min-[420px]:flex-wrap items-stretch min-[420px]:items-center justify-center gap-3 pt-1">
               <Magnetic strength={0.12}>
-                <Button asChild size="lg" className="rounded-full px-7">
+                <Button asChild size="lg" className="w-full min-[420px]:w-auto rounded-full px-5 sm:px-7">
                   <Link to="/scanner">
                     Launch Scan Studio
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </Magnetic>
-              <Button asChild variant="outline" size="lg" className="rounded-full">
+              <Button asChild variant="outline" size="lg" className="w-full min-[420px]:w-auto rounded-full">
                 <Link to="/research">Inspect Research Observatory</Link>
               </Button>
             </div>

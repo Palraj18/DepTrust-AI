@@ -6,7 +6,6 @@ import {
   CapsuleGeometry,
   Clock,
   Color,
-  CylinderGeometry,
   DirectionalLight,
   ExtrudeGeometry,
   FogExp2,
@@ -14,12 +13,12 @@ import {
   HemisphereLight,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
+  PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
   PointLight,
   Raycaster,
   Scene,
-  PerspectiveCamera,
   Vector2,
   Vector3,
   WebGLRenderer,
@@ -38,12 +37,18 @@ import {
   createHardwareTextures,
 } from './scene3dHardware';
 
+const TONE_MARKER_RING = {
+  vuln: 'border-rose-400/80 ring-rose-500/35',
+  absent: 'border-amber-400/80 ring-amber-500/35',
+  uncertain: 'border-violet-400/80 ring-violet-500/35',
+  exists: 'border-teal-400/80 ring-teal-500/35',
+};
+
 /**
- * Photorealistic Industrial 3D Security Processor Engine & Optical-Fiber Backplane.
- * Features brushed titanium & dark gunmetal machined hardware, internal GLSL silicon
- * circuitry behind beveled observation glass, 6 miniature hardware dependency cartridges,
- * dual-strand optical fiber conduits, studio 3-point + violet/cyan rim lighting,
- * adaptive FPS post-processing, and DOM-projected accessible node chips.
+ * Photorealistic Industrial 3D Security Processor Engine & Obsidian Motherboard.
+ * Displays compact numbered markers (1..6) on canvas without permanent text clutter,
+ * reports raycasted hover/tap targets with collision-safe anchor coordinates, and
+ * pauses cleanly when offscreen without extra React re-renders per animation frame.
  */
 export default function HeroDependencyScene3D({
   nodes,
@@ -51,6 +56,7 @@ export default function HeroDependencyScene3D({
   hoveredId,
   onSelectNode,
   onHoverNode,
+  onDismissTooltip,
   isDark,
   onUnavailable,
 }) {
@@ -60,11 +66,12 @@ export default function HeroDependencyScene3D({
   const hoveredIdRef = useRef(hoveredId);
   const onSelectRef = useRef(onSelectNode);
   const onHoverRef = useRef(onHoverNode);
+  const onDismissRef = useRef(onDismissTooltip);
   const pulseSurgeRef = useRef(0);
+  const markerScreenRef = useRef({});
 
   useEffect(() => {
     if (selectedIdRef.current !== selectedId) {
-      // Trigger brief internal silicon circuitry & core illumination surge on selection
       pulseSurgeRef.current = 1.0;
     }
     selectedIdRef.current = selectedId;
@@ -81,6 +88,10 @@ export default function HeroDependencyScene3D({
   useEffect(() => {
     onHoverRef.current = onHoverNode;
   }, [onHoverNode]);
+
+  useEffect(() => {
+    onDismissRef.current = onDismissTooltip;
+  }, [onDismissTooltip]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -106,20 +117,21 @@ export default function HeroDependencyScene3D({
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = isDark ? 1.08 : 1.02;
+    renderer.toneMappingExposure = isDark ? 1.12 : 1.08;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new Scene();
-    scene.fog = new FogExp2(0x060813, 0.042);
+    scene.fog = new FogExp2(0x05070e, 0.04);
 
     const aspect = width / height;
-    const camera = new PerspectiveCamera(34, aspect, 0.1, 80);
-    const computeCameraZ = (nextAspect) => (nextAspect < 1.05 ? 6.85 : 5.55);
-    const baseCamY = 3.05;
-    const baseCamX = 0.06;
+    const computeFov = (nextAspect) => (nextAspect < 1.1 ? 37 : 34);
+    const computeCameraZ = (nextAspect) => (nextAspect < 1.1 ? 6.65 : 5.55);
+    const camera = new PerspectiveCamera(computeFov(aspect), aspect, 0.1, 80);
+    const baseCamY = 3.12;
+    const baseCamX = 0.04;
     camera.position.set(baseCamX, baseCamY, computeCameraZ(aspect));
-    camera.lookAt(0, -0.05, 0.12);
+    camera.lookAt(0, -0.02, 0.12);
 
     // Physical Studio Reflection Environment via PMREM + RoomEnvironment
     let envTarget = null;
@@ -128,38 +140,38 @@ export default function HeroDependencyScene3D({
       const roomEnv = new RoomEnvironment();
       envTarget = pmrem.fromScene(roomEnv, 0.045);
       scene.environment = envTarget.texture;
-      scene.environmentIntensity = isDark ? 0.58 : 0.65;
+      scene.environmentIntensity = 0.62;
       roomEnv.dispose();
       pmrem.dispose();
     } catch {
       // Optional reflection fallback on restricted WebGL contexts
     }
 
-    // 3-Point Studio Product Lighting + Localized Violet & Cyan Rim Kick
-    const hemi = new HemisphereLight(0xe2e8f0, 0x090d1a, 0.45);
+    // Dramatic 3-Point Product Lighting + Localized Violet & Cyan Rim Lighting
+    const hemi = new HemisphereLight(0xe2e8f0, 0x05070e, 0.48);
     scene.add(hemi);
 
     const ambient = new AmbientLight(0xffffff, 0.24);
     scene.add(ambient);
 
-    const keyLight = new DirectionalLight(0xf8fafc, 1.38);
-    keyLight.position.set(-4.2, 6.8, 4.4);
+    const keyLight = new DirectionalLight(0xf8fafc, 1.48);
+    keyLight.position.set(-4.2, 6.8, 4.6);
     scene.add(keyLight);
 
-    const fillLight = new DirectionalLight(0x94a3b8, 0.72);
-    fillLight.position.set(4.8, 3.6, 3.2);
+    const fillLight = new DirectionalLight(0x94a3b8, 0.78);
+    fillLight.position.set(4.8, 3.6, 3.4);
     scene.add(fillLight);
 
-    const violetRim = new PointLight(0x8b5cf6, 2.8, 14);
-    violetRim.position.set(-3.4, 1.9, -2.6);
+    const violetRim = new PointLight(0x8b5cf6, 2.9, 14);
+    violetRim.position.set(-3.4, 2.0, -2.7);
     scene.add(violetRim);
 
-    const cyanRim = new PointLight(0x22d3ee, 2.4, 14);
-    cyanRim.position.set(3.4, 1.8, -2.4);
+    const cyanRim = new PointLight(0x22d3ee, 2.5, 14);
+    cyanRim.position.set(3.4, 1.9, -2.5);
     scene.add(cyanRim);
 
-    const chamberGlow = new PointLight(0x38bdf8, 1.9, 4.5);
-    chamberGlow.position.set(0, 0.55, 0);
+    const chamberGlow = new PointLight(0x38bdf8, 1.85, 4.5);
+    chamberGlow.position.set(0, 0.58, -0.15);
     scene.add(chamberGlow);
 
     const rootGroup = new Group();
@@ -167,74 +179,92 @@ export default function HeroDependencyScene3D({
 
     const disposableGeos = [];
     const disposableMats = [];
-    const textures = createHardwareTextures(true);
+    const textures = createHardwareTextures();
 
-    // Shared Hardware PBR Materials
     const mats = {
-      gunmetal: new MeshStandardMaterial({
-        color: 0x1a2030,
+      blackTitanium: new MeshStandardMaterial({
+        color: 0x111521,
         metalness: 0.9,
-        roughness: 0.34,
+        roughness: 0.36,
         roughnessMap: textures.brushedMap,
         envMapIntensity: 0.85,
       }),
-      titanium: new MeshStandardMaterial({
-        color: 0x56647a,
-        metalness: 0.92,
-        roughness: 0.28,
+      gunmetal: new MeshStandardMaterial({
+        color: 0x1d2436,
+        metalness: 0.9,
+        roughness: 0.32,
         roughnessMap: textures.brushedMap,
-        envMapIntensity: 0.95,
+        envMapIntensity: 0.9,
+      }),
+      titanium: new MeshStandardMaterial({
+        color: 0x5c6b82,
+        metalness: 0.92,
+        roughness: 0.25,
+        roughnessMap: textures.brushedMap,
+        envMapIntensity: 1.0,
       }),
       chromeAccent: new MeshStandardMaterial({
-        color: 0x94a3b8,
+        color: 0xa1b0c4,
+        metalness: 0.96,
+        roughness: 0.16,
+        envMapIntensity: 1.15,
+      }),
+      copperAccent: new MeshStandardMaterial({
+        color: 0xb45309,
+        metalness: 0.9,
+        roughness: 0.24,
+        envMapIntensity: 1.1,
+      }),
+      goldAccent: new MeshStandardMaterial({
+        color: 0xd97706,
         metalness: 0.94,
         roughness: 0.2,
-        envMapIntensity: 1.05,
+        envMapIntensity: 1.2,
       }),
       modHousing: new MeshStandardMaterial({
-        color: 0x222b40,
+        color: 0x1e263a,
         metalness: 0.88,
-        roughness: 0.3,
+        roughness: 0.29,
         roughnessMap: textures.brushedMap,
-        envMapIntensity: 0.95,
+        envMapIntensity: 0.96,
       }),
       modPcb: new MeshStandardMaterial({
         map: textures.modulePcbMap,
         emissiveMap: textures.modulePcbMap,
         emissive: new Color(0x38bdf8),
-        emissiveIntensity: 0.45,
+        emissiveIntensity: 0.48,
         metalness: 0.4,
-        roughness: 0.45,
+        roughness: 0.44,
       }),
       modGlass: new MeshPhysicalMaterial({
         color: 0x1e293b,
         clearcoat: 1.0,
         roughness: 0.06,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.26,
         depthWrite: false,
       }),
     };
     disposableMats.push(
+      mats.blackTitanium,
       mats.gunmetal,
       mats.titanium,
       mats.chromeAccent,
+      mats.copperAccent,
+      mats.goldAccent,
       mats.modHousing,
       mats.modPcb,
       mats.modGlass
     );
 
-    // 1. Central Machined Cybersecurity Intelligence Processor & Backplane
     const coreRefs = buildCentralSecurityCore({
       rootGroup,
       textures,
       mats,
-      isDark,
       disposableGeos,
       disposableMats,
     });
 
-    // 2. Shared Hardware Module & Optical Conduits Geometries
     const modBodyShape = createChamferRectShape(0.28, 0.2, 0.055);
     const modBodyGeo = new ExtrudeGeometry(modBodyShape, {
       depth: 0.13,
@@ -281,7 +311,6 @@ export default function HeroDependencyScene3D({
         idx,
         rootGroup,
         mats,
-        isDark,
         sharedGeos,
         clickableMeshes,
         conduitEntries,
@@ -292,15 +321,12 @@ export default function HeroDependencyScene3D({
       });
     });
 
-    // 3. Restrained Studio Dust Motes & Subtle Volumetric Light Beams
     const atmos = buildStudioAtmosphere({
       scene,
-      isDark: true,
       disposableGeos,
       disposableMats,
     });
 
-    // Adaptive Selective Bloom: active on desktop >=4 cores & integer DPR (safe across browser zooms)
     const highTierDesktop =
       width >= 480 &&
       Number.isInteger(rawDpr) &&
@@ -314,7 +340,7 @@ export default function HeroDependencyScene3D({
         composer.setPixelRatio(1);
         composer.setSize(width, height);
         composer.addPass(new RenderPass(scene, camera));
-        bloomPass = new UnrealBloomPass(new Vector2(width, height), 0.18, 0.34, 0.94);
+        bloomPass = new UnrealBloomPass(new Vector2(width, height), 0.16, 0.32, 0.94);
         composer.addPass(bloomPass);
         composer.addPass(new OutputPass());
         useBloom = true;
@@ -331,28 +357,40 @@ export default function HeroDependencyScene3D({
     let rafId = 0;
     let slowFrameCount = 0;
 
+    const getAnchorSnapshot = (nodeId) =>
+      markerScreenRef.current[nodeId] || {
+        x: (container.clientWidth || 560) * 0.5,
+        y: (container.clientHeight || 320) * 0.5,
+        cw: container.clientWidth || 560,
+        ch: container.clientHeight || 320,
+      };
+
     const onPointerMove = (e) => {
       const rect = renderer.domElement.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       pointer.set(nx, ny);
-      // Restrained product-studio parallax instead of planetary tumbling
-      targetYaw = nx * 0.14;
-      targetPitch = -ny * 0.08;
+      targetYaw = nx * 0.11;
+      targetPitch = -ny * 0.07;
+
+      if (e.pointerType === 'touch') return;
 
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickableMeshes, false);
       const hitId = hits.length > 0 ? hits[0].object.userData.nodeId : null;
       renderer.domElement.style.cursor = hitId ? 'pointer' : 'default';
       if (hitId !== hoveredIdRef.current) {
-        onHoverRef.current?.(hitId);
+        onHoverRef.current?.(hitId, hitId ? getAnchorSnapshot(hitId) : null);
       }
     };
 
-    const onPointerLeave = () => {
+    const onPointerLeave = (e) => {
+      if (e?.relatedTarget && labelLayer && labelLayer.contains(e.relatedTarget)) {
+        return;
+      }
       targetYaw = 0;
       targetPitch = 0;
-      if (hoveredIdRef.current) onHoverRef.current?.(null);
+      if (hoveredIdRef.current) onHoverRef.current?.(null, null);
     };
 
     const onClick = (e) => {
@@ -364,7 +402,9 @@ export default function HeroDependencyScene3D({
       const hits = raycaster.intersectObjects(clickableMeshes, false);
       if (hits.length > 0) {
         const hitId = hits[0].object.userData.nodeId;
-        if (hitId) onSelectRef.current?.(hitId);
+        if (hitId) onSelectRef.current?.(hitId, getAnchorSnapshot(hitId), e.pointerType === 'touch');
+      } else {
+        onDismissRef.current?.();
       }
     };
 
@@ -382,9 +422,10 @@ export default function HeroDependencyScene3D({
       const w = container.clientWidth || 580;
       const h = container.clientHeight || 330;
       const nextAspect = w / h;
+      camera.fov = computeFov(nextAspect);
       camera.aspect = nextAspect;
       camera.position.z = computeCameraZ(nextAspect);
-      camera.lookAt(0, -0.05, 0.12);
+      camera.lookAt(0, -0.02, 0.12);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       composer?.setSize(w, h);
@@ -421,62 +462,65 @@ export default function HeroDependencyScene3D({
       const cw = container.clientWidth || 580;
       const ch = container.clientHeight || 330;
 
-      // Decay circuit surge boost smoothly after dependency selection
       pulseSurgeRef.current = Math.max(0, pulseSurgeRef.current - 0.018);
       coreRefs.siliconMat.uniforms.uTime.value = elapsed;
       coreRefs.siliconMat.uniforms.uPulseBoost.value = pulseSurgeRef.current;
-      chamberGlow.intensity = (isDark ? 1.8 : 0.9) + pulseSurgeRef.current * 1.4;
+      chamberGlow.intensity = 1.85 + pulseSurgeRef.current * 1.45;
 
-      // Smooth counter-rotating internal mechanical processing encoder rings
+      // Internal mechanical encoder rotors
       coreRefs.rotorOuterGroup.rotation.y = elapsed * 0.28;
       coreRefs.rotorInner.rotation.z = -elapsed * 0.42;
 
-      // Slow cinematic camera breathing + subtle pointer parallax
+      // Animated PCB motherboard signals entering processor chassis
+      coreRefs.pcbSignals.forEach((sig) => {
+        const phase = (elapsed * 0.42 + sig.userData.offset) % 1;
+        sig.position.lerpVectors(sig.userData.start, sig.userData.end, phase);
+      });
+
+      // Restrained studio camera breathing + pointer perspective
       const nextAspect = cw / ch;
-      const targetCamZ = computeCameraZ(nextAspect) + Math.sin(elapsed * 0.24) * 0.12;
-      const targetCamX = baseCamX + targetYaw * 1.15 + Math.sin(elapsed * 0.18) * 0.14;
-      const targetCamY = baseCamY + targetPitch * 0.95 + Math.cos(elapsed * 0.21) * 0.08;
+      const targetCamZ = computeCameraZ(nextAspect) + Math.sin(elapsed * 0.24) * 0.1;
+      const targetCamX = baseCamX + targetYaw * 1.05 + Math.sin(elapsed * 0.18) * 0.12;
+      const targetCamY = baseCamY + targetPitch * 0.85 + Math.cos(elapsed * 0.21) * 0.07;
       camera.position.x += (targetCamX - camera.position.x) * 0.045;
       camera.position.y += (targetCamY - camera.position.y) * 0.045;
       camera.position.z += (targetCamZ - camera.position.z) * 0.045;
-      camera.lookAt(0, -0.05, 0.12);
+      camera.lookAt(0, -0.02, 0.12);
 
-      // Gentle atmospheric particle drift
       atmos.dust.rotation.y = elapsed * 0.015;
 
       const activeFocusId = hoveredIdRef.current || selectedIdRef.current;
 
-      // Synchronize hardware modules, status LEDs, central edge ports & projected chips
       conduitEntries.forEach((entry) => {
         const isFocused = entry.nodeId === activeFocusId;
-        const targetScale = isFocused ? 1.09 : 1.0;
+        const targetScale = isFocused ? 1.1 : 1.0;
         scaleVec.set(targetScale, targetScale, targetScale);
         entry.modGroup.scale.lerp(scaleVec, 0.12);
 
-        entry.statusMat.emissiveIntensity = isFocused ? 1.55 + Math.sin(elapsed * 4.5) * 0.25 : 0.62;
-        entry.innerMat.emissiveIntensity = isFocused ? 1.45 : 0.42;
-        entry.innerMat.opacity = isFocused ? 0.96 : 0.52;
-        entry.outerMat.opacity = isFocused ? 0.68 : isDark ? 0.44 : 0.36;
-        entry.auxMat.opacity = isFocused ? 0.82 : 0.34;
+        entry.statusMat.emissiveIntensity = isFocused ? 1.6 + Math.sin(elapsed * 4.5) * 0.25 : 0.65;
+        entry.innerMat.emissiveIntensity = isFocused ? 1.55 : 0.42;
+        entry.innerMat.opacity = isFocused ? 0.98 : 0.5;
+        entry.outerMat.opacity = isFocused ? 0.72 : 0.44;
+        entry.auxMat.opacity = isFocused ? 0.85 : 0.34;
 
         const ledMat = portLeds.get(entry.nodeId);
         if (ledMat) {
-          ledMat.emissiveIntensity = isFocused ? 1.85 + pulseSurgeRef.current * 0.8 : 0.35;
+          ledMat.emissiveIntensity = isFocused ? 1.9 + pulseSurgeRef.current * 0.8 : 0.35;
         }
 
         const chipEl = chipEls.get(entry.nodeId);
         if (chipEl) {
           entry.modGroup.getWorldPosition(projVec);
-          projVec.y += 0.28;
+          projVec.y += 0.24;
           projVec.project(camera);
-          const px = Math.max(58, Math.min(cw - 58, (projVec.x * 0.5 + 0.5) * cw));
-          const py = Math.max(16, Math.min(ch - 28, (-projVec.y * 0.5 + 0.5) * ch - 10));
+          const px = Math.max(20, Math.min(cw - 20, (projVec.x * 0.5 + 0.5) * cw));
+          const py = Math.max(20, Math.min(ch - 20, (-projVec.y * 0.5 + 0.5) * ch - 4));
+          markerScreenRef.current[entry.nodeId] = { x: px, y: py, cw, ch };
           chipEl.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -100%)`;
           chipEl.style.opacity = projVec.z < 1 ? '1' : '0';
         }
       });
 
-      // Elongated optical light packets traveling from dependency cartridge -> intelligence core
       pulsePackets.forEach((packet) => {
         const isFocused = packet.userData.nodeId === activeFocusId;
         const speed = isFocused ? 0.68 : 0.22;
@@ -521,37 +565,47 @@ export default function HeroDependencyScene3D({
     };
   }, [nodes, isDark, onUnavailable]);
 
+  const activeId = hoveredId || selectedId;
+
   return (
     <div className="relative h-full w-full select-none overflow-hidden">
       <div
         ref={mountRef}
         role="img"
         className="h-full w-full"
-        aria-label="Interactive 3D mechanical security intelligence processor and optical-fiber dependency modules"
+        aria-label="Interactive 3D DepTrust AI hardware processor and obsidian motherboard with six optical-fiber dependency modules"
       />
       <div
         ref={labelLayerRef}
-        aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {nodes.map((node) => {
-          const active = node.id === (hoveredId || selectedId);
+          const isActive = node.id === activeId;
           return (
             <button
               key={node.id}
               type="button"
-              tabIndex={-1}
               data-node-chip={node.id}
-              onMouseEnter={() => onHoverRef.current?.(node.id)}
-              onMouseLeave={() => onHoverRef.current?.(null)}
-              onClick={() => onSelectRef.current?.(node.id)}
-              className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[9.5px] backdrop-blur-md transition-colors cursor-pointer ${
-                active
-                  ? 'border-violet-400/80 bg-slate-950/92 text-slate-50 font-semibold shadow-lg'
-                  : 'border-slate-700/75 bg-slate-950/80 text-slate-300 hover:text-white'
+              aria-label={`Inspect module ${node.stepNum}: ${node.ecosystem} ${node.label} (${node.statusLabel})`}
+              aria-pressed={node.id === selectedId}
+              onMouseEnter={() => {
+                const pos = markerScreenRef.current[node.id] || null;
+                onHoverRef.current?.(node.id, pos);
+              }}
+              onMouseLeave={() => onHoverRef.current?.(null, null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                const pos = markerScreenRef.current[node.id] || null;
+                const isTouchLike = e.nativeEvent?.pointerType === 'touch' || (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches);
+                onSelectRef.current?.(node.id, pos, isTouchLike);
+              }}
+              className={`pointer-events-auto absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[10px] font-bold backdrop-blur-md transition-transform duration-150 cursor-pointer after:absolute after:-inset-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
+                isActive
+                  ? `${TONE_MARKER_RING[node.tone] || 'border-violet-400'} scale-110 bg-slate-950/95 text-white ring-2 shadow-lg`
+                  : 'border-slate-500/65 bg-slate-950/82 text-slate-200 hover:border-slate-300 hover:text-white'
               }`}
             >
-              {node.shortLabel}
+              {node.stepNum}
             </button>
           );
         })}

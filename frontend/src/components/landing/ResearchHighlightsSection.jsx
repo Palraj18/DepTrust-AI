@@ -37,7 +37,7 @@ export function ResearchHighlightsSection() {
   const available = data?.availability === 'available';
 
   return (
-    <section id="explainable-research" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-10">
+    <section id="explainable-research" className="scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16 space-y-10">
       {/* 6. Explainable AI & Interactive SHAP Attribution Showcase */}
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-5 space-y-4">

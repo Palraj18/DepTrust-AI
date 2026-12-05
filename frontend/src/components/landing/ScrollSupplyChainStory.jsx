@@ -134,7 +134,7 @@ export function ScrollSupplyChainStory() {
   const CurrentIcon = current.icon;
 
   return (
-    <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <section id="how-it-works" className="scroll-mt-20 sm:scroll-mt-24 mx-auto max-w-7xl px-3.5 py-10 sm:px-6 lg:px-8 lg:py-16">
       <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
@@ -247,7 +247,7 @@ export function ScrollSupplyChainStory() {
               </div>
             </MotionDiv>
 
-            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[11px] font-mono text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-[11px] font-mono text-[var(--text-muted)]">
               <span>Live verification uses real public APIs</span>
               <span>Static analysis only</span>
             </div>

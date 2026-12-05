@@ -257,7 +257,7 @@
 }
 
 @media (pointer: coarse) {
-  button, input, select, [role="menuitem"], [role="tab"] {
+  button:not([data-node-chip]), input, select, [role="menuitem"], [role="tab"] {
     min-height: 44px;
   }
   input, select, textarea { font-size: 16px; }
