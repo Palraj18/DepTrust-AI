@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 import { Button } from '@/components/ui/Button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 import { PageTransition } from '@/components/ui/MotionPrimitives';
 import { CommandPalette } from '@/components/layout/CommandPalette';
@@ -33,6 +34,8 @@ import { useBackendHealth } from '@/hooks/useBackendHealth';
 import { useScanSession } from '@/hooks/useScanSession';
 import { cn } from '@/utils/cn';
 import { AccountMenu } from '@/components/auth/AccountMenu';
+
+const SIDEBAR_STORAGE_KEY = 'deptrust.ui.sidebarCollapsed';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, group: 'Workspace' },
@@ -67,7 +70,24 @@ const MotionSpan = motion.span;
 
 export function AppShell() {
   const navigationTrigger = useRef(null);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const toggleSidebar = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { resolvedTheme, toggleTheme } = useTheme();
@@ -114,16 +134,17 @@ export function AppShell() {
                 const matchesResults =
                   item.to === '/results' && location.pathname.startsWith('/results/');
 
-                return (
+                const linkNode = (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     onClick={() => isMobile && setMobileOpen(false)}
-                    title={collapsed && !isMobile ? item.label : undefined}
+                    aria-label={collapsed && !isMobile ? item.label : undefined}
                     className={({ isActive }) => {
                       const active = isActive || matchesResults;
                       return cn(
                         'relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors',
+                        collapsed && !isMobile ? 'justify-center px-2' : '',
                         active
                           ? 'text-[var(--text-primary)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]'
@@ -138,7 +159,7 @@ export function AppShell() {
                             <MotionSpan
                               layoutId={isMobile ? 'mobileActiveNav' : 'desktopActiveNav'}
                               transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                              className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-primary)]/30 shadow-xs"
+                              className="pointer-events-none absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-primary)]/35 shadow-xs"
                               aria-hidden="true"
                             />
                           )}
@@ -157,6 +178,16 @@ export function AppShell() {
                     }}
                   </NavLink>
                 );
+
+                if (collapsed && !isMobile) {
+                  return (
+                    <Tooltip key={item.to} delayDuration={150}>
+                      <TooltipTrigger asChild>{linkNode}</TooltipTrigger>
+                      <TooltipContent side="right">{item.label}</TooltipContent>
+                    </Tooltip>
+                  );
+                }
+                return linkNode;
               })}
             </nav>
           </div>
@@ -172,18 +203,23 @@ export function AppShell() {
       {/* Desktop Floating Obsidian/Ivory Rail Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col shrink-0 m-3 mr-0 rounded-2xl border border-[var(--border-subtle)] surface-glass transition-[width] duration-200 overflow-hidden',
-          collapsed ? 'w-[74px]' : 'w-64'
+          'hidden lg:flex flex-col shrink-0 sticky top-3 h-[calc(100vh-1.5rem)] m-3 mr-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-xl transition-[width] duration-200 overflow-hidden',
+          collapsed ? 'w-[78px]' : 'w-64'
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">
-          <Link to="/" className="min-w-0">
-            <DepTrustLogo size={28} showText={!collapsed} />
+        <div
+          className={cn(
+            'relative z-20 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] shrink-0',
+            collapsed ? 'px-2.5 gap-1' : 'px-4'
+          )}
+        >
+          <Link to="/" className="min-w-0 shrink-0">
+            <DepTrustLogo size={collapsed ? 24 : 28} showText={!collapsed} />
           </Link>
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setCollapsed((c) => !c)}
+            onClick={toggleSidebar}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             className="h-7 w-7 shrink-0"
           >
@@ -239,9 +275,9 @@ export function AppShell() {
       </DialogPrimitive.Root>
 
       {/* Main Content Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-3 z-30 mx-3 sm:mx-6 lg:mx-8 mt-3 flex h-14 sm:h-15 items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] surface-glass px-3.5 sm:px-5 shadow-lg">
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
+        <header className="sticky top-2 sm:top-3 z-30 mx-3 sm:mx-6 lg:mx-8 mt-2 sm:mt-3 flex h-14 sm:h-15 items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-canvas)]/92 px-3 sm:px-5 shadow-lg backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--bg-canvas)]/84">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Button
               variant="ghost"
               size="icon"
@@ -254,7 +290,7 @@ export function AppShell() {
             </Button>
 
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="font-editorial text-sm sm:text-base font-bold tracking-tight text-[var(--text-primary)] truncate">
+              <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[var(--text-primary)] truncate">
                 {currentTitle}
               </span>
               {showBreadcrumbScanId && (
@@ -273,7 +309,18 @@ export function AppShell() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+              title="Open command palette (Ctrl+K)"
+              className="xl:hidden h-9 w-9 shrink-0"
+            >
+              <Command className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            </Button>
+
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}

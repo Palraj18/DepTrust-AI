@@ -57,7 +57,7 @@ export function DashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               Check AI-generated package lists for missing names, security vulnerabilities, and warning signs.
             </p>
@@ -75,7 +75,7 @@ export function DashboardPage() {
           <SpotlightCard liquid beam className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <Badge tone="uncertain">Ready for Your First Scan</Badge>
-              <h2 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.06]">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.06]">
                 Verify dependencies before you install them.
               </h2>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
@@ -167,7 +167,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Security command summary across {metrics.totalScans} saved scan{metrics.totalScans > 1 ? 's' : ''} in your account.
           </p>
@@ -193,7 +193,7 @@ export function DashboardPage() {
               <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 Account Total Telemetry
               </span>
-              <p className="font-editorial text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
+              <p className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
                 <AnimatedNumber value={metrics.totalDependencies} />
               </p>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Packages Scanned</p>
@@ -210,13 +210,13 @@ export function DashboardPage() {
               </div>
               <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
                 {pctClear > 0 && (
-                  <div style={{ width: `${pctClear}%` }} className="bg-emerald-500 transition-all duration-500" />
+                  <div style={{ width: `${pctClear}%` }} className="bg-teal-500 transition-all duration-500" />
                 )}
                 {pctReview > 0 && (
-                  <div style={{ width: `${pctReview}%` }} className="bg-indigo-400 transition-all duration-500" />
+                  <div style={{ width: `${pctReview}%` }} className="bg-violet-500 transition-all duration-500" />
                 )}
                 {pctAbsent > 0 && (
-                  <div style={{ width: `${pctAbsent}%` }} className="bg-orange-500 transition-all duration-500" />
+                  <div style={{ width: `${pctAbsent}%` }} className="bg-amber-500 transition-all duration-500" />
                 )}
                 {pctVuln > 0 && (
                   <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" />
@@ -241,14 +241,14 @@ export function DashboardPage() {
           </SpotlightCard>
         </StaggerItem>
 
-        <div className="lg:col-span-7 grid grid-cols-2 gap-4">
+        <div className="lg:col-span-7 grid grid-cols-1 min-[380px]:grid-cols-2 gap-4">
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-2">
+            <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-teal-500/70">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Found</span>
-                <PackageCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                <PackageCheck className="h-4 w-4 text-teal-400" aria-hidden="true" />
               </div>
-              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums">
                 <AnimatedNumber value={metrics.registryExists} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -258,12 +258,12 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-2">
+            <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-amber-500/75">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Not Found</span>
-                <AlertTriangle className="h-4 w-4 text-orange-400" aria-hidden="true" />
+                <AlertTriangle className="h-4 w-4 text-amber-400" aria-hidden="true" />
               </div>
-              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-amber-400">
                 <AnimatedNumber value={metrics.confirmedAbsent} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -273,12 +273,12 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-2">
+            <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-rose-500/80">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">With Vulnerabilities</span>
                 <ShieldAlert className="h-4 w-4 text-rose-400" aria-hidden="true" />
               </div>
-              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-rose-400">
                 <AnimatedNumber value={metrics.vulnerableDeps} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -288,12 +288,12 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-2">
+            <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-violet-500/75">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Needing Review</span>
-                <HelpCircle className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+                <HelpCircle className="h-4 w-4 text-violet-400" aria-hidden="true" />
               </div>
-              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-violet-300">
                 <AnimatedNumber value={metrics.needsReviewPackages} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -312,13 +312,13 @@ export function DashboardPage() {
         <SpotlightCard className="p-4 sm:p-5 flex items-center justify-between">
           <span className="text-xs font-medium text-[var(--text-secondary)]">Reported malicious packages</span>
           <span className="font-mono text-2xl font-bold tabular-nums text-rose-500">
-            {metrics.reportedMaliciousDeps}
+            {metrics.reportedMaliciousDeps ?? 0}
           </span>
         </SpotlightCard>
         <SpotlightCard className="p-4 sm:p-5 flex items-center justify-between">
           <span className="text-xs font-medium text-[var(--text-secondary)]">Warning / uncertain findings</span>
-          <span className="font-mono text-2xl font-bold tabular-nums">
-            {metrics.suspiciousFindings} / {metrics.uncertainFindings}
+          <span className="font-mono text-2xl font-bold tabular-nums text-violet-300">
+            {metrics.suspiciousFindings ?? 0} / {metrics.uncertainFindings ?? 0}
           </span>
         </SpotlightCard>
       </div>

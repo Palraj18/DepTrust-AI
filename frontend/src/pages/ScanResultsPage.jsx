@@ -194,7 +194,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Scan Results</h1>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Scan Results</h1>
           {report.scan_name && <p className="mt-1 break-words font-semibold text-[var(--text-primary)]">{report.scan_name}</p>}
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Clear, evidence-backed summary for your scan. Click <strong>View Details</strong> on any package for full explanations.
@@ -246,7 +246,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
       </p>
 
       {report.retrieved_from_history && (
-        <Alert title="Saved report Â· original evidence">
+        <Alert title="Saved report · original evidence">
           This is a historical snapshot from {formatUtcTimestamp(report.scanned_at)}. Opening it does not recheck the packages. Start a new scan for fresh verification.
         </Alert>
       )}
@@ -275,7 +275,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 }
               }}
             >
-              {saving ? 'Savingâ€¦' : 'Retry saving'}
+              {saving ? 'Saving…' : 'Retry saving'}
             </Button>
           }
         >
@@ -448,9 +448,9 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 </CardHeader>
                 <CardContent className="space-y-1.5 text-xs text-[var(--text-secondary)]">
                   {report.limitations.map((lim, idx) => (
-                    <p key={idx}>â€¢ {lim}</p>
+                    <p key={idx}>• {lim}</p>
                   ))}
-                  <p>â€¢ {report.origin_limitations}</p>
+                  <p>• {report.origin_limitations}</p>
                 </CardContent>
               </Card>
             )}
@@ -480,7 +480,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
                   <p className="text-[var(--text-muted)]">Scan Mode & Duration</p>
                   <p className="font-mono font-semibold">
-                    {STRATEGY_META[report.strategy]?.shortLabel || report.strategy} â€¢{' '}
+                    {STRATEGY_META[report.strategy]?.shortLabel || report.strategy} •{' '}
                     {formatDurationMs(report.processing_duration_ms)}
                   </p>
                 </div>

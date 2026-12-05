@@ -100,7 +100,7 @@ export function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             Reports & Exports
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -209,7 +209,7 @@ export function ReportsPage() {
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-primary)]">
                       DepTrust AI Verification Report
                     </span>
-                    <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
                       {activeReport.scan_name || `Dependency Assessment #${activeReport.scan_id.slice(0, 8)}`}
                     </h2>
                     <p className="font-mono text-xs text-[var(--text-muted)]">

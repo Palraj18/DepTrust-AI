@@ -92,7 +92,7 @@ function ProfileForm({ profile }) {
           )}
           <div className="flex flex-wrap gap-2">
             <Button disabled={pending} type="submit">
-              {pending ? 'Savingâ€¦' : 'Save profile & preferences'}
+              {pending ? 'Saving…' : 'Save profile & preferences'}
             </Button>
             <Button variant="outline" type="button" onClick={restore}>
               Use saved preferences
@@ -147,7 +147,7 @@ export function AccountPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">My account</h1>
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">My account</h1>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           Manage your profile, display preferences and password.
         </p>
@@ -231,7 +231,7 @@ export function AccountPage() {
               </Alert>
             )}
             <Button type="submit" disabled={pending}>
-              {pending ? 'Updatingâ€¦' : 'Change password'}
+              {pending ? 'Updating…' : 'Change password'}
             </Button>
           </form>
         </CardContent>

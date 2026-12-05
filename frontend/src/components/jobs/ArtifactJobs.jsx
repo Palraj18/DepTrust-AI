@@ -101,7 +101,7 @@ export function ArtifactJobs({ report }) {
 
       {pending && (
         <p role="status" className="text-xs text-[var(--accent-primary)]">
-          Queuing artifactâ€¦
+          Queuing artifact…
         </p>
       )}
       {error && (

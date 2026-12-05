@@ -3,24 +3,38 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 
-const BAR_COLORS = [
-  '#8b5cf6',
-  '#10b981',
-  '#f59e0b',
-  '#f97316',
-  '#f43f5e',
-  '#38bdf8',
-  '#64748b',
-];
+function getSemanticCategoryColor(name = '') {
+  const lower = String(name).toLowerCase();
+  if (lower.includes('malicious')) return '#e11d48';
+  if (lower.includes('vuln')) return '#f43f5e';
+  if (lower.includes('not found') || lower.includes('missing')) return '#f59e0b';
+  if (
+    lower.includes('review') ||
+    lower.includes('uncertain') ||
+    lower.includes('suspicious') ||
+    lower.includes('unsupported')
+  ) {
+    return '#8b5cf6';
+  }
+  if (lower.includes('exists') || lower.includes('verified') || lower.includes('no known') || lower.includes('clean')) {
+    return '#14b8a6';
+  }
+  return '#64748b';
+}
 
 export function RiskDistributionChart({ data = [] }) {
-  if (!data.length) {
+  const nonZero = data.filter((item) => (item.value || 0) > 0);
+  const total = data.reduce((acc, item) => acc + (item.value || 0), 0);
+
+  if (!data.length || total === 0) {
     return (
       <div className="flex h-52 items-center justify-center text-xs text-[var(--text-muted)]">
         No dependency assessment data in current session.
@@ -29,41 +43,81 @@ export function RiskDistributionChart({ data = [] }) {
   }
 
   return (
-    <div className="space-y-3">
-      <div className="h-52 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 8, right: 12, left: -18, bottom: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
-            <XAxis
-              dataKey="name"
-              tick={{ fill: 'var(--text-secondary)', fontSize: 11 }}
-              axisLine={{ stroke: 'var(--border-subtle)' }}
-              tickLine={false}
-            />
-            <YAxis
-              allowDecimals={false}
-              tick={{ fill: 'var(--text-secondary)', fontSize: 11 }}
-              axisLine={false}
-              tickLine={false}
-            />
-            <Tooltip
-              cursor={{ fill: 'var(--accent-soft)' }}
-              contentStyle={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-strong)',
-                borderRadius: '12px',
-                fontSize: '12px',
-                color: 'var(--text-primary)',
-              }}
-            />
-            <Bar dataKey="value" name="Dependencies" radius={[8, 8, 0, 0]} maxBarSize={42}>
-              {data.map((entry, idx) => (
-                <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-12 items-center">
+        <div className="h-52 w-full md:col-span-8">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 8, right: 12, left: -18, bottom: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
+              <XAxis
+                dataKey="name"
+                tick={{ fill: 'var(--text-secondary)', fontSize: 11 }}
+                axisLine={{ stroke: 'var(--border-subtle)' }}
+                tickLine={false}
+              />
+              <YAxis
+                allowDecimals={false}
+                tick={{ fill: 'var(--text-secondary)', fontSize: 11 }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                cursor={{ fill: 'var(--accent-soft)' }}
+                contentStyle={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-strong)',
+                  borderRadius: '12px',
+                  fontSize: '12px',
+                  color: 'var(--text-primary)',
+                }}
+              />
+              <Bar dataKey="value" name="Dependencies" radius={[8, 8, 0, 0]} maxBarSize={42}>
+                {data.map((entry) => (
+                  <Cell key={entry.name} fill={getSemanticCategoryColor(entry.name)} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="h-44 w-full md:col-span-4 relative flex items-center justify-center">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={nonZero}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={38}
+                outerRadius={58}
+                paddingAngle={3}
+                stroke="none"
+              >
+                {nonZero.map((entry) => (
+                  <Cell key={entry.name} fill={getSemanticCategoryColor(entry.name)} />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-strong)',
+                  borderRadius: '12px',
+                  fontSize: '12px',
+                  color: 'var(--text-primary)',
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span className="font-mono text-lg font-bold tabular-nums text-[var(--text-primary)]">
+              {total}
+            </span>
+            <span className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--text-muted)]">
+              Units
+            </span>
+          </div>
+        </div>
       </div>
+
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
@@ -73,12 +127,26 @@ export function RiskDistributionChart({ data = [] }) {
             </tr>
           </thead>
           <tbody>
-            {data.map((row) => (
-              <tr key={row.name} className="border-b border-[var(--border-subtle)]/60 last:border-0">
-                <td className="py-1.5 text-[var(--text-secondary)]">{row.name}</td>
-                <td className="py-1.5 text-right font-mono text-[var(--text-primary)]">{row.value}</td>
-              </tr>
-            ))}
+            {data.map((row) => {
+              const color = getSemanticCategoryColor(row.name);
+              return (
+                <tr key={row.name} className="border-b border-[var(--border-subtle)]/60 last:border-0">
+                  <td className="py-1.5 text-[var(--text-secondary)]">
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: color }}
+                        aria-hidden="true"
+                      />
+                      {row.name}
+                    </span>
+                  </td>
+                  <td className="py-1.5 text-right font-mono font-medium text-[var(--text-primary)] tabular-nums">
+                    {row.value}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

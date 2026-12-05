@@ -50,7 +50,7 @@ export function ScanComparison({ ids, clear }) {
               onClick={compare}
             >
               <GitCompare className="h-3.5 w-3.5" />
-              {pending ? 'Comparingâ€¦' : `Compare selected scans (${ids.length}/2)`}
+              {pending ? 'Comparing…' : `Compare selected scans (${ids.length}/2)`}
             </Button>
             <Button
               variant="ghost"
@@ -75,7 +75,7 @@ export function ScanComparison({ ids, clear }) {
         {result && (
           <div role="region" aria-label="Scan comparison results" className="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
             <p className="break-words font-mono text-xs text-[var(--text-secondary)]">
-              {result.before_time} â†’ {result.after_time}
+              {result.before_time} → {result.after_time}
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -101,7 +101,7 @@ export function ScanComparison({ ids, clear }) {
                       {result[key].map((r, i) => (
                         <li key={i} className="break-words">
                           {r.ecosystem} / {r.name}
-                          {r.before ? `: ${r.before.join(', ')} â†’ ${r.after.join(', ')}` : ''}
+                          {r.before ? `: ${r.before.join(', ')} → ${r.after.join(', ')}` : ''}
                           {r.new_advisory_matches?.length
                             ? `; new matching advisories: ${r.new_advisory_matches.join(', ')}`
                             : ''}
@@ -123,7 +123,7 @@ export function ScanComparison({ ids, clear }) {
             <div className="space-y-1">
               {result.limitations.map((line) => (
                 <p className="text-xs text-[var(--text-secondary)]" key={line}>
-                  â€¢ {line}
+                  • {line}
                 </p>
               ))}
             </div>

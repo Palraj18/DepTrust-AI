@@ -52,7 +52,7 @@ export function AuthCallbackPage() {
             <div className="mb-2 inline-flex w-fit rounded-xl border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] p-2.5 text-[var(--accent-primary)]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
-            <CardTitle className="font-editorial text-xl">Account Verification</CardTitle>
+            <CardTitle className="font-display text-xl">Account Verification</CardTitle>
           </CardHeader>
           <CardContent>
             {error ? (

@@ -75,7 +75,7 @@ export function AdminPage() {
   if (access.isLoading) {
     return (
       <p role="status" className="text-xs text-[var(--text-secondary)]">
-        Checking administrative accessâ€¦
+        Checking administrative access…
       </p>
     );
   }
@@ -102,7 +102,7 @@ export function AdminPage() {
               Operations Console
             </Badge>
           </div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Administration</h1>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Administration</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Real operational metadata and trusted access controls. Private source and report contents are not exposed here.
           </p>
@@ -385,7 +385,7 @@ export function AdminPage() {
                       Job {row.id}
                     </p>
                     <p className="font-medium">
-                      {row.kind} Â· {jobLabel(row.state)} Â· {jobLabel(row.stage)} Â· attempt{' '}
+                      {row.kind} · {jobLabel(row.state)} · {jobLabel(row.stage)} · attempt{' '}
                       {row.attempts}
                     </p>
                     <p className="break-all text-xs text-[var(--text-secondary)]">
@@ -443,10 +443,10 @@ export function AdminPage() {
                   key={row.id}
                 >
                   <p className="font-mono font-semibold text-[var(--text-primary)]">
-                    {new Date(row.at).toLocaleString()} Â· {jobLabel(row.action)}
+                    {new Date(row.at).toLocaleString()} · {jobLabel(row.action)}
                   </p>
                   <p className="text-[var(--text-secondary)]">
-                    Actor: {row.actor || 'Trusted provisioning'} Â· target: {row.target || 'System'}
+                    Actor: {row.actor || 'Trusted provisioning'} · target: {row.target || 'System'}
                   </p>
                 </article>
               ))}
@@ -471,7 +471,7 @@ export function AdminPage() {
           )}
           <div className="flex flex-wrap gap-3">
             <Button disabled={pending} onClick={execute}>
-              {pending ? 'Applyingâ€¦' : 'Confirm change'}
+              {pending ? 'Applying…' : 'Confirm change'}
             </Button>
             <Button variant="outline" disabled={pending} onClick={() => setAction(null)}>
               Keep current state

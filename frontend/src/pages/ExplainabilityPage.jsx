@@ -56,7 +56,7 @@ export function ExplainabilityPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             Explainability & Rule Engine Audit
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -74,11 +74,42 @@ export function ExplainabilityPage() {
         </div>
       </div>
 
-      <Alert variant="info" title="Rule-Based Explanations Only â€” No Trained ML Model">
+      <Alert variant="info" title="Rule-Based Explanations Only — No Trained ML Model">
         All findings and heuristic contributions shown here are produced deterministically from
         public registry metadata, OSV advisories, and <code className="font-mono">metadata-rules-1</code>.
         Actual naming-model SHAP values, when stored, appear separately below. They explain a synthetic naming target, not security or maliciousness.
       </Alert>
+
+      {/* Beginner-Friendly Evidence Priority Bar */}
+      <div className="grid gap-3 md:grid-cols-3 text-xs">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-1">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-teal-400">
+            Priority 1 · Live Fact
+          </span>
+          <p className="font-semibold text-[var(--text-primary)]">Registry & Exact OSV Lookup</p>
+          <p className="text-[var(--text-secondary)]">
+            Direct npm/PyPI existence and OSV advisory evidence always override heuristics.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-1">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-400">
+            Priority 2 · Rules
+          </span>
+          <p className="font-semibold text-[var(--text-primary)]">Deterministic Policy Rules</p>
+          <p className="text-[var(--text-secondary)]">
+            Flags unresolved version ranges, corroborates 404 absences, and records timestamps.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-1">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+            Priority 3 · Auxiliary ML + SHAP
+          </span>
+          <p className="font-semibold text-[var(--text-primary)]">Lexical Feature Attribution</p>
+          <p className="text-[var(--text-secondary)]">
+            Explains which name tokens shifted the synthetic naming score; never guarantees safety or malware.
+          </p>
+        </div>
+      </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <Card className="lg:col-span-7">
@@ -258,7 +289,7 @@ export function ExplainabilityPage() {
                   <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
                     <p className="text-[11px] text-[var(--text-muted)]">Review Threshold</p>
                     <p className="font-mono font-semibold">
-                      {pkgResult.risk_score?.review_threshold ?? 'â€”'} (
+                      {pkgResult.risk_score?.review_threshold ?? '—'} (
                       {pkgResult.risk_score?.review_recommended === null
                         ? 'Unavailable'
                         : pkgResult.risk_score?.review_recommended

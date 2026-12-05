@@ -44,7 +44,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Settings</h1>
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Settings</h1>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           Customize display preferences, inspect scanner connection health, and review privacy boundaries.
         </p>
@@ -66,13 +66,34 @@ export function SettingsPage() {
               <label htmlFor="pref-theme" className="block text-xs font-semibold">
                 Theme (Active: {resolvedTheme})
               </label>
+              <div className="grid grid-cols-3 gap-2 pb-1">
+                {[
+                  ['dark', 'Obsidian Dark'],
+                  ['light', 'Ivory Light'],
+                  ['system', 'System Auto'],
+                ].map(([val, lbl]) => (
+                  <button
+                    key={val}
+                    type="button"
+                    aria-pressed={theme === val}
+                    onClick={() => setTheme(val)}
+                    className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition-all cursor-pointer ${
+                      theme === val
+                        ? 'border-[var(--accent-primary)]/60 bg-[var(--accent-soft)] text-[var(--text-primary)] shadow-xs'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
               <NativeSelect
                 id="pref-theme"
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
               >
                 <option value="dark">Dark (Obsidian Observatory)</option>
-                <option value="light">Light (Alabaster Precision)</option>
+                <option value="light">Light (Mineral Ivory)</option>
                 <option value="system">Follow System Preference</option>
               </NativeSelect>
             </div>

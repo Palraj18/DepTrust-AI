@@ -38,11 +38,11 @@ const CONCEPTS = [
   {
     icon: HelpCircle,
     title: 'What does "Needs Review" mean?',
-    body: 'DepTrust AI could not complete a full exact-version security checkâ€”for example, because a version range (like ^18.0.0) was used instead of an exact version, or because a local file/URL was referenced.',
+    body: 'DepTrust AI could not complete a full exact-version security check—for example, because a version range (like ^18.0.0) was used instead of an exact version, or because a local file/URL was referenced.',
   },
   {
     icon: CheckCircle2,
-    title: 'Why doesnâ€™t "Found" mean "100% Safe"?',
+    title: 'Why doesn’t "Found" mean "100% Safe"?',
     body: 'A package can exist on npm or PyPI and have zero known advisories today, yet still contain an unreported issue or be the wrong package for your project. Always verify names and publishers.',
   },
 ];
@@ -52,8 +52,8 @@ export function HelpGuidePage() {
     <div className="space-y-7 max-w-5xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Help & Beginnerâ€™s Guide
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Help & Beginner’s Guide
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Plain-English explanations for scanning packages and understanding your security report.
@@ -112,10 +112,10 @@ export function HelpGuidePage() {
               Manifests and lockfiles
             </h3>
             <p>
-              <code className="font-mono">package.json</code> and Python requirements describe requested dependencies. Lockfile scans support npm package-lock v1â€“3, Yarn Classic/Berry, pnpm 6/9, Pipfile.lock, Poetry and uv subsets.
+              <code className="font-mono">package.json</code> and Python requirements describe requested dependencies. Lockfile scans support npm package-lock v1–3, Yarn Classic/Berry, pnpm 6/9, Pipfile.lock, Poetry and uv subsets.
             </p>
             <p>
-              Lockfiles may omit directness or resolvable edges; conditional, private, workspace and unsupported entries can remain unresolved. Check the reportâ€™s coverage and partial warnings.
+              Lockfiles may omit directness or resolvable edges; conditional, private, workspace and unsupported entries can remain unresolved. Check the report’s coverage and partial warnings.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 space-y-2">
@@ -160,11 +160,11 @@ export function HelpGuidePage() {
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
             <Badge tone="uncertain" className="shrink-0 whitespace-nowrap">Needs Review</Badge>
             <p className="text-[var(--text-secondary)]">
-              Version range, unsupported source, or incomplete checkâ€”pin an exact version or check manually.
+              Version range, unsupported source, or incomplete check—pin an exact version or check manually.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5 sm:col-span-2">
-            <Badge tone="exists" className="shrink-0 whitespace-nowrap">Found â€¢ No Known Issues</Badge>
+            <Badge tone="exists" className="shrink-0 whitespace-nowrap">Found • No Known Issues</Badge>
             <p className="text-[var(--text-secondary)]">
               Listed in npm or PyPI with no matching known advisories right now. Always verify it is the exact package you meant to use.
             </p>

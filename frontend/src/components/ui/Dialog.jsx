@@ -24,7 +24,7 @@ export function DrawerContent({ open, onOpenChange, className, title, descriptio
           <div className="relative flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 px-5 sm:px-6 py-4">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--accent-primary)]/45 to-transparent" aria-hidden="true" />
             <div className="min-w-0">
-              <DialogPrimitive.Title className="font-editorial break-words text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] [overflow-wrap:anywhere]">
+              <DialogPrimitive.Title className="font-display break-words text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] [overflow-wrap:anywhere]">
                 {title}
               </DialogPrimitive.Title>
               {description && (

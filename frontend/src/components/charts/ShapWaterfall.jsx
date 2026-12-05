@@ -100,16 +100,17 @@ export default function ShapWaterfall({
           const isPositive = row.contribution >= 0;
           const isSelected = selected?.feature === row.feature;
           return (
-            <button
-              key={row.feature}
-              type="button"
-              onClick={() => setSelected(row)}
-              className={`grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_4.5rem] items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-all cursor-pointer ${
-                isSelected
-                  ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/45'
-                  : 'hover:bg-[var(--bg-surface-elevated)]'
-              }`}
-            >
+              <button
+                key={row.feature}
+                type="button"
+                title={`${row.feature}: ${isPositive ? '+' : ''}${row.contribution.toFixed(4)} (${logOdds ? 'log-odds' : 'probability shift'})`}
+                onClick={() => setSelected(row)}
+                className={`grid w-full grid-cols-1 min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_4.5rem] items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/45'
+                    : 'hover:bg-[var(--bg-surface-elevated)]'
+                }`}
+              >
               <span className="break-words font-medium text-[var(--text-primary)]">
                 {row.feature.startsWith('characters__')
                   ? `Character pattern: ${row.feature.slice(12)}`

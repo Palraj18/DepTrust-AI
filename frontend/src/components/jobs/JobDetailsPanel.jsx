@@ -46,7 +46,7 @@ function JobPipelineTrack({ state }) {
             className={cn(
               'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]',
               step.done
-                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400'
+                ? 'border-teal-500/50 bg-teal-500/15 text-teal-400'
                 : step.active
                 ? 'border-[var(--accent-primary)]/60 bg-[var(--accent-soft)] text-[var(--accent-primary)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'

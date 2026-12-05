@@ -160,7 +160,7 @@ export function AuthPage({ mode = 'login' }) {
               <Lock className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
               <span>Private Evidence & Verification Workspace</span>
             </div>
-            <h1 className="font-editorial text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.03]">
+            <h1 className="font-display text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.03]">
               Dependency security built on{' '}
               <span className="bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-ice)] bg-clip-text text-transparent">
                 verifiable evidence.
@@ -195,7 +195,7 @@ export function AuthPage({ mode = 'login' }) {
                 <div className="mb-3 inline-flex w-fit rounded-xl border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] p-2.5 text-[var(--accent-primary)]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <CardTitle className="font-editorial text-2xl">{title}</CardTitle>
+                <CardTitle className="font-display text-2xl">{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>
               </CardHeader>
 

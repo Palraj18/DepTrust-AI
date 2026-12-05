@@ -73,17 +73,17 @@ export default function DependencyGraph({ graph, onSelect }) {
           : isDanger
           ? '#f43f5e'
           : isMissing
-          ? '#f97316'
+          ? '#f59e0b'
           : isSafe
-          ? '#10b981'
-          : '#818cf8';
+          ? '#14b8a6'
+          : '#8b5cf6';
 
         return {
           id: n.id,
           type: n.kind === 'project' ? 'input' : 'default',
           sourcePosition: Position.Right,
           targetPosition: Position.Left,
-          position: { x: Math.min(layer, 10) * 255, y: row * 124 },
+          position: { x: Math.min(layer, 10) * 295, y: row * 136 },
           data: {
             label: (
               <div className="space-y-1.5 text-left text-xs">
@@ -137,8 +137,10 @@ export default function DependencyGraph({ graph, onSelect }) {
               strokeWidth: onSelectedPath ? 2.5 : 1.15,
               strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined,
             },
-            labelStyle: { fill: 'var(--text-primary)', fontSize: 10 },
-            labelBgStyle: { fill: 'var(--bg-surface)' },
+            labelStyle: { fill: 'var(--text-primary)', fontSize: 10, fontWeight: 500 },
+            labelBgStyle: { fill: 'var(--bg-surface)', fillOpacity: 0.94 },
+            labelBgPadding: [6, 3],
+            labelBgBorderRadius: 6,
           };
         }),
     };

@@ -56,7 +56,7 @@ export function DepTrustLogo({ size = 32, showText = true, showTagline = false, 
       {showText && (
         <div className="flex flex-col leading-none">
           <div className="flex items-center gap-1.5">
-            <span className="font-editorial font-bold tracking-tight text-[var(--text-primary)] text-base">
+            <span className="font-display font-bold tracking-tight text-[var(--text-primary)] text-base">
               DepTrust
             </span>
             <span className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase bg-violet-500/14 text-violet-800 dark:text-violet-300 border border-violet-500/30">

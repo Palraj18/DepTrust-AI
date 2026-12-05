@@ -48,13 +48,13 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
       label: 'Packages Found',
       value: foundCount,
       sub: 'Listed on npm or PyPI',
-      accent: 'text-emerald-400',
+      accent: 'text-teal-400',
     },
     {
       label: 'Packages Not Found',
       value: notFoundCount,
       sub: `${s.versions?.not_found ?? 0} missing exact version`,
-      accent: notFoundCount > 0 ? 'text-orange-400' : 'text-[var(--text-primary)]',
+      accent: notFoundCount > 0 ? 'text-amber-400' : 'text-[var(--text-primary)]',
     },
     {
       label: 'With Vulnerabilities',
@@ -66,7 +66,7 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
       label: 'Needs Review',
       value: reviewCount,
       sub: 'Ranges, unsupported, or partial',
-      accent: reviewCount > 0 ? 'text-indigo-400' : 'text-[var(--text-primary)]',
+      accent: reviewCount > 0 ? 'text-violet-300' : 'text-[var(--text-primary)]',
     },
   ];
 
@@ -100,7 +100,7 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
                 )}
               </div>
 
-              <p className="font-editorial text-base sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              <p className="font-display text-base sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
                 {summarySentence}
               </p>
 
@@ -143,9 +143,9 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
 
           {totalPackages > 0 && (
             <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
-              {pctClear > 0 && <div style={{ width: `${pctClear}%` }} className="bg-emerald-500" />}
-              {pctReview > 0 && <div style={{ width: `${pctReview}%` }} className="bg-indigo-400" />}
-              {pctAbsent > 0 && <div style={{ width: `${pctAbsent}%` }} className="bg-orange-500" />}
+              {pctClear > 0 && <div style={{ width: `${pctClear}%` }} className="bg-teal-500" />}
+              {pctReview > 0 && <div style={{ width: `${pctReview}%` }} className="bg-violet-500" />}
+              {pctAbsent > 0 && <div style={{ width: `${pctAbsent}%` }} className="bg-amber-500" />}
               {pctVuln > 0 && <div style={{ width: `${pctVuln}%` }} className="bg-rose-500" />}
             </div>
           )}
@@ -174,7 +174,7 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
         {cards.map((card) => (
           <SpotlightCard key={card.label} className="p-4 space-y-1">
             <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
-            <p className={`font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight font-mono tabular-nums ${card.accent}`}>
+            <p className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight font-mono tabular-nums ${card.accent}`}>
               {card.value}
             </p>
             <p className="text-[11px] text-[var(--text-muted)]">{card.sub}</p>

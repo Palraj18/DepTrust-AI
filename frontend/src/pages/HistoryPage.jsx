@@ -49,7 +49,7 @@ export function HistoryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Scan History</h1>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">Scan History</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Your saved scans, available when you return. Evidence retains its original verification time.
           </p>
@@ -211,16 +211,22 @@ export function HistoryPage() {
                     <NeutralPill>
                       {STRATEGY_META[scan.strategy]?.shortLabel || scan.strategy}
                     </NeutralPill>
+                    {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
+                      <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+                    )}
+                    {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
+                      <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>
+                    )}
                     {scan.partial_failure && <Badge tone="suspicious">Partial checks</Badge>}
                   </div>
 
                   <p className="text-xs text-[var(--text-secondary)]">
-                    {formatUtcTimestamp(scan.scanned_at)} Â· {scan.summary.total_dependencies} packages Â·{' '}
+                    {formatUtcTimestamp(scan.scanned_at)} · {scan.summary.total_dependencies} packages ·{' '}
                     {scan.summary.vulnerable_dependencies} with known issues
                   </p>
 
                   <p className="text-[11px] text-[var(--text-muted)]">
-                    Historical snapshot Â·{' '}
+                    Historical snapshot ·{' '}
                     {scan.partial_failure ? 'Some checks were incomplete' : 'Original evidence preserved'}
                   </p>
                 </div>
@@ -308,7 +314,7 @@ export function HistoryPage() {
               disabled={mutation.isPending}
               onClick={() => mutation.mutate(deleting)}
             >
-              {mutation.isPending ? 'Deletingâ€¦' : 'Delete scan'}
+              {mutation.isPending ? 'Deleting…' : 'Delete scan'}
             </Button>
             <Button
               variant="outline"

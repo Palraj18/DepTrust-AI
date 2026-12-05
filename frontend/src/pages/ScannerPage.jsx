@@ -56,7 +56,7 @@ export function ScannerPage() {
               npm • PyPI • OSV • CycloneDX
             </span>
           </div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             New Dependency Scan
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
@@ -80,23 +80,28 @@ export function ScannerPage() {
       </div>
 
       {/* Unified Background Processing Control Bar */}
-      <SpotlightCard glass className="p-4">
-        <label className="flex items-start gap-3.5 cursor-pointer text-sm">
-          <input
-            type="checkbox"
-            checked={background}
-            onChange={(event) => setBackground(event.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
-          />
-          <div className="space-y-0.5">
-            <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
-              <Clock className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-              Run this scan in the background
-            </span>
-            <span className="block text-xs text-[var(--text-secondary)]">
-              Track real progress, return after refresh, or request cancellation from Overview. Your report stays private.
-            </span>
+      <SpotlightCard glass className="p-4 sm:p-5">
+        <label className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer text-sm">
+          <div className="flex items-start gap-3.5">
+            <input
+              type="checkbox"
+              checked={background}
+              onChange={(event) => setBackground(event.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer shrink-0"
+            />
+            <div className="space-y-0.5">
+              <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                <Clock className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                Run this scan in the background
+              </span>
+              <span className="block text-xs text-[var(--text-secondary)]">
+                Track real progress, return after refresh, or request cancellation from Overview. Your report stays private.
+              </span>
+            </div>
           </div>
+          <Badge tone={background ? 'uncertain' : 'exists'} className="self-start sm:self-center shrink-0">
+            {background ? 'Durable Queue' : 'Instant Synchronous'}
+          </Badge>
         </label>
       </SpotlightCard>
 

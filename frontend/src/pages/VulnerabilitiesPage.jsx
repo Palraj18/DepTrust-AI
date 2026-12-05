@@ -75,7 +75,7 @@ export function VulnerabilitiesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             OSV Vulnerability Analysis
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -155,7 +155,7 @@ export function VulnerabilitiesPage() {
           {filteredMatches.map(({ ecosystem, packageName, assessedVersion, scope, advisory }, idx) => {
             const firstEv = advisory.evidence?.[0];
             return (
-              <Card key={`${packageName}-${advisory.advisory_id}-${idx}`}>
+              <Card key={`${packageName}-${advisory.advisory_id}-${idx}`} className="border-l-2 border-l-rose-500/80">
                 <CardHeader className="pb-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -199,16 +199,24 @@ export function VulnerabilitiesPage() {
                       <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase">
                         Source Severity (Verbatim)
                       </p>
-                      {advisory.severity?.length > 0 ? (
+                      {Array.isArray(advisory.severity) && advisory.severity.length > 0 ? (
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
                           {advisory.severity.map((sev, sIdx) => (
                             <span
                               key={sIdx}
                               className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-[11px]"
                             >
-                              {sev.type}: {sev.score}
+                              {typeof sev === 'object' && sev !== null
+                                ? `${sev.type || 'CVSS'}: ${sev.score || 'n/a'}`
+                                : String(sev)}
                             </span>
                           ))}
+                        </div>
+                      ) : typeof advisory.severity === 'string' && advisory.severity.trim() ? (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-[11px] uppercase">
+                            {advisory.severity}
+                          </span>
                         </div>
                       ) : (
                         <p className="mt-1 text-[var(--text-secondary)]">

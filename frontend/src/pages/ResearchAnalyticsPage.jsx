@@ -113,7 +113,7 @@ export function ResearchAnalyticsPage() {
         </div>
 
         <div>
-          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
             Research & evidence
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-[var(--text-secondary)]">
@@ -223,7 +223,7 @@ export function ResearchAnalyticsPage() {
                 </h2>
               </div>
               <p className="font-mono text-xs text-[var(--text-secondary)]">
-                Trend Micro Slopsquatting Â· MIT Â· revision {audit.source_revision.slice(0, 12)} Â· audited{' '}
+                Trend Micro Slopsquatting · MIT · revision {audit.source_revision.slice(0, 12)} · audited{' '}
                 {formatUtcTimestamp(audit.audited_at)}
               </p>
             </div>

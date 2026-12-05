@@ -52,14 +52,14 @@ export function Phase9Research() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <FlaskConical className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-            <CardTitle className="font-editorial text-base sm:text-lg">
+            <CardTitle className="font-display text-base sm:text-lg">
               Phase 9: dataset research and explainable assessment
             </CardTitle>
           </div>
           <Badge tone="uncertain">Group-Disjoint Study</Badge>
         </div>
         <CardDescription>
-          Research model: <strong>{data.selected_model}</strong> Â· {data.version}. Target: {data.target}.
+          Research model: <strong>{data.selected_model}</strong> · {data.version}. Target: {data.target}.
         </CardDescription>
       </CardHeader>
 
