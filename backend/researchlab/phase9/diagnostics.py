@@ -126,6 +126,48 @@ def main():
     print(
         "Saved models reused: inference-only timing, 200 group bootstrap replicates and SHAP waterfall"
     )
+    # SHAP summary and calibration use saved computations, without refitting.
+    values = np.asarray(shap["sample_contributions"])
+    feature_values = np.asarray(shap["sample_feature_values"])
+    order = np.argsort(np.abs(values).mean(axis=0))[-12:]
+    fig, ax = plt.subplots(figsize=(9, 6))
+    for y, feature in enumerate(order):
+        column = feature_values[:, feature]
+        colors = (column - column.min()) / max(float(np.ptp(column)), 1e-9)
+        ax.scatter(
+            values[:, feature],
+            y + rng.normal(0, 0.09, len(column)),
+            c=colors,
+            cmap="coolwarm",
+            vmin=0,
+            vmax=1,
+            s=16,
+        )
+    ax.set_yticks(range(len(order)), [shap["feature_names"][i] for i in order])
+    ax.set(
+        xlabel="Signed calibrated report-membership contribution",
+        title="Actual selected SHAP: blue low / red high feature values",
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "figures/reported-shap-summary.png", dpi=140)
+    plt.close(fig)
+    bins = np.minimum((probability * 10).astype(int), 9)
+    occupied = [i for i in range(10) if (bins == i).any()]
+    fig, ax = plt.subplots(figsize=(5, 5))
+    ax.plot([0, 1], [0, 1], linestyle="--", color="gray")
+    ax.plot(
+        [probability[bins == i].mean() for i in occupied],
+        [truth[bins == i].mean() for i in occupied],
+        marker="o",
+    )
+    ax.set(
+        xlabel="Mean calibrated score",
+        ylabel="Observed source-label fraction",
+        title="Held-out group calibration; not a safety probability",
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "figures/reported-calibration.png", dpi=140)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

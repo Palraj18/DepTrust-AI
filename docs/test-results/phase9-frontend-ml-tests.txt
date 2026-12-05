@@ -1,0 +1,11 @@
+RUN  v5.1.2 C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  13:22:45
+   Duration  6.91s (environment 54%, tests 22%, import 12%, setup 7%, transform 3%, worker 1%)
+
+Environment  jsdom was created 2 times · 3.56s total, 54% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

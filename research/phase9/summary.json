@@ -92,6 +92,58 @@
     "coverage_outside_abstention_band": 0.9603174603174603,
     "ECE_10_bins": 0.05601479059832773
   },
+  "ecosystems": {
+    "npm": {
+      "n": 411,
+      "accuracy": 0.9294403892944039,
+      "balanced_accuracy": 0.8516940555893691,
+      "precision": 0.9212827988338192,
+      "recall": 0.9937106918238994,
+      "f1": 0.9561270801815431,
+      "false_positive_rate": 0.2903225806451613,
+      "false_negative_rate": 0.006289308176100629,
+      "confusion_matrix": [
+        [
+          66,
+          27
+        ],
+        [
+          2,
+          316
+        ]
+      ],
+      "roc_auc": 0.9641238926083722,
+      "pr_auc_average_precision": 0.9717758939472411,
+      "brier_score": 0.04825845774706284,
+      "threshold": 0.36000000000000004,
+      "coverage_outside_abstention_band": 0.9562043795620438
+    },
+    "PyPI": {
+      "n": 93,
+      "accuracy": 0.9139784946236559,
+      "balanced_accuracy": 0.4941860465116279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.011627906976744186,
+      "false_negative_rate": 1.0,
+      "confusion_matrix": [
+        [
+          85,
+          1
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "roc_auc": 0.6162790697674418,
+      "pr_auc_average_precision": 0.14604327531212952,
+      "brier_score": 0.0748142081217615,
+      "threshold": 0.36000000000000004,
+      "coverage_outside_abstention_band": 0.978494623655914
+    }
+  },
   "models": [
     {
       "name": "Logistic Regression",
@@ -367,37 +419,37 @@
   "shap": {
     "method": "Genuine permutation SHAP of complete calibrated probability function; 16 training backgrounds, two permutations per row",
     "sample_rows": 24,
-    "max_additivity_error": 4.440892098500626e-16,
+    "max_additivity_error": 3.3306690738754696e-16,
     "local": {
-      "base_value": 0.9561965623882686,
-      "model_output": 0.9471554358415382,
-      "additivity_error": 4.440892098500626e-16,
+      "base_value": 0.7577414314108646,
+      "model_output": 0.9798564951848109,
+      "additivity_error": 3.3306690738754696e-16,
       "scale": "calibrated dataset report-membership probability",
       "contributions": [
         {
           "feature": "name_length",
           "value": null,
-          "contribution": 0.003011856044481287
+          "contribution": 0.004769560536239892
         },
         {
           "feature": "entropy_bits",
           "value": null,
-          "contribution": -0.002008042026949347
+          "contribution": 0.0005789112042222933
         },
         {
           "feature": "digit_ratio",
           "value": null,
-          "contribution": 0.0
+          "contribution": 0.0012812930412952894
         },
         {
           "feature": "separator_ratio",
           "value": null,
-          "contribution": -0.005998230172684943
+          "contribution": 0.0337781048514296
         },
         {
           "feature": "hyphen_count",
           "value": null,
-          "contribution": -0.0013169145277911742
+          "contribution": 0.0004077647861590039
         },
         {
           "feature": "underscore_count",
@@ -407,27 +459,27 @@
         {
           "feature": "token_count",
           "value": null,
-          "contribution": -0.007992789484958851
+          "contribution": 0.000994872388193152
         },
         {
           "feature": "longest_token",
           "value": null,
-          "contribution": 0.024520581657455714
+          "contribution": -0.011671178634030638
         },
         {
           "feature": "unique_character_ratio",
           "value": null,
-          "contribution": 8.612893283849177e-05
+          "contribution": 0.00010538096982640188
         },
         {
           "feature": "vowel_ratio",
           "value": null,
-          "contribution": 0.011293578280845845
+          "contribution": -0.026170552305679717
         },
         {
           "feature": "adjacent_repeat_count",
           "value": null,
-          "contribution": -0.0013463158295991817
+          "contribution": 0.021609284049458416
         },
         {
           "feature": "triple_repeat",
@@ -437,12 +489,12 @@
         {
           "feature": "nearest_anchor_distance",
           "value": null,
-          "contribution": 0.008438726925274809
+          "contribution": 0.003426911107262315
         },
         {
           "feature": "anchor_jaro_winkler",
           "value": null,
-          "contribution": -0.002203773150758398
+          "contribution": -0.01125019029322219
         },
         {
           "feature": "starts_py",
@@ -452,62 +504,62 @@
         {
           "feature": "ends_utils",
           "value": null,
-          "contribution": 0.0
+          "contribution": 0.03467398640584324
         },
         {
           "feature": "scope_present",
           "value": null,
-          "contribution": 0.06265200054378842
+          "contribution": 0.019285142162071528
         },
         {
           "feature": "scope_length",
           "value": null,
-          "contribution": 0.0019533050556329035
+          "contribution": 0.0014453067742780934
         },
         {
           "feature": "ecosystem_npm",
           "value": null,
-          "contribution": 0.0
+          "contribution": 0.01722369377562455
         },
         {
           "feature": "normalized_anchor_distance",
           "value": null,
-          "contribution": -0.004970567746498983
+          "contribution": 0.008606187917528624
         },
         {
           "feature": "anchor_prefix_overlap",
           "value": null,
-          "contribution": 0.007991972917989837
+          "contribution": -0.0004532321722464372
         },
         {
           "feature": "anchor_suffix_overlap",
           "value": null,
-          "contribution": -0.0015827217139876004
+          "contribution": -0.001853085323224063
         },
         {
           "feature": "anchor_character_overlap",
           "value": null,
-          "contribution": 0.008157496678830506
+          "contribution": 0.01223140506413789
         },
         {
           "feature": "vowel_transition_ratio",
           "value": null,
-          "contribution": -0.011543693876926414
+          "contribution": 0.026285745320546117
         },
         {
           "feature": "digit_transition_ratio",
           "value": null,
-          "contribution": 0.0
+          "contribution": -0.0001238487076050121
         },
         {
           "feature": "max_character_frequency",
           "value": null,
-          "contribution": 0.009676028189452984
+          "contribution": -0.010362551913428136
         },
         {
           "feature": "consonant_run",
           "value": null,
-          "contribution": -0.000737361441115747
+          "contribution": 0.0006756872011511594
         },
         {
           "feature": "numeric_token",
@@ -517,7 +569,7 @@
         {
           "feature": "short_token_ratio",
           "value": null,
-          "contribution": -0.0017479588899402265
+          "contribution": -0.0006222300140962811
         },
         {
           "feature": "leading_digit",
@@ -527,7 +579,7 @@
         {
           "feature": "trailing_digit",
           "value": null,
-          "contribution": 0.0
+          "contribution": -0.002775437880188386
         },
         {
           "feature": "separator_run",
@@ -537,115 +589,115 @@
         {
           "feature": "name_token_length_std",
           "value": null,
-          "contribution": -0.0071567048198391825
+          "contribution": -0.00028702245406503346
         },
         {
           "feature": "pit_n_prior_releases",
           "value": null,
-          "contribution": 0.0386820869178057
+          "contribution": 0.0045607029709529845
         },
         {
           "feature": "pit_days_since_first",
           "value": null,
-          "contribution": 0.016911486526837938
+          "contribution": 0.04998722190959737
         },
         {
           "feature": "pit_days_since_prev",
           "value": null,
-          "contribution": 1.4166610113774958e-05
+          "contribution": 0.005772595651174717
         },
         {
           "feature": "pit_releases_30d",
           "value": null,
-          "contribution": -0.22661844456012353
+          "contribution": -0.004556080981030219
         },
         {
           "feature": "pit_releases_365d",
           "value": null,
-          "contribution": 0.0910050943666375
+          "contribution": 0.002583972164228343
         },
         {
           "feature": "pit_median_gap_days",
           "value": null,
-          "contribution": 2.2800047365184595e-05
+          "contribution": 0.007478918953660818
         },
         {
           "feature": "pit_std_gap_days",
           "value": null,
-          "contribution": -4.704789058285197e-06
+          "contribution": -7.309906985777936e-05
         },
         {
           "feature": "pit_n_dependencies",
           "value": null,
-          "contribution": -0.022467124602804117
+          "contribution": 0.05947197455822878
         },
         {
           "feature": "pit_n_maintainers",
           "value": null,
-          "contribution": 0.0
+          "contribution": 0.0002515717918791238
         },
         {
           "feature": "pit_description_len",
           "value": null,
-          "contribution": -0.038690135939483394
+          "contribution": 0.0009317515408427957
         },
         {
           "feature": "pit_has_repository",
           "value": null,
-          "contribution": 0.01114376275077153
+          "contribution": -0.007553635561269756
         },
         {
           "feature": "pit_has_homepage",
           "value": null,
-          "contribution": 0.03273572222492041
+          "contribution": -0.018259711500751397
         },
         {
           "feature": "pit_has_license",
           "value": null,
-          "contribution": -0.0009524376452540728
+          "contribution": -0.0002910265111913668
         }
       ]
     },
     "importance": [
       {
+        "feature": "ecosystem_npm",
+        "mean_abs": 0.0920825450406265
+      },
+      {
+        "feature": "pit_days_since_first",
+        "mean_abs": 0.07337105355611
+      },
+      {
+        "feature": "ends_utils",
+        "mean_abs": 0.06155078050946888
+      },
+      {
         "feature": "pit_releases_30d",
-        "mean_abs": 0.195255952502438
+        "mean_abs": 0.03888934068424457
       },
       {
-        "feature": "pit_releases_365d",
-        "mean_abs": 0.10486340438885662
-      },
-      {
-        "feature": "max_character_frequency",
-        "mean_abs": 0.044884289543647926
-      },
-      {
-        "feature": "pit_n_prior_releases",
-        "mean_abs": 0.03684727230239202
-      },
-      {
-        "feature": "pit_has_homepage",
-        "mean_abs": 0.028095919637950283
+        "feature": "separator_ratio",
+        "mean_abs": 0.03267471521714456
       },
       {
         "feature": "scope_present",
-        "mean_abs": 0.01673379535603236
+        "mean_abs": 0.02558568802644269
       },
       {
-        "feature": "pit_has_repository",
-        "mean_abs": 0.01672773085105402
+        "feature": "pit_median_gap_days",
+        "mean_abs": 0.02512318033342985
       },
       {
-        "feature": "nearest_anchor_distance",
-        "mean_abs": 0.015707312137633305
+        "feature": "pit_has_homepage",
+        "mean_abs": 0.019568605002665367
       },
       {
-        "feature": "anchor_character_overlap",
-        "mean_abs": 0.01556707845720602
+        "feature": "longest_token",
+        "mean_abs": 0.019416062577422878
       },
       {
-        "feature": "pit_n_dependencies",
-        "mean_abs": 0.014603998779644072
+        "feature": "pit_n_prior_releases",
+        "mean_abs": 0.016398837941360093
       }
     ]
   },

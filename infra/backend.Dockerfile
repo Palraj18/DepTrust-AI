@@ -17,6 +17,7 @@ COPY backend /app/backend
 COPY research/results /app/research/results
 COPY research/phase6 /app/research/phase6
 COPY research/phase6_1 /app/research/phase6_1
+COPY research/phase9/summary.json /app/research/phase9/summary.json
 RUN mkdir -p /app/.runtime/inputs && chown -R app:app /app/.runtime && chmod 700 /app/.runtime/inputs
 USER 10001:10001
 EXPOSE 8000

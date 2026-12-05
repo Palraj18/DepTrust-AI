@@ -31,6 +31,11 @@
       "sha256": "611f53b48d51f6ad0f2b6469fba43c24d34c3934089db98907a5ef25cc53b724"
     },
     {
+      "path": "models\\phase9-reported-v1\\metadata.json",
+      "bytes": 1046,
+      "sha256": "59c0b4bf054c7b5be929982391fb4990387b6fa55133a67320d3fc56344eb616"
+    },
+    {
       "path": "models\\phase9-reported-v1\\Naming-only-LR.joblib",
       "bytes": 3754,
       "sha256": "10b8ea19ff7199672779bdcb4a8047c5a581087fd61b317f49a8ea368462bed4"

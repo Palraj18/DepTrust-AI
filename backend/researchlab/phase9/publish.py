@@ -1,6 +1,7 @@
 """Publish small public research aggregates; never private reports or executable models."""
 
 import hashlib
+import importlib.metadata
 import json
 
 from backend.app.config import ROOT
@@ -25,6 +26,33 @@ def main():
     audit = read("reported/dataset_audit.json")
     shap = read("reported/shap.json")
     naming = read("model_comparison.json")
+    model_metadata = ROOT / "models/phase9-reported-v1/metadata.json"
+    if not model_metadata.exists():
+        model_metadata.write_text(
+            json.dumps(
+                {
+                    "version": "phase9-reported-v1",
+                    "target": result["target"],
+                    "selected": result["selection"]["algorithm"],
+                    "application_active": False,
+                    "source_license": "CC-BY-4.0",
+                    "source_revision": read("discovery/hanan2001.json")["revision"],
+                    "versions": {
+                        name: importlib.metadata.version(name)
+                        for name in [
+                            "scikit-learn",
+                            "numpy",
+                            "shap",
+                            "xgboost",
+                            "lightgbm",
+                            "joblib",
+                        ]
+                    },
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
     local = shap["local"]
     explanation = {
         "base_value": local["base"],
@@ -62,6 +90,9 @@ def main():
                 "cross_split_overlap_after_merge": 0,
             },
             "selected_test": metrics(result["selected_test"]),
+            "ecosystems": {
+                name: metrics(value) for name, value in result["ecosystems"].items()
+            },
             "models": [
                 {
                     "name": row["algorithm"],

@@ -521,8 +521,19 @@ def explain_and_plot(fitted, outcomes, train, test, probability, evaluation):
     selection = json.loads((OUT / "reported/frozen_selection.json").read_text())
     stored = joblib.load(ROOT / "models/phase9-reported-v1/selected.joblib")
     model, calibrator = stored["model"], stored["calibrator"]
-    background = model[:-1].transform(train[:16])
-    matrix = model[:-1].transform(test[:24])
+    def sampled_groups(rows, limit):
+        selected, groups = [], set()
+        for row in sorted(rows, key=lambda r: r["id"]):
+            if row["group"] not in groups:
+                groups.add(row["group"])
+                selected.append(row)
+                if len(selected) == limit:
+                    break
+        return selected
+    backgrounds = sampled_groups(train, 16)
+    samples = sampled_groups(test, 24)
+    background = model[:-1].transform(backgrounds)
+    matrix = model[:-1].transform(samples)
 
     def complete_function(X):
         p = model[-1].predict_proba(X)[:, 1]
@@ -559,12 +570,17 @@ def explain_and_plot(fitted, outcomes, train, test, probability, evaluation):
             "elapsed_ms": (perf_counter() - started) * 1000,
             "features": len(names),
             "feature_names": names,
+            "sample_method": "SHA-priority distinct groups: 16 training backgrounds and 24 test groups; not population-weighted global importance",
+            "sample_ids": [row["id"] for row in samples],
+            "sample_contributions": contributions.tolist(),
+            "sample_feature_values": matrix.tolist(),
             "max_additivity_error": residual,
             "mean_abs_shap": np.abs(contributions).mean(axis=0).tolist(),
             "local": {
                 "base": float(base[0]),
                 "output": float(output[0]),
                 "values": contributions[0].tolist(),
+                "feature_values": matrix[0].tolist(),
             },
             "limitation": "Finite permutation approximation; explains dataset report membership, not intent or application safety",
         },

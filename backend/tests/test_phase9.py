@@ -171,3 +171,34 @@ def test_phase9_public_endpoint_fixed_aggregate_only(client_factory):
     assert result.status_code == 200 and result.json()["available"]
     assert result.json()["dataset"]["rows"] == 3330
     assert "test_predictions" not in result.text and "access_token" not in result.text
+
+
+def test_selected_artifact_reload_reproduces_saved_test_predictions():
+    import joblib
+    from scipy.special import logit
+
+    from backend.researchlab.phase9.reported import grouped_rows
+
+    path = ROOT / "models/phase9-reported-v1/selected.joblib"
+    manifest = json.loads((ROOT / "research/phase9/artifact_manifest.json").read_text())
+    item = next(
+        item
+        for item in manifest["files"]
+        if item["path"].replace("\\", "/").endswith("/selected.joblib")
+    )
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+    # Only our own just-verified local artifact is deserialized.
+    artifact = joblib.load(path)
+    rows, indexes = grouped_rows()
+    test = [rows[i] for i in indexes["test"]]
+    probability = artifact["model"].predict_proba(test)[:, 1]
+    if artifact["calibrator"] is not None:
+        probability = artifact["calibrator"].predict_proba(
+            logit(np.clip(probability, 1e-7, 1 - 1e-7)).reshape(-1, 1)
+        )[:, 1]
+    ledger = json.loads(
+        (ROOT / "research/phase9/reported/test_predictions.json").read_text()
+    )
+    np.testing.assert_allclose(
+        probability, [r["score"] for r in ledger], atol=1e-12, rtol=0
+    )
