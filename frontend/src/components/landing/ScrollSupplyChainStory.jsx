@@ -134,13 +134,13 @@ export function ScrollSupplyChainStory() {
   const CurrentIcon = current.icon;
 
   return (
-    <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl space-y-3">
+    <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
             01 // Interactive Architecture Walk-Through
           </div>
-          <h2 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.04]">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.1]">
             Eight verifiable stages from prompt to proof.
           </h2>
         </div>

@@ -8,7 +8,7 @@ Phase 10 completion, verification results and the Phase 11 handoff are recorded 
 
 Phase 11 + 12 UI/UX redesign, accessibility/responsive verification and the Phase 13 handoff are recorded in [the Phase 11 + 12 report](docs/PHASE_11_12_REPORT.md) and [Phase 13 handoff](docs/PHASE_13_HANDOFF.md).
 
-Phase 11.1 award-quality creative UI/UX overhaul, OKLCH design system, WebGL/scroll storytelling, visual quality gate captures and WCAG 2.1 AA verification are recorded in [the Phase 11.1 report](docs/PHASE_11_1_REPORT.md).
+Phase 11.1 award-quality creative UI/UX overhaul, OKLCH design system, WebGL/scroll storytelling, visual quality gate captures and WCAG 2.1 AA verification are recorded in [the Phase 11.1 report](docs/PHASE_11_1_REPORT.md). Phase 11.2 landing hero geometry, crystalline WebGL security lattice, and zoom-level (`50%`–`150%`) visual corrections are recorded in [the Phase 11.2 report](docs/PHASE_11_2_REPORT.md).
 
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 

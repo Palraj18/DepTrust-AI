@@ -23,30 +23,30 @@ export function PublicHeader() {
 
   return (
     <header className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-      <div className="surface-glass flex h-14 sm:h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] px-3.5 sm:px-5 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.45)]">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="surface-glass flex h-14 sm:h-15 items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[var(--border-strong)] px-3 sm:px-4 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.45)]">
+        <div className="flex items-center gap-2 min-w-0 shrink-0">
           <Button
             variant="ghost"
             size="icon"
-            className="xl:hidden shrink-0"
+            className="lg:hidden shrink-0"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open landing navigation"
           >
             <Menu className="h-5 w-5" />
           </Button>
           <Link to="/" className="shrink-0 focus-visible:rounded-lg">
-            <DepTrustLogo size={28} className="[&>div]:hidden min-[440px]:[&>div]:flex" />
+            <DepTrustLogo size={26} className="[&>div]:hidden min-[440px]:[&>div]:flex" />
             <span className="sr-only">DepTrust AI home</span>
           </Link>
         </div>
 
-        <nav aria-label="Landing navigation" className="hidden xl:flex items-center gap-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+        <nav aria-label="Landing navigation" className="hidden lg:flex items-center gap-0.5 text-xs font-medium text-[var(--text-secondary)]">
           {LANDING_LINKS.map((item) =>
             item.href ? (
               <a
                 key={item.label}
                 href={item.href}
-                className="rounded-xl px-3 py-1.5 font-medium hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
+                className="whitespace-nowrap rounded-xl px-2.5 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {item.label}
               </a>
@@ -54,7 +54,7 @@ export function PublicHeader() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="rounded-xl px-3 py-1.5 font-medium hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
+                className="whitespace-nowrap rounded-xl px-2.5 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {item.label}
               </Link>
@@ -62,9 +62,9 @@ export function PublicHeader() {
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/80 px-2.5 py-1 text-[11px]"
+            className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/80 px-2.5 py-1 text-[11px]"
             title={
               health.isSuccess
                 ? `Local scanner v${health.data.version} ready`
@@ -72,7 +72,7 @@ export function PublicHeader() {
             }
           >
             <Activity
-              className={`h-3 w-3 ${
+              className={`h-3 w-3 shrink-0 ${
                 health.isSuccess ? 'text-emerald-400' : health.isLoading ? 'text-amber-400' : 'text-rose-400'
               }`}
               aria-hidden="true"
@@ -93,11 +93,11 @@ export function PublicHeader() {
 
           <AccountMenu />
 
-          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex whitespace-nowrap">
             <Link to="/dashboard">Overview</Link>
           </Button>
 
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="whitespace-nowrap">
             <Link to="/scanner">
               Start Scan
               <ArrowRight className="h-3.5 w-3.5" />
@@ -108,15 +108,15 @@ export function PublicHeader() {
 
       <DialogPrimitive.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm xl:hidden" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm lg:hidden" />
           <DialogPrimitive.Content
             aria-describedby={undefined}
-            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl xl:hidden"
+            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl lg:hidden"
           >
             <DialogPrimitive.Title className="sr-only">Landing navigation menu</DialogPrimitive.Title>
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-                <DepTrustLogo size={28} />
+                <DepTrustLogo size={26} />
               </Link>
               <Button
                 variant="ghost"

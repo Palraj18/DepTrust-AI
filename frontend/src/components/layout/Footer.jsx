@@ -8,16 +8,16 @@ export function Footer() {
       <svg
         aria-hidden="true"
         role="presentation"
-        viewBox="0 0 1200 180"
-        className="pointer-events-none select-none w-full h-auto px-4 pt-6 text-[var(--text-primary)]/[0.045]"
+        viewBox="0 0 1200 135"
+        className="pointer-events-none select-none w-full h-auto px-4 pt-4 text-[var(--text-primary)]/[0.04]"
       >
         <text
           x="50%"
-          y="78%"
+          y="82%"
           textAnchor="middle"
           fill="currentColor"
-          className="font-editorial font-extrabold"
-          style={{ fontSize: '122px', letterSpacing: '-0.04em' }}
+          className="font-display font-bold"
+          style={{ fontSize: '126px', letterSpacing: '0.04em' }}
         >
           DEPTRUST AI
         </text>
