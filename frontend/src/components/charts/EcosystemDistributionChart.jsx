@@ -54,6 +54,8 @@ export function EcosystemDistributionChart({ ecosystemCounts = { npm: 0, PyPI: 0
                 fontSize: '12px',
                 color: 'var(--text-primary)',
               }}
+              itemStyle={{ color: 'var(--text-primary)' }}
+              labelStyle={{ color: 'var(--text-secondary)', fontWeight: 600 }}
             />
             <Bar dataKey="units" name="Assessment Units" radius={[0, 8, 8, 0]} maxBarSize={28}>
               {data.map((entry) => (

@@ -57,6 +57,9 @@ const AuthCallbackPage = lazy(() =>
 const AccountPage = lazy(() =>
   import('@/pages/AccountPage').then((m) => ({ default: m.AccountPage }))
 );
+const JobExplanationPage = lazy(() =>
+  import('@/pages/JobExplanationPage').then((m) => ({ default: m.JobExplanationPage }))
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -90,6 +93,7 @@ function AppRoutes() {
                 <Route path="/results" element={<ScanResultsPage />} />
                 <Route path="/results/:scanId" element={<ScanResultsPage />} />
                 <Route path="/explainability" element={<ExplainabilityPage />} />
+                <Route path="/jobs/:jobId/explanation" element={<JobExplanationPage />} />
                 <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
                 <Route path="/history" element={<HistoryPage />} />
                 <Route path="/reports" element={<ReportsPage />} />

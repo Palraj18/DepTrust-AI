@@ -14,6 +14,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     scroll-behavior: smooth;
+    scroll-padding-top: 5.75rem;
     color-scheme: light;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -89,6 +90,29 @@
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-elevated), inset 0 1px 0 0 var(--surface-highlight);
+}
+
+.surface-hardware {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, transparent 46%),
+    var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--surface-highlight);
+}
+
+@keyframes deptrust-status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.status-pulse-dot {
+  animation: deptrust-status-pulse 2s ease-in-out infinite;
 }
 
 /* Spectral Mesh & Animated Ambient Aurora */

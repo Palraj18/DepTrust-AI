@@ -25,6 +25,7 @@ import { STRATEGY_META } from '@/utils/classification';
 import { useDashboard } from '@/hooks/useAccountQueries';
 import { useAuth } from '@/hooks/useAuth';
 import { Alert } from '@/components/ui/Alert';
+import { InfoTooltip } from '@/components/ui/Tooltip';
 import { formatDurationMs, formatRelativeTime } from '@/utils/formatters';
 
 const LazyRiskDistributionChart = lazy(() =>
@@ -245,10 +246,14 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-teal-500/70">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Found</span>
-                <PackageCheck className="h-4 w-4 text-teal-400" aria-hidden="true" />
+                <InfoTooltip label="Public registry listing verified on npm or PyPI. Registry listing alone never proves a package is safe.">
+                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
+                    Packages Found
+                  </span>
+                </InfoTooltip>
+                <PackageCheck className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-teal-700 dark:text-teal-300">
                 <AnimatedNumber value={metrics.registryExists} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -260,10 +265,14 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-amber-500/75">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Not Found</span>
-                <AlertTriangle className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                <InfoTooltip label="Corroborated 404 lookup: not found on public npm/PyPI. Possible typo, private package, or AI-invented name.">
+                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
+                    Packages Not Found
+                  </span>
+                </InfoTooltip>
+                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums text-amber-400">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-amber-600 dark:text-amber-400">
                 <AnimatedNumber value={metrics.confirmedAbsent} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -275,10 +284,14 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-rose-500/80">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-secondary)]">With Vulnerabilities</span>
-                <ShieldAlert className="h-4 w-4 text-rose-400" aria-hidden="true" />
+                <InfoTooltip label="Exact pinned version matched one or more nonwithdrawn OSV security advisories.">
+                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
+                    With Vulnerabilities
+                  </span>
+                </InfoTooltip>
+                <ShieldAlert className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums text-rose-400">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">
                 <AnimatedNumber value={metrics.vulnerableDeps} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -290,10 +303,14 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-violet-500/75">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Needing Review</span>
-                <HelpCircle className="h-4 w-4 text-violet-400" aria-hidden="true" />
+                <InfoTooltip label="Unresolved version ranges (^1.x), local/git specs, or incomplete upstream queries requiring human inspection.">
+                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
+                    Packages Needing Review
+                  </span>
+                </InfoTooltip>
+                <HelpCircle className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums text-violet-300">
+              <p className="font-display text-3xl font-bold font-mono tabular-nums text-violet-600 dark:text-violet-300">
                 <AnimatedNumber value={metrics.needsReviewPackages} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -311,13 +328,13 @@ export function DashboardPage() {
         </SpotlightCard>
         <SpotlightCard className="p-4 sm:p-5 flex items-center justify-between">
           <span className="text-xs font-medium text-[var(--text-secondary)]">Reported malicious packages</span>
-          <span className="font-mono text-2xl font-bold tabular-nums text-rose-500">
+          <span className="font-mono text-2xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
             {metrics.reportedMaliciousDeps ?? 0}
           </span>
         </SpotlightCard>
         <SpotlightCard className="p-4 sm:p-5 flex items-center justify-between">
           <span className="text-xs font-medium text-[var(--text-secondary)]">Warning / uncertain findings</span>
-          <span className="font-mono text-2xl font-bold tabular-nums text-violet-300">
+          <span className="font-mono text-2xl font-bold tabular-nums text-violet-600 dark:text-violet-300">
             {metrics.suspiciousFindings ?? 0} / {metrics.uncertainFindings ?? 0}
           </span>
         </SpotlightCard>

@@ -119,7 +119,7 @@ export function ProjectInsights({ report }) {
                 }}
               />
             </Suspense>
-            {graph.cycles.length > 0 && (
+            {graph.cycles?.length > 0 && (
               <Alert variant="info" className="mt-4" title="Dependency cycles recorded">
                 {graph.cycles.length} evidenced strongly connected groups. A cycle is not itself a security finding.
               </Alert>
@@ -131,7 +131,7 @@ export function ProjectInsights({ report }) {
               <p className="text-xs text-[var(--text-secondary)]">
                 These candidates were rechecked in the correct public registry. Similarity does not prove maliciousness or justify automatic replacement.
               </p>
-              {intelligence.suggestions.length ? (
+              {intelligence?.suggestions?.length ? (
                 <div className="grid gap-3 md:grid-cols-2">
                   {intelligence.suggestions.map((candidate, i) => (
                     <div
@@ -214,7 +214,7 @@ export function ProjectInsights({ report }) {
                   <ShieldAlert className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                   Verified upgrade boundary checks
                 </h3>
-                {intelligence.upgrades.length ? (
+                {intelligence?.upgrades?.length ? (
                   <div className="space-y-3">
                     {intelligence.upgrades.map((upgrade, i) => (
                       <div
@@ -309,7 +309,7 @@ export function ProjectInsights({ report }) {
                   <Layers className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                   Version compatibility observations
                 </h3>
-                {project.conflicts.length ? (
+                {project?.conflicts?.length ? (
                   <div className="space-y-2">
                     {project.conflicts.map((conflict, i) => (
                       <p
@@ -358,14 +358,14 @@ export function ProjectInsights({ report }) {
                   Files, hashes and parser limitations
                 </summary>
                 <ul className="mt-3 space-y-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                  {graph.files.map((file) => (
+                  {(graph?.files || []).map((file) => (
                     <li key={file.path} className="break-all">
                       {file.path} · {file.status} · {file.bytes} bytes · SHA256 {file.sha256}
                     </li>
                   ))}
                 </ul>
                 <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-[var(--text-secondary)]">
-                  {graph.issues.map((issue, i) => (
+                  {(graph?.issues || []).map((issue, i) => (
                     <li key={i}>
                       {issue.file}
                       {issue.line ? `:${issue.line}` : ''}: {issue.message}
@@ -394,7 +394,7 @@ export function ProjectInsights({ report }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {graph.imports.slice(0, 500).map((observation, i) => (
+                    {(graph?.imports || []).slice(0, 500).map((observation, i) => (
                       <tr key={i}>
                         <td className="font-mono text-[var(--text-muted)]">
                           {observation.file}:{observation.line}
@@ -414,7 +414,7 @@ export function ProjectInsights({ report }) {
                 </table>
               </div>
 
-              {graph.imports.length > 500 && (
+              {(graph?.imports?.length || 0) > 500 && (
                 <p className="text-[11px] text-[var(--text-muted)]">
                   First 500 observations displayed; all are in the authorized JSON export.
                 </p>

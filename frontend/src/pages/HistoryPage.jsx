@@ -172,102 +172,193 @@ export function HistoryPage() {
               Select up to two reports to compare changes in dependencies and advisory evidence.
             </CardDescription>
           </CardHeader>
-          <CardContent className="divide-y divide-[var(--border-subtle)]">
-            {items.map((scan) => (
-              <article
-                key={scan.scan_id}
-                className="flex flex-col justify-between gap-4 py-[var(--density-row-py)] first:pt-0 last:pb-0 sm:flex-row sm:items-center"
-              >
-                <div className="min-w-0 space-y-2">
-                  <label className="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
-                      aria-label={`Compare scan ${scan.scan_id.slice(0, 8)}`}
-                      checked={compareIds.includes(scan.scan_id)}
-                      disabled={!compareIds.includes(scan.scan_id) && compareIds.length >= 2}
-                      onChange={(event) =>
-                        setCompareIds((ids) =>
-                          event.target.checked
-                            ? [...ids, scan.scan_id]
-                            : ids.filter((id) => id !== scan.scan_id)
-                        )
-                      }
-                    />
-                    Select for comparison
-                  </label>
+          <CardContent className="p-0">
+            {/* Structured Desktop Report Library Table */}
+            <div className="hidden md:block dt-table-wrap border-0 rounded-t-none">
+              <table className="dt-table">
+                <thead>
+                  <tr>
+                    <th className="w-10">Cmp</th>
+                    <th>Scan / Snapshot</th>
+                    <th>Source & Strategy</th>
+                    <th>Findings Summary</th>
+                    <th>Verified (UTC)</th>
+                    <th className="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((scan) => (
+                    <tr key={scan.scan_id}>
+                      <td>
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
+                          aria-label={`Compare scan ${scan.scan_id.slice(0, 8)}`}
+                          checked={compareIds.includes(scan.scan_id)}
+                          disabled={!compareIds.includes(scan.scan_id) && compareIds.length >= 2}
+                          onChange={(event) =>
+                            setCompareIds((ids) =>
+                              event.target.checked
+                                ? [...ids, scan.scan_id]
+                                : ids.filter((id) => id !== scan.scan_id)
+                            )
+                          }
+                        />
+                      </td>
+                      <td className="min-w-[180px]">
+                        <div className="space-y-0.5">
+                          <Link
+                            to={`/results/${scan.scan_id}`}
+                            className="font-display font-semibold text-sm text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors block truncate max-w-[240px]"
+                          >
+                            {scan.scan_name || `Scan #${scan.scan_id.slice(0, 8)}`}
+                          </Link>
+                          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                            #{scan.scan_id.slice(0, 8)} · {scan.summary?.total_dependencies ?? 0} packages
+                          </span>
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex flex-wrap gap-1.5">
+                          <NeutralPill>{scan.source_type}</NeutralPill>
+                          <NeutralPill>{STRATEGY_META[scan.strategy]?.shortLabel || scan.strategy}</NeutralPill>
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
+                            <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+                          )}
+                          {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
+                            <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>
+                          )}
+                          {scan.partial_failure && <Badge tone="suspicious">Partial checks</Badge>}
+                          {(scan.summary?.vulnerable_dependencies ?? 0) === 0 &&
+                            (scan.summary?.registry?.not_found_public ?? 0) === 0 &&
+                            !scan.partial_failure && (
+                              <Badge tone="exists">No advisories matched</Badge>
+                            )}
+                        </div>
+                      </td>
+                      <td className="font-mono text-[11px] text-[var(--text-secondary)] whitespace-nowrap">
+                        {formatUtcTimestamp(scan.scanned_at)}
+                      </td>
+                      <td className="text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={async () => {
+                              setExportError('');
+                              try {
+                                await downloadSbom(scan.scan_id);
+                                notify('CycloneDX SBOM downloaded', { tone: 'success' });
+                              } catch (error) {
+                                setExportError(error.message);
+                              }
+                            }}
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            SBOM
+                          </Button>
+                          <Button asChild variant="outline" size="sm">
+                            <Link to={`/results/${scan.scan_id}`}>
+                              Open report
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </Link>
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Delete scan ${scan.scan_id.slice(0, 8)}`}
+                            onClick={() => {
+                              mutation.reset();
+                              setDeleting(scan.scan_id);
+                            }}
+                          >
+                            <Trash2 className="h-4 w-4 text-[var(--text-muted)] hover:text-rose-500" />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-                  {scan.scan_name && (
-                    <h2 className="font-display break-words text-sm sm:text-base font-semibold text-[var(--text-primary)]">
-                      {scan.scan_name}
-                    </h2>
-                  )}
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-                      #{scan.scan_id.slice(0, 8)}
-                    </span>
-                    <NeutralPill>{scan.source_type}</NeutralPill>
-                    <NeutralPill>
-                      {STRATEGY_META[scan.strategy]?.shortLabel || scan.strategy}
-                    </NeutralPill>
-                    {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
-                      <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+            {/* Mobile Cards */}
+            <div className="md:hidden divide-y divide-[var(--border-subtle)] px-4 sm:px-6 pb-5">
+              {items.map((scan) => (
+                <article
+                  key={scan.scan_id}
+                  className="flex flex-col justify-between gap-3 py-[var(--density-row-py)] first:pt-0 last:pb-0"
+                >
+                  <div className="min-w-0 space-y-2">
+                    <label className="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
+                        aria-label={`Compare scan ${scan.scan_id.slice(0, 8)} (mobile)`}
+                        checked={compareIds.includes(scan.scan_id)}
+                        disabled={!compareIds.includes(scan.scan_id) && compareIds.length >= 2}
+                        onChange={(event) =>
+                          setCompareIds((ids) =>
+                            event.target.checked
+                              ? [...ids, scan.scan_id]
+                              : ids.filter((id) => id !== scan.scan_id)
+                          )
+                        }
+                      />
+                      Select for comparison
+                    </label>
+                    {scan.scan_name && (
+                      <h2 className="font-display break-words text-sm font-semibold text-[var(--text-primary)]">
+                        {scan.scan_name}
+                      </h2>
                     )}
-                    {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
-                      <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>
-                    )}
-                    {scan.partial_failure && <Badge tone="suspicious">Partial checks</Badge>}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                        #{scan.scan_id.slice(0, 8)}
+                      </span>
+                      <NeutralPill>{scan.source_type}</NeutralPill>
+                      {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
+                        <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+                      )}
+                      {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
+                        <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>
+                      )}
+                    </div>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      {formatUtcTimestamp(scan.scanned_at)} · {scan.summary.total_dependencies} packages
+                    </p>
                   </div>
-
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    {formatUtcTimestamp(scan.scanned_at)} · {scan.summary.total_dependencies} packages ·{' '}
-                    {scan.summary.vulnerable_dependencies} with known issues
-                  </p>
-
-                  <p className="text-[11px] text-[var(--text-muted)]">
-                    Historical snapshot ·{' '}
-                    {scan.partial_failure ? 'Some checks were incomplete' : 'Original evidence preserved'}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={async () => {
-                      setExportError('');
-                      try {
-                        await downloadSbom(scan.scan_id);
-                        notify('CycloneDX SBOM downloaded', { tone: 'success' });
-                      } catch (error) {
-                        setExportError(error.message);
-                      }
-                    }}
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    SBOM
-                  </Button>
-                  <Button asChild variant="outline" size="sm">
-                    <Link to={`/results/${scan.scan_id}`}>
-                      Open report
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </Link>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Delete scan ${scan.scan_id.slice(0, 8)}`}
-                    onClick={() => {
-                      mutation.reset();
-                      setDeleting(scan.scan_id);
-                    }}
-                  >
-                    <Trash2 className="h-4 w-4 text-[var(--text-muted)] hover:text-rose-500" />
-                  </Button>
-                </div>
-              </article>
-            ))}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={async () => {
+                        setExportError('');
+                        try {
+                          await downloadSbom(scan.scan_id);
+                          notify('CycloneDX SBOM downloaded', { tone: 'success' });
+                        } catch (error) {
+                          setExportError(error.message);
+                        }
+                      }}
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      SBOM
+                    </Button>
+                    <Button asChild variant="outline" size="sm">
+                      <Link to={`/results/${scan.scan_id}`}>
+                        Open report
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </Link>
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}

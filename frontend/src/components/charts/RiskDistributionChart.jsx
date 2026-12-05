@@ -70,6 +70,8 @@ export function RiskDistributionChart({ data = [] }) {
                   fontSize: '12px',
                   color: 'var(--text-primary)',
                 }}
+                itemStyle={{ color: 'var(--text-primary)' }}
+                labelStyle={{ color: 'var(--text-secondary)', fontWeight: 600 }}
               />
               <Bar dataKey="value" name="Dependencies" radius={[8, 8, 0, 0]} maxBarSize={42}>
                 {data.map((entry) => (

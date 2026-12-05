@@ -2,16 +2,19 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, ScanSearch, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Alert, EmptyState } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useScanSession } from '@/hooks/useScanSession';
 import { formatSourceLinkLabel, formatUtcTimestamp, isSafeHttpUrl } from '@/utils/formatters';
+import { cn } from '@/utils/cn';
 
 export function VulnerabilitiesPage() {
   const { activeReport } = useScanSession();
   const [search, setSearch] = useState('');
+  const [ecoFilter, setEcoFilter] = useState('all');
 
   const { exactMatches, unresolvedPackages, incompletePackages } = useMemo(() => {
     if (!activeReport?.results) {
@@ -61,6 +64,7 @@ export function VulnerabilitiesPage() {
   }
 
   const filteredMatches = exactMatches.filter((m) => {
+    if (ecoFilter !== 'all' && m.ecosystem !== ecoFilter) return false;
     const q = search.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -70,6 +74,8 @@ export function VulnerabilitiesPage() {
       (m.advisory.summary || '').toLowerCase().includes(q)
     );
   });
+
+  const affectedPackages = new Set(exactMatches.map((m) => `${m.ecosystem}:${m.packageName}`)).size;
 
   return (
     <div className="space-y-6">
@@ -121,19 +127,60 @@ export function VulnerabilitiesPage() {
         </Alert>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
-            aria-hidden="true"
-          />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search advisory ID, CVE alias, package name, or summary..."
-            aria-label="Filter advisories"
-            className="pl-9"
-          />
+      {/* Compact Threat Summary Strip */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <SpotlightCard className="p-4 border-l-2 border-l-rose-500/80">
+          <p className="text-[11px] font-medium text-[var(--text-muted)]">Exact-Version Advisories</p>
+          <p className="mt-1 font-display text-2xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">
+            {exactMatches.length}
+          </p>
+        </SpotlightCard>
+        <SpotlightCard className="p-4 border-l-2 border-l-amber-500/75">
+          <p className="text-[11px] font-medium text-[var(--text-muted)]">Affected Packages</p>
+          <p className="mt-1 font-display text-2xl font-bold font-mono tabular-nums text-amber-600 dark:text-amber-400">
+            {affectedPackages}
+          </p>
+        </SpotlightCard>
+        <SpotlightCard className="p-4 border-l-2 border-l-violet-500/75">
+          <p className="text-[11px] font-medium text-[var(--text-muted)]">Skipped Ranges / Incomplete</p>
+          <p className="mt-1 font-display text-2xl font-bold font-mono tabular-nums text-violet-600 dark:text-violet-300">
+            {unresolvedPackages.length + incompletePackages.length}
+          </p>
+        </SpotlightCard>
+      </div>
+
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 flex-1">
+          <div className="relative flex-1 min-w-[220px] max-w-md">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search advisory ID, CVE alias, package name, or summary..."
+              aria-label="Filter advisories"
+              className="pl-9"
+            />
+          </div>
+          <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 text-xs" role="group" aria-label="Ecosystem filter">
+            {['all', 'npm', 'PyPI'].map((eco) => (
+              <button
+                key={eco}
+                type="button"
+                onClick={() => setEcoFilter(eco)}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer',
+                  ecoFilter === eco
+                    ? 'bg-[var(--accent-soft)] text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                )}
+              >
+                {eco === 'all' ? 'All' : eco}
+              </button>
+            ))}
+          </div>
         </div>
         <span className="font-mono text-xs text-[var(--text-muted)]">
           Showing {filteredMatches.length} of {exactMatches.length} exact-version advisory match(es)

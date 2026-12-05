@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 import { Button } from '@/components/ui/Button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger, InfoTooltip } from '@/components/ui/Tooltip';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 import { PageTransition } from '@/components/ui/MotionPrimitives';
 import { CommandPalette } from '@/components/layout/CommandPalette';
@@ -97,7 +97,11 @@ export function AppShell() {
 
   const currentTitle =
     ROUTE_TITLES[location.pathname] ||
-    (location.pathname.startsWith('/results/') ? 'Scan Results' : 'Workspace');
+    (location.pathname.startsWith('/results/')
+      ? 'Scan Results'
+      : location.pathname.startsWith('/jobs/') && location.pathname.endsWith('/explanation')
+      ? 'SHAP Explanation Studio'
+      : 'Workspace');
 
   const isOnScanner = location.pathname === '/scanner';
   const showBreadcrumbScanId =
@@ -133,6 +137,10 @@ export function AppShell() {
                 const Icon = item.icon;
                 const matchesResults =
                   item.to === '/results' && location.pathname.startsWith('/results/');
+                const matchesExplain =
+                  item.to === '/explainability' &&
+                  location.pathname.startsWith('/jobs/') &&
+                  location.pathname.endsWith('/explanation');
 
                 const linkNode = (
                   <NavLink
@@ -141,7 +149,7 @@ export function AppShell() {
                     onClick={() => isMobile && setMobileOpen(false)}
                     aria-label={collapsed && !isMobile ? item.label : undefined}
                     className={({ isActive }) => {
-                      const active = isActive || matchesResults;
+                      const active = isActive || matchesResults || matchesExplain;
                       return cn(
                         'relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors',
                         collapsed && !isMobile ? 'justify-center px-2' : '',
@@ -152,7 +160,7 @@ export function AppShell() {
                     }}
                   >
                     {({ isActive }) => {
-                      const active = isActive || matchesResults;
+                      const active = isActive || matchesResults || matchesExplain;
                       return (
                         <>
                           {active && (
@@ -336,43 +344,48 @@ export function AppShell() {
 
             <AccountMenu />
 
-            <Link
-              to="/settings"
-              className="hidden min-[480px]:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs hover:border-[var(--border-strong)] transition-colors"
-              title={
+            <InfoTooltip
+              label={
                 health.isSuccess
-                  ? `Connected to scanner backend v${health.data.version} (${health.data.latencyMs} ms)`
-                  : 'Scanner backend offline'
+                  ? `Scanner backend v${health.data.version} online (${health.data.latencyMs} ms response)`
+                  : 'Scanner backend offline — open Settings to verify address'
               }
             >
-              <Activity
-                className={cn(
-                  'h-3.5 w-3.5',
-                  health.isSuccess
-                    ? 'text-emerald-400'
+              <Link
+                to="/settings"
+                className="hidden min-[480px]:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs hover:border-[var(--border-strong)] transition-colors"
+              >
+                <Activity
+                  className={cn(
+                    'h-3.5 w-3.5',
+                    health.isSuccess
+                      ? 'text-teal-500'
+                      : health.isLoading
+                      ? 'text-amber-500'
+                      : 'text-rose-500'
+                  )}
+                  aria-hidden="true"
+                />
+                <span className="hidden sm:inline font-mono text-[11px] text-[var(--text-secondary)]">
+                  {health.isSuccess
+                    ? 'Scanner Ready'
                     : health.isLoading
-                    ? 'text-amber-400'
-                    : 'text-rose-400'
-                )}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline font-mono text-[11px] text-[var(--text-secondary)]">
-                {health.isSuccess
-                  ? 'Scanner Ready'
-                  : health.isLoading
-                  ? 'Connecting...'
-                  : 'Scanner Offline'}
-              </span>
-            </Link>
+                    ? 'Connecting...'
+                    : 'Scanner Offline'}
+                </span>
+              </Link>
+            </InfoTooltip>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleThemeToggle}
-              aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} theme`}
-            >
-              {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
+            <InfoTooltip label={`Switch to ${resolvedTheme === 'dark' ? 'Ivory Light' : 'Obsidian Dark'} theme`}>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleThemeToggle}
+                aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} theme`}
+              >
+                {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </Button>
+            </InfoTooltip>
 
             {!isOnScanner && (
               <Button asChild size="sm">

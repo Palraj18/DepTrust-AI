@@ -61,46 +61,79 @@ export function JobExplanation({ jobId, userId }) {
 
   const logOdds = shap.scale?.includes('log-odds');
   const score = (value) => (logOdds ? value.toFixed(4) : `${(value * 100).toFixed(2)}%`);
+  const netShift = shap.model_output - shap.base_value;
+  const probScore = Number.isFinite(assessment.synthetic_variant_probability)
+    ? assessment.synthetic_variant_probability
+    : !logOdds && Number.isFinite(shap.model_output)
+    ? shap.model_output
+    : null;
+  const thresholdPct = Number.isFinite(assessment.threshold)
+    ? Math.max(0, Math.min(100, assessment.threshold * 100))
+    : null;
+  const bandHalfPct = Number.isFinite(assessment.abstention_half_width)
+    ? assessment.abstention_half_width * 100
+    : 0;
+  const bandStartPct = thresholdPct != null ? Math.max(0, thresholdPct - bandHalfPct) : 0;
+  const bandWidthPct = thresholdPct != null ? Math.min(100 - bandStartPct, bandHalfPct * 2) : 0;
+  const markerPct = probScore != null ? Math.max(0, Math.min(100, probScore * 100)) : null;
 
   return (
     <section
       aria-label="SHAP explanation"
-      className="min-w-0 space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5"
+      className="surface-hardware min-w-0 space-y-5 rounded-2xl p-4 sm:p-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
+      {/* 1. Model Summary Header */}
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
         <div className="space-y-1">
-          <h3 className="font-display flex items-center gap-2 text-sm sm:text-base font-semibold text-[var(--text-primary)]">
-            <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-            SHAP explanation for {assessment.name || 'this package'}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-display flex items-center gap-2 text-base sm:text-lg font-bold text-[var(--text-primary)]">
+              <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+              SHAP explanation for {assessment.name || 'this package'}
+            </h3>
+            {assessment.ecosystem && (
+              <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                {assessment.ecosystem}
+              </span>
+            )}
+          </div>
           <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-            {assessment.model_version} · {assessment.algorithm} · {shap.contributions.length} feature contributions.{' '}
-            {assessment.cache_hit
-              ? 'A cached explanation was reused when this job ran.'
-              : 'This job computed a fresh explanation.'}
+            {assessment.model_version} · {assessment.algorithm} · {shap.contributions.length} feature contributions ·{' '}
+            {assessment.cache_hit ? 'Cached artifact reused' : 'Freshly computed explanation'}
           </p>
         </div>
-        <Badge tone={assessment.state === 'uncertain' ? 'uncertain' : 'suspicious'}>
-          {assessment.state === 'uncertain' ? 'Abstained / Uncertain' : 'Experimental Naming'}
-        </Badge>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {assessment.out_of_range && <Badge tone="absent">Out-of-training-range inputs</Badge>}
+          <Badge tone={assessment.state === 'uncertain' ? 'uncertain' : 'suspicious'}>
+            {assessment.state === 'uncertain' ? 'Abstained / Uncertain' : 'Experimental Naming'}
+          </Badge>
+        </div>
       </div>
 
-      <dl className="grid gap-3 text-sm sm:grid-cols-3">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
+      {/* Single non-duplicated metric ribbon */}
+      <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
           <dt className="text-[11px] text-[var(--text-muted)]">Baseline score</dt>
-          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
+          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums">
             {score(shap.base_value)}
           </dd>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
-          <dt className="text-[11px] text-[var(--text-muted)]">Explained model output</dt>
-          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
+          <dt className="text-[11px] text-[var(--text-muted)]">Net feature shift</dt>
+          <dd className="mt-1 font-mono text-base font-semibold text-[var(--accent-primary)] tabular-nums">
+            {netShift >= 0 ? '+' : ''}
+            {logOdds ? netShift.toFixed(4) : `${(netShift * 100).toFixed(2)} pts`}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
+          <dt className="text-[11px] text-[var(--text-muted)]">Explained output</dt>
+          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums">
             {score(shap.model_output)}
           </dd>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
           <dt className="text-[11px] text-[var(--text-muted)]">Final model score</dt>
-          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)]">
+          <dd className="mt-1 font-mono text-base font-semibold text-[var(--text-primary)] tabular-nums">
             {Number.isFinite(assessment.synthetic_variant_probability)
               ? `${(assessment.synthetic_variant_probability * 100).toFixed(2)}%`
               : 'Not supplied'}
@@ -108,52 +141,86 @@ export function JobExplanation({ jobId, userId }) {
         </div>
       </dl>
 
+      {/* 2. Interactive Visual Decision Boundary Indicator */}
       <div
-        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-3.5 space-y-1.5 text-xs"
+        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 space-y-3 text-xs"
         aria-label="Uncertainty and interpretation"
       >
-        <p className="flex items-start gap-2 font-medium text-[var(--text-primary)]">
-          <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            {assessment.state === 'uncertain'
-              ? 'Uncertain — the model abstains from a firm naming assessment.'
-              : 'This is an experimental naming assessment, not a security verdict.'}
-          </span>
-        </p>
-        <p className="text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <p className="flex items-start gap-2 font-medium text-[var(--text-primary)]">
+            <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              {assessment.state === 'uncertain'
+                ? 'Uncertain — the model abstains from a firm naming assessment.'
+                : 'This is an experimental naming assessment, not a security verdict or malware probability.'}
+            </span>
+          </p>
+          {thresholdPct != null && (
+            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              Threshold {thresholdPct.toFixed(1)}%
+              {bandHalfPct > 0 ? ` · Abstention ±${bandHalfPct.toFixed(1)} pts` : ''}
+            </span>
+          )}
+        </div>
+
+        {thresholdPct != null && markerPct != null && (
+          <div className="space-y-1.5 pt-1">
+            <div className="relative h-4 w-full rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden">
+              {bandWidthPct > 0 && (
+                <div
+                  className="absolute inset-y-0 bg-violet-500/25 border-x border-violet-400/50"
+                  style={{ left: `${bandStartPct}%`, width: `${bandWidthPct}%` }}
+                  title={`Abstention zone: ${(bandStartPct).toFixed(1)}% – ${(bandStartPct + bandWidthPct).toFixed(1)}%`}
+                />
+              )}
+              <div
+                className="absolute inset-y-0 w-0.5 bg-[var(--text-muted)]"
+                style={{ left: `${thresholdPct}%` }}
+                title={`Decision threshold: ${thresholdPct.toFixed(1)}%`}
+              />
+              <div
+                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-3 w-3 rounded-full border-2 border-[var(--bg-canvas)] shadow-sm ${
+                  assessment.state === 'uncertain'
+                    ? 'bg-violet-400'
+                    : markerPct >= thresholdPct
+                    ? 'bg-amber-400'
+                    : 'bg-teal-400'
+                }`}
+                style={{ left: `${markerPct}%` }}
+                title={`Model score: ${markerPct.toFixed(2)}%`}
+              />
+            </div>
+            <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+              <span>0% (Registry Anchor-like)</span>
+              <span>Abstention band centered at {thresholdPct.toFixed(0)}%</span>
+              <span>100% (Variant-like)</span>
+            </div>
+          </div>
+        )}
+
+        <p className="text-[var(--text-secondary)] leading-relaxed">
           {assessment.reason ||
             'A higher score means the name resembles generated naming variants in the training data. It does not establish maliciousness or package safety.'}
         </p>
-        {Number.isFinite(assessment.threshold) && (
-          <p className="font-mono text-[11px] text-[var(--text-muted)]">
-            Decision threshold: {(assessment.threshold * 100).toFixed(1)}%.{' '}
-            {Number.isFinite(assessment.abstention_half_width) &&
-              `Abstention band: ±${(assessment.abstention_half_width * 100).toFixed(1)} percentage points.`}{' '}
-            No statistical confidence interval is supplied.
-          </p>
-        )}
       </div>
 
-      <p className="text-xs text-[var(--text-secondary)]">
-        Positive contributions increase the explained score; negative contributions decrease it relative to the training background. Select a bar to inspect its value, or show all factors.
-      </p>
-
-      <Suspense fallback={<Skeleton className="h-48" />}>
-        <Waterfall explanation={shap} />
+      {/* 3. Mathematical SHAP Waterfall & Feature Inspector */}
+      <Suspense fallback={<Skeleton className="h-56" />}>
+        <Waterfall explanation={shap} hideSummary />
       </Suspense>
 
-      <p className="font-mono text-[11px] text-[var(--text-muted)]">
-        Scale: {shap.scale || 'probability units'}. Additivity residual:{' '}
-        {Number.isFinite(shap.additivity_error)
-          ? shap.additivity_error.toExponential(2)
-          : 'Not supplied'}
-        . {shap.limitations}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)] border-t border-[var(--border-subtle)] pt-3">
+        <span>
+          Scale: {shap.scale || 'probability units'} · Additivity residual:{' '}
+          {Number.isFinite(shap.additivity_error) ? shap.additivity_error.toExponential(2) : 'Not supplied'}
+        </span>
+        {shap.limitations && <span className="font-sans">{shap.limitations}</span>}
+      </div>
 
       {assessment.limitations?.length > 0 && (
-        <details className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/30 p-3">
+        <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/30 p-3">
           <summary className="cursor-pointer text-xs font-medium text-[var(--text-primary)]">
-            Model limitations
+            Model limitations & scope caveats ({assessment.limitations.length})
           </summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[var(--text-secondary)]">
             {assessment.limitations.map((text) => (

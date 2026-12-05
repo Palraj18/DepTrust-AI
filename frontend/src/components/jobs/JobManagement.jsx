@@ -417,18 +417,27 @@ export function JobManagement() {
         <div className="space-y-3">
           {visible.map((row) => {
             const isSelected = row.id === selected;
+            const isTerminal = terminalJobStates.has(row.state);
+            const isActive = ['queued', 'retrying', 'running', 'cancellation_requested'].includes(row.state);
+            const isCompleted = row.state === 'completed' || row.state === 'completed_partial';
             return (
               <article
                 key={row.id}
-                className={`space-y-2.5 rounded-xl border p-4 transition-colors ${
+                className={`space-y-2.5 rounded-2xl border p-4 transition-colors ${
                   isSelected
-                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]/40'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]/35'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="status-pulse-dot h-2 w-2 shrink-0 rounded-full bg-[var(--accent-primary)]"
+                        />
+                      )}
                       <h3 className="break-words text-sm font-semibold text-[var(--text-primary)]">
                         {row.scan_name || `${row.kind} scan`}
                       </h3>
@@ -439,23 +448,25 @@ export function JobManagement() {
                     </p>
                   </div>
 
-                  <Button
-                    size="sm"
-                    variant={isSelected ? 'default' : 'outline'}
-                    aria-controls="job-details"
-                    aria-expanded={isSelected}
-                    onClick={() => track(row.id)}
-                  >
-                    <FileSearch className="h-3.5 w-3.5" />
-                    Track progress
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant={isActive || isSelected ? 'default' : 'ghost'}
+                      aria-controls="job-details"
+                      aria-expanded={isSelected}
+                      onClick={() => track(row.id)}
+                    >
+                      <FileSearch className="h-3.5 w-3.5" />
+                      Track progress
+                    </Button>
+                  </div>
                 </div>
 
                 <p className="text-xs font-medium text-[var(--text-primary)]" role={isSelected ? 'status' : undefined}>
                   {jobLabel(row.stage)}
                   {row.total != null
                     ? `: ${row.processed}/${row.total} processed`
-                    : !terminalJobStates.has(row.state)
+                    : !isTerminal
                     ? '…'
                     : ''}
                 </p>
@@ -491,7 +502,7 @@ export function JobManagement() {
                 )}
 
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {['queued', 'retrying', 'running'].includes(row.state) && (
+                  {isActive && (
                     <Button
                       variant="outline"
                       size="sm"
@@ -504,7 +515,7 @@ export function JobManagement() {
                   )}
                   {row.can_retry && (
                     <Button
-                      variant="outline"
+                      variant="default"
                       size="sm"
                       disabled={Boolean(pending)}
                       onClick={() => act(row, 'retry')}
@@ -520,8 +531,18 @@ export function JobManagement() {
                   )}
                   {['sbom', 'explain'].includes(row.kind) &&
                     row.source_report_id &&
-                    ['completed', 'completed_partial'].includes(row.state) && (
+                    isCompleted && (
                       <>
+                        {row.kind === 'explain' && (
+                          <>
+                            <Button size="sm" onClick={() => track(row.id, true)}>
+                              View SHAP Explanation
+                            </Button>
+                            <Button asChild size="sm" variant="secondary">
+                              <Link to={`/jobs/${row.id}/explanation`}>Full Studio</Link>
+                            </Button>
+                          </>
+                        )}
                         <Button
                           size="sm"
                           variant="outline"
@@ -533,11 +554,6 @@ export function JobManagement() {
                             ? 'Preparing JSON...'
                             : `Download ${row.kind === 'sbom' ? 'SBOM' : 'explanation'}`}
                         </Button>
-                        {row.kind === 'explain' && (
-                          <Button size="sm" onClick={() => track(row.id, true)}>
-                            View SHAP Explanation
-                          </Button>
-                        )}
                       </>
                     )}
                 </div>

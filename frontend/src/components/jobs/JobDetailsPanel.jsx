@@ -32,39 +32,61 @@ function stateTone(state) {
 function JobPipelineTrack({ state }) {
   const isDone = terminalJobStates.has(state);
   const isRunning = state === 'running' || state === 'retrying' || state === 'cancellation_requested';
+  const isFailure = state === 'failed' || state === 'expired';
   const steps = [
     { label: 'Queued', active: state === 'queued', done: isRunning || isDone },
     { label: 'Verifying', active: isRunning, done: isDone },
-    { label: isDone ? jobLabel(state) : 'Complete', active: isDone, done: state === 'completed' },
+    { label: isDone ? jobLabel(state) : 'Complete', active: isDone, done: state === 'completed', fail: isFailure },
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
-      {steps.map((step, idx) => (
-        <div key={step.label} className="flex items-center gap-2">
-          <div
-            className={cn(
-              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]',
-              step.done
-                ? 'border-teal-500/50 bg-teal-500/15 text-teal-400'
-                : step.active
-                ? 'border-[var(--accent-primary)]/60 bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-            )}
-          >
-            {step.done ? (
-              <Check className="h-3 w-3" aria-hidden="true" />
-            ) : step.active ? (
-              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-            ) : (
-              idx + 1
-            )}
+    <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3.5">
+      <div className="grid grid-cols-3 gap-2">
+        {steps.map((step, idx) => (
+          <div key={step.label} className="relative flex items-center gap-2 min-w-0">
+            <div
+              className={cn(
+                'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]',
+                step.fail
+                  ? 'border-rose-500/60 bg-rose-500/15 text-rose-400'
+                  : step.done
+                  ? 'border-teal-500/50 bg-teal-500/15 text-teal-400'
+                  : step.active
+                  ? 'border-[var(--accent-primary)]/70 bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+              )}
+            >
+              {step.fail ? (
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : step.done ? (
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : step.active ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                idx + 1
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <span className="block truncate text-[11px] font-medium text-[var(--text-primary)]">
+                {step.label}
+              </span>
+              {idx < steps.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    'mt-1 h-0.5 w-full rounded-full transition-colors',
+                    step.done
+                      ? 'bg-teal-500/65'
+                      : step.active
+                      ? 'bg-[var(--accent-primary)]/45'
+                      : 'bg-[var(--border-subtle)]'
+                  )}
+                />
+              )}
+            </div>
           </div>
-          <span className="truncate text-[11px] font-medium text-[var(--text-secondary)]">
-            {step.label}
-          </span>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
@@ -262,9 +284,14 @@ export function JobDetailsPanel({
               {row.kind === 'explain' &&
                 row.source_report_id &&
                 ['completed', 'completed_partial'].includes(row.state) && (
-                  <Button size="sm" onClick={onView}>
-                    {showExplanation ? 'SHAP explanation shown below' : 'View SHAP Explanation'}
-                  </Button>
+                  <>
+                    <Button size="sm" onClick={onView}>
+                      {showExplanation ? 'SHAP explanation shown below' : 'View SHAP Explanation'}
+                    </Button>
+                    <Button asChild size="sm" variant="secondary">
+                      <Link to={`/jobs/${row.id}/explanation`}>Open Full Studio</Link>
+                    </Button>
+                  </>
                 )}
               {['sbom', 'explain'].includes(row.kind) &&
                 row.source_report_id &&

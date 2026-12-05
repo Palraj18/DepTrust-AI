@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Maximize2, Minimize2, Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { LocateFixed, Maximize2, Minimize2, RotateCcw, Search } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import { Background, Controls, Position, ReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
@@ -29,6 +29,16 @@ export default function DependencyGraph({ graph, onSelect }) {
   const [collapsed, setCollapsed] = useState([]);
   const [page, setPage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const [flowInstance, setFlowInstance] = useState(null);
+
+  useEffect(() => {
+    if (!fullscreen || typeof window === 'undefined') return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setFullscreen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [fullscreen]);
 
   const visible = useMemo(() => {
     const matches = graph.nodes.filter(
@@ -57,6 +67,15 @@ export default function DependencyGraph({ graph, onSelect }) {
     const path = new Set(
       (selected?.path || []).map((id, i, list) => (i ? `${list[i - 1]}:${id}` : ''))
     );
+    const connectedIds = new Set(selected ? [selected.id, ...(selected.path || [])] : []);
+    if (selected) {
+      for (const e of graph.edges) {
+        if (e.source === selected.id || e.target === selected.id) {
+          connectedIds.add(e.source);
+          connectedIds.add(e.target);
+        }
+      }
+    }
 
     return {
       nodes: shown.map((n) => {
@@ -67,6 +86,7 @@ export default function DependencyGraph({ graph, onSelect }) {
         const isMissing = ['missing', 'version_missing'].includes(n.security_state);
         const isSafe = n.security_state === 'no_known_matches';
         const isSelectedNode = selected?.id === n.id;
+        const isConnected = !selected || connectedIds.has(n.id);
 
         const accentStripe = isSelectedNode
           ? '#a78bfa'
@@ -83,10 +103,13 @@ export default function DependencyGraph({ graph, onSelect }) {
           type: n.kind === 'project' ? 'input' : 'default',
           sourcePosition: Position.Right,
           targetPosition: Position.Left,
-          position: { x: Math.min(layer, 10) * 295, y: row * 136 },
+          position: { x: Math.min(layer, 10) * 370, y: row * 144 },
           data: {
             label: (
-              <div className="space-y-1.5 text-left text-xs">
+              <div
+                title={`${n.name}${n.version ? `@${n.version}` : ''} (${n.security_state?.replaceAll('_', ' ') || 'root'})`}
+                className="space-y-1.5 text-left text-xs"
+              >
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
@@ -96,11 +119,18 @@ export default function DependencyGraph({ graph, onSelect }) {
                     />
                     <strong className="block break-all font-mono text-[11px]">{n.name}</strong>
                   </div>
-                  {n.depth != null && n.kind === 'package' && (
-                    <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
-                      {n.depth === 1 ? 'direct' : `d${n.depth}`}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-1 shrink-0">
+                    {n.ecosystem && (
+                      <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-1 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
+                        {n.ecosystem}
+                      </span>
+                    )}
+                    {n.depth != null && n.kind === 'package' && (
+                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
+                        {n.depth === 1 ? 'direct' : `d${n.depth}`}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <span className="block font-mono text-[10px] text-[var(--text-secondary)]">
                   {n.version || (n.kind === 'project' ? 'Project root' : 'Version unresolved')}
@@ -112,9 +142,11 @@ export default function DependencyGraph({ graph, onSelect }) {
             ),
           },
           style: {
-            width: 224,
+            width: 232,
             background: 'var(--bg-surface)',
             color: 'var(--text-primary)',
+            opacity: isConnected ? 1 : 0.36,
+            transition: 'opacity 180ms ease, box-shadow 180ms ease',
             borderRadius: '14px',
             border: `1.5px solid ${isSelectedNode ? '#a78bfa' : 'var(--border-strong)'}`,
             borderTop: `3px solid ${accentStripe}`,
@@ -125,16 +157,19 @@ export default function DependencyGraph({ graph, onSelect }) {
       edges: graph.edges
         .filter((e) => ids.has(e.source) && ids.has(e.target))
         .map((e, i) => {
-          const onSelectedPath = path.has(`${e.source}:${e.target}`);
+          const onSelectedPath =
+            path.has(`${e.source}:${e.target}`) ||
+            (selected && (e.source === selected.id || e.target === selected.id));
           return {
             id: `edge-${i}`,
             source: e.source,
             target: e.target,
-            animated: onSelectedPath,
+            animated: Boolean(onSelectedPath),
             label: e.relation.replaceAll('_', ' '),
             style: {
               stroke: onSelectedPath ? '#a78bfa' : 'var(--text-muted)',
               strokeWidth: onSelectedPath ? 2.5 : 1.15,
+              opacity: !selected || onSelectedPath ? 1 : 0.32,
               strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined,
             },
             labelStyle: { fill: 'var(--text-primary)', fontSize: 10, fontWeight: 500 },
@@ -260,24 +295,53 @@ export default function DependencyGraph({ graph, onSelect }) {
           <span>Dashed edge: source import • Showing up to 250 nodes</span>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setFullscreen((f) => !f)}
-        >
-          {fullscreen ? (
-            <>
-              <Minimize2 className="h-3.5 w-3.5" />
-              Exit full screen
-            </>
-          ) : (
-            <>
-              <Maximize2 className="h-3.5 w-3.5" />
-              Expand view
-            </>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => flowInstance?.fitView?.({ padding: 0.18, maxZoom: 1.15, duration: 280 })}
+          >
+            <LocateFixed className="h-3.5 w-3.5" />
+            Fit view
+          </Button>
+          {(search || filter !== 'all' || ecosystem !== 'all' || depth !== 32 || selected) && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setSearch('');
+                setFilter('all');
+                setEcosystem('all');
+                setDepth(32);
+                setSelected(null);
+                setPage(0);
+              }}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset filters
+            </Button>
           )}
-        </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setFullscreen((f) => !f)}
+          >
+            {fullscreen ? (
+              <>
+                <Minimize2 className="h-3.5 w-3.5" />
+                Exit full screen
+              </>
+            ) : (
+              <>
+                <Maximize2 className="h-3.5 w-3.5" />
+                Expand view
+              </>
+            )}
+          </Button>
+        </div>
       </div>
 
       <div
@@ -288,7 +352,15 @@ export default function DependencyGraph({ graph, onSelect }) {
         aria-label="Interactive dependency graph"
       >
         {fullscreen && (
-          <div className="absolute right-3 top-3 z-10">
+          <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => flowInstance?.fitView?.({ padding: 0.18, maxZoom: 1.15, duration: 280 })}
+            >
+              <LocateFixed className="h-3.5 w-3.5" />
+              Fit view
+            </Button>
             <Button size="sm" variant="secondary" onClick={() => setFullscreen(false)}>
               <Minimize2 className="h-3.5 w-3.5" />
               Exit full screen
@@ -298,6 +370,7 @@ export default function DependencyGraph({ graph, onSelect }) {
         <ReactFlow
           nodes={model.nodes}
           edges={model.edges}
+          onInit={setFlowInstance}
           fitView
           fitViewOptions={fitOptions}
           nodesDraggable={false}
