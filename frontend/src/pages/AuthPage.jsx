@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Eye, EyeOff, Lock, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
 const LABELS = {
   login: ['Welcome back', 'Sign in to your private dependency security workspace.', 'Sign in'],
@@ -44,6 +45,9 @@ export function AuthPage({ mode = 'login' }) {
   const [confirmation, setConfirmation] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [pending, setPending] = useState(false);
+  const [googlePending, setGooglePending] = useState(false);
+  const requestPending = useRef(false);
+  const busy = pending || googlePending;
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [title, description, action] = LABELS[mode];
@@ -54,8 +58,41 @@ export function AuthPage({ mode = 'login' }) {
     }
   }, [loading, user, mode, navigate, params]);
 
+  useEffect(() => {
+    // A user can return from Google's account chooser with the browser Back action.
+    const restore = () => { requestPending.current = false; setGooglePending(false); };
+    window.addEventListener('pageshow', restore);
+    return () => window.removeEventListener('pageshow', restore);
+  }, []);
+
+  const continueWithGoogle = async () => {
+    if (!configured || loading || requestPending.current) return;
+    requestPending.current = true;
+    setGooglePending(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const { error: failure } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          // Use the exact existing allowlisted callback; Google returns to Overview.
+          redirectTo: authRedirect(),
+          scopes: 'openid email profile',
+          queryParams: { prompt: 'select_account' },
+        },
+      });
+      if (failure) throw failure;
+      // The SDK navigates away. Keep the guard until navigation or pageshow.
+    } catch {
+      setError('Google sign-in could not be started. Please try again or continue with email.');
+      requestPending.current = false;
+      setGooglePending(false);
+    }
+  };
+
   const submit = async (event) => {
     event.preventDefault();
+    if (requestPending.current) return;
     setError(null);
     setSuccess(null);
     if (!configured) return;
@@ -63,6 +100,7 @@ export function AuthPage({ mode = 'login' }) {
       setError('Use at least 12 characters and make sure both passwords match.');
       return;
     }
+    requestPending.current = true;
     setPending(true);
     try {
       let response;
@@ -95,15 +133,18 @@ export function AuthPage({ mode = 'login' }) {
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {
+      requestPending.current = false;
       setPending(false);
     }
   };
 
   const resend = async () => {
+    if (requestPending.current) return;
     if (!email || !client) {
       setError('Enter your email address first.');
       return;
     }
+    requestPending.current = true;
     setPending(true);
     setError(null);
     try {
@@ -117,6 +158,7 @@ export function AuthPage({ mode = 'login' }) {
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {
+      requestPending.current = false;
       setPending(false);
     }
   };
@@ -216,6 +258,17 @@ export function AuthPage({ mode = 'login' }) {
                   </Alert>
                 )}
 
+                {['login', 'register'].includes(mode) && (
+                  <div className="space-y-5">
+                    <GoogleSignInButton onClick={continueWithGoogle} pending={googlePending} disabled={busy || loading || !configured} />
+                    <div className="flex items-center gap-3 text-xs text-[var(--text-muted)]">
+                      <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
+                      <span>or continue with email</span>
+                      <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
+                    </div>
+                  </div>
+                )}
+
                 {mode === 'reset' && !loading && !user ? (
                   <Alert variant="warning" title="Open your reset email">
                     Use the secure email link in this browser to choose a new password.{' '}
@@ -299,7 +352,7 @@ export function AuthPage({ mode = 'login' }) {
                       </div>
                     )}
 
-                    <Button type="submit" size="lg" className="w-full" disabled={!configured || pending || loading}>
+                    <Button type="submit" size="lg" className="w-full" disabled={!configured || busy || loading}>
                       {pending ? 'Please wait…' : action}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -315,7 +368,7 @@ export function AuthPage({ mode = 'login' }) {
                       <button
                         type="button"
                         className="underline hover:text-[var(--text-primary)] cursor-pointer disabled:opacity-50"
-                        disabled={pending || !configured}
+                        disabled={busy || !configured}
                         onClick={resend}
                       >
                         Resend verification email

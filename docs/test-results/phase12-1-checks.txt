@@ -1,0 +1,55 @@
+phase12-1-auth-tests-final.log
+
+ RUN  v5.1.2 C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  03:45:19
+   Duration  19.53s (environment 45%, tests 33%, import 12%, setup 7%, transform 2%, worker 1%)
+
+Environment  jsdom was created 3 times · 14.46s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+phase12-1-auth-backend.log
+..................                                                       [100%]
+18 passed in 51.05s
+
+phase12-1-lint.log
+
+> deptrust-ai-frontend@0.8.1 lint
+> eslint .
+
+
+phase12-1-build.log
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking:
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in
+"node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+    ╭─[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]
+    │
+ 14 │ "use no memo";
+    │ ───────┬──────
+    │        ╰──────── module level directive may not be preserved
+    │
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 3.90s
+
+phase12-1-browser.log
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\google-auth.spec.js:6:1 › Google controls, email fallback and cancellation fit desktop/mobile themes (12.4s)
+  ok 2 e2e\google-auth.spec.js:30:1 › real Supabase authorization redirects to Google; stop before account interaction (3.6s)
+
+  2 passed (27.6s)

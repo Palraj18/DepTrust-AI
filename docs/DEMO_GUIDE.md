@@ -2,6 +2,25 @@
 
 Presentation: **12 December 2026**. Phase 12 verifies the completed application; research-paper preparation remains Semester 4 work. All examples are static inputs: never install or execute the deliberately outdated packages.
 
+## Google authentication (Phase 12.1)
+
+Both http://localhost:5173/auth/login and http://localhost:5173/auth/register offer **Continue with Google**. This uses the existing hosted Supabase project and the same session, logout, private-history and ownership rules as email login. The first Google login can create a Supabase account; later Google logins use its validated identity. Supabase handles supported identity linking; DepTrust never merges accounts or transfers reports by email address.
+
+For the first manual verification, use the normal laptop browser:
+
+1. Open http://localhost:5173/auth/login and click **Continue with Google**.
+2. Choose a Google account and complete any Google consent or verification prompts yourself.
+3. Confirm you return to Overview at `/dashboard`. Refresh and confirm the account remains signed in. Open Scan History and check that it belongs to the expected account.
+4. Use **My account → Sign out**, then open `/history` and confirm it redirects to login.
+5. Open `/auth/register`, use **Continue with Google** with the same Google account, and confirm you return to the same account and its history. If testing a genuinely first-time account, use a separate account you control; existing users need not be deleted.
+6. To test cancellation, begin Google login and cancel/deny if Google offers that action; the callback shows a safe error with a return-to-sign-in link. Using browser Back from the chooser restores the button so you can retry or use email.
+
+Do not send passwords, tokens, callback codes or the full OAuth URL to the agent. Report only whether these steps worked, or the visible error text. Automated checks stop at the Google handoff; they do not authenticate a Google account or bypass Google's protections. See [Phase 12.1 verification status](PHASE_12_1_REPORT.md) for the manual verification gate.
+
+Required configuration stays in the dashboards: Google Cloud project `deptrust-ai`, Web client **DepTrust AI Web Client**, JavaScript origin `http://localhost:5173`, and Google **Authorized redirect URI** `https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback`. Supabase then returns to the existing app callback `http://localhost:5173/auth/callback`. These are two different callback destinations. Keep the Google Client Secret only in Supabase; no Google secret belongs in `.env.local` or the frontend.
+
+If Google reports `redirect_uri_mismatch`, check the Google redirect URI above. If the consent app is in Testing, the chosen account may need to be an allowed test user. Do not change nonce, JWT or RLS checks to get around an error. Use email login as the presentation fallback. Google login needs network access to Google and Supabase; a completed handoff alone does not prove code exchange or account linking worked.
+
 ## Start the configured laptop
 
 Open Docker Desktop and a PowerShell terminal in the existing checkout:

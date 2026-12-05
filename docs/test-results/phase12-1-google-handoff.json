@@ -1,0 +1,17 @@
+{
+  "provider": "google",
+  "callback": "http://localhost:5173/auth/callback",
+  "pkce": true,
+  "pkceMethod": "s256",
+  "googleHost": "accounts.google.com",
+  "accountSelectionRequested": true,
+  "googleCallback": "https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback",
+  "scopes": [
+    "email",
+    "email",
+    "openid",
+    "profile",
+    "profile"
+  ],
+  "manualGoogleLogin": "not performed"
+}

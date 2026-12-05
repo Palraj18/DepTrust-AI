@@ -42,8 +42,16 @@ export function authRedirect(next = '') {
 }
 
 export function safeNext(value) {
-  return value?.startsWith('/') && !value.startsWith('//') && !/[\\\r\n]/.test(value) && !value.startsWith('/auth')
-    ? value : '/dashboard';
+  if (typeof value !== 'string' || !value.startsWith('/') ||
+    Array.from(value).some(char => char === '\\' || char.charCodeAt(0) <= 32 || char.charCodeAt(0) === 127)) return '/dashboard';
+  try {
+    const target = new URL(value, window.location.origin);
+    if (target.origin !== window.location.origin || target.pathname.startsWith('//') ||
+      target.pathname.startsWith('/auth') || /%2f|%5c/i.test(target.pathname)) return '/dashboard';
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return '/dashboard';
+  }
 }
 
 let codeExchange;
