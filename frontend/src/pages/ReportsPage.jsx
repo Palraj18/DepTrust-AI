@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/Button';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { InfoTooltip } from '@/components/ui/Tooltip';
 import { Alert, EmptyState } from '@/components/ui/Alert';
 import { NativeSelect } from '@/components/ui/Input';
 import { useScanSession } from '@/hooks/useScanSession';
@@ -151,26 +152,31 @@ export function ReportsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => handleLoadAndDownload('json', true)} disabled={loadingFormat !== null}>
-            <Download className="h-4 w-4" />
-            {loadingFormat === 'json' ? 'Downloading JSON...' : 'Download report.json'}
-          </Button>
-          <Button variant="secondary" onClick={() => handleLoadAndDownload('csv', true)} disabled={loadingFormat !== null}>
-            <Download className="h-4 w-4" />
-            {loadingFormat === 'csv' ? 'Downloading CSV...' : 'Download report.csv'}
-          </Button>
+          <InfoTooltip label="Canonical full-fidelity JSON report preserving all registry, OSV, and SHAP evidence timestamps.">
+            <Button onClick={() => handleLoadAndDownload('json', true)} disabled={loadingFormat !== null}>
+              <Download className="h-4 w-4" />
+              {loadingFormat === 'json' ? 'Downloading JSON...' : 'Download report.json'}
+            </Button>
+          </InfoTooltip>
+          <InfoTooltip label="Spreadsheet-safe CSV findings export with automatic formula-prefix sanitization.">
+            <Button variant="secondary" onClick={() => handleLoadAndDownload('csv', true)} disabled={loadingFormat !== null}>
+              <Download className="h-4 w-4" />
+              {loadingFormat === 'csv' ? 'Downloading CSV...' : 'Download report.csv'}
+            </Button>
+          </InfoTooltip>
           <Button variant="outline" onClick={() => handleLoadAndDownload('csv', false)} disabled={loadingFormat !== null}>
             <Eye className="h-4 w-4" />
             Preview CSV from Backend
           </Button>
-          <Button
-            variant="ghost"
-            onClick={() => window.print()}
-            title="Use browser print dialog if a hardcopy printout is needed"
-          >
-            <Printer className="h-4 w-4" />
-            Print View
-          </Button>
+          <InfoTooltip label="Opens your browser print dialog with sidebar/navigation chrome hidden via @media print.">
+            <Button
+              variant="ghost"
+              onClick={() => window.print()}
+            >
+              <Printer className="h-4 w-4" />
+              Print View
+            </Button>
+          </InfoTooltip>
         </CardContent>
       </Card>
 

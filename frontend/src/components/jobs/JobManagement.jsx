@@ -341,9 +341,10 @@ export function JobManagement() {
         )}
 
         {jobs.isPending && (
-          <p role="status" className="text-xs text-[var(--text-secondary)]">
-            Loading background jobs...
-          </p>
+          <div role="status" className="space-y-3">
+            <span className="text-xs text-[var(--text-secondary)]">Loading background jobs...</span>
+            <div className="h-24 rounded-2xl border border-[var(--border-subtle)] skeleton-shimmer" />
+          </div>
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">

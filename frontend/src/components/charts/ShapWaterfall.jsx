@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NativeSelect } from '@/components/ui/Input';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/Tooltip';
 
 const FEATURE_GLOSSARY = {
   nearest_anchor_distance: {
@@ -161,74 +162,93 @@ export default function ShapWaterfall({
         </label>
       </div>
 
-      <div
-        className="space-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
-        aria-label="SHAP waterfall contributions"
-      >
-        {rows.map((row) => {
-          const isPositive = row.contribution >= 0;
-          const isSelected = selected?.feature === row.feature;
-          const meta = describeShapFeature(row.feature);
-          return (
-            <button
-              key={row.feature}
-              type="button"
-              title={`${meta.label} (${row.feature}): ${formatOutput(row.start)} → ${formatOutput(row.end)} (${isPositive ? '+' : ''}${row.contribution.toFixed(4)})`}
-              onClick={() => setSelected(row)}
-              className={`grid w-full grid-cols-1 min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_5rem] items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-all cursor-pointer ${
-                isSelected
-                  ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/50 shadow-xs'
-                  : 'hover:bg-[var(--bg-surface-elevated)]'
-              }`}
-            >
-              <span className="min-w-0">
-                <span className="block break-words font-medium text-[var(--text-primary)]">
-                  {row.combined ? 'Other features combined' : meta.label}
-                </span>
-                {row.value != null && (
-                  <span className="block font-mono text-[10px] text-[var(--text-muted)]">
-                    val: {typeof row.value === 'number' ? row.value.toFixed(3).replace(/\.?0+$/, '') || '0' : String(row.value)}
-                  </span>
-                )}
-              </span>
+      <TooltipProvider delayDuration={160}>
+        <div
+          className="space-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
+          aria-label="SHAP waterfall contributions"
+        >
+          {rows.map((row) => {
+            const isPositive = row.contribution >= 0;
+            const isSelected = selected?.feature === row.feature;
+            const meta = describeShapFeature(row.feature);
+            const signedShift = `${isPositive ? '+' : ''}${(row.contribution * (logOdds ? 1 : 100)).toFixed(2)} ${logOdds ? 'log-odds' : 'pts'}`;
+            return (
+              <Tooltip key={row.feature}>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(row)}
+                    className={`grid w-full grid-cols-1 min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_5rem] items-center gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/50 shadow-xs'
+                        : 'hover:bg-[var(--bg-surface-elevated)]'
+                    }`}
+                  >
+                    <span className="min-w-0">
+                      <span className="block break-words font-medium text-[var(--text-primary)]">
+                        {row.combined ? 'Other features combined' : meta.label}
+                      </span>
+                      {row.value != null && (
+                        <span className="block font-mono text-[10px] text-[var(--text-muted)]">
+                          val: {typeof row.value === 'number' ? row.value.toFixed(3).replace(/\.?0+$/, '') || '0' : String(row.value)}
+                        </span>
+                      )}
+                    </span>
 
-              <span
-                className="relative block h-6 rounded-md bg-[var(--bg-surface-elevated)] overflow-hidden"
-                aria-hidden="true"
-              >
-                <span
-                  className="absolute inset-y-0 w-px border-l border-dashed border-[var(--text-muted)]"
-                  style={{ left: `${basePct}%` }}
-                />
-                <span
-                  className="absolute inset-y-0 w-0.5 bg-[var(--accent-primary)]/60"
-                  style={{ left: `${outPct}%` }}
-                />
-                <span
-                  className={`absolute inset-y-1 rounded-sm transition-all duration-300 ${
-                    isPositive ? 'bg-rose-500' : 'bg-teal-500'
-                  } ${isSelected ? 'ring-1 ring-white/50' : ''}`}
-                  style={{
-                    left: `${((Math.min(row.start, row.end) - low) / span) * 100}%`,
-                    width: `${Math.max((Math.abs(row.contribution) / span) * 100, 1)}%`,
-                  }}
-                />
-              </span>
+                    <span
+                      className="relative block h-6 rounded-md bg-[var(--bg-surface-elevated)] overflow-hidden"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className="absolute inset-y-0 w-px border-l border-dashed border-[var(--text-muted)]"
+                        style={{ left: `${basePct}%` }}
+                      />
+                      <span
+                        className="absolute inset-y-0 w-0.5 bg-[var(--accent-primary)]/60"
+                        style={{ left: `${outPct}%` }}
+                      />
+                      <span
+                        className="absolute inset-y-0.5 w-px bg-[var(--border-strong)]"
+                        style={{ left: `${((row.start - low) / span) * 100}%` }}
+                      />
+                      <span
+                        className={`absolute inset-y-1 rounded-sm transition-all duration-300 ${
+                          isPositive ? 'bg-rose-500' : 'bg-teal-500'
+                        } ${isSelected ? 'ring-1 ring-white/50' : ''}`}
+                        style={{
+                          left: `${((Math.min(row.start, row.end) - low) / span) * 100}%`,
+                          width: `${Math.max((Math.abs(row.contribution) / span) * 100, 1)}%`,
+                        }}
+                      />
+                    </span>
 
-              <span
-                className={`text-right font-mono font-semibold tabular-nums ${
-                  isPositive
-                    ? 'text-rose-700 dark:text-rose-300'
-                    : 'text-teal-700 dark:text-teal-300'
-                }`}
-              >
-                {isPositive ? '+' : ''}
-                {(row.contribution * (logOdds ? 1 : 100)).toFixed(2)}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                    <span
+                      className={`text-right font-mono font-semibold tabular-nums ${
+                        isPositive
+                          ? 'text-rose-700 dark:text-rose-300'
+                          : 'text-teal-700 dark:text-teal-300'
+                      }`}
+                    >
+                      {isPositive ? '+' : ''}
+                      {(row.contribution * (logOdds ? 1 : 100)).toFixed(2)}
+                    </span>
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="top" className="max-w-xs space-y-1.5">
+                  <p className="font-semibold text-[var(--text-primary)]">{meta.label}</p>
+                  <p className="text-[11px] text-[var(--text-secondary)]">{meta.detail}</p>
+                  <p className="font-mono text-[10.5px] text-[var(--text-muted)]">
+                    Observed value: {row.value != null ? (typeof row.value === 'number' ? row.value.toFixed(4) : String(row.value)) : row.combined ? 'combined remainder' : 'not recorded'}
+                  </p>
+                  <p className="font-mono text-[10.5px] text-[var(--text-primary)]">
+                    {isPositive ? 'Increases' : 'Decreases'} naming output by {signedShift} ({formatOutput(row.start)} → {formatOutput(row.end)}).
+                  </p>
+                </TooltipContent>
+              </Tooltip>
+            );
+          })}
+        </div>
+      </TooltipProvider>
 
       <p className="text-xs text-[var(--text-secondary)]">
         Cumulative bars span {formatOutput(low)} to {formatOutput(high)}. Rose indicates positive and teal negative contributions to the {outputLabel}; signed values are{' '}

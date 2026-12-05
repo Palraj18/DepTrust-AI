@@ -119,25 +119,36 @@ export function AnimatedNumber({ value }) {
   const reduced =
     typeof window !== 'undefined' &&
     Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const prevRef = useRef(0);
   const [display, setDisplay] = useState(target);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || reduced || target === 0) {
+    if (typeof window === 'undefined' || reduced) {
+      prevRef.current = target;
       return undefined;
     }
+    const origin = prevRef.current;
+    if (origin === target) return undefined;
     let frame = 0;
-    const duration = 520;
+    const duration = 480;
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(target * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
+      setDisplay(Math.round(origin + (target - origin) * eased));
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        prevRef.current = target;
+      }
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      prevRef.current = target;
+      cancelAnimationFrame(frame);
+    };
   }, [target, reduced]);
 
-  const shown = reduced || target === 0 ? target : display;
+  const shown = reduced ? target : display;
   return <span className="tabular-nums">{shown.toLocaleString()}</span>;
 }

@@ -71,17 +71,24 @@ function JobPipelineTrack({ state }) {
                 {step.label}
               </span>
               {idx < steps.length - 1 && (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    'mt-1 h-0.5 w-full rounded-full transition-colors',
-                    step.done
-                      ? 'bg-teal-500/65'
-                      : step.active
-                      ? 'bg-[var(--accent-primary)]/45'
-                      : 'bg-[var(--border-subtle)]'
-                  )}
-                />
+                <svg aria-hidden="true" viewBox="0 0 100 6" preserveAspectRatio="none" className="mt-1 h-1.5 w-full overflow-visible">
+                  <line
+                    x1="0"
+                    y1="3"
+                    x2="100"
+                    y2="3"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className={cn(
+                      step.done
+                        ? 'text-teal-500/70'
+                        : step.active
+                        ? 'text-[var(--accent-primary)] animate-flow-svg'
+                        : 'text-[var(--border-strong)]'
+                    )}
+                  />
+                </svg>
               )}
             </div>
           </div>

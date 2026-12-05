@@ -1,8 +1,9 @@
 import { Fragment, useMemo, useState } from 'react';
-import { ArrowUpDown, ChevronDown, ChevronRight, Eye, Search } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, ChevronRight, Eye, HelpCircle, Search } from 'lucide-react';
 import { Input, NativeSelect } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { NeutralPill } from '@/components/ui/Badge';
+import { InfoTooltip } from '@/components/ui/Tooltip';
 import { PrimaryCategoryBadge, SeverityBadge } from '@/components/results/StatusBadges';
 import { PackageDetailDrawer } from '@/components/results/PackageDetailDrawer';
 import {
@@ -192,14 +193,21 @@ export function FindingsTable({ results = [] }) {
                 </button>
               </th>
               <th>
-                <button
-                  type="button"
-                  onClick={() => handleSort('priority')}
-                  className="inline-flex items-center gap-1 hover:text-[var(--text-primary)] cursor-pointer"
-                >
-                  Status
-                  <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
-                </button>
+                <div className="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('priority')}
+                    className="inline-flex items-center gap-1 hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    Status
+                    <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                  <InfoTooltip label="Sorted by priority: Reported Malicious > Vulnerable > Not Found > Needs Review > Found without known advisories.">
+                    <span tabIndex={0} aria-label="Status sort explanation" className="text-[var(--text-muted)] hover:text-[var(--accent-primary)] cursor-help">
+                      <HelpCircle className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </InfoTooltip>
+                </div>
               </th>
               <th>What Was Found</th>
               <th className="hidden xl:table-cell">Recommended Next Step</th>

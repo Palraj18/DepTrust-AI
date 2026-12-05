@@ -76,11 +76,12 @@ export function JobExplanation({ jobId, userId }) {
   const bandStartPct = thresholdPct != null ? Math.max(0, thresholdPct - bandHalfPct) : 0;
   const bandWidthPct = thresholdPct != null ? Math.min(100 - bandStartPct, bandHalfPct * 2) : 0;
   const markerPct = probScore != null ? Math.max(0, Math.min(100, probScore * 100)) : null;
+  const basePctOnGauge = !logOdds && Number.isFinite(shap.base_value) ? Math.max(0, Math.min(100, shap.base_value * 100)) : null;
 
   return (
     <section
       aria-label="SHAP explanation"
-      className="surface-hardware min-w-0 space-y-5 rounded-2xl p-4 sm:p-6"
+      className="surface-hardware ambient-studio-glow min-w-0 space-y-5 rounded-2xl p-4 sm:p-6"
     >
       {/* 1. Model Summary Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
@@ -164,13 +165,20 @@ export function JobExplanation({ jobId, userId }) {
         </div>
 
         {thresholdPct != null && markerPct != null && (
-          <div className="space-y-1.5 pt-1">
-            <div className="relative h-4 w-full rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden">
+          <div className="space-y-2 pt-1">
+            <div className="relative h-5 w-full rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-hidden">
               {bandWidthPct > 0 && (
                 <div
                   className="absolute inset-y-0 bg-violet-500/25 border-x border-violet-400/50"
                   style={{ left: `${bandStartPct}%`, width: `${bandWidthPct}%` }}
                   title={`Abstention zone: ${(bandStartPct).toFixed(1)}% – ${(bandStartPct + bandWidthPct).toFixed(1)}%`}
+                />
+              )}
+              {basePctOnGauge != null && (
+                <div
+                  className="absolute inset-y-0.5 w-px border-l border-dashed border-sky-400/80"
+                  style={{ left: `${basePctOnGauge}%` }}
+                  title={`Training baseline: ${basePctOnGauge.toFixed(1)}%`}
                 />
               )}
               <div
@@ -179,7 +187,7 @@ export function JobExplanation({ jobId, userId }) {
                 title={`Decision threshold: ${thresholdPct.toFixed(1)}%`}
               />
               <div
-                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-3 w-3 rounded-full border-2 border-[var(--bg-canvas)] shadow-sm ${
+                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full border-2 border-[var(--bg-canvas)] shadow-md transition-[left] duration-500 ease-out ${
                   assessment.state === 'uncertain'
                     ? 'bg-violet-400'
                     : markerPct >= thresholdPct
@@ -190,9 +198,17 @@ export function JobExplanation({ jobId, userId }) {
                 title={`Model score: ${markerPct.toFixed(2)}%`}
               />
             </div>
-            <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[var(--text-muted)]">
               <span>0% (Registry Anchor-like)</span>
-              <span>Abstention band centered at {thresholdPct.toFixed(0)}%</span>
+              <span className="flex flex-wrap items-center gap-3">
+                {basePctOnGauge != null && (
+                  <span className="inline-flex items-center gap-1">
+                    <span className="h-2.5 w-px border-l border-dashed border-sky-400" aria-hidden="true" />
+                    Base {basePctOnGauge.toFixed(0)}%
+                  </span>
+                )}
+                <span>Abstention band centered at {thresholdPct.toFixed(0)}%</span>
+              </span>
               <span>100% (Variant-like)</span>
             </div>
           </div>

@@ -30,6 +30,7 @@ export default function DependencyGraph({ graph, onSelect }) {
   const [page, setPage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [flowInstance, setFlowInstance] = useState(null);
+  const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
     if (!fullscreen || typeof window === 'undefined') return undefined;
@@ -164,7 +165,7 @@ export default function DependencyGraph({ graph, onSelect }) {
             id: `edge-${i}`,
             source: e.source,
             target: e.target,
-            animated: Boolean(onSelectedPath),
+            animated: Boolean(onSelectedPath || (!selected && graph.edges.length <= 10)),
             label: e.relation.replaceAll('_', ' '),
             style: {
               stroke: onSelectedPath ? '#a78bfa' : 'var(--text-muted)',
@@ -351,6 +352,23 @@ export default function DependencyGraph({ graph, onSelect }) {
         )}
         aria-label="Interactive dependency graph"
       >
+        {hovered && (
+          <div className="pointer-events-none absolute bottom-3 left-14 z-10 max-w-[280px] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 px-3.5 py-2.5 text-xs shadow-xl backdrop-blur-md space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <strong className="font-mono text-[var(--text-primary)] truncate">{hovered.name}</strong>
+              {hovered.ecosystem && (
+                <NeutralPill className="font-mono text-[9.5px]">{hovered.ecosystem}</NeutralPill>
+              )}
+            </div>
+            <p className="font-mono text-[10.5px] text-[var(--text-secondary)]">
+              {hovered.version || (hovered.kind === 'project' ? 'Project root' : 'Version unresolved')} ·{' '}
+              {hovered.depth === 0 ? 'root' : hovered.depth === 1 ? 'direct dependency' : `depth ${hovered.depth ?? '?'}`}
+            </p>
+            <p className="text-[10.5px] capitalize text-[var(--text-muted)]">
+              Status: {hovered.security_state?.replaceAll('_', ' ') || 'Declaration root'}
+            </p>
+          </div>
+        )}
         {fullscreen && (
           <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
             <Button
@@ -376,6 +394,8 @@ export default function DependencyGraph({ graph, onSelect }) {
           nodesDraggable={false}
           nodesConnectable={false}
           onNodeClick={(_, node) => choose(node.id)}
+          onNodeMouseEnter={(_, node) => setHovered(graph.nodes.find((n) => n.id === node.id) || null)}
+          onNodeMouseLeave={() => setHovered(null)}
           colorMode={resolvedTheme}
           minZoom={0.1}
         >

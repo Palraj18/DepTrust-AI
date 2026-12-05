@@ -44,7 +44,25 @@ export function DashboardPage() {
   const metrics = dashboard.data?.metrics;
   const scans = dashboard.data?.recent_scans || [];
 
-  if (dashboard.isLoading && user) return <Skeleton className="h-80" />;
+  if (dashboard.isLoading && user) {
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading overview telemetry">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <Skeleton className="h-64 lg:col-span-5" />
+          <div className="lg:col-span-7 grid grid-cols-1 min-[380px]:grid-cols-2 gap-4">
+            <Skeleton className="h-30" />
+            <Skeleton className="h-30" />
+            <Skeleton className="h-30" />
+            <Skeleton className="h-30" />
+          </div>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Skeleton className="h-64 lg:col-span-7" />
+          <Skeleton className="h-64 lg:col-span-5" />
+        </div>
+      </div>
+    );
+  }
   if (dashboard.isError) {
     return (
       <Alert variant="error" title="Overview unavailable" action={<Button onClick={() => dashboard.refetch()}>Retry</Button>}>
@@ -189,12 +207,18 @@ export function DashboardPage() {
       {/* Asymmetric Command Telemetry Bento */}
       <StaggerGrid className="grid gap-4 lg:grid-cols-12 bento-container">
         <StaggerItem className="lg:col-span-5">
-          <SpotlightCard liquid beam className="h-full p-6 flex flex-col justify-between space-y-5">
+          <SpotlightCard liquid beam className="ambient-studio-glow h-full p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-1.5">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-                Account Total Telemetry
-              </span>
-              <p className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                  Account Total Telemetry
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
+                  Static Evidence
+                </span>
+              </div>
+              <p className="font-display text-fluid-kpi font-extrabold tracking-tight tabular-nums">
                 <AnimatedNumber value={metrics.totalDependencies} />
               </p>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Packages Scanned</p>
@@ -204,24 +228,30 @@ export function DashboardPage() {
             </div>
 
             {/* Proportional Posture Bar */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                 <span>Aggregate Verification Posture</span>
                 <span>{pctClear}% No Advisories Matched</span>
               </div>
               <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
                 {pctClear > 0 && (
-                  <div style={{ width: `${pctClear}%` }} className="bg-teal-500 transition-all duration-500" />
+                  <div style={{ width: `${pctClear}%` }} className="bg-teal-500 transition-all duration-500" title={`No Advisories Matched: ${pctClear}%`} />
                 )}
                 {pctReview > 0 && (
-                  <div style={{ width: `${pctReview}%` }} className="bg-violet-500 transition-all duration-500" />
+                  <div style={{ width: `${pctReview}%` }} className="bg-violet-500 transition-all duration-500" title={`Needs Review: ${pctReview}%`} />
                 )}
                 {pctAbsent > 0 && (
-                  <div style={{ width: `${pctAbsent}%` }} className="bg-amber-500 transition-all duration-500" />
+                  <div style={{ width: `${pctAbsent}%` }} className="bg-amber-500 transition-all duration-500" title={`Not Found: ${pctAbsent}%`} />
                 )}
                 {pctVuln > 0 && (
-                  <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" />
+                  <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" title={`With Vulnerabilities: ${pctVuln}%`} />
                 )}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden="true" />Clear {pctClear}%</span>
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-violet-500" aria-hidden="true" />Review {pctReview}%</span>
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />Absent {pctAbsent}%</span>
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true" />Vuln {pctVuln}%</span>
               </div>
             </div>
 

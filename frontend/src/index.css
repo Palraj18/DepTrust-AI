@@ -43,6 +43,16 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .text-fluid-title {
+    font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+    line-height: 1.12;
+  }
+
+  .text-fluid-kpi {
+    font-size: clamp(1.85rem, 3vw, 2.9rem);
+    line-height: 1.05;
+  }
+
   *:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
@@ -113,6 +123,26 @@
 
 .status-pulse-dot {
   animation: deptrust-status-pulse 2s ease-in-out infinite;
+}
+
+.ambient-studio-glow {
+  background-image:
+    radial-gradient(62% 52% at 14% 0%, var(--accent-soft), transparent 72%),
+    radial-gradient(50% 45% at 90% 8%, var(--accent-ice-soft), transparent 70%);
+}
+
+@keyframes deptrust-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow-svg {
+  stroke-dasharray: 6 4;
+  animation: deptrust-dash-flow 1.4s linear infinite;
 }
 
 /* Spectral Mesh & Animated Ambient Aurora */
@@ -280,6 +310,10 @@
   background-color: var(--bg-surface-elevated);
 }
 
+.dt-table tbody tr:has(input[type="checkbox"]:checked) {
+  background-color: var(--accent-soft);
+}
+
 @media (pointer: coarse) {
   button:not([data-node-chip]), input, select, [role="menuitem"], [role="tab"] {
     min-height: 44px;
@@ -301,6 +335,10 @@
   .spotlight-card::before,
   .border-beam::after {
     display: none;
+  }
+  .animate-flow-svg,
+  .status-pulse-dot {
+    animation: none !important;
   }
 }
 
