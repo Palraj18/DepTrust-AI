@@ -18,6 +18,12 @@ COPY research/results /app/research/results
 COPY research/phase6 /app/research/phase6
 COPY research/phase6_1 /app/research/phase6_1
 COPY research/phase9/summary.json /app/research/phase9/summary.json
+COPY research/phase9_1/results.json /app/research/phase9_1/results.json
+COPY research/phase9_1/npm_results.json /app/research/phase9_1/npm_results.json
+COPY research/phase9_1/shap.json /app/research/phase9_1/shap.json
+COPY research/phase9_1/holdout_gate.json /app/research/phase9_1/holdout_gate.json
+COPY research/phase9_1/acquisition.json /app/research/phase9_1/acquisition.json
+COPY research/phase9_1/frozen_selection.json /app/research/phase9_1/frozen_selection.json
 RUN mkdir -p /app/.runtime/inputs && chown -R app:app /app/.runtime && chmod 700 /app/.runtime/inputs
 USER 10001:10001
 EXPOSE 8000
