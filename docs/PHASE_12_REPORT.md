@@ -25,7 +25,7 @@ Final Git checkpoint: local tag **`phase12-completed`**. Resolve the exact commi
 | Real jobs | Actual Redis/Celery scan + explanation jobs, authenticated SSE, stored results; project progress/cancellation/ownership [proof](test-results/phase12-job-controls.json) |
 | Monitoring | Prometheus API/worker targets both up; five Grafana dashboards accessible using existing local credentials; [proof](test-results/phase12-monitoring.json) |
 | Data preservation | Four disposable accounts across two bounded test batches removed and remotely verified 404; all **19 existing non-fixture reports** and trusted access rows retain their original hashes; [proof](test-results/phase12-preservation.json) |
-| Frozen artifacts | **36/36 model files** hash-match Phase 9.1; the final archive additionally compares every archived model/dataset file against the Phase 11.4.3 baseline |
+| Frozen artifacts | **36/36 model files** hash-match Phase 9.1; the final archive additionally compares every archived model/dataset file against the complete Phase 9.1 frozen inventory |
 
 The backend suite uses external-service test doubles for deterministic regression coverage. The separate live scan/job/browser evidence uses real services. Previous wide viewport, WebGL landing, accessibility, loading/error, mocked reconnect and tooltip-dismissal checks are reused from [11.4.3](PHASE_11_4_3_REPORT.md), [11.4.2](PHASE_11_4_2_REPORT.md), and the Phase 8.1 reports. This phase does not claim a fresh exhaustive browser test of every viewport, every network-failure combination, or all prior research experiments.
 
@@ -90,5 +90,7 @@ Only backend/worker images affected by the export correction and frontend affect
 Use [DEMO_GUIDE.md](DEMO_GUIDE.md) for exact PowerShell start/stop/restart commands, all scan examples, the timed workflow, and troubleshooting. The configured laptop stack was left running and healthy.
 
 Final source/frozen-artifact recovery archive: `.git/deptrust-checkpoints/phase12-completed.zip`. Its `CHECKPOINT-MANIFEST.json` and adjacent `.integrity.json` record the exact Git commit, archive hash, CRC and per-file hash verification, Python source parsing, frozen baseline comparisons and known-credential scan. Private env files and hosted user data are deliberately excluded; keep the existing private configuration and Supabase project. The archive is a source/artifact recovery checkpoint, not a new database backup or proof of a fresh-machine installation.
+
+The prior Phase 11.4.3 archive contains source without the ignored model/dataset inventory. The final Phase 12 archive combines the final tracked source with all frozen model/dataset members of the complete Phase 9.1 recovery baseline; it verifies their current hashes before including them. Earlier archives are preserved unchanged.
 
 **Assessment:** ready for the documented local MCA demonstration with a confirmed account and available external services, with a saved-evidence fallback prepared in the presenter's own account. Do not promise universal registry availability, complete resolution of arbitrary lockfiles/imports, email delivery, production readiness, or validated malware/hallucination detection. Do not start Phase 13 automatically.

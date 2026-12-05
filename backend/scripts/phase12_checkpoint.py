@@ -28,7 +28,9 @@ def main():
     assert not target.exists(), "Never overwrite an existing checkpoint"
     names = set(git("ls-files", "-z").split("\0")) - {""}
     frozen = []
-    with zipfile.ZipFile(folder / "phase11-4-3-completed.zip") as baseline:
+    # Later UI checkpoints are source-only. Phase 9.1 is the complete frozen
+    # artifact inventory, already verified during the live Phase 12 audit.
+    with zipfile.ZipFile(folder / "phase9-1-completed.zip") as baseline:
         for name in baseline.namelist():
             if name.startswith(("models/", "datasets/")) and not name.endswith("/"):
                 raw = (ROOT / name).read_bytes()
@@ -54,7 +56,7 @@ def main():
         records.append({"path": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
     manifest = {"phase": "12", "created_at": datetime.now(UTC).isoformat(), "commit": commit,
                 "tag": "phase12-completed", "files": records,
-                "frozen_baseline": "phase11-4-3-completed.zip", "frozen_files": frozen,
+                "frozen_baseline": "phase9-1-completed.zip", "frozen_files": frozen,
                 "private_environment_and_database_included": False}
     with zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for row in records:
