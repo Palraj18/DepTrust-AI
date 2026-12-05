@@ -1,0 +1,131 @@
+{
+  "group_cluster_bootstrap": {
+    "replicates": 200,
+    "groups": 205,
+    "balanced_accuracy_95_percentile_interval": [
+      0.84792283880807,
+      0.9681883655092253
+    ],
+    "scope": "Internal group-bootstrap uncertainty, not source-selection uncertainty"
+  },
+  "abstention": [
+    {
+      "half_width": 0,
+      "coverage": 1.0,
+      "covered_rows": 504,
+      "accuracy_on_decided": 0.9265873015873016
+    },
+    {
+      "half_width": 0.05,
+      "coverage": 0.9841269841269841,
+      "covered_rows": 496,
+      "accuracy_on_decided": 0.9314516129032258
+    },
+    {
+      "half_width": 0.1,
+      "coverage": 0.9603174603174603,
+      "covered_rows": 484,
+      "accuracy_on_decided": 0.9338842975206612
+    },
+    {
+      "half_width": 0.2,
+      "coverage": 0.873015873015873,
+      "covered_rows": 440,
+      "accuracy_on_decided": 0.9613636363636363
+    }
+  ],
+  "timings": [
+    {
+      "model": "Logistic Regression",
+      "rows": 504,
+      "batch_ms": [
+        48.659799998858944,
+        10.872099999687634,
+        5.614599998807535
+      ],
+      "median_batch_ms": 10.872099999687634
+    },
+    {
+      "model": "Random Forest",
+      "rows": 504,
+      "batch_ms": [
+        29.173499999160413,
+        14.195200004905928,
+        13.761499998508953
+      ],
+      "median_batch_ms": 14.195200004905928
+    },
+    {
+      "model": "Extra Trees",
+      "rows": 504,
+      "batch_ms": [
+        21.106100000906736,
+        24.82169999711914,
+        13.48110000253655
+      ],
+      "median_batch_ms": 21.106100000906736
+    },
+    {
+      "model": "Linear SVM",
+      "rows": 504,
+      "batch_ms": [
+        4.186699996353127,
+        5.000899996957742,
+        5.066600002464838
+      ],
+      "median_batch_ms": 5.000899996957742
+    },
+    {
+      "model": "XGBoost",
+      "rows": 504,
+      "batch_ms": [
+        12.296300003072247,
+        7.680000002437737,
+        8.570999998482876
+      ],
+      "median_batch_ms": 8.570999998482876
+    },
+    {
+      "model": "LightGBM",
+      "rows": 504,
+      "batch_ms": [
+        13.846499998180661,
+        12.737500001094304,
+        8.601900000940077
+      ],
+      "median_batch_ms": 12.737500001094304
+    },
+    {
+      "model": "Naming-only LR",
+      "rows": 504,
+      "batch_ms": [
+        5.3046000030008145,
+        6.41909999831114,
+        6.744900005287491
+      ],
+      "median_batch_ms": 6.41909999831114
+    },
+    {
+      "model": "Character ngram LR",
+      "rows": 504,
+      "batch_ms": [
+        38.08910000225296,
+        19.29960000416031,
+        22.507500005303882
+      ],
+      "median_batch_ms": 22.507500005303882
+    },
+    {
+      "model": "Hybrid LR",
+      "rows": 504,
+      "batch_ms": [
+        38.80829999980051,
+        55.58680000103777,
+        73.68879999557976
+      ],
+      "median_batch_ms": 55.58680000103777
+    }
+  ],
+  "timing_scope": "Warm-process feature transformation + uncached model prediction only; 3 repeats per full test batch; not HTTP latency",
+  "temporal_limitation": "Exploratory sensitivity only: primary-model configuration was selected using the main experiment, which includes later observations. This is not a new untouched chronological confirmation."
+}

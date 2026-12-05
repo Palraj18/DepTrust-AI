@@ -1,0 +1,84 @@
+{
+  "sources": [
+    {
+      "path": "research\\phase9\\discovery\\cuttalo\\LICENSE",
+      "url": "https://raw.githubusercontent.com/cuttalo/depscope-hallucinations-dataset/af72de2655b461f7bd240badb30ccbc4cf26594c/LICENSE",
+      "bytes": 848,
+      "sha256": "932ce67d7400821710db6544bf2fecc201b84a75b5dcbdb24e7da15e71c32ea9"
+    },
+    {
+      "path": "research\\phase9\\discovery\\cuttalo\\README.md",
+      "url": "https://raw.githubusercontent.com/cuttalo/depscope-hallucinations-dataset/af72de2655b461f7bd240badb30ccbc4cf26594c/README.md",
+      "bytes": 6813,
+      "sha256": "61d000ddf5ca8f1e85888089dde7729ec14241b6a7f219b2e8b6949fdb2a7c6c"
+    },
+    {
+      "path": "research\\phase9\\discovery\\cuttalo\\snapshots\\2026-09-20.json",
+      "url": "https://raw.githubusercontent.com/cuttalo/depscope-hallucinations-dataset/af72de2655b461f7bd240badb30ccbc4cf26594c/snapshots/2026-09-20.json",
+      "bytes": 116523,
+      "sha256": "2b5a8a263f6f02b619e029c7aa1eb4f957c8d663466b634bc8c5f66dacee792e"
+    },
+    {
+      "path": "research\\phase9\\discovery\\churik5\\LICENSE",
+      "url": "https://raw.githubusercontent.com/churik5/slopsquatting-revalidation-2026/5ce38748c480ebae81a2598fd1d06138a493ae5d/LICENSE",
+      "bytes": 1075,
+      "sha256": "2eb6f91dc6955f227dfd7e2d511697701a0e0838f8faa59353257004106d8dad"
+    },
+    {
+      "path": "research\\phase9\\discovery\\churik5\\README.md",
+      "url": "https://raw.githubusercontent.com/churik5/slopsquatting-revalidation-2026/5ce38748c480ebae81a2598fd1d06138a493ae5d/README.md",
+      "bytes": 5575,
+      "sha256": "61ca9103a28059181d27e88a5f9ed100a625ccfe1d11f1c044efb4096ed9a16e"
+    },
+    {
+      "path": "research\\phase9\\discovery\\zenodo-selected\\README.md",
+      "url": "https://zenodo.org/api/records/14676377/files/Artifacts_Submission.zip/content",
+      "member": "Artifacts_Submission/README.md",
+      "bytes": 3851,
+      "sha256": "8519796f389ed74874adad46be1fb6724c3ffdcf02139a155623886405b78f9c",
+      "crc32_verified": true,
+      "license": "CC-BY-4.0; Zenodo record 14676377"
+    },
+    {
+      "path": "research\\phase9\\discovery\\zenodo-selected\\figure_2.csv",
+      "url": "https://zenodo.org/api/records/14676377/files/Artifacts_Submission.zip/content",
+      "member": "Artifacts_Submission/Plots/Data/figure_2.csv",
+      "bytes": 384,
+      "sha256": "d8ab984a827ae26b36ccbfed0ff892ce809987b5bf10797b5ed74c544e2bde2e",
+      "crc32_verified": true,
+      "license": "CC-BY-4.0; Zenodo record 14676377"
+    },
+    {
+      "path": "research\\phase9\\discovery\\hanan2001\\LICENSE",
+      "url": "https://raw.githubusercontent.com/hanan2001/malicious-package-detection/852bdb486f2262aa7352007b6f71c4fe8243e430/LICENSE",
+      "bytes": 1273,
+      "sha256": "235c8d03bbee76c3bdb39dc83c1d8165bbd512799b81ad4d625f18fb63f248c3",
+      "license": "CC-BY-4.0 for derived data; MIT code"
+    },
+    {
+      "path": "research\\phase9\\discovery\\hanan2001\\README.md",
+      "url": "https://raw.githubusercontent.com/hanan2001/malicious-package-detection/852bdb486f2262aa7352007b6f71c4fe8243e430/README.md",
+      "bytes": 13459,
+      "sha256": "8c12a4fe29341fe5acfa595fe763122b7b7d96c6645919155fe4f3e12618d3b4",
+      "license": "CC-BY-4.0 for derived data; MIT code"
+    },
+    {
+      "path": "datasets\\phase9\\DATA\\dataset_versions_point_in_time.csv",
+      "url": "https://raw.githubusercontent.com/hanan2001/malicious-package-detection/852bdb486f2262aa7352007b6f71c4fe8243e430/DATA/dataset_versions_point_in_time.csv",
+      "bytes": 7030021,
+      "sha256": "7e84b7008e4d15c2402361c2db565eaba32ef2d42586471d66d62d600e0d9356",
+      "license": "CC-BY-4.0 for derived data; MIT code"
+    },
+    {
+      "path": "datasets\\phase9\\DATA\\partition_assignment.csv",
+      "url": "https://raw.githubusercontent.com/hanan2001/malicious-package-detection/852bdb486f2262aa7352007b6f71c4fe8243e430/DATA/partition_assignment.csv",
+      "bytes": 203395,
+      "sha256": "03478d0ad780e3eeac394d10556fa08f89b68ed5cdf440fd79b1b5b45cf830d9",
+      "license": "CC-BY-4.0 for derived data; MIT code"
+    }
+  ],
+  "zenodo_body_bytes_transferred": 67361,
+  "archive_entries": 103,
+  "full_archive_downloaded": false,
+  "archive_labels": "Directory contains prompts, registry lists, aggregate plots and model weights, not an identified per-package hallucination cohort. No weights, packages or executable members acquired."
+}

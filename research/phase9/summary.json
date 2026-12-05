@@ -1,0 +1,679 @@
+{
+  "available": true,
+  "version": "phase9-reported-v1",
+  "active_application_model": "synthetic-naming-v1",
+  "target": "Reported-malicious vs presumed-benign source cohort",
+  "selected_model": "Logistic Regression",
+  "promoted": false,
+  "dataset": {
+    "rows": 3330,
+    "reported_malicious": 2171,
+    "presumed_benign": 1159,
+    "groups": 1025,
+    "license": "CC BY 4.0",
+    "source": "Moufid, El Ghazouani and El Kiram (2026)",
+    "source_url": "https://doi.org/10.3390/jcp6050160",
+    "splits": {
+      "train": {
+        "rows": 2053,
+        "groups": 615,
+        "classes": {
+          "1": 1549,
+          "0": 504
+        },
+        "ecosystems": {
+          "npm": 1800,
+          "PyPI": 253
+        }
+      },
+      "calibration": {
+        "rows": 541,
+        "groups": 102,
+        "classes": {
+          "1": 137,
+          "0": 404
+        },
+        "ecosystems": {
+          "npm": 119,
+          "PyPI": 422
+        }
+      },
+      "validation": {
+        "rows": 232,
+        "groups": 103,
+        "classes": {
+          "1": 160,
+          "0": 72
+        },
+        "ecosystems": {
+          "npm": 175,
+          "PyPI": 57
+        }
+      },
+      "test": {
+        "rows": 504,
+        "groups": 205,
+        "classes": {
+          "1": 325,
+          "0": 179
+        },
+        "ecosystems": {
+          "npm": 411,
+          "PyPI": 93
+        }
+      }
+    },
+    "supplied_split_family_overlaps": 58,
+    "cross_split_overlap_after_merge": 0
+  },
+  "selected_test": {
+    "n": 504,
+    "accuracy": 0.9265873015873016,
+    "balanced_accuracy": 0.9079415556510528,
+    "precision": 0.9186046511627907,
+    "recall": 0.9723076923076923,
+    "f1": 0.9446935724962631,
+    "false_positive_rate": 0.1564245810055866,
+    "false_negative_rate": 0.027692307692307693,
+    "confusion_matrix": [
+      [
+        151,
+        28
+      ],
+      [
+        9,
+        316
+      ]
+    ],
+    "roc_auc": 0.9700386764073915,
+    "pr_auc_average_precision": 0.9674970535738059,
+    "brier_score": 0.05315862597096556,
+    "threshold": 0.36000000000000004,
+    "coverage_outside_abstention_band": 0.9603174603174603,
+    "ECE_10_bins": 0.05601479059832773
+  },
+  "models": [
+    {
+      "name": "Logistic Regression",
+      "cv_BA": 0.9529203431810334,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9424603174603174,
+        "balanced_accuracy": 0.941581435324452,
+        "precision": 0.9654088050314465,
+        "recall": 0.9446153846153846,
+        "f1": 0.9548989113530326,
+        "false_positive_rate": 0.061452513966480445,
+        "false_negative_rate": 0.055384615384615386,
+        "confusion_matrix": [
+          [
+            168,
+            11
+          ],
+          [
+            18,
+            307
+          ]
+        ],
+        "roc_auc": 0.9700386764073915,
+        "pr_auc_average_precision": 0.967497053573806,
+        "brier_score": 0.04821059181487554,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9880952380952381
+      },
+      "inference_batch_ms": 10.872099999687634
+    },
+    {
+      "name": "Random Forest",
+      "cv_BA": 0.9388450684099596,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9226190476190477,
+        "balanced_accuracy": 0.9362354963472281,
+        "precision": 0.9897260273972602,
+        "recall": 0.8892307692307693,
+        "f1": 0.9367909238249594,
+        "false_positive_rate": 0.01675977653631285,
+        "false_negative_rate": 0.11076923076923077,
+        "confusion_matrix": [
+          [
+            176,
+            3
+          ],
+          [
+            36,
+            289
+          ]
+        ],
+        "roc_auc": 0.9802664374731415,
+        "pr_auc_average_precision": 0.9878093474789054,
+        "brier_score": 0.07534109210091595,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.8968253968253969
+      },
+      "inference_batch_ms": 14.195200004905928
+    },
+    {
+      "name": "Extra Trees",
+      "cv_BA": 0.9471831053001346,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9543650793650794,
+        "balanced_accuracy": 0.9545767082079932,
+        "precision": 0.9748427672955975,
+        "recall": 0.9538461538461539,
+        "f1": 0.9642301710730948,
+        "false_positive_rate": 0.0446927374301676,
+        "false_negative_rate": 0.046153846153846156,
+        "confusion_matrix": [
+          [
+            171,
+            8
+          ],
+          [
+            15,
+            310
+          ]
+        ],
+        "roc_auc": 0.9843059733562527,
+        "pr_auc_average_precision": 0.9915089394464657,
+        "brier_score": 0.07055058866136385,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9384920634920635
+      },
+      "inference_batch_ms": 21.106100000906736
+    },
+    {
+      "name": "Linear SVM",
+      "cv_BA": 0.9493447171316638,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9246031746031746,
+        "balanced_accuracy": 0.9202062741727546,
+        "precision": 0.9470404984423676,
+        "recall": 0.9353846153846154,
+        "f1": 0.9411764705882353,
+        "false_positive_rate": 0.09497206703910614,
+        "false_negative_rate": 0.06461538461538462,
+        "confusion_matrix": [
+          [
+            162,
+            17
+          ],
+          [
+            21,
+            304
+          ]
+        ],
+        "roc_auc": 0.9625440481306402,
+        "pr_auc_average_precision": 0.9561343428466582,
+        "brier_score": 0.08371339172707304,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9345238095238095
+      },
+      "inference_batch_ms": 5.000899996957742
+    },
+    {
+      "name": "XGBoost",
+      "cv_BA": 0.9511870824849069,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9563492063492064,
+        "balanced_accuracy": 0.9598796733992265,
+        "precision": 0.9840255591054313,
+        "recall": 0.9476923076923077,
+        "f1": 0.9655172413793104,
+        "false_positive_rate": 0.027932960893854747,
+        "false_negative_rate": 0.052307692307692305,
+        "confusion_matrix": [
+          [
+            174,
+            5
+          ],
+          [
+            17,
+            308
+          ]
+        ],
+        "roc_auc": 0.9850279329608939,
+        "pr_auc_average_precision": 0.9922313492927288,
+        "brier_score": 0.04023875668644905,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9920634920634921
+      },
+      "inference_batch_ms": 8.570999998482876
+    },
+    {
+      "name": "LightGBM",
+      "cv_BA": 0.9499223317734196,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9523809523809523,
+        "balanced_accuracy": 0.9568027503223033,
+        "precision": 0.9839228295819936,
+        "recall": 0.9415384615384615,
+        "f1": 0.9622641509433962,
+        "false_positive_rate": 0.027932960893854747,
+        "false_negative_rate": 0.05846153846153846,
+        "confusion_matrix": [
+          [
+            174,
+            5
+          ],
+          [
+            19,
+            306
+          ]
+        ],
+        "roc_auc": 0.9802492479587452,
+        "pr_auc_average_precision": 0.9892732331698961,
+        "brier_score": 0.04126918285837415,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9761904761904762
+      },
+      "inference_batch_ms": 12.737500001094304
+    },
+    {
+      "name": "Naming-only LR",
+      "cv_BA": 0.9013723669012492,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9047619047619048,
+        "balanced_accuracy": 0.8797249677696606,
+        "precision": 0.8945868945868946,
+        "recall": 0.9661538461538461,
+        "f1": 0.9289940828402367,
+        "false_positive_rate": 0.20670391061452514,
+        "false_negative_rate": 0.033846153846153845,
+        "confusion_matrix": [
+          [
+            142,
+            37
+          ],
+          [
+            11,
+            314
+          ]
+        ],
+        "roc_auc": 0.9169574559518694,
+        "pr_auc_average_precision": 0.9456840727443341,
+        "brier_score": 0.08965198005161816,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9285714285714286
+      },
+      "inference_batch_ms": 6.41909999831114
+    },
+    {
+      "name": "Character ngram LR",
+      "cv_BA": 0.6325561747579752,
+      "test": {
+        "n": 504,
+        "accuracy": 0.6765873015873016,
+        "balanced_accuracy": 0.7090760636012032,
+        "precision": 0.8584070796460177,
+        "recall": 0.5969230769230769,
+        "f1": 0.7041742286751361,
+        "false_positive_rate": 0.1787709497206704,
+        "false_negative_rate": 0.40307692307692305,
+        "confusion_matrix": [
+          [
+            147,
+            32
+          ],
+          [
+            131,
+            194
+          ]
+        ],
+        "roc_auc": 0.798676407391491,
+        "pr_auc_average_precision": 0.8700552612414904,
+        "brier_score": 0.21325932070098538,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.6765873015873016
+      },
+      "inference_batch_ms": 22.507500005303882
+    },
+    {
+      "name": "Hybrid LR",
+      "cv_BA": 0.9528989390204694,
+      "test": {
+        "n": 504,
+        "accuracy": 0.9345238095238095,
+        "balanced_accuracy": 0.931663085517834,
+        "precision": 0.95625,
+        "recall": 0.9415384615384615,
+        "f1": 0.9488372093023256,
+        "false_positive_rate": 0.0782122905027933,
+        "false_negative_rate": 0.05846153846153846,
+        "confusion_matrix": [
+          [
+            165,
+            14
+          ],
+          [
+            19,
+            306
+          ]
+        ],
+        "roc_auc": 0.9696948861194672,
+        "pr_auc_average_precision": 0.9692959926753937,
+        "brier_score": 0.050703327111384276,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9761904761904762
+      },
+      "inference_batch_ms": 55.58680000103777
+    }
+  ],
+  "shap": {
+    "method": "Genuine permutation SHAP of complete calibrated probability function; 16 training backgrounds, two permutations per row",
+    "sample_rows": 24,
+    "max_additivity_error": 4.440892098500626e-16,
+    "local": {
+      "base_value": 0.9561965623882686,
+      "model_output": 0.9471554358415382,
+      "additivity_error": 4.440892098500626e-16,
+      "scale": "calibrated dataset report-membership probability",
+      "contributions": [
+        {
+          "feature": "name_length",
+          "value": null,
+          "contribution": 0.003011856044481287
+        },
+        {
+          "feature": "entropy_bits",
+          "value": null,
+          "contribution": -0.002008042026949347
+        },
+        {
+          "feature": "digit_ratio",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "separator_ratio",
+          "value": null,
+          "contribution": -0.005998230172684943
+        },
+        {
+          "feature": "hyphen_count",
+          "value": null,
+          "contribution": -0.0013169145277911742
+        },
+        {
+          "feature": "underscore_count",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "token_count",
+          "value": null,
+          "contribution": -0.007992789484958851
+        },
+        {
+          "feature": "longest_token",
+          "value": null,
+          "contribution": 0.024520581657455714
+        },
+        {
+          "feature": "unique_character_ratio",
+          "value": null,
+          "contribution": 8.612893283849177e-05
+        },
+        {
+          "feature": "vowel_ratio",
+          "value": null,
+          "contribution": 0.011293578280845845
+        },
+        {
+          "feature": "adjacent_repeat_count",
+          "value": null,
+          "contribution": -0.0013463158295991817
+        },
+        {
+          "feature": "triple_repeat",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nearest_anchor_distance",
+          "value": null,
+          "contribution": 0.008438726925274809
+        },
+        {
+          "feature": "anchor_jaro_winkler",
+          "value": null,
+          "contribution": -0.002203773150758398
+        },
+        {
+          "feature": "starts_py",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "ends_utils",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "scope_present",
+          "value": null,
+          "contribution": 0.06265200054378842
+        },
+        {
+          "feature": "scope_length",
+          "value": null,
+          "contribution": 0.0019533050556329035
+        },
+        {
+          "feature": "ecosystem_npm",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "normalized_anchor_distance",
+          "value": null,
+          "contribution": -0.004970567746498983
+        },
+        {
+          "feature": "anchor_prefix_overlap",
+          "value": null,
+          "contribution": 0.007991972917989837
+        },
+        {
+          "feature": "anchor_suffix_overlap",
+          "value": null,
+          "contribution": -0.0015827217139876004
+        },
+        {
+          "feature": "anchor_character_overlap",
+          "value": null,
+          "contribution": 0.008157496678830506
+        },
+        {
+          "feature": "vowel_transition_ratio",
+          "value": null,
+          "contribution": -0.011543693876926414
+        },
+        {
+          "feature": "digit_transition_ratio",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "max_character_frequency",
+          "value": null,
+          "contribution": 0.009676028189452984
+        },
+        {
+          "feature": "consonant_run",
+          "value": null,
+          "contribution": -0.000737361441115747
+        },
+        {
+          "feature": "numeric_token",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "short_token_ratio",
+          "value": null,
+          "contribution": -0.0017479588899402265
+        },
+        {
+          "feature": "leading_digit",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "trailing_digit",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "separator_run",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "name_token_length_std",
+          "value": null,
+          "contribution": -0.0071567048198391825
+        },
+        {
+          "feature": "pit_n_prior_releases",
+          "value": null,
+          "contribution": 0.0386820869178057
+        },
+        {
+          "feature": "pit_days_since_first",
+          "value": null,
+          "contribution": 0.016911486526837938
+        },
+        {
+          "feature": "pit_days_since_prev",
+          "value": null,
+          "contribution": 1.4166610113774958e-05
+        },
+        {
+          "feature": "pit_releases_30d",
+          "value": null,
+          "contribution": -0.22661844456012353
+        },
+        {
+          "feature": "pit_releases_365d",
+          "value": null,
+          "contribution": 0.0910050943666375
+        },
+        {
+          "feature": "pit_median_gap_days",
+          "value": null,
+          "contribution": 2.2800047365184595e-05
+        },
+        {
+          "feature": "pit_std_gap_days",
+          "value": null,
+          "contribution": -4.704789058285197e-06
+        },
+        {
+          "feature": "pit_n_dependencies",
+          "value": null,
+          "contribution": -0.022467124602804117
+        },
+        {
+          "feature": "pit_n_maintainers",
+          "value": null,
+          "contribution": 0.0
+        },
+        {
+          "feature": "pit_description_len",
+          "value": null,
+          "contribution": -0.038690135939483394
+        },
+        {
+          "feature": "pit_has_repository",
+          "value": null,
+          "contribution": 0.01114376275077153
+        },
+        {
+          "feature": "pit_has_homepage",
+          "value": null,
+          "contribution": 0.03273572222492041
+        },
+        {
+          "feature": "pit_has_license",
+          "value": null,
+          "contribution": -0.0009524376452540728
+        }
+      ]
+    },
+    "importance": [
+      {
+        "feature": "pit_releases_30d",
+        "mean_abs": 0.195255952502438
+      },
+      {
+        "feature": "pit_releases_365d",
+        "mean_abs": 0.10486340438885662
+      },
+      {
+        "feature": "max_character_frequency",
+        "mean_abs": 0.044884289543647926
+      },
+      {
+        "feature": "pit_n_prior_releases",
+        "mean_abs": 0.03684727230239202
+      },
+      {
+        "feature": "pit_has_homepage",
+        "mean_abs": 0.028095919637950283
+      },
+      {
+        "feature": "scope_present",
+        "mean_abs": 0.01673379535603236
+      },
+      {
+        "feature": "pit_has_repository",
+        "mean_abs": 0.01672773085105402
+      },
+      {
+        "feature": "nearest_anchor_distance",
+        "mean_abs": 0.015707312137633305
+      },
+      {
+        "feature": "anchor_character_overlap",
+        "mean_abs": 0.01556707845720602
+      },
+      {
+        "feature": "pit_n_dependencies",
+        "mean_abs": 0.014603998779644072
+      }
+    ]
+  },
+  "external_registry": {
+    "rows": 19,
+    "current_registry_states": {
+      "currently_missing": 16,
+      "registered": 3
+    },
+    "historical_registered_now": 3,
+    "latency": {
+      "fresh_shap_median_ms": 9.648499995819293,
+      "cached_shap_median_ms": 0.14620000001741573
+    }
+  },
+  "naming_benchmark": {
+    "scope": "Reused Phase 6.1 family-disjoint benchmark; not a new untouched test set",
+    "RF_BA": 0.5635103926096998,
+    "candidate_BA": 0.6778290993071594,
+    "unseen_transformations_BA": 0.4732654188923051
+  },
+  "limitations": [
+    "Presumed benign is no known malicious report, not verified safety.",
+    "Group-disjoint internal evaluation is not independent cross-source validation.",
+    "The source claims publication-time reconstruction; this research did not independently reconstruct historical metadata.",
+    "Ecosystem and collection-source imbalance can inflate pooled performance.",
+    "Reported-malicious classification and synthetic naming assessment have different targets and cannot be compared as the same task.",
+    "SHAP describes this fitted model on a small sample and does not establish malicious intent.",
+    "The new research classifier is not activated for scans; current metadata is not interchangeable with publication-time features."
+  ]
+}

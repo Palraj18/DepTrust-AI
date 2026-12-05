@@ -1,0 +1,7 @@
+{
+  "algorithm": "Logistic Regression",
+  "calibrated": true,
+  "threshold": 0.36000000000000004,
+  "selected_by": "Training-only grouped CV BA; validation-only calibration and threshold",
+  "test_consumed_for_selection": false
+}

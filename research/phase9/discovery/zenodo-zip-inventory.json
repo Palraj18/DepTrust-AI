@@ -1,0 +1,826 @@
+[
+  {
+    "name": "Artifacts_Submission/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 0,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/aggregate_results.py",
+    "compressed_bytes": 523,
+    "bytes": 1803,
+    "offset": 83,
+    "compression": 8,
+    "crc32": 3484577341
+  },
+  {
+    "name": "Artifacts_Submission/custom_parse_javascript.py",
+    "compressed_bytes": 2764,
+    "bytes": 16126,
+    "offset": 725,
+    "compression": 8,
+    "crc32": 98971900
+  },
+  {
+    "name": "Artifacts_Submission/custom_parse_python.py",
+    "compressed_bytes": 697,
+    "bytes": 2742,
+    "offset": 3614,
+    "compression": 8,
+    "crc32": 2815497524
+  },
+  {
+    "name": "Artifacts_Submission/Data/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 4432,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 4520,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/core_modules.csv",
+    "compressed_bytes": 210,
+    "bytes": 345,
+    "offset": 4619,
+    "compression": 8,
+    "crc32": 3068102170
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/false_positive_packages.csv",
+    "compressed_bytes": 59660,
+    "bytes": 281702,
+    "offset": 4960,
+    "compression": 8,
+    "crc32": 2596038640
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/LLM_AT.json",
+    "compressed_bytes": 323991,
+    "bytes": 1173890,
+    "offset": 64762,
+    "compression": 8,
+    "crc32": 3776441346
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/LLM_LY.json",
+    "compressed_bytes": 325856,
+    "bytes": 1177154,
+    "offset": 388879,
+    "compression": 8,
+    "crc32": 334134439
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/npm_package_names.csv",
+    "compressed_bytes": 15295657,
+    "bytes": 56011306,
+    "offset": 714861,
+    "compression": 8,
+    "crc32": 3205980546
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/options.csv",
+    "compressed_bytes": 457,
+    "bytes": 1024,
+    "offset": 16010654,
+    "compression": 8,
+    "crc32": 3735291758
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/SO_AT.json",
+    "compressed_bytes": 1774129,
+    "bytes": 5798018,
+    "offset": 16011237,
+    "compression": 8,
+    "crc32": 2067516088
+  },
+  {
+    "name": "Artifacts_Submission/Data/Javascript/SO_LY.json",
+    "compressed_bytes": 3733911,
+    "bytes": 13104143,
+    "offset": 17785491,
+    "compression": 8,
+    "crc32": 2929206182
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 21519527,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/false_positive_packages.csv",
+    "compressed_bytes": 39566,
+    "bytes": 184537,
+    "offset": 21519622,
+    "compression": 8,
+    "crc32": 235921614
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/LLM_AT.json",
+    "compressed_bytes": 294537,
+    "bytes": 1095789,
+    "offset": 21559326,
+    "compression": 8,
+    "crc32": 3522272331
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/LLM_LY.json",
+    "compressed_bytes": 310036,
+    "bytes": 1164679,
+    "offset": 21853985,
+    "compression": 8,
+    "crc32": 1618718090
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/pypi_package_names.csv",
+    "compressed_bytes": 3437197,
+    "bytes": 7582451,
+    "offset": 22164143,
+    "compression": 8,
+    "crc32": 1690302153
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/SO_AT.json",
+    "compressed_bytes": 1457353,
+    "bytes": 4690741,
+    "offset": 25601473,
+    "compression": 8,
+    "crc32": 3415232893
+  },
+  {
+    "name": "Artifacts_Submission/Data/Python/SO_LY.json",
+    "compressed_bytes": 3325887,
+    "bytes": 11568567,
+    "offset": 27058947,
+    "compression": 8,
+    "crc32": 2980934288
+  },
+  {
+    "name": "Artifacts_Submission/environment.yml",
+    "compressed_bytes": 4122,
+    "bytes": 18822,
+    "offset": 30384955,
+    "compression": 8,
+    "crc32": 2173094129
+  },
+  {
+    "name": "Artifacts_Submission/generate_code.py",
+    "compressed_bytes": 871,
+    "bytes": 2311,
+    "offset": 30389191,
+    "compression": 8,
+    "crc32": 1596404764
+  },
+  {
+    "name": "Artifacts_Submission/generate_package_names.py",
+    "compressed_bytes": 1030,
+    "bytes": 3124,
+    "offset": 30390177,
+    "compression": 8,
+    "crc32": 801162046
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 30391331,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 30391425,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 30391524,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 30391626,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/data_level0.bin",
+    "compressed_bytes": 57635068,
+    "bytes": 65364000,
+    "offset": 30391765,
+    "compression": 8,
+    "crc32": 765240730
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/header.bin",
+    "compressed_bytes": 46,
+    "bytes": 100,
+    "offset": 88027003,
+    "compression": 8,
+    "crc32": 3469068340
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/index_metadata.pickle",
+    "compressed_bytes": 1267312,
+    "bytes": 2260508,
+    "offset": 88027214,
+    "compression": 8,
+    "crc32": 3870952198
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/length.bin",
+    "compressed_bytes": 24798,
+    "bytes": 156000,
+    "offset": 89294702,
+    "compression": 8,
+    "crc32": 3258066049
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/db/d0efe668-aa4c-4ed0-b38a-4c5f60132f64/link_lists.bin",
+    "compressed_bytes": 88274,
+    "bytes": 333208,
+    "offset": 89319665,
+    "compression": 8,
+    "crc32": 3392648779
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/pypi_descriptions.jsonl",
+    "compressed_bytes": 276506,
+    "bytes": 975839,
+    "offset": 89408108,
+    "compression": 8,
+    "crc32": 3440167934
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Data/RAG_data.jsonl",
+    "compressed_bytes": 1088436,
+    "bytes": 8531276,
+    "offset": 89684752,
+    "compression": 8,
+    "crc32": 969425316
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 90773317,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 90773429,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/config.json",
+    "compressed_bytes": 357,
+    "bytes": 674,
+    "offset": 90773562,
+    "compression": 8,
+    "crc32": 1796866742
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/gptq_model-4bit-128g.safetensors",
+    "compressed_bytes": 3840433677,
+    "bytes": 4422059936,
+    "offset": 90774079,
+    "compression": 8,
+    "crc32": 1575477203
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/quantize_config.json",
+    "compressed_bytes": 130,
+    "bytes": 210,
+    "offset": 3931207949,
+    "compression": 8,
+    "crc32": 1704258081
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/special_tokens_map.json",
+    "compressed_bytes": 171,
+    "bytes": 538,
+    "offset": 3931208248,
+    "compression": 8,
+    "crc32": 1583260069
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/tokenizer.json",
+    "compressed_bytes": 487950,
+    "bytes": 1844262,
+    "offset": 3931208591,
+    "compression": 8,
+    "crc32": 2470019577
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/tokenizer.model",
+    "compressed_bytes": 223974,
+    "bytes": 500058,
+    "offset": 3931696704,
+    "compression": 8,
+    "crc32": 4216166314
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/tokenizer_config.json",
+    "compressed_bytes": 724,
+    "bytes": 2679,
+    "offset": 3931920842,
+    "compression": 8,
+    "crc32": 3344887720
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/CodeLlama_fine_tuned/training_args.bin",
+    "compressed_bytes": 2290,
+    "bytes": 4728,
+    "offset": 3931921736,
+    "compression": 8,
+    "crc32": 3905487591
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 3931924192,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/config.json",
+    "compressed_bytes": 383,
+    "bytes": 722,
+    "offset": 3931924324,
+    "compression": 8,
+    "crc32": 3646782927
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/generation_config.json",
+    "compressed_bytes": 94,
+    "bytes": 119,
+    "offset": 3931924866,
+    "compression": 8,
+    "crc32": 3571751709
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/gptq_model-4bit-128g.safetensors",
+    "compressed_bytes": 3860417330,
+    "bytes": 4429924256,
+    "offset": 3931925130,
+    "compression": 8,
+    "crc32": 3976043719
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/quantize_config.json",
+    "compressed_bytes": 130,
+    "bytes": 209,
+    "offset": 7792342652,
+    "compression": 8,
+    "crc32": 1783937619
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/special_tokens_map.json",
+    "compressed_bytes": 142,
+    "bytes": 462,
+    "offset": 7792342950,
+    "compression": 8,
+    "crc32": 2123477656
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/tokenizer.json",
+    "compressed_bytes": 397898,
+    "bytes": 1368928,
+    "offset": 7792343263,
+    "compression": 8,
+    "crc32": 4127908748
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/tokenizer_config.json",
+    "compressed_bytes": 903,
+    "bytes": 5330,
+    "offset": 7792741323,
+    "compression": 8,
+    "crc32": 2439736678
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Fine_tuned_models/DeepSeek_fine_tuned/training_args.bin",
+    "compressed_bytes": 2288,
+    "bytes": 4664,
+    "offset": 7792742395,
+    "compression": 8,
+    "crc32": 1745307094
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/Hallucination_Detection_Query.py",
+    "compressed_bytes": 654,
+    "bytes": 1419,
+    "offset": 7792744848,
+    "compression": 8,
+    "crc32": 1997057439
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/RAG_setup.py",
+    "compressed_bytes": 659,
+    "bytes": 1358,
+    "offset": 7792745644,
+    "compression": 8,
+    "crc32": 2970380984
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/run_model_combined.py",
+    "compressed_bytes": 569,
+    "bytes": 2930,
+    "offset": 7792746425,
+    "compression": 8,
+    "crc32": 3377466043
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/run_model_RAG.py",
+    "compressed_bytes": 472,
+    "bytes": 1580,
+    "offset": 7792747125,
+    "compression": 8,
+    "crc32": 1072164729
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/run_model_SD.py",
+    "compressed_bytes": 558,
+    "bytes": 2896,
+    "offset": 7792747723,
+    "compression": 8,
+    "crc32": 3504883205
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/webui_api_package_query_combined.py",
+    "compressed_bytes": 1936,
+    "bytes": 5419,
+    "offset": 7792748406,
+    "compression": 8,
+    "crc32": 902784061
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/webui_api_package_query_RAG_SD.py",
+    "compressed_bytes": 1860,
+    "bytes": 5761,
+    "offset": 7792750487,
+    "compression": 8,
+    "crc32": 309265361
+  },
+  {
+    "name": "Artifacts_Submission/Mitigation/webui_api_package_query_RAG_Vector.py",
+    "compressed_bytes": 1347,
+    "bytes": 3540,
+    "offset": 7792752490,
+    "compression": 8,
+    "crc32": 4173845102
+  },
+  {
+    "name": "Artifacts_Submission/Models/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 7792753984,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 7792754074,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/config.json",
+    "compressed_bytes": 346,
+    "bytes": 631,
+    "offset": 7792754176,
+    "compression": 8,
+    "crc32": 2637019484
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/generation_config.json",
+    "compressed_bytes": 93,
+    "bytes": 119,
+    "offset": 7792754651,
+    "compression": 8,
+    "crc32": 2729245520
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/model.safetensors",
+    "compressed_bytes": 2141405391,
+    "bytes": 2692969128,
+    "offset": 7792754884,
+    "compression": 8,
+    "crc32": 1660740373
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/tokenizer.json",
+    "compressed_bytes": 397706,
+    "bytes": 1367962,
+    "offset": 9934160410,
+    "compression": 8,
+    "crc32": 1497146887
+  },
+  {
+    "name": "Artifacts_Submission/Models/DeepSeek_1B/tokenizer_config.json",
+    "compressed_bytes": 678,
+    "bytes": 1868,
+    "offset": 9934558248,
+    "compression": 8,
+    "crc32": 1419232230
+  },
+  {
+    "name": "Artifacts_Submission/package_detection.py",
+    "compressed_bytes": 2527,
+    "bytes": 12249,
+    "offset": 9934559065,
+    "compression": 8,
+    "crc32": 724525029
+  },
+  {
+    "name": "Artifacts_Submission/Plots/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 9934561711,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 9934561800,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_14.csv",
+    "compressed_bytes": 238,
+    "bytes": 414,
+    "offset": 9934561894,
+    "compression": 8,
+    "crc32": 1626755817
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_2.csv",
+    "compressed_bytes": 231,
+    "bytes": 384,
+    "offset": 9934562255,
+    "compression": 8,
+    "crc32": 945700221
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_3.csv",
+    "compressed_bytes": 322,
+    "bytes": 986,
+    "offset": 9934562608,
+    "compression": 8,
+    "crc32": 752297820
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_4.csv",
+    "compressed_bytes": 263,
+    "bytes": 468,
+    "offset": 9934563052,
+    "compression": 8,
+    "crc32": 2459562854
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_5.csv",
+    "compressed_bytes": 223,
+    "bytes": 330,
+    "offset": 9934563437,
+    "compression": 8,
+    "crc32": 457263889
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_6.csv",
+    "compressed_bytes": 266,
+    "bytes": 452,
+    "offset": 9934563782,
+    "compression": 8,
+    "crc32": 2649747920
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_7.csv",
+    "compressed_bytes": 153,
+    "bytes": 288,
+    "offset": 9934564170,
+    "compression": 8,
+    "crc32": 3192573343
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_8.csv",
+    "compressed_bytes": 147,
+    "bytes": 207,
+    "offset": 9934564445,
+    "compression": 8,
+    "crc32": 42484166
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Data/figure_9.csv",
+    "compressed_bytes": 213,
+    "bytes": 356,
+    "offset": 9934564714,
+    "compression": 8,
+    "crc32": 4211741548
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 9934565049,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_14.pdf",
+    "compressed_bytes": 34354,
+    "bytes": 35698,
+    "offset": 9934565146,
+    "compression": 8,
+    "crc32": 60278917
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_2.pdf",
+    "compressed_bytes": 31344,
+    "bytes": 32530,
+    "offset": 9934599626,
+    "compression": 8,
+    "crc32": 3883645898
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_3.pdf",
+    "compressed_bytes": 28552,
+    "bytes": 30594,
+    "offset": 9934631095,
+    "compression": 8,
+    "crc32": 2095350119
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_4.pdf",
+    "compressed_bytes": 31704,
+    "bytes": 32889,
+    "offset": 9934659772,
+    "compression": 8,
+    "crc32": 1488056431
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_5.pdf",
+    "compressed_bytes": 28820,
+    "bytes": 29976,
+    "offset": 9934691601,
+    "compression": 8,
+    "crc32": 1439488968
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_6.pdf",
+    "compressed_bytes": 612,
+    "bytes": 1200,
+    "offset": 9934720546,
+    "compression": 8,
+    "crc32": 1534887497
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_7.pdf",
+    "compressed_bytes": 613,
+    "bytes": 1200,
+    "offset": 9934721283,
+    "compression": 8,
+    "crc32": 4038007219
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_8.pdf",
+    "compressed_bytes": 11807,
+    "bytes": 13017,
+    "offset": 9934722021,
+    "compression": 8,
+    "crc32": 3174705230
+  },
+  {
+    "name": "Artifacts_Submission/Plots/Figures/figure_9.pdf",
+    "compressed_bytes": 26523,
+    "bytes": 27689,
+    "offset": 9934733953,
+    "compression": 8,
+    "crc32": 1837361993
+  },
+  {
+    "name": "Artifacts_Submission/Plots/generate_plots.py",
+    "compressed_bytes": 3186,
+    "bytes": 15438,
+    "offset": 9934760601,
+    "compression": 8,
+    "crc32": 1174800763
+  },
+  {
+    "name": "Artifacts_Submission/README.md",
+    "compressed_bytes": 1513,
+    "bytes": 3851,
+    "offset": 9934763909,
+    "compression": 8,
+    "crc32": 1239965145
+  },
+  {
+    "name": "Artifacts_Submission/requirements.txt",
+    "compressed_bytes": 6469,
+    "bytes": 26728,
+    "offset": 9934765530,
+    "compression": 8,
+    "crc32": 2994730867
+  },
+  {
+    "name": "Artifacts_Submission/run_test.py",
+    "compressed_bytes": 1488,
+    "bytes": 4585,
+    "offset": 9934772114,
+    "compression": 8,
+    "crc32": 938284120
+  },
+  {
+    "name": "Artifacts_Submission/Tests/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 9934773712,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/",
+    "compressed_bytes": 0,
+    "bytes": 0,
+    "offset": 9934773801,
+    "compression": 0,
+    "crc32": 0
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/aggregate_results.cpython-310.pyc",
+    "compressed_bytes": 882,
+    "bytes": 1620,
+    "offset": 9934773896,
+    "compression": 8,
+    "crc32": 1219990694
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/custom_parse_javascript.cpython-310.pyc",
+    "compressed_bytes": 4800,
+    "bytes": 10888,
+    "offset": 9934774922,
+    "compression": 8,
+    "crc32": 935033163
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/custom_parse_python.cpython-310.pyc",
+    "compressed_bytes": 1135,
+    "bytes": 2340,
+    "offset": 9934779872,
+    "compression": 8,
+    "crc32": 3468550021
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/generate_code.cpython-310.pyc",
+    "compressed_bytes": 1228,
+    "bytes": 1811,
+    "offset": 9934781153,
+    "compression": 8,
+    "crc32": 759083137
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/generate_package_names.cpython-310.pyc",
+    "compressed_bytes": 1504,
+    "bytes": 2375,
+    "offset": 9934782521,
+    "compression": 8,
+    "crc32": 1328156424
+  },
+  {
+    "name": "Artifacts_Submission/__pycache__/package_detection.cpython-310.pyc",
+    "compressed_bytes": 4641,
+    "bytes": 10588,
+    "offset": 9934784174,
+    "compression": 8,
+    "crc32": 2429128125
+  }
+]

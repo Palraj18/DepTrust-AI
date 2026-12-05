@@ -1,0 +1,84 @@
+{
+  "source_sha256": "7e84b7008e4d15c2402361c2db565eaba32ef2d42586471d66d62d600e0d9356",
+  "raw_rows": 3330,
+  "raw_columns": 472,
+  "duplicate_versions": 0,
+  "reported_malicious": 2171,
+  "presumed_benign": 1159,
+  "source_groups": 1490,
+  "conservative_groups": 1025,
+  "largest_group": 371,
+  "supplied_split_family_overlaps": 58,
+  "fresh_group_overlap": 0,
+  "grouping": "Union supplied groups + ecosystem/canonical package + observed publisher + conservative prefix/scope family",
+  "metadata_features": [
+    "pit_n_prior_releases",
+    "pit_days_since_first",
+    "pit_days_since_prev",
+    "pit_releases_30d",
+    "pit_releases_365d",
+    "pit_median_gap_days",
+    "pit_std_gap_days",
+    "pit_n_dependencies",
+    "pit_n_maintainers",
+    "pit_description_len",
+    "pit_has_repository",
+    "pit_has_homepage",
+    "pit_has_license"
+  ],
+  "metadata_missing_cells": 0,
+  "splits": {
+    "train": {
+      "rows": 2053,
+      "groups": 615,
+      "classes": {
+        "1": 1549,
+        "0": 504
+      },
+      "ecosystems": {
+        "npm": 1800,
+        "PyPI": 253
+      }
+    },
+    "calibration": {
+      "rows": 541,
+      "groups": 102,
+      "classes": {
+        "1": 137,
+        "0": 404
+      },
+      "ecosystems": {
+        "npm": 119,
+        "PyPI": 422
+      }
+    },
+    "validation": {
+      "rows": 232,
+      "groups": 103,
+      "classes": {
+        "1": 160,
+        "0": 72
+      },
+      "ecosystems": {
+        "npm": 175,
+        "PyPI": 57
+      }
+    },
+    "test": {
+      "rows": 504,
+      "groups": 205,
+      "classes": {
+        "1": 325,
+        "0": 179
+      },
+      "ecosystems": {
+        "npm": 411,
+        "PyPI": 93
+      }
+    }
+  },
+  "license": "CC-BY-4.0 derived data; source license retained",
+  "target": "Reported malicious versus presumed benign in this selected source cohort",
+  "point_in_time": "Source claims publication-time reconstruction; independently reconstructing the historical metadata is unavailable",
+  "temporal_primary": "Group-disjoint, not chronological; a purged temporal sensitivity study is evaluated separately"
+}

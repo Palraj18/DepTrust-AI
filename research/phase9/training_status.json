@@ -1,0 +1,8 @@
+{
+  "status": "blocked_by_data",
+  "new_models_trained": 0,
+  "reason": "Observations have no approved binary ground truth",
+  "dataset_sha256": "e9e70d5aae58b4e58c7fff5e32d803a272bbd8803ae75a47633ad0437bbd1831",
+  "stable_fallback": "synthetic-naming-v1",
+  "automatic_promotion": false
+}

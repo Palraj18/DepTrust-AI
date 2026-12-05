@@ -93,6 +93,18 @@ async def advanced_study():
     }
 
 
+@router.get("/phase9")
+async def phase9_study():
+    """Only a fixed, small public aggregate; no paths or private artifacts accepted."""
+    path = ROOT / "research/phase9/summary.json"
+    try:
+        if path.stat().st_size > 131072:
+            return {"available": False}
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"available": False}
+
+
 def advanced_aggregate(file):
     path = ROOT / "research/phase6_1" / file
     try:

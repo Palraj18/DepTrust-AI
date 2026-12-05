@@ -14,7 +14,7 @@ from backend.app.config import ROOT, Settings
 
 
 def main(checkpoint_name="integration", phase="8"):
-    if phase not in {"8", "8-1", "8-1-job-ux"}:
+    if phase not in {"8", "8-1", "8-1-job-ux", "9"}:
         raise ValueError("Unknown recovery checkpoint phase")
     if checkpoint_name not in {"integration", "recovery-tested", "completed"}:
         raise ValueError("Choose a known Phase 8 checkpoint name")
@@ -65,6 +65,14 @@ def main(checkpoint_name="integration", phase="8"):
                 ), name
                 names.add(name)
     browser_zip = ROOT / "research/phase7/browser-project.zip"
+    if phase == "9":
+        # Only the explicitly inventoried new research data/models are added.
+        inventory = json.loads((ROOT / "research/phase9/artifact_manifest.json").read_text())
+        for item in inventory["files"]:
+            path = ROOT / item["path"]
+            assert path.resolve().is_relative_to((ROOT / "models/phase9-reported-v1").resolve()) or path.resolve().is_relative_to((ROOT / "datasets/phase9").resolve())
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+            names.add(path.relative_to(ROOT).as_posix())
     if browser_zip.is_file():
         assert browser_zip.stat().st_size < 100000
         names.add("research/phase7/browser-project.zip")
@@ -132,6 +140,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--name", choices=["integration", "recovery-tested", "completed"], default="integration"
     )
-    parser.add_argument("--phase", choices=["8", "8-1", "8-1-job-ux"], default="8")
+    parser.add_argument("--phase", choices=["8", "8-1", "8-1-job-ux", "9"], default="8")
     args = parser.parse_args()
     main(args.name, args.phase)

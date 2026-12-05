@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "path": "models\\phase9-reported-v1\\Character-ngram-LR.joblib",
+      "bytes": 166947,
+      "sha256": "7daf15e8d7c57366be61bd1a3fcc18fd64205449f1201e3a604a4b69d34c8b6b"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Extra-Trees.joblib",
+      "bytes": 925547,
+      "sha256": "6e7b9e36d5637033e6c233f88815bc22391a0586175581bf3508cd3e141c0d77"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Hybrid-LR.joblib",
+      "bytes": 170602,
+      "sha256": "244f75b69d07bd7d32a51e0f66c2261ef7d0e3869771394fd7a63a87dd1284da"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\LightGBM.joblib",
+      "bytes": 102799,
+      "sha256": "f9882a8818be9ade96af87aa6cee41a5f89fc34d4f364c48361090d58453aa19"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Linear-SVM.joblib",
+      "bytes": 4654,
+      "sha256": "8a348d5b2871278e3b0bc0ec37be57b1ba9dc5872ffd9740d625e2c69ba35a39"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Logistic-Regression.joblib",
+      "bytes": 4554,
+      "sha256": "611f53b48d51f6ad0f2b6469fba43c24d34c3934089db98907a5ef25cc53b724"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Naming-only-LR.joblib",
+      "bytes": 3754,
+      "sha256": "10b8ea19ff7199672779bdcb4a8047c5a581087fd61b317f49a8ea368462bed4"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\Random-Forest.joblib",
+      "bytes": 655019,
+      "sha256": "071a38694cb71688a649e455cbf96cdfdf946f6f42b308051089351d096174c8"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\selected.joblib",
+      "bytes": 4926,
+      "sha256": "870398f5ffb46be143fa236ec6dcd7995f216f2124ac3faf2e5a6073661614c3"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\temporal-sensitivity.joblib",
+      "bytes": 4522,
+      "sha256": "8d44d2cf851f6ace5a59432c27eae9cdecf1ec660095afb82e92034a08d24ff7"
+    },
+    {
+      "path": "models\\phase9-reported-v1\\XGBoost.joblib",
+      "bytes": 78489,
+      "sha256": "53f66eeeba4bea1d15c42a21463af50a3f1131cc15349c7f0d54751bbbb7e91c"
+    },
+    {
+      "path": "datasets\\phase9\\DATA\\dataset_versions_point_in_time.csv",
+      "bytes": 7030021,
+      "sha256": "7e84b7008e4d15c2402361c2db565eaba32ef2d42586471d66d62d600e0d9356"
+    },
+    {
+      "path": "datasets\\phase9\\DATA\\partition_assignment.csv",
+      "bytes": 203395,
+      "sha256": "03478d0ad780e3eeac394d10556fa08f89b68ed5cdf440fd79b1b5b45cf830d9"
+    }
+  ],
+  "active_model_unchanged": true,
+  "source_models": "Locally trained only; never deserialize third-party research pickles"
+}

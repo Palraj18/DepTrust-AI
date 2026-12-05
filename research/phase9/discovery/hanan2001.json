@@ -1,0 +1,165 @@
+{
+  "repo": "hanan2001/malicious-package-detection",
+  "revision": "852bdb486f2262aa7352007b6f71c4fe8243e430",
+  "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 102
+    },
+    {
+      "path": "CITATION.cff",
+      "size": 991
+    },
+    {
+      "path": "DATA/dataset_versions_point_in_time.csv",
+      "size": 7030021
+    },
+    {
+      "path": "DATA/partition_assignment.csv",
+      "size": 203395
+    },
+    {
+      "path": "FIGURES/figure03_confusion_matrix.png",
+      "size": 104595
+    },
+    {
+      "path": "FIGURES/figure04_budget_sweep.png",
+      "size": 236149
+    },
+    {
+      "path": "FIGURES/figure04_budget_sweep_data.csv",
+      "size": 734
+    },
+    {
+      "path": "FIGURES/figure05_shap_npm.png",
+      "size": 455602
+    },
+    {
+      "path": "FIGURES/figure05_shap_pooled.png",
+      "size": 502162
+    },
+    {
+      "path": "FIGURES/figure06_calibration.png",
+      "size": 156075
+    },
+    {
+      "path": "FIGURES/figure06_calibration_data.csv",
+      "size": 339
+    },
+    {
+      "path": "LICENSE",
+      "size": 1273
+    },
+    {
+      "path": "README.md",
+      "size": 13459
+    },
+    {
+      "path": "RESULTS/cumulative_stage_curve.csv",
+      "size": 512
+    },
+    {
+      "path": "RESULTS/evasion_curve.csv",
+      "size": 1003
+    },
+    {
+      "path": "RESULTS/feature_inventory.csv",
+      "size": 24749
+    },
+    {
+      "path": "RESULTS/hyperparameters.json",
+      "size": 236
+    },
+    {
+      "path": "RESULTS/leave_one_stage_out.csv",
+      "size": 719
+    },
+    {
+      "path": "RESULTS/revision2_results.json",
+      "size": 73538
+    },
+    {
+      "path": "RESULTS/shap_npm.csv",
+      "size": 716
+    },
+    {
+      "path": "RESULTS/stage_ordering_after_budget.csv",
+      "size": 712
+    },
+    {
+      "path": "RESULTS/stage_ordering_before_budget.csv",
+      "size": 758
+    },
+    {
+      "path": "pipeline.ipynb",
+      "size": 695389
+    },
+    {
+      "path": "pipeline.py",
+      "size": 118309
+    },
+    {
+      "path": "requirements.txt",
+      "size": 210
+    },
+    {
+      "path": "tables/table03_selection_phases.csv",
+      "size": 323
+    },
+    {
+      "path": "tables/table04_selected_features_shap.csv",
+      "size": 726
+    },
+    {
+      "path": "tables/table05_model_performance.csv",
+      "size": 881
+    },
+    {
+      "path": "tables/table05_model_performance_npm.csv",
+      "size": 836
+    },
+    {
+      "path": "tables/table06_grouped_paired_tests.csv",
+      "size": 322
+    },
+    {
+      "path": "tables/table07_matched_budget.csv",
+      "size": 1029
+    },
+    {
+      "path": "tables/table08_family_ablation.csv",
+      "size": 735
+    },
+    {
+      "path": "tables/table09_robustness.csv",
+      "size": 431
+    },
+    {
+      "path": "tables/table10_operational_prevalence.csv",
+      "size": 761
+    },
+    {
+      "path": "tables/table12_operational_prevalence_group_level.csv",
+      "size": 590
+    },
+    {
+      "path": "tables/tableS_group_counts.csv",
+      "size": 442
+    },
+    {
+      "path": "tables/tableS_leakage_block1_grouping.csv",
+      "size": 601
+    },
+    {
+      "path": "tables/tableS_leakage_block2_fixed_test.csv",
+      "size": 681
+    }
+  ]
+}

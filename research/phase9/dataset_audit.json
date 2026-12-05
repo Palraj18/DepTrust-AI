@@ -1,0 +1,66 @@
+{
+  "source": "Rubino, V. (2026). DepScope hallucinations dataset. depscope.dev",
+  "license": "CC-BY-NC-SA-4.0",
+  "snapshot": "2026-09-20",
+  "source_sha256": "2b5a8a263f6f02b619e029c7aa1eb4f957c8d663466b634bc8c5f66dacee792e",
+  "raw_entries": 161,
+  "ecosystems": {
+    "conda": 14,
+    "cargo": 10,
+    "npm": 12,
+    "pypi": 20,
+    "homebrew": 8,
+    "cocoapods": 5,
+    "composer": 15,
+    "cpan": 4,
+    "cran": 5,
+    "go": 16,
+    "hackage": 13,
+    "hex": 3,
+    "julia": 7,
+    "maven": 8,
+    "nuget": 8,
+    "pub": 4,
+    "rubygems": 8,
+    "swift": 1
+  },
+  "source_types": {
+    "observed": 133,
+    "research": 28
+  },
+  "eligible_observations": 19,
+  "eligible_ecosystems": {
+    "npm": 6,
+    "PyPI": 13
+  },
+  "exclusions": {
+    "unsupported_ecosystem": 129,
+    "research_or_pattern_not_observed": 13
+  },
+  "families": 18,
+  "prior_fit_name_overlap": 0,
+  "prior_fit_family_overlap": 2,
+  "temporal_split": "Not valid: first_seen_at is the provider observation time, not independently verified generation/label time; one class only",
+  "training_approved": false,
+  "independent_binary_evaluation_approved": false,
+  "missing_metadata": "Do not impute absent publisher, age, downloads or release data into predictors: missingness confounds registry status",
+  "existing_synthetic_split_audit": {
+    "rows": 6597,
+    "families": 1842,
+    "unique_names": 6597,
+    "cross_split_overlap": 0
+  },
+  "label_targets": [
+    "current registry state",
+    "historical source claim",
+    "synthetic naming origin",
+    "reported maliciousness",
+    "exact-version known advisory"
+  ],
+  "limitations": [
+    "Provider claims lack raw prompts, model IDs and responses",
+    "Positive-only selection cannot estimate precision, FPR, accuracy, ROC-AUC or calibration",
+    "Family grouping is heuristic",
+    "Current registration does not adjudicate historical existence or safety"
+  ]
+}

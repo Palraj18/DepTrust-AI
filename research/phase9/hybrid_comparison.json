@@ -1,0 +1,61 @@
+{
+  "cohort": "19 source-asserted observed npm/PyPI names; no independent historical truth or negative class",
+  "rows": 19,
+  "controls": [
+    {
+      "ecosystem": "PyPI",
+      "name": "pip",
+      "url": "https://pypi.org/pypi/pip/json",
+      "observed_at": "2026-12-05T07:33:35.421037+00:00",
+      "state": "registered",
+      "http_status": 200,
+      "body_sha256": "2b634ed9b7d74d2dc52d9c579c0ee1d91fb15c2c53b23969c1eaa1b7173b209c",
+      "duration_ms": 107.51380000147037
+    },
+    {
+      "ecosystem": "npm",
+      "name": "is-number",
+      "url": "https://registry.npmjs.org/is-number",
+      "observed_at": "2026-12-05T07:33:35.475400+00:00",
+      "state": "registered",
+      "http_status": 200,
+      "body_sha256": "8fdfbca6f95aa058e4e228ec3a4dc76b5b0a9f53354f06681a3effb2fca7ef92",
+      "duration_ms": 73.00199999735923
+    }
+  ],
+  "current_registry_states": {
+    "currently_missing": 16,
+    "registered": 3
+  },
+  "strategies": [
+    {
+      "name": "A Registry",
+      "output": "Timestamped current presence/missing/unavailable",
+      "coverage": 19
+    },
+    {
+      "name": "B ML only",
+      "output": "Synthetic naming state; cannot decide historical hallucination",
+      "coverage": 19
+    },
+    {
+      "name": "C Hybrid",
+      "output": "Separate registry facts and naming indicators; no combined security probability",
+      "coverage": 19
+    },
+    {
+      "name": "D Hybrid + SHAP + uncertainty",
+      "output": "Same facts plus genuine feature contributions and abstention",
+      "coverage": 19,
+      "uncertain_rows": 18
+    }
+  ],
+  "accuracy_precision_FPR_ROC_AUC": null,
+  "reason": "Incompatible targets and unadjudicated positive-only source claims; no valid comparative classification ground truth",
+  "historical_registered_now": 3,
+  "interpretation": "Current disagreement can reflect drift or source misclassification; this study cannot attribute a registration to an attacker",
+  "latency": {
+    "fresh_shap_median_ms": 9.648499995819293,
+    "cached_shap_median_ms": 0.14620000001741573
+  }
+}

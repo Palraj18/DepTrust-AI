@@ -1,0 +1,325 @@
+{
+  "repo": "sargamsahu1011/package-hallucination-detector",
+  "revision": "1aeb7f57a8aa3e095317bcf8b0c0e473a1ceba28",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 1563
+    },
+    {
+      "path": ".gitignore",
+      "size": 853
+    },
+    {
+      "path": "LICENSE",
+      "size": 1082
+    },
+    {
+      "path": "README.md",
+      "size": 8577
+    },
+    {
+      "path": "app.py",
+      "size": 9402
+    },
+    {
+      "path": "data/eval_prompts.txt",
+      "size": 19109
+    },
+    {
+      "path": "data/import_to_pypi.yaml",
+      "size": 3280
+    },
+    {
+      "path": "data/processed/.gitkeep",
+      "size": 1
+    },
+    {
+      "path": "data/processed/raw_master_dataset.csv",
+      "size": 13635517
+    },
+    {
+      "path": "data/processed/selected_features2.csv",
+      "size": 31106
+    },
+    {
+      "path": "data/processed/top-pypi-packages.csv",
+      "size": 355081
+    },
+    {
+      "path": "docs/SARGAM_METHODS.md",
+      "size": 7226
+    },
+    {
+      "path": "docs/SLOPSQUAT_SAFE_CODING_AGENT.dot",
+      "size": 6153
+    },
+    {
+      "path": "docs/SLOPSQUAT_SAFE_CODING_AGENT.png",
+      "size": 418663
+    },
+    {
+      "path": "docs/Tansferability_matrix_v2.png",
+      "size": 213911
+    },
+    {
+      "path": "inference.py",
+      "size": 13043
+    },
+    {
+      "path": "models/feature_names.json",
+      "size": 227
+    },
+    {
+      "path": "models/gpt-oss-120b_rf.pkl",
+      "size": 623483
+    },
+    {
+      "path": "notebooks/01_ingestion_pipeline.ipynb",
+      "size": 76698
+    },
+    {
+      "path": "notebooks/02_eda.ipynb",
+      "size": 532876
+    },
+    {
+      "path": "notebooks/04_feature_v2.ipynb",
+      "size": 278798
+    },
+    {
+      "path": "notebooks/04_modelev.ipynb",
+      "size": 434157
+    },
+    {
+      "path": "notebooks/selected_features_v2.csv",
+      "size": 159192
+    },
+    {
+      "path": "reports/missing_values.csv",
+      "size": 621
+    },
+    {
+      "path": "reports/package_leakage.csv",
+      "size": 1036
+    },
+    {
+      "path": "reports/prompt_leakage.csv",
+      "size": 548
+    },
+    {
+      "path": "requirements.txt",
+      "size": 4843
+    },
+    {
+      "path": "results/calibration_gpt-5.png",
+      "size": 107617
+    },
+    {
+      "path": "results/calibration_gpt-oss-120b.png",
+      "size": 114607
+    },
+    {
+      "path": "results/calibration_llama-3.1-8b.png",
+      "size": 109502
+    },
+    {
+      "path": "results/calibration_llama-3.3-70b.png",
+      "size": 109289
+    },
+    {
+      "path": "results/calibration_llama-4-scout.png",
+      "size": 116921
+    },
+    {
+      "path": "results/calibration_qwen3-27b.png",
+      "size": 114271
+    },
+    {
+      "path": "results/calibration_qwen3-32b.png",
+      "size": 112870
+    },
+    {
+      "path": "results/confusion_gpt-5.csv",
+      "size": 56
+    },
+    {
+      "path": "results/confusion_gpt-oss-120b.csv",
+      "size": 57
+    },
+    {
+      "path": "results/confusion_llama-3.1-8b.csv",
+      "size": 57
+    },
+    {
+      "path": "results/confusion_llama-3.3-70b.csv",
+      "size": 57
+    },
+    {
+      "path": "results/confusion_llama-4-scout.csv",
+      "size": 57
+    },
+    {
+      "path": "results/confusion_qwen3-27b.csv",
+      "size": 56
+    },
+    {
+      "path": "results/confusion_qwen3-32b.csv",
+      "size": 56
+    },
+    {
+      "path": "results/cross_model_ci_hi.csv",
+      "size": 485
+    },
+    {
+      "path": "results/cross_model_ci_lo.csv",
+      "size": 778
+    },
+    {
+      "path": "results/cross_model_heatmap.png",
+      "size": 217772
+    },
+    {
+      "path": "results/cross_model_matrix.csv",
+      "size": 739
+    },
+    {
+      "path": "results/feature_importance.csv",
+      "size": 3322
+    },
+    {
+      "path": "results/per_model_metrics.csv",
+      "size": 800
+    },
+    {
+      "path": "results_v2_leakage_safe/cross_model_ci_hi_v2.csv",
+      "size": 357
+    },
+    {
+      "path": "results_v2_leakage_safe/cross_model_ci_lo_v2.csv",
+      "size": 567
+    },
+    {
+      "path": "results_v2_leakage_safe/cross_model_matrix_v2.csv",
+      "size": 483
+    },
+    {
+      "path": "results_v2_leakage_safe/per_model_metrics_v2.csv",
+      "size": 717
+    },
+    {
+      "path": "results_v2_leakage_safe/rule_baseline_results.csv",
+      "size": 1625
+    },
+    {
+      "path": "results_v2_leakage_safe/rule_baseline_vs_rf.csv",
+      "size": 287
+    },
+    {
+      "path": "results_v2_leakage_safe/split_manifest_v2.json",
+      "size": 263
+    },
+    {
+      "path": "scripts/agent_app.py",
+      "size": 10891
+    },
+    {
+      "path": "scripts/batch_run.py",
+      "size": 13938
+    },
+    {
+      "path": "scripts/retrain_transferability_v2.py",
+      "size": 15106
+    },
+    {
+      "path": "scripts/rule_baseline.py",
+      "size": 11814
+    },
+    {
+      "path": "scripts/run_agent.py",
+      "size": 5628
+    },
+    {
+      "path": "src/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "src/agent/__init__.py",
+      "size": 817
+    },
+    {
+      "path": "src/agent/classifier.py",
+      "size": 3265
+    },
+    {
+      "path": "src/agent/graph.py",
+      "size": 6607
+    },
+    {
+      "path": "src/agent/import_map.py",
+      "size": 7963
+    },
+    {
+      "path": "src/agent/llm_caller.py",
+      "size": 2567
+    },
+    {
+      "path": "src/agent/nodes.py",
+      "size": 11801
+    },
+    {
+      "path": "src/agent/run_logger.py",
+      "size": 4679
+    },
+    {
+      "path": "src/agent/state.py",
+      "size": 2145
+    },
+    {
+      "path": "src/harness/__init__.py",
+      "size": 118
+    },
+    {
+      "path": "src/harness/clients/__init__.py",
+      "size": 1698
+    },
+    {
+      "path": "src/harness/clients/groq_client.py",
+      "size": 4296
+    },
+    {
+      "path": "src/harness/clients/hf_inference_client.py",
+      "size": 5471
+    },
+    {
+      "path": "src/harness/clients/hf_local_client.py",
+      "size": 4645
+    },
+    {
+      "path": "src/harness/clients/openai_client.py",
+      "size": 4764
+    },
+    {
+      "path": "src/harness/extractor.py",
+      "size": 10964
+    },
+    {
+      "path": "src/harness/models.yaml",
+      "size": 1725
+    },
+    {
+      "path": "src/harness/runner.py",
+      "size": 14925
+    },
+    {
+      "path": "tests/test_extractor.py",
+      "size": 7654
+    }
+  ]
+}

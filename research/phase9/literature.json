@@ -1,0 +1,181 @@
+[
+  {
+    "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating {LLMs}",
+    "authors": [
+      "Joseph Spracklen",
+      "Raveen Wijewickrama",
+      "A H M Nazmus Sakib",
+      "Anindya Maiti",
+      "Bimal Viswanath",
+      "Murtuza Jadliwala"
+    ],
+    "year": 2025,
+    "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+    "method": "16 models; Python/JavaScript generation and registry checks",
+    "data_and_reported_results": "576000 generations; 205474 unique reported hallucinated names",
+    "limitations": "Detailed name-level results withheld",
+    "comparison": "Use time-scoped registry evidence; naming scores are a separate target",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Beyond Typosquatting: An In-depth Look at Package Confusion",
+    "authors": [
+      "Shradha Neupane",
+      "Grant Holmes",
+      "Elizabeth Wyss",
+      "Drew Davidson",
+      "Lorenzo De Carli"
+    ],
+    "year": 2023,
+    "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/neupane",
+    "method": "Package-confusion taxonomy and detectors",
+    "data_and_reported_results": "13 categories from 1200+ documented attacks",
+    "limitations": "Confusion extends beyond spelling similarity",
+    "comparison": "No novelty claim for typo matching",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "{DONAPI}: Malicious {NPM} Packages Detector using Behavior Sequence Knowledge Mapping",
+    "authors": [
+      "Cheng Huang",
+      "Nannan Wang",
+      "Ziyan Wang",
+      "Siqi Sun",
+      "Lingzi Li",
+      "Junren Chen",
+      "Qianchong Zhao",
+      "Jiaxuan Han",
+      "Zhen Yang",
+      "Lei Shi"
+    ],
+    "year": 2024,
+    "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/huang-cheng",
+    "method": "Static/dynamic API behavior-sequence analysis",
+    "data_and_reported_results": "3.4 million package cache; operational malicious-package findings",
+    "limitations": "Code and behavior access differ from metadata-only detection",
+    "comparison": "Do not compare naming scores with behavioral malware detection",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Names Can Hurt: Spotting Slopsquatting Risks Caused by Package Name Hallucinations in Local Coding LLMs",
+    "authors": [
+      "Raj, Akash",
+      "Sahu, Sargam"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.23897",
+    "method": "Local coding LLMs, registry verification and Random Forest",
+    "data_and_reported_results": "Companion includes package-disjoint reruns and rule baseline",
+    "limitations": "Registry features risk circular existence prediction; prompt/name connectivity",
+    "comparison": "Audit source components and exclude label-generating predictors",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "The Range Shrinks, the Threat Remains: Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort",
+    "authors": [
+      "Churilov, Aleksandr"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.17062",
+    "method": "Frontier-model replication and later registry revalidation",
+    "data_and_reported_results": "Reported 3.6-5.0 percent hallucination rates per mention",
+    "limitations": "Preprint; artifact omits detailed package names",
+    "comparison": "Current disagreement cannot establish historical truth or attacker registration",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Evaluating Inference-Time Defenses Against Package Hallucination in LLM-Generated Code",
+    "authors": [
+      "Djire, Alberick Euraste",
+      "Olatunji, Iyiola E.",
+      "Tessa, Melissa",
+      "Barr, Earl T.",
+      "Klein, Jacques",
+      "Bissyand\u00e9, Tegawend\u00e9 F."
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.22652",
+    "method": "Seven inference-time defenses, eight models, four languages",
+    "data_and_reported_results": "RAG improves hallucination rate in 18 of 32 configurations",
+    "limitations": "Measurement depends on stdlib handling and recommendation utility",
+    "comparison": "Preserve aliases, scope and uncertainty; ASE 2026 DOI 10.1145/3832783.3837555",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Bayesian-Calibrated Detection of Hallucinated Package Imports in AI-Assisted Code",
+    "authors": [
+      "Hillah, Lom M.",
+      "Richard, Jean-Marc",
+      "Hasnaoui, Ryan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.13918",
+    "method": "Bayesian calibration with registry/metadata channels",
+    "data_and_reported_results": "1734 Python snippets; explicitly oracle-sharing baseline",
+    "limitations": "Preprint; judgment-based priors are not independent security probabilities",
+    "comparison": "Keep features, ground truth and uncertainty separate",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "A Closer Look at the Quality of NPM Dataset for Malicious Code Detection",
+    "authors": [
+      "Li, Xuetao",
+      "Zhang, Yuxia",
+      "Wang, Bohan",
+      "Chen, Bihuan",
+      "Huang, Yiheng",
+      "Liu, Hui"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.00737",
+    "method": "Five-dataset duplication and attack-type audit",
+    "data_and_reported_results": "Reports 65.5 percent mean semantic duplication; recall reductions up to 20 percent",
+    "limitations": "Recent preprint; results do not automatically transfer to metadata cohort",
+    "comparison": "Strengthen groups and disclose effective sample size",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "A Unified Approach to Interpreting Model Predictions",
+    "authors": [
+      "Lundberg, Scott",
+      "Lee, Su-In"
+    ],
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1705.07874",
+    "method": "Shapley-based additive feature attribution",
+    "data_and_reported_results": "Unified explanation framework",
+    "limitations": "Representation/background dependence; no causal or intent conclusion",
+    "comparison": "Use actual SHAP and explicit base/output units",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Consistent Individualized Feature Attribution for Tree Ensembles",
+    "authors": [
+      "Lundberg, Scott M.",
+      "Erion, Gabriel G.",
+      "Lee, Su-In"
+    ],
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1802.03888",
+    "method": "Consistent attribution for tree ensembles",
+    "data_and_reported_results": "Efficient tree-model explanations",
+    "limitations": "Background and feature dependence change interpretation",
+    "comparison": "Check additivity against actual predictions and reject failed explanations",
+    "scope": "Primary abstract/artifact and selected methods review; not independent replication or systematic review"
+  },
+  {
+    "title": "Metadata Compressibility and Evaluation Bias in Malicious Package Detection for NPM and PyPI",
+    "authors": [
+      "Hanan Moufid",
+      "Mohamed El Ghazouani",
+      "Moulay Ahmed El Kiram"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.3390/jcp6050160",
+    "method": "Publication-time metadata and grouped source-cohort evaluation",
+    "data_and_reported_results": "3330 versions; 1490 supplied groups; public CC BY metadata",
+    "limitations": "Presumed-benign labels and retrieval survivor bias; historical reconstruction not independently verified here",
+    "comparison": "New separate report-membership experiment with stronger grouping",
+    "scope": "Publisher page via browser, repository README/license; direct HTTP publisher request returned 403"
+  }
+]

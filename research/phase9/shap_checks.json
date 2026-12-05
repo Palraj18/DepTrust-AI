@@ -1,0 +1,235 @@
+{
+  "model": "synthetic-naming-v1",
+  "method": "TreeExplainer interventional probability output; frozen training background",
+  "sample": "64 SHA-priority rows from the reused 1299-row benchmark, no selection by score or outcome",
+  "rows": 64,
+  "features": 19,
+  "elapsed_ms": 135.68520000262652,
+  "max_additivity_residual": 5.248137258107022e-09,
+  "repeat_max_delta": 0.0,
+  "importance": [
+    {
+      "feature": "adjacent_repeat_count",
+      "mean_abs_shap": 0.03276154418976773
+    },
+    {
+      "feature": "anchor_jaro_winkler",
+      "mean_abs_shap": 0.010434635771638057
+    },
+    {
+      "feature": "vowel_ratio",
+      "mean_abs_shap": 0.010138710793327732
+    },
+    {
+      "feature": "entropy_bits",
+      "mean_abs_shap": 0.007367620019707033
+    },
+    {
+      "feature": "unique_character_ratio",
+      "mean_abs_shap": 0.005923710441628316
+    },
+    {
+      "feature": "nearest_anchor_distance",
+      "mean_abs_shap": 0.005803402274693781
+    },
+    {
+      "feature": "separator_ratio",
+      "mean_abs_shap": 0.005579916285235242
+    },
+    {
+      "feature": "token_count",
+      "mean_abs_shap": 0.0034636013458708703
+    },
+    {
+      "feature": "longest_token",
+      "mean_abs_shap": 0.0028162202547932225
+    },
+    {
+      "feature": "name_length",
+      "mean_abs_shap": 0.0027395278773596488
+    },
+    {
+      "feature": "hyphen_count",
+      "mean_abs_shap": 0.001767581095620585
+    },
+    {
+      "feature": "digit_ratio",
+      "mean_abs_shap": 0.0016193425257995386
+    },
+    {
+      "feature": "ecosystem_npm",
+      "mean_abs_shap": 0.0008579972027575877
+    },
+    {
+      "feature": "scope_present",
+      "mean_abs_shap": 0.0006088718502326174
+    },
+    {
+      "feature": "starts_py",
+      "mean_abs_shap": 0.0004828818986624128
+    },
+    {
+      "feature": "scope_length",
+      "mean_abs_shap": 0.00037193971738247456
+    },
+    {
+      "feature": "underscore_count",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "triple_repeat",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "ends_utils",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "examples": [
+    {
+      "ecosystem": "npm",
+      "name": "@upstash/qsatsh-cli",
+      "base": 0.49591562925168936,
+      "model_output": 0.4993931839800844,
+      "values": [
+        -0.004862927668909833,
+        -0.0026680005312300636,
+        0.000650306508759968,
+        -0.0026161260934713937,
+        -0.0011559505664990866,
+        0.0,
+        -0.00023007102936389856,
+        -0.0006579653336302727,
+        -0.009274876821109501,
+        0.023123864564240648,
+        -0.013725681694268133,
+        0.0,
+        0.0028361265485727927,
+        0.008441886890523165,
+        0.0005244638896328979,
+        0.0,
+        0.0010204089721810305,
+        0.00019774707106989808,
+        0.0018743488208201597
+      ],
+      "feature_values": [
+        10.0,
+        3.121928094887362,
+        0.0,
+        0.1,
+        1.0,
+        0.0,
+        2.0,
+        6.0,
+        0.9,
+        0.2,
+        0.0,
+        0.0,
+        8.0,
+        0.5222222222222221,
+        0.0,
+        0.0,
+        1.0,
+        8.0,
+        1.0
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mock-http-server",
+      "base": 0.49591562925168936,
+      "model_output": 0.5509832475046138,
+      "values": [
+        0.000654738015782641,
+        -0.015171899315191695,
+        0.0010283061074005673,
+        -0.011802198200257408,
+        -0.0005834256335219834,
+        0.0,
+        -0.012427611261045968,
+        -0.004297057721487363,
+        0.006015109559484699,
+        0.019071531753979798,
+        0.05607522631134998,
+        0.0,
+        0.0019150877114952891,
+        0.010853309977846948,
+        5.113914176035905e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0036853623496426735
+      ],
+      "feature_values": [
+        16.0,
+        3.5,
+        0.0,
+        0.125,
+        2.0,
+        0.0,
+        3.0,
+        6.0,
+        0.75,
+        0.1875,
+        1.0,
+        0.0,
+        12.0,
+        0.5083333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "1uml-sdk",
+      "base": 0.49591562925168936,
+      "model_output": 0.482722304072537,
+      "values": [
+        -0.0014055299745905359,
+        -0.003985045527770126,
+        0.0002151597655029036,
+        -0.005431695650713664,
+        -0.002673090929420141,
+        0.0,
+        -0.0005803966860185028,
+        0.003550620946498384,
+        -0.0033346980480928323,
+        0.03232121093151363,
+        -0.017267209338569955,
+        0.0,
+        9.665834659244865e-05,
+        -0.015499124821872101,
+        0.0006034865918991272,
+        0.0,
+        0.0,
+        0.0,
+        0.00019632930980151286
+      ],
+      "feature_values": [
+        8.0,
+        3.0,
+        0.125,
+        0.125,
+        1.0,
+        0.0,
+        2.0,
+        4.0,
+        1.0,
+        0.125,
+        0.0,
+        0.0,
+        5.0,
+        0.6583333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "interpretation": "Attributions explain the fitted synthetic naming model, not intent, actual hallucination or package safety"
+}

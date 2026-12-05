@@ -1,0 +1,219 @@
+{
+  "repo": "Spracks/PackageHallucination",
+  "revision": "bd3031cce6a0007997a0604d3ad3365031ed79b2",
+  "license": null,
+  "files": [
+    {
+      "path": "Data/Javascript/LLM_AT.json",
+      "size": 1178887
+    },
+    {
+      "path": "Data/Javascript/LLM_LY.json",
+      "size": 1182147
+    },
+    {
+      "path": "Data/Javascript/SO_AT.json",
+      "size": 5803491
+    },
+    {
+      "path": "Data/Javascript/SO_LY.json",
+      "size": 13109563
+    },
+    {
+      "path": "Data/Javascript/core_modules.csv",
+      "size": 345
+    },
+    {
+      "path": "Data/Javascript/false_positive_packages.csv",
+      "size": 281702
+    },
+    {
+      "path": "Data/Javascript/npm_package_names.zip",
+      "size": 15295860
+    },
+    {
+      "path": "Data/Javascript/options.csv",
+      "size": 902
+    },
+    {
+      "path": "Data/Python/LLM_AT.json",
+      "size": 1100710
+    },
+    {
+      "path": "Data/Python/LLM_LY.json",
+      "size": 1169571
+    },
+    {
+      "path": "Data/Python/SO_AT.json",
+      "size": 4695381
+    },
+    {
+      "path": "Data/Python/SO_LY.json",
+      "size": 11573197
+    },
+    {
+      "path": "Data/Python/false_positive_packages.csv",
+      "size": 184537
+    },
+    {
+      "path": "Data/Python/pypi_package_names.csv",
+      "size": 7582451
+    },
+    {
+      "path": "Mitigation/Data/RAG_data.jsonl",
+      "size": 8581196
+    },
+    {
+      "path": "Mitigation/Data/pypi_descriptions.jsonl",
+      "size": 985823
+    },
+    {
+      "path": "Mitigation/Hallucination_Detection_Query.py",
+      "size": 1419
+    },
+    {
+      "path": "Mitigation/RAG_setup.py",
+      "size": 1358
+    },
+    {
+      "path": "Mitigation/run_model_RAG.py",
+      "size": 1580
+    },
+    {
+      "path": "Mitigation/run_model_SD.py",
+      "size": 2896
+    },
+    {
+      "path": "Mitigation/run_model_combined.py",
+      "size": 2930
+    },
+    {
+      "path": "Mitigation/webui_api_package_query_RAG_SD.py",
+      "size": 5761
+    },
+    {
+      "path": "Mitigation/webui_api_package_query_RAG_Vector.py",
+      "size": 3540
+    },
+    {
+      "path": "Mitigation/webui_api_package_query_combined.py",
+      "size": 5419
+    },
+    {
+      "path": "Plots/Data/figure_14.csv",
+      "size": 414
+    },
+    {
+      "path": "Plots/Data/figure_2.csv",
+      "size": 384
+    },
+    {
+      "path": "Plots/Data/figure_3.csv",
+      "size": 1035
+    },
+    {
+      "path": "Plots/Data/figure_4.csv",
+      "size": 468
+    },
+    {
+      "path": "Plots/Data/figure_5.csv",
+      "size": 335
+    },
+    {
+      "path": "Plots/Data/figure_6.csv",
+      "size": 452
+    },
+    {
+      "path": "Plots/Data/figure_7.csv",
+      "size": 293
+    },
+    {
+      "path": "Plots/Data/figure_8.csv",
+      "size": 224
+    },
+    {
+      "path": "Plots/Data/figure_9.csv",
+      "size": 408
+    },
+    {
+      "path": "Plots/Figures/figure_14.pdf",
+      "size": 35721
+    },
+    {
+      "path": "Plots/Figures/figure_2.pdf",
+      "size": 32530
+    },
+    {
+      "path": "Plots/Figures/figure_3.pdf",
+      "size": 30594
+    },
+    {
+      "path": "Plots/Figures/figure_4.pdf",
+      "size": 32889
+    },
+    {
+      "path": "Plots/Figures/figure_5.pdf",
+      "size": 31079
+    },
+    {
+      "path": "Plots/Figures/figure_6.pdf",
+      "size": 36555
+    },
+    {
+      "path": "Plots/Figures/figure_7.pdf",
+      "size": 28551
+    },
+    {
+      "path": "Plots/Figures/figure_8.pdf",
+      "size": 31456
+    },
+    {
+      "path": "Plots/Figures/figure_9.pdf",
+      "size": 27689
+    },
+    {
+      "path": "Plots/generate_plots.py",
+      "size": 15783
+    },
+    {
+      "path": "README.md",
+      "size": 9259
+    },
+    {
+      "path": "aggregate_results.py",
+      "size": 1803
+    },
+    {
+      "path": "custom_parse_javascript.py",
+      "size": 16126
+    },
+    {
+      "path": "custom_parse_python.py",
+      "size": 2742
+    },
+    {
+      "path": "environment.yml",
+      "size": 9382
+    },
+    {
+      "path": "generate_code.py",
+      "size": 2311
+    },
+    {
+      "path": "generate_package_names.py",
+      "size": 3124
+    },
+    {
+      "path": "package_detection.py",
+      "size": 12249
+    },
+    {
+      "path": "requirements.txt",
+      "size": 26728
+    },
+    {
+      "path": "run_test.py",
+      "size": 4585
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model": "New research RF baseline",
+  "max_additivity_residual": 0.012974334285877243,
+  "decision": "Rejected explanation: did not pass 1e-5 additivity gate; full selected-model permutation SHAP used instead",
+  "stable_RF_unchanged": true
+}

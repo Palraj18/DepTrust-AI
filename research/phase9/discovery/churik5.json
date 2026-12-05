@@ -1,0 +1,293 @@
+{
+  "repo": "churik5/slopsquatting-revalidation-2026",
+  "revision": "5ce38748c480ebae81a2598fd1d06138a493ae5d",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1075
+    },
+    {
+      "path": "PREREG-deviations.md",
+      "size": 7198
+    },
+    {
+      "path": "PREREG.md",
+      "size": 10493
+    },
+    {
+      "path": "README.md",
+      "size": 5575
+    },
+    {
+      "path": "githooks/pre-commit",
+      "size": 938
+    },
+    {
+      "path": "reports/diff_v3_vs_new.md",
+      "size": 6980
+    },
+    {
+      "path": "reports/figures/.gitkeep",
+      "size": 0
+    },
+    {
+      "path": "reports/npm_placeholders.md",
+      "size": 2851
+    },
+    {
+      "path": "reports/numbers.json",
+      "size": 217441
+    },
+    {
+      "path": "reports/prereg_baseline.json",
+      "size": 21697
+    },
+    {
+      "path": "reports/prereg_baseline.md",
+      "size": 9875
+    },
+    {
+      "path": "reports/round1_summary.json",
+      "size": 4527
+    },
+    {
+      "path": "reports/round2_summary.json",
+      "size": 3726
+    },
+    {
+      "path": "reports/t0.json",
+      "size": 383
+    },
+    {
+      "path": "reports/task1_report.md",
+      "size": 20127
+    },
+    {
+      "path": "reports/task2_report.md",
+      "size": 8699
+    },
+    {
+      "path": "reports/v4/figure2_rates.png",
+      "size": 97455
+    },
+    {
+      "path": "reports/v4/figure3_jaccard.png",
+      "size": 185742
+    },
+    {
+      "path": "reports/v4/tables.md",
+      "size": 18689
+    },
+    {
+      "path": "reports/v4/v4_numbers.json",
+      "size": 5511
+    },
+    {
+      "path": "requirements.txt",
+      "size": 920
+    },
+    {
+      "path": "scripts/backfill_prompt_text.py",
+      "size": 1632
+    },
+    {
+      "path": "scripts/extract_imports_offline.py",
+      "size": 2066
+    },
+    {
+      "path": "scripts/fetch_arxiv_history.py",
+      "size": 1577
+    },
+    {
+      "path": "scripts/fetch_master_lists.py",
+      "size": 11892
+    },
+    {
+      "path": "scripts/final_table.py",
+      "size": 6672
+    },
+    {
+      "path": "scripts/gen_sql_filter.py",
+      "size": 1171
+    },
+    {
+      "path": "scripts/make_diff_report.py",
+      "size": 15211
+    },
+    {
+      "path": "scripts/make_erratum.py",
+      "size": 4666
+    },
+    {
+      "path": "scripts/npm_placeholders.py",
+      "size": 14945
+    },
+    {
+      "path": "scripts/preliminary_rates.py",
+      "size": 4426
+    },
+    {
+      "path": "scripts/prereg_baseline.py",
+      "size": 36161
+    },
+    {
+      "path": "scripts/rebuild_validations.py",
+      "size": 7540
+    },
+    {
+      "path": "scripts/recompute_all.py",
+      "size": 18126
+    },
+    {
+      "path": "scripts/registry_check.py",
+      "size": 28564
+    },
+    {
+      "path": "scripts/run_p0_3.py",
+      "size": 6327
+    },
+    {
+      "path": "scripts/static_check.py",
+      "size": 6037
+    },
+    {
+      "path": "scripts/task1_analysis.py",
+      "size": 52310
+    },
+    {
+      "path": "scripts/task2_analysis.py",
+      "size": 35858
+    },
+    {
+      "path": "scripts/v4_tables.py",
+      "size": 52497
+    },
+    {
+      "path": "scripts/watch_batches.py",
+      "size": 3385
+    },
+    {
+      "path": "src/slop_bench/__init__.py",
+      "size": 105
+    },
+    {
+      "path": "src/slop_bench/batch.py",
+      "size": 13300
+    },
+    {
+      "path": "src/slop_bench/budget.py",
+      "size": 3630
+    },
+    {
+      "path": "src/slop_bench/config.py",
+      "size": 10088
+    },
+    {
+      "path": "src/slop_bench/db.py",
+      "size": 3386
+    },
+    {
+      "path": "src/slop_bench/extractors/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "src/slop_bench/extractors/js_extract.py",
+      "size": 2891
+    },
+    {
+      "path": "src/slop_bench/extractors/python_extract.py",
+      "size": 5521
+    },
+    {
+      "path": "src/slop_bench/heuristics.py",
+      "size": 3666
+    },
+    {
+      "path": "src/slop_bench/noise_filter.py",
+      "size": 7553
+    },
+    {
+      "path": "src/slop_bench/orchestrator.py",
+      "size": 6593
+    },
+    {
+      "path": "src/slop_bench/persistence.py",
+      "size": 151
+    },
+    {
+      "path": "src/slop_bench/prompts.py",
+      "size": 2285
+    },
+    {
+      "path": "src/slop_bench/run_experiment.py",
+      "size": 9766
+    },
+    {
+      "path": "src/slop_bench/spot_check.py",
+      "size": 6376
+    },
+    {
+      "path": "src/slop_bench/validators/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "src/slop_bench/validators/npm.py",
+      "size": 2505
+    },
+    {
+      "path": "src/slop_bench/validators/pypi.py",
+      "size": 2422
+    },
+    {
+      "path": "tests/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "tests/test_budget.py",
+      "size": 1619
+    },
+    {
+      "path": "tests/test_config.py",
+      "size": 1582
+    },
+    {
+      "path": "tests/test_extractors.py",
+      "size": 2896
+    },
+    {
+      "path": "tests/test_heuristics.py",
+      "size": 3667
+    },
+    {
+      "path": "tests/test_noise_filter.py",
+      "size": 5580
+    },
+    {
+      "path": "tests/test_prereg_baseline.py",
+      "size": 5012
+    },
+    {
+      "path": "tests/test_prompts.py",
+      "size": 977
+    },
+    {
+      "path": "tests/test_registry_check.py",
+      "size": 5542
+    },
+    {
+      "path": "tests/test_task1_analysis.py",
+      "size": 3832
+    },
+    {
+      "path": "tests/test_validators.py",
+      "size": 1095
+    }
+  ]
+}

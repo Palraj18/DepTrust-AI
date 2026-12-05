@@ -1,0 +1,9 @@
+{
+  "requested_range": "bytes=-65557",
+  "bytes_read": 65557,
+  "full_archive_downloaded": false,
+  "status": 206,
+  "content_range": "bytes 9934737209-9934802765/9934802766",
+  "content_length": "65557",
+  "accept_ranges": "bytes"
+}

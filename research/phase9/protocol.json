@@ -1,0 +1,43 @@
+{
+  "version": "phase9-reported-package-v1",
+  "created_before_training": true,
+  "target": "Dataset reported-malicious versus presumed-benign package-version membership; not hallucination or overall safety",
+  "seed": 9001,
+  "max_threads": 1,
+  "max_seconds": 900,
+  "features": [
+    "fixed existing 33 naming features",
+    "publication-time pit_n_prior_releases,pit_days_since_first,pit_days_since_prev,pit_releases_30d,pit_releases_365d,pit_median_gap_days,pit_std_gap_days,pit_n_dependencies,pit_n_maintainers,pit_description_len,pit_has_repository,pit_has_homepage,pit_has_license"
+  ],
+  "excluded": [
+    "cur_*",
+    "vman_*",
+    "package identity",
+    "version",
+    "maintainer identity",
+    "label",
+    "canon",
+    "group_id",
+    "source report IDs",
+    "future metadata"
+  ],
+  "selection": "2-fold grouped CV balanced accuracy; fixed bounded configurations, validation-only threshold and calibration choices; test never selects a model",
+  "models": [
+    "Logistic Regression",
+    "Random Forest",
+    "Extra Trees",
+    "Linear SVM",
+    "XGBoost",
+    "LightGBM",
+    "character-ngram LR",
+    "naming-only LR",
+    "hybrid character+metadata LR"
+  ],
+  "promotion": "Research-only separate target; cannot replace active synthetic naming model regardless of accuracy",
+  "temporal": "Audit group/publisher/family-disjoint supplied partitions; add purged time holdout if both classes and sufficient groups survive",
+  "limitations": [
+    "Presumed benign is absence of a report, not verified safety",
+    "Source reconstruction and cohort selection are not independently reproduced",
+    "No execution or package code acquisition"
+  ]
+}
