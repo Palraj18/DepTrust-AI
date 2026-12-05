@@ -1,0 +1,225 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/job-ux.spec.js",
+      "e2e/job-ux-monitoring.spec.js",
+      "--grep",
+      "actual SHAP jobs|real inference and SHAP"
+    ],
+    "configFile": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/test-results/job-ux-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results\\job-ux-final",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "channel": "msedge",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "reducedMotion": "reduce"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../docs/test-results/job-ux-completion-browser.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "job-ux-monitoring.spec.js",
+      "file": "job-ux-monitoring.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real inference and SHAP outcomes are scraped and render in the protected Grafana dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5057,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T07:07:57.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbe35d6b3a48df7e1bff-1320394cfc60d716781d",
+          "file": "job-ux-monitoring.spec.js",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "job-ux.spec.js",
+      "file": "job-ux.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "actual SHAP jobs: fresh and cache reuse, interactive private explanation, JSON and responsive controls",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26475,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at noOverflow (C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js:28:125)\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js:115:60",
+                    "location": {
+                      "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js",
+                      "column": 125,
+                      "line": 28
+                    },
+                    "snippet": " \u001b[90m 26 |\u001b[39m }\n \u001b[90m 27 |\u001b[39m \u001b[36mconst\u001b[39m panel \u001b[33m=\u001b[39m (page) \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'region'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Job details'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 28 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m noOverflow(page) { expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth \u001b[33m+\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 29 |\u001b[39m\n \u001b[90m 30 |\u001b[39m test(\u001b[32m'real durable state details, focus, filtering, cancellation and retry'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 31 |\u001b[39m   test\u001b[33m.\u001b[39msetTimeout(\u001b[35m180000\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js",
+                        "column": 125,
+                        "line": 28
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  26 | }\n  27 | const panel = (page) => page.getByRole('region', { name: 'Job details', exact: true });\n> 28 | async function noOverflow(page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true); }\n     |                                                                                                                             ^\n  29 |\n  30 | test('real durable state details, focus, filtering, cancellation and retry', async ({ page }) => {\n  31 |   test.setTimeout(180000);\n    at noOverflow (C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js:28:125)\n    at C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js:115:60"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T07:08:03.589Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\test-results\\job-ux-final\\job-ux-actual-SHAP-jobs-fr-66ae7-SON-and-responsive-controls\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Gautam\\OneDrive\\Desktop\\MCA Practicals\\Mini Project\\DepTrust-AI\\frontend\\e2e\\job-ux.spec.js",
+                    "column": 125,
+                    "line": 28
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fd0e788e4275d8d27b84-72e31ddc3ca08cbd0c81",
+          "file": "job-ux.spec.js",
+          "line": 75,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T07:07:56.070Z",
+    "duration": 34449.199,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

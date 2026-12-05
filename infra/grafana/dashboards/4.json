@@ -2,7 +2,7 @@
   "uid": "deptrust-4",
   "title": "DepTrust - Machine learning",
   "schemaVersion": 41,
-  "version": 1,
+  "version": 2,
   "refresh": "15s",
   "time": {
     "from": "now-1h",
@@ -15,7 +15,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "Inference and SHAP duration",
+      "title": "Mean assessment call duration since process start (seconds)",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -29,10 +29,18 @@
       },
       "targets": [
         {
-          "expr": "sum by (operation)(rate(deptrust_ml_duration_seconds_sum[5m])) / clamp_min(sum by (operation)(rate(deptrust_ml_duration_seconds_count[5m])),0.001)",
-          "refId": "A"
+          "expr": "sum by (operation,outcome)(deptrust_ml_call_duration_seconds_sum) / (sum by (operation,outcome)(deptrust_ml_call_duration_seconds_count) > 0)",
+          "refId": "A",
+          "legendFormat": "{{operation}} / {{outcome}}"
         }
-      ]
+      ],
+      "description": "Actual observed call wall time, including dispatch. Computed, in-process cache and Redis cache outcomes are separate. With no matching observations the panel remains empty; counters reset on process restart.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
     },
     {
       "id": 10,
@@ -52,6 +60,29 @@
         {
           "expr": "deptrust_model_available",
           "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Observed assessment calls since process start",
+      "description": "No samples are fabricated before real work. A cache outcome reuses model output; it is not fresh SHAP computation.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "deptrust-prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(operation,outcome)(deptrust_ml_requests_total)",
+          "legendFormat": "{{operation}} / {{outcome}}"
         }
       ]
     }

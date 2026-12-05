@@ -9,10 +9,11 @@ from redis.exceptions import RedisError
 from starlette.concurrency import run_in_threadpool
 
 from ..ml.routes import NamingOutput
-from .metrics import CACHE, ML_TIME, SERVICE
+from .metrics import CACHE, SERVICE, observe_ml
 
 
 async def public_prediction(cache, model, item):
+    start = perf_counter()
     dep = item.dependency
     identity = json.dumps(
         [model.metadata, dep.ecosystem.value, dep.name], sort_keys=True
@@ -40,12 +41,23 @@ async def public_prediction(cache, model, item):
                 ):
                     value["cache_hit"] = True
                     CACHE.labels(SERVICE, "ml_hit").inc()
+                    observe_ml(
+                        "inference",
+                        perf_counter() - start,
+                        value,
+                        outcome="redis_cache",
+                    )
                     return value
         except (RedisError, ValueError, TypeError, ValidationError):
             CACHE.labels(SERVICE, "unavailable").inc()
-    start = perf_counter()
-    value = await run_in_threadpool(model.predict, dep.ecosystem.value, dep.name, False)
-    ML_TIME.labels(SERVICE, "inference").observe(perf_counter() - start)
+    try:
+        value = await run_in_threadpool(
+            model.predict, dep.ecosystem.value, dep.name, False
+        )
+    except Exception:
+        observe_ml("inference", perf_counter() - start, outcome="error")
+        raise
+    observe_ml("inference", perf_counter() - start, value)
     if client and value.get("available") and value.get("shap") is None:
         try:
             raw = NamingOutput.model_validate(value).model_dump_json()

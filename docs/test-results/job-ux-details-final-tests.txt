@@ -1,0 +1,7 @@
+RUN  v5.1.2 C:/Users/Gautam/OneDrive/Desktop/MCA Practicals/Mini Project/DepTrust-AI/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:38:23
+   Duration  11.31s (environment 42%, tests 34%, import 14%, setup 6%, transform 4%)

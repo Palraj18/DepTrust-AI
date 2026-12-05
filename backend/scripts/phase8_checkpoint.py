@@ -14,7 +14,7 @@ from backend.app.config import ROOT, Settings
 
 
 def main(checkpoint_name="integration", phase="8"):
-    if phase not in {"8", "8-1"}:
+    if phase not in {"8", "8-1", "8-1-job-ux"}:
         raise ValueError("Unknown recovery checkpoint phase")
     if checkpoint_name not in {"integration", "recovery-tested", "completed"}:
         raise ValueError("Choose a known Phase 8 checkpoint name")
@@ -132,6 +132,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--name", choices=["integration", "recovery-tested", "completed"], default="integration"
     )
-    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    parser.add_argument("--phase", choices=["8", "8-1", "8-1-job-ux"], default="8")
     args = parser.parse_args()
     main(args.name, args.phase)

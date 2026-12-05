@@ -1,0 +1,166 @@
+[
+  {
+    "expr": "sum by(service,operation,outcome)(deptrust_ml_requests_total)",
+    "result": [
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "computed",
+          "service": "api"
+        },
+        "value": [
+          1796454781.584,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "memory_cache",
+          "service": "api"
+        },
+        "value": [
+          1796454781.584,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "computed",
+          "service": "api"
+        },
+        "value": [
+          1796454781.584,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "memory_cache",
+          "service": "api"
+        },
+        "value": [
+          1796454781.584,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "computed",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.584,
+          "3"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "computed",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.584,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "memory_cache",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.584,
+          "1"
+        ]
+      }
+    ]
+  },
+  {
+    "expr": "sum by(service,operation,outcome)(deptrust_ml_call_duration_seconds_sum) / (sum by(service,operation,outcome)(deptrust_ml_call_duration_seconds_count) > 0)",
+    "result": [
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "computed",
+          "service": "api"
+        },
+        "value": [
+          1796454781.592,
+          "0.010016853999331943"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "memory_cache",
+          "service": "api"
+        },
+        "value": [
+          1796454781.592,
+          "0.0003835059997072676"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "computed",
+          "service": "api"
+        },
+        "value": [
+          1796454781.592,
+          "0.009011813000142865"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "memory_cache",
+          "service": "api"
+        },
+        "value": [
+          1796454781.592,
+          "0.0004979570003342815"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "inference",
+          "outcome": "computed",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.592,
+          "0.021622415667176636"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "computed",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.592,
+          "0.018919029500466422"
+        ]
+      },
+      {
+        "metric": {
+          "operation": "shap",
+          "outcome": "memory_cache",
+          "service": "worker"
+        },
+        "value": [
+          1796454781.592,
+          "0.0008120920010696864"
+        ]
+      }
+    ]
+  }
+]

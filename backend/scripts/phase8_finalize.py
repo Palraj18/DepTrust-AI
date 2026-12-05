@@ -13,7 +13,7 @@ from backend.app.jobs.storage import InputStore, is_link
 
 
 def main(phase="8"):
-    if phase not in {"8", "8-1"}:
+    if phase not in {"8", "8-1", "8-1-job-ux"}:
         raise ValueError("Unknown cleanup phase")
     settings = Settings()
     fixture_path = ROOT / "backend/.phase4-test-accounts.json"
@@ -126,7 +126,7 @@ def main(phase="8"):
             "Fixture work is still active; finish or cancel it before cleanup"
         )
 
-        if phase == "8-1":
+        if phase in {"8-1", "8-1-job-ux"}:
             # Cleanup authorization covers only the positively identified fixtures.
             # Preserve every audit record whose actor is not one of those accounts.
             before_audit = remote.get(
@@ -265,5 +265,5 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--phase", choices=["8", "8-1"], default="8")
+    parser.add_argument("--phase", choices=["8", "8-1", "8-1-job-ux"], default="8")
     main(parser.parse_args().phase)

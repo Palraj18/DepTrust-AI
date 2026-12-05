@@ -67,6 +67,34 @@ ML_TIME = Histogram(
     ["service", "operation"],
     registry=registry,
 )
+ML_REQUESTS = Counter(
+    "deptrust_ml_requests_total",
+    "Assessment calls separated into fresh computation, cache reuse and failure",
+    ["service", "operation", "outcome"],
+    registry=registry,
+)
+ML_CALL_TIME = Histogram(
+    "deptrust_ml_call_duration_seconds",
+    "Assessment call wall time, including dispatch and cache access, by outcome",
+    ["service", "operation", "outcome"],
+    registry=registry,
+)
+
+
+def observe_ml(operation, elapsed, value=None, *, outcome=None):
+    if outcome is None:
+        outcome = (
+            "unavailable"
+            if not value or not value.get("available")
+            else "memory_cache"
+            if value.get("cache_hit")
+            else "computed"
+        )
+    ML_TIME.labels(SERVICE, operation).observe(elapsed)
+    ML_REQUESTS.labels(SERVICE, operation, outcome).inc()
+    ML_CALL_TIME.labels(SERVICE, operation, outcome).observe(elapsed)
+
+
 RSS = Gauge(
     "deptrust_process_memory_bytes",
     "Actual process RSS",

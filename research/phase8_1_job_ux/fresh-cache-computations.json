@@ -1,0 +1,22 @@
+[
+  {
+    "operation": "inference",
+    "cache_hit": false,
+    "processing_ms": 9.539386000142258
+  },
+  {
+    "operation": "inference",
+    "cache_hit": true,
+    "processing_ms": 0.05790900013380451
+  },
+  {
+    "operation": "shap",
+    "cache_hit": false,
+    "processing_ms": 8.427407000453968
+  },
+  {
+    "operation": "shap",
+    "cache_hit": true,
+    "processing_ms": 0.14977599948906573
+  }
+]

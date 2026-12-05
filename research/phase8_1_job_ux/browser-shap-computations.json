@@ -1,0 +1,14 @@
+[
+  {
+    "job": "fd07baed-30b0-43e5-b96c-770f3f583629",
+    "cache_hit": false,
+    "contributions": 19,
+    "additivity_error": 4.3535108851244786e-10
+  },
+  {
+    "job": "643af940-1889-4e9b-a43d-f0eb9b8bc2aa",
+    "cache_hit": true,
+    "contributions": 19,
+    "additivity_error": 4.3535108851244786e-10
+  }
+]

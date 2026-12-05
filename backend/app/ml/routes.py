@@ -147,17 +147,24 @@ async def assess(body, user, explanation, provider=get_model):
         )
     queue.append(now)
     async with capacity:
-        from backend.app.operations.metrics import ML_TIME, SERVICE
+        from backend.app.operations.metrics import observe_ml
 
         started = monotonic()
         try:
-            return await run_in_threadpool(
+            result = await run_in_threadpool(
                 lambda: provider().predict(body.ecosystem, body.name, explanation)
             )
-        finally:
-            ML_TIME.labels(SERVICE, "shap" if explanation else "inference").observe(
-                monotonic() - started
+        except Exception:
+            observe_ml(
+                "shap" if explanation else "inference",
+                monotonic() - started,
+                outcome="error",
             )
+            raise
+        observe_ml(
+            "shap" if explanation else "inference", monotonic() - started, result
+        )
+        return result
 
 
 @router.post("/predict", response_model=NamingOutput)

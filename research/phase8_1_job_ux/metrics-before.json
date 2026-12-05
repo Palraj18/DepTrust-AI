@@ -1,0 +1,82 @@
+{
+  "old_five_minute_chart": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "operation": "inference"
+          },
+          "value": [
+            1796453249.47,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap"
+          },
+          "value": [
+            1796453249.47,
+            "0"
+          ]
+        }
+      ]
+    }
+  },
+  "recorded_observations": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "operation": "inference",
+            "service": "api"
+          },
+          "value": [
+            1796453249.497,
+            "2"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap",
+            "service": "worker"
+          },
+          "value": [
+            1796453249.497,
+            "2"
+          ]
+        }
+      ]
+    }
+  },
+  "cumulative_mean": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "operation": "inference"
+          },
+          "value": [
+            1796453249.503,
+            "0.0083422210000208"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap"
+          },
+          "value": [
+            1796453249.503,
+            "0.014118443499683053"
+          ]
+        }
+      ]
+    }
+  }
+}

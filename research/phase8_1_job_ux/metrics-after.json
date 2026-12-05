@@ -1,0 +1,125 @@
+{
+  "targets": [
+    {
+      "labels": {
+        "instance": "backend:8000",
+        "job": "deptrust-api"
+      },
+      "health": "up"
+    },
+    {
+      "labels": {
+        "instance": "worker:9101",
+        "job": "deptrust-worker"
+      },
+      "health": "up"
+    }
+  ],
+  "queries": [
+    {
+      "expr": "sum by (operation,outcome)(deptrust_ml_call_duration_seconds_sum) / (sum by (operation,outcome)(deptrust_ml_call_duration_seconds_count) > 0)",
+      "result": [
+        {
+          "metric": {
+            "operation": "inference",
+            "outcome": "computed"
+          },
+          "value": [
+            1796454479.025,
+            "0.009621887999855971"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "inference",
+            "outcome": "memory_cache"
+          },
+          "value": [
+            1796454479.025,
+            "0.0003835059997072676"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap",
+            "outcome": "computed"
+          },
+          "value": [
+            1796454479.025,
+            "0.009011813000142865"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap",
+            "outcome": "memory_cache"
+          },
+          "value": [
+            1796454479.025,
+            "0.0004979570003342815"
+          ]
+        }
+      ]
+    },
+    {
+      "expr": "sum by(service,operation,outcome)(deptrust_ml_requests_total)",
+      "result": [
+        {
+          "metric": {
+            "operation": "inference",
+            "outcome": "computed",
+            "service": "api"
+          },
+          "value": [
+            1796454479.074,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "inference",
+            "outcome": "memory_cache",
+            "service": "api"
+          },
+          "value": [
+            1796454479.074,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap",
+            "outcome": "computed",
+            "service": "api"
+          },
+          "value": [
+            1796454479.074,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "shap",
+            "outcome": "memory_cache",
+            "service": "api"
+          },
+          "value": [
+            1796454479.074,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "operation": "inference",
+            "outcome": "computed",
+            "service": "worker"
+          },
+          "value": [
+            1796454479.074,
+            "1"
+          ]
+        }
+      ]
+    }
+  ]
+}
