@@ -1,0 +1,126 @@
+{
+  "status": "research_preview_only",
+  "target": "Source-cohort malicious-label membership vs presumed benign",
+  "ecosystem": "PyPI",
+  "selected": "Static Extra Trees",
+  "baseline_phase9_naming_LR": {
+    "n": 201,
+    "accuracy": 0.8507462686567164,
+    "balanced_accuracy": 0.5161290322580645,
+    "precision": 1.0,
+    "recall": 0.03225806451612903,
+    "f1": 0.0625,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.967741935483871,
+    "confusion_matrix": [
+      [
+        170,
+        0
+      ],
+      [
+        30,
+        1
+      ]
+    ],
+    "roc_auc": 0.5351043643263756,
+    "pr_auc_average_precision": 0.30691427555305295,
+    "brier_score": 0.14330451918009368,
+    "threshold": 0.5,
+    "coverage_outside_abstention_band": 1.0
+  },
+  "candidates": [
+    {
+      "model": "Naming LR C=0.3",
+      "metrics": {
+        "n": 201,
+        "accuracy": 0.7611940298507462,
+        "balanced_accuracy": 0.7665085388994307,
+        "precision": 0.36923076923076925,
+        "recall": 0.7741935483870968,
+        "f1": 0.5,
+        "false_positive_rate": 0.2411764705882353,
+        "false_negative_rate": 0.22580645161290322,
+        "confusion_matrix": [
+          [
+            129,
+            41
+          ],
+          [
+            7,
+            24
+          ]
+        ],
+        "roc_auc": 0.8388994307400379,
+        "pr_auc_average_precision": 0.4181678995548591,
+        "brier_score": 0.1619415983709229,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.835820895522388
+      }
+    },
+    {
+      "model": "Naming LR C=1.0",
+      "metrics": {
+        "n": 201,
+        "accuracy": 0.7611940298507462,
+        "balanced_accuracy": 0.7665085388994307,
+        "precision": 0.36923076923076925,
+        "recall": 0.7741935483870968,
+        "f1": 0.5,
+        "false_positive_rate": 0.2411764705882353,
+        "false_negative_rate": 0.22580645161290322,
+        "confusion_matrix": [
+          [
+            129,
+            41
+          ],
+          [
+            7,
+            24
+          ]
+        ],
+        "roc_auc": 0.8383301707779885,
+        "pr_auc_average_precision": 0.41808102717381523,
+        "brier_score": 0.1618328254803242,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.8507462686567164
+      }
+    },
+    {
+      "model": "Static Extra Trees",
+      "metrics": {
+        "n": 201,
+        "accuracy": 0.9502487562189055,
+        "balanced_accuracy": 0.8650853889943074,
+        "precision": 0.92,
+        "recall": 0.7419354838709677,
+        "f1": 0.8214285714285714,
+        "false_positive_rate": 0.011764705882352941,
+        "false_negative_rate": 0.25806451612903225,
+        "confusion_matrix": [
+          [
+            168,
+            2
+          ],
+          [
+            8,
+            23
+          ]
+        ],
+        "roc_auc": 0.9742884250474383,
+        "pr_auc_average_precision": 0.9036713133343216,
+        "brier_score": 0.0662033861162746,
+        "threshold": 0.5,
+        "coverage_outside_abstention_band": 0.9303482587064676
+      }
+    }
+  ],
+  "new_models_trained": 3,
+  "elapsed_seconds": 4.545304799998121,
+  "activation": false,
+  "limitations": [
+    "Provider static features lack compatible publication-time contract for Phase9 metadata LR",
+    "Remaining source and semantic-template bias",
+    "No verified safe labels or full independent label adjudication",
+    "No scan-time static-feature extraction integration"
+  ]
+}

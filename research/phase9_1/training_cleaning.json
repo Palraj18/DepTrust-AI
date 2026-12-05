@@ -1,0 +1,12 @@
+{
+  "raw": 9723,
+  "invalid_identities": [
+    "cloud client",
+    "pip install haxorsiambomber",
+    "pirate balls",
+    "requ\u0435sts"
+  ],
+  "conflicting_label_names_excluded": [],
+  "canonical_rows": 9683,
+  "duplicates_removed": 36
+}

@@ -1,0 +1,20 @@
+{
+  "base_checkpoint": "9b851f9",
+  "seed": 9101,
+  "target": "Source-labelled reported-malicious vs presumed-benign package cohort; not hallucination, naming-origin or safety probability",
+  "holdout_policy": "Existing Phase9 test remains untouched by tuning; acquire fresh PyPI and npm holdouts only after freezing candidate configurations, grouping and overlap rules",
+  "pypi_configs": [
+    "naming LR C=0.3 balanced",
+    "naming LR C=1 balanced",
+    "static Extra Trees depth6 balanced, 64 trees"
+  ],
+  "max_cv_folds": 3,
+  "max_threads": 1,
+  "selection": "Training-only grouped CV balanced accuracy; use separate training-only OOF calibration and threshold fitting only if sufficient positive groups; otherwise no calibration fitting",
+  "grouping": "Union canonical names, prefix families, supplied typo families and identical/rounded provided feature profiles; drop train/test overlapping groups before scoring",
+  "baseline": "Frozen Phase9 Naming-only LR on identical fresh names; Phase9 metadata LR has unavailable input contract and must not receive zero-filled features",
+  "activation": "Research preview only; no independent matched publication-time dataset and no compatible scan-time static-feature extractor",
+  "temporal": "Do not infer timestamp/label time from package-name-only static vectors; no temporal claim without matched reliable timestamps",
+  "npm_fixed_configuration": "Naming LR C=1 balanced, same fixed 33-feature naming representation; fit old npm training rows once, score a fresh cross-source holdout once after overlap filtering; no calibration or threshold tuning",
+  "calibration_decision": "No post-holdout fitting: raw fixed 0.5 threshold. Audit Brier/ECE and uncertainty descriptively only."
+}

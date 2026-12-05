@@ -1,0 +1,329 @@
+{
+  "class_counts": [
+    {
+      "ecosystem": "PyPI",
+      "split": "calibration",
+      "label": 0,
+      "rows": 370
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "calibration",
+      "label": 1,
+      "rows": 52
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "test",
+      "label": 0,
+      "rows": 86
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "test",
+      "label": 1,
+      "rows": 7
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "train",
+      "label": 0,
+      "rows": 244
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "train",
+      "label": 1,
+      "rows": 9
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "validation",
+      "label": 0,
+      "rows": 46
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "validation",
+      "label": 1,
+      "rows": 11
+    },
+    {
+      "ecosystem": "npm",
+      "split": "calibration",
+      "label": 0,
+      "rows": 34
+    },
+    {
+      "ecosystem": "npm",
+      "split": "calibration",
+      "label": 1,
+      "rows": 85
+    },
+    {
+      "ecosystem": "npm",
+      "split": "test",
+      "label": 0,
+      "rows": 93
+    },
+    {
+      "ecosystem": "npm",
+      "split": "test",
+      "label": 1,
+      "rows": 318
+    },
+    {
+      "ecosystem": "npm",
+      "split": "train",
+      "label": 0,
+      "rows": 260
+    },
+    {
+      "ecosystem": "npm",
+      "split": "train",
+      "label": 1,
+      "rows": 1540
+    },
+    {
+      "ecosystem": "npm",
+      "split": "validation",
+      "label": 0,
+      "rows": 26
+    },
+    {
+      "ecosystem": "npm",
+      "split": "validation",
+      "label": 1,
+      "rows": 149
+    }
+  ],
+  "pypi_positive_groups": {
+    "train": 6,
+    "calibration": 2,
+    "validation": 4,
+    "test": 4
+  },
+  "features": {
+    "pypi": {
+      "pit_n_prior_releases": {
+        "nonzero_fraction": 0.6496969696969697,
+        "distinct_values": 102,
+        "median_by_label": {
+          "0": 2.0,
+          "1": 4.0
+        }
+      },
+      "pit_days_since_first": {
+        "nonzero_fraction": 0.6496969696969697,
+        "distinct_values": 537,
+        "median_by_label": {
+          "0": 1.1790986481655095,
+          "1": 0.6692158904976852
+        }
+      },
+      "pit_days_since_prev": {
+        "nonzero_fraction": 0.6496969696969697,
+        "distinct_values": 537,
+        "median_by_label": {
+          "0": 0.07000413966435184,
+          "1": 0.007398101574074
+        }
+      },
+      "pit_releases_30d": {
+        "nonzero_fraction": 0.44,
+        "distinct_values": 27,
+        "median_by_label": {
+          "0": 0.0,
+          "1": 3.0
+        }
+      },
+      "pit_releases_365d": {
+        "nonzero_fraction": 0.5793939393939394,
+        "distinct_values": 53,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 4.0
+        }
+      },
+      "pit_median_gap_days": {
+        "nonzero_fraction": 0.526060606060606,
+        "distinct_values": 429,
+        "median_by_label": {
+          "0": 0.0022045386534322,
+          "1": 0.0048243783110821
+        }
+      },
+      "pit_std_gap_days": {
+        "nonzero_fraction": 0.46545454545454545,
+        "distinct_values": 385,
+        "median_by_label": {
+          "0": 0.0,
+          "1": 0.021430874681643
+        }
+      },
+      "pit_n_dependencies": {
+        "nonzero_fraction": 0.7151515151515152,
+        "distinct_values": 42,
+        "median_by_label": {
+          "0": 2.0,
+          "1": 1.0
+        }
+      },
+      "pit_n_maintainers": {
+        "nonzero_fraction": 0.6290909090909091,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 0.0
+        }
+      },
+      "pit_description_len": {
+        "nonzero_fraction": 0.9490909090909091,
+        "distinct_values": 144,
+        "median_by_label": {
+          "0": 50.0,
+          "1": 37.0
+        }
+      },
+      "pit_has_repository": {
+        "nonzero_fraction": 0.7236363636363636,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 0.0
+        }
+      },
+      "pit_has_homepage": {
+        "nonzero_fraction": 0.38666666666666666,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 0.0,
+          "1": 0.0
+        }
+      },
+      "pit_has_license": {
+        "nonzero_fraction": 0.509090909090909,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 0.0
+        }
+      }
+    },
+    "npm": {
+      "pit_n_prior_releases": {
+        "nonzero_fraction": 0.8451097804391218,
+        "distinct_values": 492,
+        "median_by_label": {
+          "0": 40.0,
+          "1": 11.0
+        }
+      },
+      "pit_days_since_first": {
+        "nonzero_fraction": 0.8451097804391218,
+        "distinct_values": 2118,
+        "median_by_label": {
+          "0": 936.0133038310186,
+          "1": 9.897878940972223
+        }
+      },
+      "pit_days_since_prev": {
+        "nonzero_fraction": 0.8451097804391218,
+        "distinct_values": 2118,
+        "median_by_label": {
+          "0": 7.074857094907408,
+          "1": 0.019023616898148098
+        }
+      },
+      "pit_releases_30d": {
+        "nonzero_fraction": 0.7708582834331338,
+        "distinct_values": 215,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 7.0
+        }
+      },
+      "pit_releases_365d": {
+        "nonzero_fraction": 0.8283433133732535,
+        "distinct_values": 448,
+        "median_by_label": {
+          "0": 9.0,
+          "1": 11.0
+        }
+      },
+      "pit_median_gap_days": {
+        "nonzero_fraction": 0.7660678642714571,
+        "distinct_values": 1466,
+        "median_by_label": {
+          "0": 3.481315798610449,
+          "1": 0.018566082175821
+        }
+      },
+      "pit_std_gap_days": {
+        "nonzero_fraction": 0.7213572854291417,
+        "distinct_values": 1808,
+        "median_by_label": {
+          "0": 20.716487497439957,
+          "1": 0.36755836791334306
+        }
+      },
+      "pit_n_dependencies": {
+        "nonzero_fraction": 0.5800399201596806,
+        "distinct_values": 36,
+        "median_by_label": {
+          "0": 2.0,
+          "1": 1.0
+        }
+      },
+      "pit_n_maintainers": {
+        "nonzero_fraction": 0.9956087824351297,
+        "distinct_values": 33,
+        "median_by_label": {
+          "0": 2.0,
+          "1": 1.0
+        }
+      },
+      "pit_description_len": {
+        "nonzero_fraction": 0.9477045908183632,
+        "distinct_values": 155,
+        "median_by_label": {
+          "0": 28.0,
+          "1": 52.0
+        }
+      },
+      "pit_has_repository": {
+        "nonzero_fraction": 0.4594810379241517,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 0.0
+        }
+      },
+      "pit_has_homepage": {
+        "nonzero_fraction": 0.45149700598802395,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 0.0
+        }
+      },
+      "pit_has_license": {
+        "nonzero_fraction": 0.9181636726546906,
+        "distinct_values": 2,
+        "median_by_label": {
+          "0": 1.0,
+          "1": 1.0
+        }
+      }
+    }
+  },
+  "phase9_test": "Consumed in Phase 9; no new predictions, thresholds or model selection use it",
+  "root_causes": [
+    "Only nine PyPI positives in six training groups; 52 positives concentrated in two calibration groups",
+    "Training prior is 1540/1800 positive for npm versus 9/253 for PyPI",
+    "Pooled weighting cannot create independent positive PyPI examples",
+    "Publication-time metadata uses different ecosystem structures and source reconstruction",
+    "Presumed-benign, removed-malware survivor selection and source-specific features limit transport",
+    "Pooled calibration does not establish ecosystem calibration"
+  ]
+}

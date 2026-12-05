@@ -1,0 +1,199 @@
+{
+  "endpoint": "https://api.osv.dev/v1/query",
+  "positive_rows": 31,
+  "corroborated": 18,
+  "records": [
+    {
+      "name": "coolstyle",
+      "malicious_report_ids": [
+        "MAL-2024-4994"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "aioconsol",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "xsetuptools",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "broooxddd1414",
+      "malicious_report_ids": [
+        "MAL-2025-192990"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "redist",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "pywool",
+      "malicious_report_ids": [
+        "MAL-2023-8591"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "crpt",
+      "malicious_report_ids": [
+        "MAL-2025-191707"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "eautifulsoup4",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "ethertoolz",
+      "malicious_report_ids": [
+        "MAL-2024-5118"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "threeding",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "hironobunigo",
+      "malicious_report_ids": [
+        "MAL-2025-41684"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "requestlogger",
+      "malicious_report_ids": [
+        "MAL-2024-5894"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "screencaptned",
+      "malicious_report_ids": [
+        "MAL-2024-5970"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "firefoxupdate",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "forenitq",
+      "malicious_report_ids": [
+        "MAL-2024-5150"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "reallydonothing",
+      "malicious_report_ids": [
+        "MAL-2024-5854"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "rdquests",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "pulsecord",
+      "malicious_report_ids": [
+        "MAL-2025-191830"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "mybiubiubiu",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "promogen",
+      "malicious_report_ids": [
+        "MAL-2024-5563"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "requesgs",
+      "malicious_report_ids": [
+        "MAL-2025-41742"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "mastowrapper",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "consolecmds",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "ttam-ploy",
+      "malicious_report_ids": [
+        "MAL-2026-447"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "httpssp",
+      "malicious_report_ids": [
+        "MAL-2024-5228"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "14cent",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "weorewfoi2393",
+      "malicious_report_ids": [
+        "MAL-2025-192993"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "tronhexpy",
+      "malicious_report_ids": [
+        "MAL-2025-48904"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "mescouilles",
+      "malicious_report_ids": [
+        "MAL-2025-191790"
+      ],
+      "status": "corroborated_package_report"
+    },
+    {
+      "name": "arcalife",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    },
+    {
+      "name": "fuzzzywuzzy",
+      "malicious_report_ids": [],
+      "status": "no_matching_report_returned"
+    }
+  ],
+  "scope": "Package-level independent MAL report match only; absent reports do not refute labels. Exact artifact/version and benign labels are not independently adjudicated. No labels or metric cohorts changed after scoring."
+}

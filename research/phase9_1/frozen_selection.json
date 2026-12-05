@@ -1,0 +1,35 @@
+{
+  "selected": "Static Extra Trees",
+  "cv": [
+    {
+      "model": "Naming LR C=0.3",
+      "fold_BA": [
+        0.7285913546940195,
+        0.642986965778678,
+        0.6557680324038012
+      ],
+      "mean_BA": 0.6757821176254996
+    },
+    {
+      "model": "Naming LR C=1.0",
+      "fold_BA": [
+        0.7303770879741311,
+        0.6426818819130706,
+        0.6549176922677469
+      ],
+      "mean_BA": 0.6759922207183161
+    },
+    {
+      "model": "Static Extra Trees",
+      "fold_BA": [
+        0.9038791518053835,
+        0.7911019369579892,
+        0.7732188295165394
+      ],
+      "mean_BA": 0.822733306093304
+    }
+  ],
+  "threshold": 0.5,
+  "calibration": "Not fitted; three-fold grouped CV selection only, no independent calibration subset preallocated",
+  "holdout_used_for_selection": false
+}

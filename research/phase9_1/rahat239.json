@@ -1,0 +1,15 @@
+{
+  "repository": "rahat239/PyPIguard-Research",
+  "revision": "af4deace6fac97ab6397d620a3e09e926a76c15a",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 17721
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1068
+    }
+  ],
+  "github_api": "403 unauthenticated rate limit; raw pinned retrieval used"
+}

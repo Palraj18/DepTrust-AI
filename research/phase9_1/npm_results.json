@@ -1,0 +1,69 @@
+{
+  "raw_holdout_rows": 600,
+  "clean_rows": 525,
+  "eligible_holdout_rows": 452,
+  "groups_by_label": {
+    "0": 190,
+    "1": 179
+  },
+  "threshold": 0.5,
+  "calibration": "None; configuration fixed before scoring, no holdout tuning",
+  "limitations": [
+    "No publisher or reliable publication-time contract in the new holdout",
+    "Source-cohort labels, not verified-safe packages",
+    "Not comparable to Phase9 metadata LR without inventing missing features"
+  ],
+  "status": "research_preview_only",
+  "baseline_phase9_naming_LR": {
+    "n": 452,
+    "accuracy": 0.4557522123893805,
+    "balanced_accuracy": 0.5112940427901058,
+    "precision": 0.4439252336448598,
+    "recall": 0.9595959595959596,
+    "f1": 0.6070287539936102,
+    "false_positive_rate": 0.937007874015748,
+    "false_negative_rate": 0.04040404040404041,
+    "confusion_matrix": [
+      [
+        16,
+        238
+      ],
+      [
+        8,
+        190
+      ]
+    ],
+    "roc_auc": 0.6764893024735545,
+    "pr_auc_average_precision": 0.648528020311135,
+    "brier_score": 0.4073845504025755,
+    "threshold": 0.5,
+    "coverage_outside_abstention_band": 0.9424778761061947
+  },
+  "separate_npm_LR": {
+    "n": 452,
+    "accuracy": 0.4889380530973451,
+    "balanced_accuracy": 0.5391513560804899,
+    "precision": 0.4594594594594595,
+    "recall": 0.9444444444444444,
+    "f1": 0.6181818181818182,
+    "false_positive_rate": 0.8661417322834646,
+    "false_negative_rate": 0.05555555555555555,
+    "confusion_matrix": [
+      [
+        34,
+        220
+      ],
+      [
+        11,
+        187
+      ]
+    ],
+    "roc_auc": 0.670623558418834,
+    "pr_auc_average_precision": 0.6373984592741455,
+    "brier_score": 0.35639925947184076,
+    "threshold": 0.5,
+    "coverage_outside_abstention_band": 0.9269911504424779
+  },
+  "training_rows": 1800,
+  "activation": false
+}

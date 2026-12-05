@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "ecosystem": "PyPI",
+      "split": "calibration",
+      "label": 0,
+      "rows": 370
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "calibration",
+      "label": 1,
+      "rows": 52
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "test",
+      "label": 0,
+      "rows": 86
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "test",
+      "label": 1,
+      "rows": 7
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "train",
+      "label": 0,
+      "rows": 244
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "train",
+      "label": 1,
+      "rows": 9
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "validation",
+      "label": 0,
+      "rows": 46
+    },
+    {
+      "ecosystem": "PyPI",
+      "split": "validation",
+      "label": 1,
+      "rows": 11
+    },
+    {
+      "ecosystem": "npm",
+      "split": "calibration",
+      "label": 0,
+      "rows": 34
+    },
+    {
+      "ecosystem": "npm",
+      "split": "calibration",
+      "label": 1,
+      "rows": 85
+    },
+    {
+      "ecosystem": "npm",
+      "split": "test",
+      "label": 0,
+      "rows": 93
+    },
+    {
+      "ecosystem": "npm",
+      "split": "test",
+      "label": 1,
+      "rows": 318
+    },
+    {
+      "ecosystem": "npm",
+      "split": "train",
+      "label": 0,
+      "rows": 260
+    },
+    {
+      "ecosystem": "npm",
+      "split": "train",
+      "label": 1,
+      "rows": 1540
+    },
+    {
+      "ecosystem": "npm",
+      "split": "validation",
+      "label": 0,
+      "rows": 26
+    },
+    {
+      "ecosystem": "npm",
+      "split": "validation",
+      "label": 1,
+      "rows": 149
+    }
+  ],
+  "pypi_positive_groups_by_split": {
+    "calibration": 2,
+    "test": 4,
+    "train": 6,
+    "validation": 4
+  }
+}

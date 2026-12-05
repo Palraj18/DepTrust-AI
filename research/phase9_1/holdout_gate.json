@@ -1,0 +1,16 @@
+{
+  "raw_training_rows": 9683,
+  "training_groups": 2595,
+  "raw_holdout_rows": 400,
+  "eligible_holdout_rows": 201,
+  "removed_train_template_family_or_prior_phase9_overlap": 199,
+  "eligible_groups_by_label": {
+    "0": 169,
+    "1": 26
+  },
+  "required": "At least 40 rows and five groups per class",
+  "near_duplicate_policy": "Conservative union by fixed coarse static profiles; residual semantic campaign dependence remains possible",
+  "timestamp_contract": "No matched package-version publication/label timestamps in provided static holdout; temporal validation unavailable",
+  "label_scope": "Provider-labelled malicious and presumed benign; independent corroboration claimed for 172/200 positives, not independently re-adjudicated here",
+  "passed": true
+}

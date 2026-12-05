@@ -1,0 +1,11 @@
+{
+  "repository": "zunetic/PyPiGuard",
+  "revision": "47a33984f1f64c5659a79e0f6aae7a522dc83080",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2668
+    }
+  ],
+  "github_api": "403 unauthenticated rate limit; raw pinned retrieval used"
+}

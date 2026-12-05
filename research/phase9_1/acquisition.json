@@ -1,0 +1,37 @@
+[
+  {
+    "path": "datasets\\phase9_1\\final_integrated_dataset_full_features.csv",
+    "url": "https://raw.githubusercontent.com/rahat239/PyPIguard-Research/af4deace6fac97ab6397d620a3e09e926a76c15a/data/final_integrated_dataset_full_features.csv",
+    "bytes": 1334317,
+    "sha256": "b6ab43b5f09509610f889c93b89ee9049ef40bb603920a797409fe9630252ed6",
+    "license": "Repository MIT; no separate CSV license found; preserve notice and disclose scope"
+  },
+  {
+    "path": "datasets\\phase9_1\\package_groups_for_split.csv",
+    "url": "https://raw.githubusercontent.com/rahat239/PyPIguard-Research/af4deace6fac97ab6397d620a3e09e926a76c15a/data/package_groups_for_split.csv",
+    "bytes": 75866,
+    "sha256": "6d50cd7fe00eb4cf5b31e01ef2e27ef23aa8549325e30621952edca3b6c3c2d3",
+    "license": "Repository MIT; no separate CSV license found; preserve notice and disclose scope"
+  },
+  {
+    "path": "datasets\\phase9_1\\holdout_malicious_ast.csv",
+    "url": "https://raw.githubusercontent.com/rahat239/PyPIguard-Research/af4deace6fac97ab6397d620a3e09e926a76c15a/data/holdout_malicious_ast.csv",
+    "bytes": 20371,
+    "sha256": "72a965a30fc4946656fa91b0605ff737916e72de5736622a6b2dc7d54d597944",
+    "license": "Repository root MIT; no separate processed-data license found"
+  },
+  {
+    "path": "datasets\\phase9_1\\holdout_benign_ast.csv",
+    "url": "https://raw.githubusercontent.com/rahat239/PyPIguard-Research/af4deace6fac97ab6397d620a3e09e926a76c15a/data/holdout_benign_ast.csv",
+    "bytes": 20619,
+    "sha256": "969129528631d54f53b2a91ea8e79a9f52937bcbe5569ee4ffd5643196c13e6e",
+    "license": "Repository root MIT; no separate processed-data license found"
+  },
+  {
+    "path": "datasets\\phase9_1\\npm_cross_ecosystem_test.csv",
+    "url": "https://raw.githubusercontent.com/rahat239/PyPIguard-Research/af4deace6fac97ab6397d620a3e09e926a76c15a/data/npm_cross_ecosystem_test.csv",
+    "bytes": 49048,
+    "sha256": "3c4a95bcd26d5628dec8e690aaae71170430d92bad016e2b5d28f30fab73ad3a",
+    "license": "Repository root MIT; no separate processed-data license found"
+  }
+]
