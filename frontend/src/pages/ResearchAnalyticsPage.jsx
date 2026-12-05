@@ -113,7 +113,7 @@ export function ResearchAnalyticsPage() {
         </div>
 
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
             Research & evidence
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-[var(--text-secondary)]">
@@ -122,14 +122,14 @@ export function ResearchAnalyticsPage() {
           </p>
         </div>
 
-        {/* Model-Role Separation Banner Cards */}
+        {/* Scientific Observatory Model-Separation Banner */}
         <div className="grid gap-3 md:grid-cols-3 text-xs">
-          <SpotlightCard liquid className="p-4 space-y-1.5">
+          <SpotlightCard liquid beam className="p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-primary)]">Active Scan Inference</span>
               <Badge tone="exists">Active</Badge>
             </div>
-            <p className="font-mono text-xs text-cyan-800 dark:text-cyan-400">
+            <p className="font-mono text-xs text-[var(--accent-primary)]">
               synthetic-naming-v1 (Random Forest)
             </p>
             <p className="text-[11px] text-[var(--text-secondary)]">
@@ -154,7 +154,7 @@ export function ResearchAnalyticsPage() {
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--text-primary)]">Metric Discipline</span>
               <InfoTooltip label="Balanced accuracy avoids inflating scores on imbalanced datasets where ordinary accuracy can mislead.">
-                <span className="cursor-help underline decoration-dotted text-[11px] text-cyan-800 dark:text-cyan-400">
+                <span className="cursor-help underline decoration-dotted text-[11px] text-[var(--accent-primary)]">
                   Why Balanced Accuracy?
                 </span>
               </InfoTooltip>
@@ -165,11 +165,11 @@ export function ResearchAnalyticsPage() {
           </SpotlightCard>
         </div>
 
-        {/* Sticky / Responsive Observatory Switcher */}
+        {/* Interactive Research Evolution Timeline Filter */}
         <div
           role="group"
           aria-label="Filter research observatory sections"
-          className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 p-1.5"
+          className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 p-1.5 backdrop-blur-md"
         >
           {OBSERVATORY_VIEWS.map((item) => {
             const active = view === item.id;
@@ -180,9 +180,9 @@ export function ResearchAnalyticsPage() {
                 aria-pressed={active}
                 onClick={() => setView(item.id)}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer',
+                  'rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer',
                   active
-                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs border border-[var(--border-subtle)]'
+                    ? 'bg-[var(--accent-soft)] text-[var(--text-primary)] shadow-xs border border-[var(--accent-primary)]/40'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )}
               >
@@ -200,7 +200,7 @@ export function ResearchAnalyticsPage() {
       {show('phase6') && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Sparkles className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+            <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
             <h2 className="font-display text-xl font-semibold">
               Preserved Phase 6 benchmark and earlier evidence
             </h2>
@@ -217,13 +217,13 @@ export function ResearchAnalyticsPage() {
           <section aria-labelledby="dataset-title" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                <Layers className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                 <h2 id="dataset-title" className="font-display text-lg font-semibold">
                   Dataset audit
                 </h2>
               </div>
               <p className="font-mono text-xs text-[var(--text-secondary)]">
-                Trend Micro Slopsquatting · MIT · revision {audit.source_revision.slice(0, 12)} · audited{' '}
+                Trend Micro Slopsquatting Â· MIT Â· revision {audit.source_revision.slice(0, 12)} Â· audited{' '}
                 {formatUtcTimestamp(audit.audited_at)}
               </p>
             </div>
@@ -587,7 +587,7 @@ export function ResearchAnalyticsPage() {
 
           <section aria-labelledby="explain-title" className="space-y-4">
             <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+              <ShieldAlert className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
               <h2 id="explain-title" className="font-display text-lg font-semibold">
                 Explainability and controlled checks
               </h2>

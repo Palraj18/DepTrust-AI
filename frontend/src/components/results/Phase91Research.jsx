@@ -137,7 +137,7 @@ export function Phase91Research() {
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <FlaskConical className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+            <FlaskConical className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
             <CardTitle className="text-base sm:text-lg">
               Phase 9.1: ecosystem-specific research previews
             </CardTitle>
@@ -150,13 +150,13 @@ export function Phase91Research() {
       </CardHeader>
 
       <CardContent className="space-y-5 text-xs sm:text-sm text-[var(--text-secondary)]">
-        <Alert title="Research only — the active scan model is unchanged">
+        <Alert title="Research only â€” the active scan model is unchanged">
           <p>
             Active scan-time model: <strong>{data.active_model.model_version || 'unavailable'}</strong>
             {data.active_model.algorithm ? ` (${data.active_model.algorithm})` : ''}. Phase 9.1 candidates are not activated, are not used in scans, and do not estimate overall maliciousness or package safety.
           </p>
           <p className="mt-2">
-            The target is source-labelled reported-malicious membership versus presumed benign—not AI hallucination, verified safety, or a malware verdict.
+            The target is source-labelled reported-malicious membership versus presumed benignâ€”not AI hallucination, verified safety, or a malware verdict.
           </p>
         </Alert>
 
@@ -169,7 +169,7 @@ export function Phase91Research() {
           </h3>
           <p className="text-xs sm:text-sm">
             <a
-              className="inline-flex items-center gap-1 font-medium text-cyan-800 dark:text-cyan-400 underline"
+              className="inline-flex items-center gap-1 font-medium text-[var(--accent-primary)] underline"
               href={data.dataset.source_url}
               target="_blank"
               rel="noreferrer"
@@ -196,7 +196,7 @@ export function Phase91Research() {
             <ul className="mt-2 list-disc space-y-1.5 pl-5 font-mono text-[11px]">
               {data.dataset.acquired_files.map((file) => (
                 <li key={file.sha256}>
-                  <code>{file.path.split(/[\\/]/).pop()}</code> — {number(file.bytes)} bytes; SHA-256{' '}
+                  <code>{file.path.split(/[\\/]/).pop()}</code> â€” {number(file.bytes)} bytes; SHA-256{' '}
                   <code>{file.sha256}</code>. {file.license}
                 </li>
               ))}

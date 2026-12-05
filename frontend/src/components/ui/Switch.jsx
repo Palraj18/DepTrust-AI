@@ -5,7 +5,7 @@ export function Switch({ className, ...props }) {
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] transition-colors data-[state=checked]:bg-cyan-600 dark:data-[state=checked]:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50',
+        'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)] transition-colors data-[state=checked]:bg-violet-600 dark:data-[state=checked]:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}

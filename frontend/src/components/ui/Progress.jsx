@@ -17,7 +17,7 @@ export function Progress({ value = 0, max = 100, label, className }) {
       )}
     >
       <div
-        className="h-full rounded-full bg-gradient-to-r from-cyan-600 to-emerald-500 dark:from-cyan-400 dark:to-emerald-400 transition-[width] duration-300 ease-out"
+        className="h-full rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-sky-400 dark:from-violet-400 dark:via-indigo-400 dark:to-cyan-300 transition-[width] duration-300 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>

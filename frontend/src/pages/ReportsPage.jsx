@@ -1,14 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Eye, FileJson, FileSpreadsheet, Printer, ScanSearch } from 'lucide-react';
+import {
+  ArrowLeft,
+  Download,
+  Eye,
+  FileCheck2,
+  FileJson,
+  FileSpreadsheet,
+  Printer,
+  ScanSearch,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
 import { Alert, EmptyState } from '@/components/ui/Alert';
 import { NativeSelect } from '@/components/ui/Input';
 import { useScanSession } from '@/hooks/useScanSession';
 import { fetchReportCsv, fetchReportJson } from '@/api/scans';
-import { formatUtcTimestamp, parseCsvRows } from '@/utils/formatters';
+import { deriveAggregateMetrics, getPlainSummaryForPackage, getPrimaryObservationCategory, STRATEGY_META } from '@/utils/classification';
+import { formatDurationMs, formatUtcTimestamp, parseCsvRows } from '@/utils/formatters';
 
 function triggerTextDownload(filename, content, mimeType) {
   const blob = new Blob([content], { type: mimeType });
@@ -24,7 +37,7 @@ function triggerTextDownload(filename, content, mimeType) {
 
 export function ReportsPage() {
   const { scans, activeReport, setActiveScanId } = useScanSession();
-  const [previewTab, setPreviewTab] = useState('json');
+  const [previewTab, setPreviewTab] = useState('visual');
   const [backendJson, setBackendJson] = useState(null);
   const [backendCsv, setBackendCsv] = useState(null);
   const [loadingFormat, setLoadingFormat] = useState(null);
@@ -35,7 +48,7 @@ export function ReportsPage() {
       <EmptyState
         icon={FileJson}
         title="No Active Scan Report to Export"
-        description="Run a scan to preview and download canonical JSON or formula-safe CSV reports from the FastAPI backend."
+        description="Run a scan to preview and download human-readable reports, canonical JSON, or formula-safe CSV reports from the FastAPI backend."
         action={
           <Button asChild>
             <Link to="/scanner">
@@ -75,16 +88,23 @@ export function ReportsPage() {
 
   const jsonPreviewText = backendJson || JSON.stringify(activeReport, null, 2);
   const parsedCsv = backendCsv ? parseCsvRows(backendCsv) : null;
+  const metrics = deriveAggregateMetrics([activeReport]);
+  const summary = activeReport.summary || {};
+  const results = activeReport.results || [];
+  const strategyLabel = STRATEGY_META[activeReport.strategy]?.shortLabel || activeReport.strategy;
+  const vulnCount = summary.vulnerable_dependencies ?? 0;
+  const maliciousCount = summary.reported_malicious_dependencies ?? 0;
+  const notFoundCount = summary.registry?.not_found_public ?? 0;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
             Reports & Exports
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            Canonical JSON and formula-escaped CSV exports served by{' '}
+            Human-readable executive report, canonical JSON, and formula-escaped CSV exports served by{' '}
             <code className="font-mono">/api/v1/scans/{'{scan_id}'}/report.*</code>.
           </p>
         </div>
@@ -119,7 +139,7 @@ export function ReportsPage() {
         </div>
       </div>
 
-      <Card>
+      <Card beam>
         <CardHeader>
           <CardTitle>Export Scan {activeReport.scan_id}</CardTitle>
           <CardDescription>
@@ -167,6 +187,10 @@ export function ReportsPage() {
         <CardContent>
           <Tabs value={previewTab} onValueChange={setPreviewTab}>
             <TabsList>
+              <TabsTrigger value="visual">
+                <FileCheck2 className="h-4 w-4" />
+                Visual Security Report
+              </TabsTrigger>
               <TabsTrigger value="json">
                 <FileJson className="h-4 w-4" />
                 Canonical JSON
@@ -177,15 +201,132 @@ export function ReportsPage() {
               </TabsTrigger>
             </TabsList>
 
+            <TabsContent value="visual">
+              <div className="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-5 sm:p-8">
+                {/* Report Masthead */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+                  <div className="space-y-1.5">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-primary)]">
+                      DepTrust AI Verification Report
+                    </span>
+                    <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                      {activeReport.scan_name || `Dependency Assessment #${activeReport.scan_id.slice(0, 8)}`}
+                    </h2>
+                    <p className="font-mono text-xs text-[var(--text-muted)]">
+                      ID: {activeReport.scan_id}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {maliciousCount > 0 || vulnCount > 0 ? (
+                      <Badge tone="vuln">
+                        <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                        Action Recommended
+                      </Badge>
+                    ) : (
+                      <Badge tone="exists">
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        Static Checks Complete
+                      </Badge>
+                    )}
+                    <NeutralPill>{strategyLabel}</NeutralPill>
+                    <NeutralPill>{activeReport.source_type}</NeutralPill>
+                  </div>
+                </div>
+
+                {/* Metadata & Scope Grid */}
+                <dl className="grid gap-3 sm:grid-cols-4 text-xs">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+                    <dt className="text-[11px] text-[var(--text-muted)]">Verified At (UTC)</dt>
+                    <dd className="mt-1 font-mono font-medium text-[var(--text-primary)]">
+                      {formatUtcTimestamp(activeReport.scanned_at)}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+                    <dt className="text-[11px] text-[var(--text-muted)]">Processing Time</dt>
+                    <dd className="mt-1 font-mono font-medium text-[var(--text-primary)]">
+                      {formatDurationMs(activeReport.processing_duration_ms)}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+                    <dt className="text-[11px] text-[var(--text-muted)]">Packages Scanned</dt>
+                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--text-primary)]">
+                      {summary.total_dependencies ?? results.length}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+                    <dt className="text-[11px] text-[var(--text-muted)]">Advisories / Not Found</dt>
+                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--text-primary)]">
+                      {vulnCount} vuln / {notFoundCount} absent
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* Findings Matrix Table */}
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                      Verified Dependency Findings ({results.length})
+                    </h3>
+                    <span className="text-[11px] text-[var(--text-muted)]">
+                      {metrics.needsReviewPackages} needing manual review • Static evidence only
+                    </span>
+                  </div>
+                  <div role="region" aria-label="Visual report findings matrix" tabIndex={0} className="dt-table-wrap">
+                    <table className="dt-table min-w-[640px]">
+                      <thead>
+                        <tr>
+                          <th>Package</th>
+                          <th>Ecosystem</th>
+                          <th>Pin / Specifier</th>
+                          <th>Finding Summary</th>
+                          <th>Advisories</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {results.map((item, idx) => {
+                          const dep = item.dependency || {};
+                          const cat = getPrimaryObservationCategory(item);
+                          const summaryInfo = getPlainSummaryForPackage(item);
+                          const advCount = item.vulnerabilities?.advisories?.length || 0;
+                          return (
+                            <tr key={`${dep.ecosystem}-${dep.name}-${idx}`}>
+                              <th className="font-mono font-semibold text-[var(--text-primary)]">
+                                {dep.name}
+                              </th>
+                              <td className="font-mono text-xs">{dep.ecosystem}</td>
+                              <td className="font-mono text-xs text-[var(--text-secondary)]">
+                                {dep.exact_version || dep.requested || 'Unspecified'}
+                              </td>
+                              <td>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <Badge tone={cat.tone}>{cat.label}</Badge>
+                                  <span className="text-xs text-[var(--text-secondary)]">
+                                    {summaryInfo.headline}
+                                  </span>
+                                </div>
+                              </td>
+                              <td className="font-mono text-xs">
+                                {advCount > 0 ? `${advCount} matched` : '0 matched'}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+
             <TabsContent value="json">
-              <pre className="max-h-[480px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] p-4 font-mono text-xs text-[var(--text-primary)]">
+              <pre className="max-h-[480px] overflow-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-obsidian)]/90 p-4 font-mono text-xs text-[var(--text-primary)]">
                 {jsonPreviewText}
               </pre>
             </TabsContent>
 
             <TabsContent value="csv">
               {!parsedCsv ? (
-                <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-8 text-center space-y-3">
+                <div className="rounded-2xl border border-dashed border-[var(--border-strong)] p-8 text-center space-y-3">
                   <p className="text-xs text-[var(--text-secondary)]">
                     Fetch the backend-generated CSV export to preview formula-escaped rows.
                   </p>

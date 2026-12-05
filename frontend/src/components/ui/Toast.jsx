@@ -4,9 +4,9 @@ import { ToastContext } from '@/context/contextStore';
 import { cn } from '@/utils/cn';
 
 const TONE_ICONS = {
-  success: { Icon: CheckCircle2, color: 'text-emerald-500' },
-  error: { Icon: AlertCircle, color: 'text-rose-500' },
-  info: { Icon: Info, color: 'text-cyan-500' },
+  success: { Icon: CheckCircle2, color: 'text-emerald-400' },
+  error: { Icon: AlertCircle, color: 'text-rose-400' },
+  info: { Icon: Info, color: 'text-[var(--accent-primary)]' },
 };
 
 export function ToastProvider({ children }) {
@@ -42,7 +42,7 @@ export function ToastProvider({ children }) {
               key={item.id}
               role="status"
               className={cn(
-                'pointer-events-auto flex items-start justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-3.5 shadow-xl backdrop-blur-md'
+                'pointer-events-auto flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-3.5 shadow-2xl backdrop-blur-xl'
               )}
             >
               <div className="flex items-start gap-2.5 min-w-0">
@@ -58,7 +58,7 @@ export function ToastProvider({ children }) {
                 type="button"
                 onClick={() => dismiss(item.id)}
                 aria-label="Dismiss notification"
-                className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="rounded-lg p-1 text-[var(--text-muted)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

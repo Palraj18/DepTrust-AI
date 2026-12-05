@@ -9,11 +9,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-cyan-700 text-white hover:bg-cyan-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300 shadow-[0_1px_2px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.25)]',
+          'bg-violet-700 text-white hover:bg-violet-800 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500 shadow-[0_1px_2px_rgba(0,0,0,0.22),0_6px_20px_-6px_rgba(109,40,217,0.55),inset_0_1px_0_rgba(255,255,255,0.24)]',
         secondary:
-          'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-slate-200/80 dark:hover:bg-slate-800/90 border border-[var(--border-subtle)] shadow-xs',
+          'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] hover:bg-slate-200/80 dark:hover:bg-white/10 border border-[var(--border-subtle)] shadow-xs',
         outline:
-          'border border-[var(--border-strong)] bg-[var(--bg-surface)]/70 text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] hover:border-[var(--accent-primary)]/45',
+          'border border-[var(--border-strong)] bg-[var(--bg-surface)]/75 text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] hover:border-violet-500/45',
         ghost:
           'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]',
         destructive:

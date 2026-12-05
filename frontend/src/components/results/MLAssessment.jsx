@@ -23,17 +23,17 @@ function stateTone(state) {
 export function MLAssessment({ assessment }) {
   if (!assessment) {
     return (
-      <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-3.5 text-xs text-[var(--text-secondary)]">
+      <p className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-3.5 text-xs text-[var(--text-secondary)]">
         This report has no stored ML assessment. Its original registry/advisory evidence is unchanged.
       </p>
     );
   }
 
   return (
-    <section className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-4">
+    <section className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+          <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
           <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
             Experimental naming-pattern model
           </h3>
@@ -65,8 +65,8 @@ export function MLAssessment({ assessment }) {
       </p>
 
       {assessment.shap && (
-        <details className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-          <summary className="cursor-pointer text-xs sm:text-sm font-medium text-cyan-800 dark:text-cyan-400">
+        <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+          <summary className="cursor-pointer text-xs sm:text-sm font-medium text-[var(--accent-primary)]">
             Why did the naming model produce this output?
           </summary>
           <div className="mt-4 space-y-3">
@@ -75,7 +75,7 @@ export function MLAssessment({ assessment }) {
               <Waterfall explanation={assessment.shap} />
             </Suspense>
             {assessment.shap.group_contributions && (
-              <details className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-2.5">
+              <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-2.5">
                 <summary className="cursor-pointer text-xs font-medium text-[var(--text-primary)]">
                   Feature-group contributions
                 </summary>

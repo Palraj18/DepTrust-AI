@@ -81,10 +81,10 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
         onDragLeave={() => setDragActive(false)}
         onDrop={handleDrop}
         className={cn(
-          'flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 sm:p-8 text-center transition-all duration-150',
+          'flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 sm:p-9 text-center transition-all duration-150',
           dragActive
-            ? 'border-cyan-500 bg-cyan-500/10'
-            : 'border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]/40 hover:border-cyan-500/50'
+            ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+            : 'border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]/40 hover:border-[var(--accent-primary)]/50'
         )}
       >
         <input
@@ -96,7 +96,7 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
           onChange={(e) => handleSelectedFile(e.target.files?.[0])}
         />
 
-        <div className="mb-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-cyan-600 dark:text-cyan-400 shadow-xs">
+        <div className="mb-3 rounded-xl border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] p-3 text-[var(--accent-primary)] shadow-xs">
           <FileUp className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="text-sm font-medium text-[var(--text-primary)]">
@@ -118,9 +118,9 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
       </div>
 
       {file && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
           <div className="flex items-center gap-2.5 min-w-0">
-            <FileText className="h-4 w-4 text-cyan-500 shrink-0" aria-hidden="true" />
+            <FileText className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <p className="font-mono font-medium text-[var(--text-primary)] truncate">{file.name}</p>
               <p className="text-[11px] text-[var(--text-muted)]">{formatBytes(file.size)} • Ready to scan</p>

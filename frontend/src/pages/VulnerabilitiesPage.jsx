@@ -75,7 +75,7 @@ export function VulnerabilitiesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
             OSV Vulnerability Analysis
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -234,7 +234,7 @@ export function VulnerabilitiesPage() {
 
                   {advisory.references?.length > 0 && (
                     <details>
-                      <summary className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400 hover:underline">
+                      <summary className="cursor-pointer font-medium text-[var(--accent-primary)] hover:underline">
                         View {advisory.references.length} upstream reference link(s)
                       </summary>
                       <ul className="mt-2 grid gap-1 sm:grid-cols-2">
@@ -244,7 +244,7 @@ export function VulnerabilitiesPage() {
                               href={refUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-800 dark:text-cyan-400 hover:underline break-all"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-primary)] hover:underline break-all"
                             >
                               {formatSourceLinkLabel(refUrl)}
                               <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />

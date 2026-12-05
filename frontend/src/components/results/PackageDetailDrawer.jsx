@@ -44,7 +44,7 @@ function VerificationPipeline({ dependency, registry, vulnerabilities, pkgResult
   const steps = [
     {
       label: '1. Declaration',
-      value: `${dependency.ecosystem} • ${dependency.requested || 'no version'}`,
+      value: `${dependency.ecosystem} â€¢ ${dependency.requested || 'no version'}`,
       tone: dependency.reference_kind === 'invalid' || dependency.reference_kind === 'unsupported' ? 'unsupported' : 'exists',
     },
     {
@@ -123,7 +123,7 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
       open={open}
       onOpenChange={onOpenChange}
       title={`${dependency.ecosystem}: ${dependency.name}`}
-      description={`Requested: ${dependency.requested || 'any version'} • Checked exact version: ${dependency.exact_version || 'not pinned'}`}
+      description={`Requested: ${dependency.requested || 'any version'} â€¢ Checked exact version: ${dependency.exact_version || 'not pinned'}`}
     >
       <div className="space-y-6">
         {/* 1. WHAT WAS FOUND */}
@@ -290,7 +290,7 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
                     href={ev.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-cyan-800 dark:text-cyan-400 hover:underline"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-primary)] hover:underline"
                   >
                     {formatSourceLinkLabel(ev.source_url)}
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -304,7 +304,7 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
                     href={adv.evidence[0].source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-cyan-800 dark:text-cyan-400 hover:underline"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent-primary)] hover:underline"
                   >
                     {formatSourceLinkLabel(adv.evidence[0].source_url)}
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -337,9 +337,9 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
                   </span>
                 </div>
                 <p className="flex items-start gap-2 text-[var(--text-secondary)]">
-                  <Info className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" aria-hidden="true" />
+                  <Info className="h-4 w-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
-                    Measures package age, release count, and lookalike-name signals only—not overall vulnerability severity. A score of 0 does not mean the package is safe.
+                    Measures package age, release count, and lookalike-name signals onlyâ€”not overall vulnerability severity. A score of 0 does not mean the package is safe.
                   </span>
                 </p>
                 <Suspense fallback={<Skeleton className="h-44" />}>
@@ -360,7 +360,7 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
                 >
                   <span>
                     {ctx.source}
-                    {ctx.line ? `:${ctx.line}` : ''} — {ctx.declared_name} ({ctx.requested || '*'})
+                    {ctx.line ? `:${ctx.line}` : ''} â€” {ctx.declared_name} ({ctx.requested || '*'})
                   </span>
                   <div className="flex gap-1">
                     {ctx.extras?.map((ex) => (

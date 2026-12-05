@@ -20,6 +20,12 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
   const maliciousCount = s.reported_malicious_dependencies ?? 0;
   const reviewCount = singleMetrics.needsReviewPackages;
 
+  const denom = Math.max(totalPackages, 1);
+  const pctVuln = Math.min(100, Math.round((vulnCount / denom) * 100));
+  const pctAbsent = Math.min(100, Math.round((notFoundCount / denom) * 100));
+  const pctReview = Math.min(100, Math.round((reviewCount / denom) * 100));
+  const pctClear = Math.max(0, 100 - pctVuln - pctAbsent - pctReview);
+
   const actionParts = [];
   if (maliciousCount > 0) actionParts.push(`${maliciousCount} reported malicious`);
   if (vulnCount > 0) actionParts.push(`${vulnCount} with known vulnerabilities`);
@@ -42,96 +48,107 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
       label: 'Packages Found',
       value: foundCount,
       sub: 'Listed on npm or PyPI',
-      accent: 'text-emerald-700 dark:text-emerald-400',
+      accent: 'text-emerald-400',
     },
     {
       label: 'Packages Not Found',
       value: notFoundCount,
       sub: `${s.versions?.not_found ?? 0} missing exact version`,
-      accent: notFoundCount > 0 ? 'text-orange-700 dark:text-orange-400' : 'text-[var(--text-primary)]',
+      accent: notFoundCount > 0 ? 'text-orange-400' : 'text-[var(--text-primary)]',
     },
     {
       label: 'With Vulnerabilities',
       value: vulnCount,
       sub: `${s.unique_advisories ?? 0} known security issues`,
-      accent: vulnCount > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-[var(--text-primary)]',
+      accent: vulnCount > 0 ? 'text-rose-400' : 'text-[var(--text-primary)]',
     },
     {
       label: 'Needs Review',
       value: reviewCount,
       sub: 'Ranges, unsupported, or partial',
-      accent: reviewCount > 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-[var(--text-primary)]',
+      accent: reviewCount > 0 ? 'text-indigo-400' : 'text-[var(--text-primary)]',
     },
   ];
 
   return (
     <div className="space-y-4">
-      <Card liquid>
-        <CardContent className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {maliciousCount > 0 || vulnCount > 0 ? (
-                <Badge tone="vuln">
-                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                  Action Recommended
-                </Badge>
-              ) : notFoundCount > 0 || reviewCount > 0 ? (
-                <Badge tone="uncertain">
-                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  Review Suggested
-                </Badge>
-              ) : (
-                <Badge tone="exists">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  No Known Issues Matched
-                </Badge>
-              )}
-              <NeutralPill>{strategyMeta.shortLabel}</NeutralPill>
-              <NeutralPill>{report.source_type}</NeutralPill>
-              {report.ai_generated_origin && (
-                <Badge tone="uncertain">Marked AI-Generated</Badge>
-              )}
+      <Card liquid beam>
+        <CardContent className="p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                {maliciousCount > 0 || vulnCount > 0 ? (
+                  <Badge tone="vuln">
+                    <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                    Action Recommended
+                  </Badge>
+                ) : notFoundCount > 0 || reviewCount > 0 ? (
+                  <Badge tone="uncertain">
+                    <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                    Review Suggested
+                  </Badge>
+                ) : (
+                  <Badge tone="exists">
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    No Known Issues Matched
+                  </Badge>
+                )}
+                <NeutralPill>{strategyMeta.shortLabel}</NeutralPill>
+                <NeutralPill>{report.source_type}</NeutralPill>
+                {report.ai_generated_origin && (
+                  <Badge tone="uncertain">Marked AI-Generated</Badge>
+                )}
+              </div>
+
+              <p className="font-editorial text-base sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
+                {summarySentence}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3 w-3" aria-hidden="true" />
+                  {formatUtcTimestamp(report.scanned_at)}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Cpu className="h-3 w-3" aria-hidden="true" />
+                  {formatDurationMs(report.processing_duration_ms)}
+                </span>
+                <span>
+                  Note: No matching advisory does not prove a package is 100% safe.
+                </span>
+              </div>
             </div>
 
-            <p className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)]">
-              {summarySentence}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-1">
-                <Clock className="h-3 w-3" aria-hidden="true" />
-                {formatUtcTimestamp(report.scanned_at)}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Cpu className="h-3 w-3" aria-hidden="true" />
-                {formatDurationMs(report.processing_duration_ms)}
-              </span>
-              <span>
-                Note: No matching advisory does not prove a package is 100% safe.
-              </span>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onDownloadJson}
+                disabled={downloadingFormat !== null}
+              >
+                <Download className="h-3.5 w-3.5" />
+                {downloadingFormat === 'json' ? 'Exporting...' : 'JSON'}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onDownloadCsv}
+                disabled={downloadingFormat !== null}
+              >
+                <Download className="h-3.5 w-3.5" />
+                {downloadingFormat === 'csv' ? 'Exporting...' : 'CSV'}
+              </Button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onDownloadJson}
-              disabled={downloadingFormat !== null}
-            >
-              <Download className="h-3.5 w-3.5" />
-              {downloadingFormat === 'json' ? 'Exporting...' : 'JSON'}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onDownloadCsv}
-              disabled={downloadingFormat !== null}
-            >
-              <Download className="h-3.5 w-3.5" />
-              {downloadingFormat === 'csv' ? 'Exporting...' : 'CSV'}
-            </Button>
-          </div>
+          {totalPackages > 0 && (
+            <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
+              {pctClear > 0 && <div style={{ width: `${pctClear}%` }} className="bg-emerald-500" />}
+              {pctReview > 0 && <div style={{ width: `${pctReview}%` }} className="bg-indigo-400" />}
+              {pctAbsent > 0 && <div style={{ width: `${pctAbsent}%` }} className="bg-orange-500" />}
+              {pctVuln > 0 && <div style={{ width: `${pctVuln}%` }} className="bg-rose-500" />}
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -157,7 +174,7 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
         {cards.map((card) => (
           <SpotlightCard key={card.label} className="p-4 space-y-1">
             <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
-            <p className={`font-display text-2xl font-bold tracking-tight font-mono tabular-nums ${card.accent}`}>
+            <p className={`font-editorial text-2xl sm:text-3xl font-extrabold tracking-tight font-mono tabular-nums ${card.accent}`}>
               {card.value}
             </p>
             <p className="text-[11px] text-[var(--text-muted)]">{card.sub}</p>

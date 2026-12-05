@@ -4,8 +4,26 @@ import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <svg
+        aria-hidden="true"
+        role="presentation"
+        viewBox="0 0 1200 180"
+        className="pointer-events-none select-none w-full h-auto px-4 pt-6 text-[var(--text-primary)]/[0.045]"
+      >
+        <text
+          x="50%"
+          y="78%"
+          textAnchor="middle"
+          fill="currentColor"
+          className="font-editorial font-extrabold"
+          style={{ fontSize: '122px', letterSpacing: '-0.04em' }}
+        >
+          DEPTRUST AI
+        </text>
+      </svg>
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5 space-y-3">
             <DepTrustLogo size={28} showTagline />
@@ -14,14 +32,14 @@ export function Footer() {
               pinned versions match known OSV security advisories—without installing packages or executing
               submitted code.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)]">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-1.5 text-[11px] text-[var(--text-secondary)]">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Static analysis only • Registry existence never implies 100% safety</span>
             </div>
           </div>
 
           <div className="md:col-span-2 space-y-2.5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               Workspace
             </h4>
             <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
@@ -33,7 +51,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2 space-y-2.5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               Analysis
             </h4>
             <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
@@ -44,7 +62,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-2.5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+            <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               Research & Setup
             </h4>
             <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">

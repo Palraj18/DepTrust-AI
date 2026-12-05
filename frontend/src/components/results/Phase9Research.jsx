@@ -51,15 +51,15 @@ export function Phase9Research() {
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <FlaskConical className="h-4 w-4 text-cyan-500" aria-hidden="true" />
-            <CardTitle className="text-base sm:text-lg">
+            <FlaskConical className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            <CardTitle className="font-editorial text-base sm:text-lg">
               Phase 9: dataset research and explainable assessment
             </CardTitle>
           </div>
           <Badge tone="uncertain">Group-Disjoint Study</Badge>
         </div>
         <CardDescription>
-          Research model: <strong>{data.selected_model}</strong> · {data.version}. Target: {data.target}.
+          Research model: <strong>{data.selected_model}</strong> Â· {data.version}. Target: {data.target}.
         </CardDescription>
       </CardHeader>
 
@@ -75,7 +75,7 @@ export function Phase9Research() {
             {data.dataset.presumed_benign.toLocaleString()} presumed benign.{' '}
             {data.dataset.groups.toLocaleString()} conservative groups. Source:{' '}
             <a
-              className="inline-flex items-center gap-1 font-medium text-cyan-800 dark:text-cyan-400 underline"
+              className="inline-flex items-center gap-1 font-medium text-[var(--accent-primary)] underline"
               href={data.dataset.source_url}
               target="_blank"
               rel="noreferrer"

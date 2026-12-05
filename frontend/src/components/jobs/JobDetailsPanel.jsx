@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Download, RefreshCw, X, XCircle } from 'lucide-react';
+import { Check, Clock, Download, Loader2, RefreshCw, X, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { Progress } from '@/components/ui/Progress';
 import { jobLabel, terminalJobStates } from '@/api/jobs';
 import { JobExplanation } from './JobExplanation';
+import { cn } from '@/utils/cn';
 
 const timestamp = (value, missing) => (value ? new Date(value).toLocaleString() : missing);
 const descriptions = {
@@ -26,6 +27,46 @@ function stateTone(state) {
   if (state === 'failed' || state === 'expired') return 'vuln';
   if (state === 'cancelled' || state === 'cancellation_requested') return 'absent';
   return 'uncertain';
+}
+
+function JobPipelineTrack({ state }) {
+  const isDone = terminalJobStates.has(state);
+  const isRunning = state === 'running' || state === 'retrying' || state === 'cancellation_requested';
+  const steps = [
+    { label: 'Queued', active: state === 'queued', done: isRunning || isDone },
+    { label: 'Verifying', active: isRunning, done: isDone },
+    { label: isDone ? jobLabel(state) : 'Complete', active: isDone, done: state === 'completed' },
+  ];
+
+  return (
+    <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 p-3">
+      {steps.map((step, idx) => (
+        <div key={step.label} className="flex items-center gap-2">
+          <div
+            className={cn(
+              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px]',
+              step.done
+                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400'
+                : step.active
+                ? 'border-[var(--accent-primary)]/60 bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+            )}
+          >
+            {step.done ? (
+              <Check className="h-3 w-3" aria-hidden="true" />
+            ) : step.active ? (
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+            ) : (
+              idx + 1
+            )}
+          </div>
+          <span className="truncate text-[11px] font-medium text-[var(--text-secondary)]">
+            {step.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export function JobDetailsPanel({
@@ -91,6 +132,8 @@ export function JobDetailsPanel({
               <Badge tone={stateTone(row.state)}>{jobLabel(row.state)}</Badge>
             </div>
 
+            <JobPipelineTrack state={row.state} />
+
             <div className="space-y-1">
               <p role="status" className="text-xs text-[var(--text-primary)]">
                 Status: <strong>{jobLabel(row.state)}</strong>. {descriptions[row.state]}
@@ -104,9 +147,10 @@ export function JobDetailsPanel({
               </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2 text-xs">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                   Execution stage: <strong>{jobLabel(row.stage)}</strong>
                 </span>
                 {row.total != null && (
@@ -130,7 +174,7 @@ export function JobDetailsPanel({
               )}
             </div>
 
-            <dl className="grid gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="grid gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <dt className="text-[11px] text-[var(--text-muted)]">Submitted</dt>
                 <dd className="mt-0.5 font-mono text-[var(--text-primary)]">

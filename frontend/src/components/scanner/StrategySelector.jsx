@@ -15,15 +15,15 @@ export function StrategySelector({
   const currentMeta = STRATEGY_META[strategy] || STRATEGY_META.hybrid;
 
   return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45">
+    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-xs cursor-pointer hover:bg-[var(--bg-surface-elevated)]/70 rounded-xl transition-colors"
+        className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-xs cursor-pointer hover:bg-[var(--bg-surface-elevated)]/75 rounded-2xl transition-colors"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-cyan-500 shrink-0" aria-hidden="true" />
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
           <span className="font-semibold text-[var(--text-primary)]">Advanced Options</span>
           <span className="text-[var(--text-muted)] truncate">
             • Scan Mode: {currentMeta.shortLabel}
@@ -60,7 +60,7 @@ export function StrategySelector({
             </p>
           </div>
 
-          <div className="flex flex-col justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+          <div className="flex flex-col justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
             <div className="flex items-center justify-between gap-3">
               <label
                 htmlFor={`${idPrefix}-ai-origin`}

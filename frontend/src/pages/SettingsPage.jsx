@@ -44,7 +44,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Settings</h1>
+        <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Settings</h1>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           Customize display preferences, inspect scanner connection health, and review privacy boundaries.
         </p>
@@ -53,7 +53,7 @@ export function SettingsPage() {
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+            <div className="flex items-center gap-2 text-[var(--accent-primary)]">
               <Sliders className="h-4 w-4" aria-hidden="true" />
               <CardTitle>Display & Accessibility</CardTitle>
             </div>
@@ -223,7 +223,7 @@ export function SettingsPage() {
         </SpotlightCard>
 
         <SpotlightCard className="p-5 space-y-4">
-          <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+          <div className="flex items-center gap-2 text-[var(--accent-primary)]">
             <Shield className="h-4 w-4" aria-hidden="true" />
             <h2 className="font-display text-sm sm:text-[15px] font-semibold text-[var(--text-primary)]">
               Privacy & Account Status

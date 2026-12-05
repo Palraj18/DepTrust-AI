@@ -100,8 +100,8 @@ export function ArtifactJobs({ report }) {
       </div>
 
       {pending && (
-        <p role="status" className="text-xs text-cyan-700 dark:text-cyan-400">
-          Queuing artifact…
+        <p role="status" className="text-xs text-[var(--accent-primary)]">
+          Queuing artifactâ€¦
         </p>
       )}
       {error && (

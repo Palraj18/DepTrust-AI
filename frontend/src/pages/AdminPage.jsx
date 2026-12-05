@@ -75,7 +75,7 @@ export function AdminPage() {
   if (access.isLoading) {
     return (
       <p role="status" className="text-xs text-[var(--text-secondary)]">
-        Checking administrative access…
+        Checking administrative accessâ€¦
       </p>
     );
   }
@@ -102,7 +102,7 @@ export function AdminPage() {
               Operations Console
             </Badge>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Administration</h1>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Administration</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Real operational metadata and trusted access controls. Private source and report contents are not exposed here.
           </p>
@@ -157,7 +157,7 @@ export function AdminPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                  <Activity className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                   <CardTitle>System health</CardTitle>
                 </div>
               </CardHeader>
@@ -194,7 +194,7 @@ export function AdminPage() {
                   href="http://localhost:3000"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-cyan-800 dark:text-cyan-400 underline"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] underline"
                 >
                   Open local Grafana, if running
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -385,7 +385,7 @@ export function AdminPage() {
                       Job {row.id}
                     </p>
                     <p className="font-medium">
-                      {row.kind} · {jobLabel(row.state)} · {jobLabel(row.stage)} · attempt{' '}
+                      {row.kind} Â· {jobLabel(row.state)} Â· {jobLabel(row.stage)} Â· attempt{' '}
                       {row.attempts}
                     </p>
                     <p className="break-all text-xs text-[var(--text-secondary)]">
@@ -443,10 +443,10 @@ export function AdminPage() {
                   key={row.id}
                 >
                   <p className="font-mono font-semibold text-[var(--text-primary)]">
-                    {new Date(row.at).toLocaleString()} · {jobLabel(row.action)}
+                    {new Date(row.at).toLocaleString()} Â· {jobLabel(row.action)}
                   </p>
                   <p className="text-[var(--text-secondary)]">
-                    Actor: {row.actor || 'Trusted provisioning'} · target: {row.target || 'System'}
+                    Actor: {row.actor || 'Trusted provisioning'} Â· target: {row.target || 'System'}
                   </p>
                 </article>
               ))}
@@ -471,7 +471,7 @@ export function AdminPage() {
           )}
           <div className="flex flex-wrap gap-3">
             <Button disabled={pending} onClick={execute}>
-              {pending ? 'Applying…' : 'Confirm change'}
+              {pending ? 'Applyingâ€¦' : 'Confirm change'}
             </Button>
             <Button variant="outline" disabled={pending} onClick={() => setAction(null)}>
               Keep current state

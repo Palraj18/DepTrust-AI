@@ -6,7 +6,7 @@ import { cn } from '@/utils/cn';
 
 const LazyScene3D = lazy(() => import('./HeroDependencyScene3D'));
 
-const NETWORK_NODES = [
+const HERO_NETWORK_NODES = [
   {
     id: 'lodash',
     label: 'lodash@4.17.20',
@@ -78,15 +78,24 @@ function supportsWebGL() {
   }
 }
 
-function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
+export function FallbackNetworkSVG({ nodes, selectedId, onSelectNode, className }) {
   return (
     <svg
       viewBox="0 0 520 270"
-      className="h-[250px] sm:h-[295px] w-full"
+      className={cn('h-[250px] sm:h-[310px] w-full', className)}
       role="img"
       aria-label="Interactive dependency verification diagram"
     >
-      <circle cx="260" cy="142" r="95" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="4 4" className="text-cyan-500" />
+      <circle
+        cx="260"
+        cy="142"
+        r="95"
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity="0.14"
+        strokeDasharray="4 4"
+        className="text-[var(--accent-primary)]"
+      />
       {nodes.map((node) => {
         const isSelected = node.id === selectedId;
         return (
@@ -97,15 +106,12 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
               x2={node.svgPos.x}
               y2={node.svgPos.y}
               stroke="currentColor"
-              strokeOpacity={isSelected ? 0.85 : 0.24}
+              strokeOpacity={isSelected ? 0.85 : 0.25}
               strokeWidth={isSelected ? 2.2 : 1.25}
               strokeDasharray={node.tone === 'absent' ? '4 3' : undefined}
-              className="text-cyan-500"
+              className="text-[var(--accent-primary)]"
             />
-            <g
-              onClick={() => onSelectNode(node.id)}
-              className="cursor-pointer"
-            >
+            <g onClick={() => onSelectNode(node.id)} className="cursor-pointer">
               {isSelected && (
                 <circle
                   cx={node.svgPos.x}
@@ -136,7 +142,7 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
           </g>
         );
       })}
-      <circle cx="260" cy="142" r="25" fill="#0891b2" fillOpacity="0.18" stroke="#22d3ee" strokeWidth="2" />
+      <circle cx="260" cy="142" r="25" fill="#7c3aed" fillOpacity="0.22" stroke="#a78bfa" strokeWidth="2" />
       <text x="260" y="146" textAnchor="middle" className="fill-[var(--text-primary)] font-sans text-[11px] font-semibold">
         Your App
       </text>
@@ -144,9 +150,8 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
   );
 }
 
-export function HeroDependencyShowcase() {
+export function HeroDependencyCanvas({ selectedId, onSelectNode, fullBleed = false }) {
   const { resolvedTheme, reducedMotion } = useTheme();
-  const [selectedId, setSelectedId] = useState('lodash');
   const [sceneUnavailable, setSceneUnavailable] = useState(false);
 
   const use3D = useMemo(() => {
@@ -161,62 +166,69 @@ export function HeroDependencyShowcase() {
     return !prefersReduced && !lowCpu && !navigator.connection?.saveData && supportsWebGL();
   }, [reducedMotion]);
 
-  const activeNode = NETWORK_NODES.find((n) => n.id === selectedId) || NETWORK_NODES[0];
+  if (use3D && !sceneUnavailable) {
+    return (
+      <Suspense
+        fallback={
+          <FallbackNetworkSVG
+            nodes={HERO_NETWORK_NODES}
+            selectedId={selectedId}
+            onSelectNode={onSelectNode}
+            className={fullBleed ? 'h-full' : undefined}
+          />
+        }
+      >
+        <LazyScene3D
+          nodes={HERO_NETWORK_NODES}
+          selectedId={selectedId}
+          onSelectNode={onSelectNode}
+          isDark={resolvedTheme === 'dark'}
+          onUnavailable={setSceneUnavailable}
+          fullBleed={fullBleed}
+        />
+      </Suspense>
+    );
+  }
 
   return (
-    <div className="surface-liquid rounded-2xl p-4 sm:p-5 space-y-3.5">
+    <FallbackNetworkSVG
+      nodes={HERO_NETWORK_NODES}
+      selectedId={selectedId}
+      onSelectNode={onSelectNode}
+      className={fullBleed ? 'h-full' : undefined}
+    />
+  );
+}
+
+export function HeroDependencyHUD({ selectedId, onSelectNode }) {
+  const activeNode = HERO_NETWORK_NODES.find((n) => n.id === selectedId) || HERO_NETWORK_NODES[0];
+
+  return (
+    <div className="surface-liquid border-beam rounded-3xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          <Radio className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
-          Interactive Dependency Topology
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <Radio className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+          Interactive Dependency Telemetry HUD
         </span>
         <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-          Select a node to inspect verification
+          Click a sphere in 3D space or pill below
         </span>
-      </div>
-
-      <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/75 overflow-hidden">
-        {use3D && !sceneUnavailable ? (
-          <Suspense
-            fallback={
-              <FallbackNetworkSVG
-                nodes={NETWORK_NODES}
-                selectedId={selectedId}
-                onSelectNode={setSelectedId}
-              />
-            }
-          >
-            <LazyScene3D
-              nodes={NETWORK_NODES}
-              selectedId={selectedId}
-              onSelectNode={setSelectedId}
-              isDark={resolvedTheme === 'dark'}
-              onUnavailable={setSceneUnavailable}
-            />
-          </Suspense>
-        ) : (
-          <FallbackNetworkSVG
-            nodes={NETWORK_NODES}
-            selectedId={selectedId}
-            onSelectNode={setSelectedId}
-          />
-        )}
       </div>
 
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Sample dependency nodes">
-        {NETWORK_NODES.map((node) => {
+        {HERO_NETWORK_NODES.map((node) => {
           const active = node.id === selectedId;
           return (
             <button
               key={node.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setSelectedId(node.id)}
+              onClick={() => onSelectNode(node.id)}
               className={cn(
-                'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all cursor-pointer',
+                'rounded-full border px-3 py-1 font-mono text-[11px] transition-all cursor-pointer',
                 active
-                  ? 'border-cyan-500/50 bg-cyan-500/12 text-[var(--text-primary)] font-semibold shadow-xs'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--accent-primary)]/55 bg-[var(--accent-soft)] text-[var(--text-primary)] font-semibold shadow-xs'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               )}
             >
               {node.label}
@@ -225,21 +237,35 @@ export function HeroDependencyShowcase() {
         })}
       </div>
 
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            {activeNode.ecosystem}: {activeNode.label}
-          </span>
-          <Badge tone={activeNode.tone}>{activeNode.statusLabel}</Badge>
+      <div className="grid gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 p-3.5 sm:grid-cols-12 sm:items-center">
+        <div className="sm:col-span-7 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+              {activeNode.ecosystem}: {activeNode.label}
+            </span>
+            <Badge tone={activeNode.tone}>{activeNode.statusLabel}</Badge>
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{activeNode.summary}</p>
         </div>
-        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{activeNode.summary}</p>
-        <p className="flex items-start gap-1.5 text-xs text-[var(--text-primary)] pt-0.5 border-t border-[var(--border-subtle)]">
-          <ArrowUpRight className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="sm:col-span-5 flex items-start gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 p-2.5 text-xs text-[var(--text-primary)]">
+          <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            <strong className="text-cyan-800 dark:text-cyan-400">Next step:</strong> {activeNode.action}
+            <strong className="text-[var(--accent-primary)]">Next:</strong> {activeNode.action}
           </span>
-        </p>
+        </div>
       </div>
+    </div>
+  );
+}
+
+export function HeroDependencyShowcase() {
+  const [selectedId, setSelectedId] = useState('lodash');
+  return (
+    <div className="space-y-4">
+      <div className="h-[310px] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 overflow-hidden">
+        <HeroDependencyCanvas selectedId={selectedId} onSelectNode={setSelectedId} />
+      </div>
+      <HeroDependencyHUD selectedId={selectedId} onSelectNode={setSelectedId} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Command,
   FileJson,
   FlaskConical,
   LayoutDashboard,
@@ -26,6 +27,7 @@ import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 import { Button } from '@/components/ui/Button';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 import { PageTransition } from '@/components/ui/MotionPrimitives';
+import { CommandPalette } from '@/components/layout/CommandPalette';
 import { useTheme } from '@/hooks/useTheme';
 import { useBackendHealth } from '@/hooks/useBackendHealth';
 import { useScanSession } from '@/hooks/useScanSession';
@@ -67,6 +69,7 @@ export function AppShell() {
   const navigationTrigger = useRef(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const { resolvedTheme, toggleTheme } = useTheme();
   const health = useBackendHealth();
   const { activeReport, scans } = useScanSession();
@@ -84,6 +87,16 @@ export function AppShell() {
       location.pathname === '/vulnerabilities' ||
       location.pathname === '/reports');
 
+  const handleThemeToggle = () => {
+    if (typeof document !== 'undefined' && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => {
+        toggleTheme();
+      });
+    } else {
+      toggleTheme();
+    }
+  };
+
   const renderNavList = (isMobile = false) => {
     const groups = ['Workspace', 'Analysis', 'Explore'];
     return (
@@ -91,7 +104,7 @@ export function AppShell() {
         {groups.map((group) => (
           <div key={group}>
             {(!collapsed || isMobile) && (
-              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              <p className="mb-1.5 px-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 {group}
               </p>
             )}
@@ -112,7 +125,7 @@ export function AppShell() {
                       return cn(
                         'relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors',
                         active
-                          ? 'text-cyan-800 dark:text-cyan-300'
+                          ? 'text-[var(--text-primary)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]'
                       );
                     }}
@@ -125,11 +138,17 @@ export function AppShell() {
                             <MotionSpan
                               layoutId={isMobile ? 'mobileActiveNav' : 'desktopActiveNav'}
                               transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                              className="absolute inset-0 rounded-xl bg-cyan-500/12 border border-cyan-500/25 shadow-xs"
+                              className="absolute inset-0 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-primary)]/30 shadow-xs"
                               aria-hidden="true"
                             />
                           )}
-                          <Icon className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
+                          <Icon
+                            className={cn(
+                              'relative z-10 h-4 w-4 shrink-0',
+                              active ? 'text-[var(--accent-primary)]' : ''
+                            )}
+                            aria-hidden="true"
+                          />
                           {(!collapsed || isMobile) && (
                             <span className="relative z-10 truncate">{item.label}</span>
                           )}
@@ -148,11 +167,13 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Desktop Persistent Sidebar */}
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+
+      {/* Desktop Floating Obsidian/Ivory Rail Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 transition-[width] duration-200',
-          collapsed ? 'w-[72px]' : 'w-64'
+          'hidden lg:flex flex-col shrink-0 m-3 mr-0 rounded-2xl border border-[var(--border-subtle)] surface-glass transition-[width] duration-200 overflow-hidden',
+          collapsed ? 'w-[74px]' : 'w-64'
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">
@@ -173,7 +194,7 @@ export function AppShell() {
         {renderNavList(false)}
 
         {!collapsed && (
-          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 text-[11px] text-[var(--text-muted)] space-y-1.5">
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-4 text-[11px] text-[var(--text-muted)] space-y-2">
             <div className="flex items-center justify-between">
               <span>Session reports</span>
               <span className="font-mono font-semibold text-[var(--text-primary)]">{scans.length}</span>
@@ -189,14 +210,14 @@ export function AppShell() {
       {/* Mobile Navigation Overlay */}
       <DialogPrimitive.Root open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm lg:hidden" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm lg:hidden" />
           <DialogPrimitive.Content
             aria-describedby={undefined}
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               navigationTrigger.current?.focus();
             }}
-            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl lg:hidden"
+            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl lg:hidden"
           >
             <DialogPrimitive.Title className="sr-only">Workspace navigation</DialogPrimitive.Title>
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">
@@ -219,7 +240,7 @@ export function AppShell() {
 
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[var(--border-subtle)] surface-glass px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-3 z-30 mx-3 sm:mx-6 lg:mx-8 mt-3 flex h-14 sm:h-15 items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] surface-glass px-3.5 sm:px-5 shadow-lg">
           <div className="flex items-center gap-3 min-w-0">
             <Button
               variant="ghost"
@@ -233,13 +254,13 @@ export function AppShell() {
             </Button>
 
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)] truncate">
+              <span className="font-editorial text-sm sm:text-base font-bold tracking-tight text-[var(--text-primary)] truncate">
                 {currentTitle}
               </span>
               {showBreadcrumbScanId && (
                 <Link
                   to={`/results/${activeReport.scan_id}`}
-                  className="hidden md:inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]/40 hover:text-[var(--text-primary)] transition-colors"
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]/45 hover:text-[var(--text-primary)] transition-colors"
                 >
                   <span>#{activeReport.scan_id.slice(0, 8)}</span>
                   {activeReport.scan_name && (
@@ -253,7 +274,21 @@ export function AppShell() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              title="Open command palette (Ctrl+K)"
+              className="hidden xl:inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/80 px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--accent-primary)]/40 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <Command className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              <span>Quick Jump</span>
+              <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px]">
+                Ctrl K
+              </kbd>
+            </button>
+
             <AccountMenu />
+
             <Link
               to="/settings"
               className="hidden min-[480px]:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs hover:border-[var(--border-strong)] transition-colors"
@@ -267,14 +302,14 @@ export function AppShell() {
                 className={cn(
                   'h-3.5 w-3.5',
                   health.isSuccess
-                    ? 'text-emerald-500'
+                    ? 'text-emerald-400'
                     : health.isLoading
-                    ? 'text-amber-500'
-                    : 'text-rose-500'
+                    ? 'text-amber-400'
+                    : 'text-rose-400'
                 )}
                 aria-hidden="true"
               />
-              <span className="hidden sm:inline text-[var(--text-secondary)]">
+              <span className="hidden sm:inline font-mono text-[11px] text-[var(--text-secondary)]">
                 {health.isSuccess
                   ? 'Scanner Ready'
                   : health.isLoading
@@ -286,7 +321,7 @@ export function AppShell() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleTheme}
+              onClick={handleThemeToggle}
               aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} theme`}
             >
               {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -307,7 +342,7 @@ export function AppShell() {
           {health.isError && (
             <div
               role="alert"
-              className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-4 py-3 text-xs"
+              className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs"
               style={{
                 backgroundColor: 'var(--status-vuln-bg)',
                 borderColor: 'var(--status-vuln-border)',
@@ -326,7 +361,7 @@ export function AppShell() {
               </Button>
             </div>
           )}
-          <ErrorBoundary>
+          <ErrorBoundary key={location.pathname}>
             <PageTransition key={location.pathname}>
               <Outlet />
             </PageTransition>

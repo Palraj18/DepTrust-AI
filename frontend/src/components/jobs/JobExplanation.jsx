@@ -21,7 +21,7 @@ export function JobExplanation({ jobId, userId }) {
   if (result.isPending) {
     return (
       <p role="status" className="text-xs text-[var(--text-secondary)]">
-        Loading the private SHAP explanation…
+        Loading the private SHAP explanationâ€¦
       </p>
     );
   }
@@ -70,11 +70,11 @@ export function JobExplanation({ jobId, userId }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <h3 className="font-display flex items-center gap-2 text-sm sm:text-base font-semibold text-[var(--text-primary)]">
-            <Sparkles className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+            <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
             SHAP explanation for {assessment.name || 'this package'}
           </h3>
           <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-            {assessment.model_version} · {assessment.algorithm} · {shap.contributions.length} feature contributions.{' '}
+            {assessment.model_version} Â· {assessment.algorithm} Â· {shap.contributions.length} feature contributions.{' '}
             {assessment.cache_hit
               ? 'A cached explanation was reused when this job ran.'
               : 'This job computed a fresh explanation.'}
@@ -116,7 +116,7 @@ export function JobExplanation({ jobId, userId }) {
           <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             {assessment.state === 'uncertain'
-              ? 'Uncertain — the model abstains from a firm naming assessment.'
+              ? 'Uncertain â€” the model abstains from a firm naming assessment.'
               : 'This is an experimental naming assessment, not a security verdict.'}
           </span>
         </p>
@@ -128,7 +128,7 @@ export function JobExplanation({ jobId, userId }) {
           <p className="font-mono text-[11px] text-[var(--text-muted)]">
             Decision threshold: {(assessment.threshold * 100).toFixed(1)}%.{' '}
             {Number.isFinite(assessment.abstention_half_width) &&
-              `Abstention band: ±${(assessment.abstention_half_width * 100).toFixed(1)} percentage points.`}{' '}
+              `Abstention band: Â±${(assessment.abstention_half_width * 100).toFixed(1)} percentage points.`}{' '}
             No statistical confidence interval is supplied.
           </p>
         )}

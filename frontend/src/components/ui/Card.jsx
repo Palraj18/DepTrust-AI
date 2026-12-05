@@ -1,11 +1,12 @@
 import { cn } from '@/utils/cn';
 
-export function Card({ className, glass = false, liquid = false, children, ...props }) {
+export function Card({ className, glass = false, liquid = false, beam = false, children, ...props }) {
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl transition-colors duration-150',
+        'min-w-0 rounded-2xl transition-colors duration-200',
         liquid ? 'surface-liquid' : glass ? 'surface-glass' : 'surface-card',
+        beam && 'border-beam',
         className
       )}
       {...props}

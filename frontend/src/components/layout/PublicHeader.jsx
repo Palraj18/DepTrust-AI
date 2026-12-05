@@ -9,11 +9,11 @@ import { useBackendHealth } from '@/hooks/useBackendHealth';
 import { AccountMenu } from '@/components/auth/AccountMenu';
 
 const LANDING_LINKS = [
-  { href: '#how-it-works', label: 'How It Works', external: false },
-  { href: '#pipeline', label: 'Pipeline', external: false },
-  { href: '#ecosystems', label: 'Ecosystems', external: false },
-  { to: '/research', label: 'Research', external: false },
-  { to: '/help', label: 'Help & Guide', external: false },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#pipeline', label: 'Pipeline' },
+  { href: '#ecosystems', label: 'Ecosystems' },
+  { to: '/research', label: 'Research' },
+  { to: '/help', label: 'Help & Guide' },
 ];
 
 export function PublicHeader() {
@@ -22,8 +22,8 @@ export function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] surface-glass">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div className="surface-glass flex h-14 sm:h-16 items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] px-3.5 sm:px-5 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-2 min-w-0">
           <Button
             variant="ghost"
@@ -35,18 +35,18 @@ export function PublicHeader() {
             <Menu className="h-5 w-5" />
           </Button>
           <Link to="/" className="shrink-0 focus-visible:rounded-lg">
-            <DepTrustLogo size={30} className="[&>div]:hidden min-[440px]:[&>div]:flex" />
+            <DepTrustLogo size={28} className="[&>div]:hidden min-[440px]:[&>div]:flex" />
             <span className="sr-only">DepTrust AI home</span>
           </Link>
         </div>
 
-        <nav aria-label="Landing navigation" className="hidden xl:flex items-center gap-1 text-sm text-[var(--text-secondary)]">
+        <nav aria-label="Landing navigation" className="hidden xl:flex items-center gap-1 text-xs sm:text-sm text-[var(--text-secondary)]">
           {LANDING_LINKS.map((item) =>
             item.href ? (
               <a
                 key={item.label}
                 href={item.href}
-                className="rounded-lg px-3 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
+                className="rounded-xl px-3 py-1.5 font-medium hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {item.label}
               </a>
@@ -54,7 +54,7 @@ export function PublicHeader() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="rounded-lg px-3 py-1.5 hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
+                className="rounded-xl px-3 py-1.5 font-medium hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {item.label}
               </Link>
@@ -64,7 +64,7 @@ export function PublicHeader() {
 
         <div className="flex items-center gap-2">
           <div
-            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/80 px-2.5 py-1 text-[11px]"
             title={
               health.isSuccess
                 ? `Local scanner v${health.data.version} ready`
@@ -73,11 +73,11 @@ export function PublicHeader() {
           >
             <Activity
               className={`h-3 w-3 ${
-                health.isSuccess ? 'text-emerald-500' : health.isLoading ? 'text-amber-500' : 'text-rose-500'
+                health.isSuccess ? 'text-emerald-400' : health.isLoading ? 'text-amber-400' : 'text-rose-400'
               }`}
               aria-hidden="true"
             />
-            <span className="text-[var(--text-secondary)]">
+            <span className="font-mono text-[var(--text-secondary)]">
               {health.isSuccess ? 'Scanner Ready' : health.isLoading ? 'Checking...' : 'Offline'}
             </span>
           </div>
@@ -108,10 +108,10 @@ export function PublicHeader() {
 
       <DialogPrimitive.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm xl:hidden" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm xl:hidden" />
           <DialogPrimitive.Content
             aria-describedby={undefined}
-            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl xl:hidden"
+            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl xl:hidden"
           >
             <DialogPrimitive.Title className="sr-only">Landing navigation menu</DialogPrimitive.Title>
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">

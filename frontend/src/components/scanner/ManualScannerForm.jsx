@@ -71,12 +71,12 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
         {fields.map((field, index) => (
           <div
             key={field.id}
-            className="grid gap-2.5 sm:grid-cols-12 items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-3"
+            className="grid gap-2.5 sm:grid-cols-12 items-start rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-3.5"
           >
             <div className="sm:col-span-3">
               <label
                 htmlFor={`pkg-eco-${index}`}
-                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+                className="mb-1 block font-mono text-[11px] font-medium text-[var(--text-muted)]"
               >
                 Package Source
               </label>
@@ -92,7 +92,7 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
             <div className="sm:col-span-5">
               <label
                 htmlFor={`pkg-name-${index}`}
-                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+                className="mb-1 block font-mono text-[11px] font-medium text-[var(--text-muted)]"
               >
                 Package Name
               </label>
@@ -116,7 +116,7 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
             <div className="sm:col-span-3">
               <label
                 htmlFor={`pkg-ver-${index}`}
-                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+                className="mb-1 block font-mono text-[11px] font-medium text-[var(--text-muted)]"
               >
                 Version (optional)
               </label>

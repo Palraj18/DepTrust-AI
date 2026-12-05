@@ -62,14 +62,14 @@ export function ProjectInsights({ report }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <GitBranch className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+              <GitBranch className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
               Project dependency intelligence
             </CardTitle>
             <CardDescription className="mt-1">
-              {coverage.files_analyzed} files · {coverage.components} components ·{' '}
+              {coverage.files_analyzed} files Â· {coverage.components} components Â·{' '}
               {coverage.verified_unique_identities} unique identities verified.{' '}
               {coverage.partial
-                ? 'Partial coverage — inspect limitations.'
+                ? 'Partial coverage â€” inspect limitations.'
                 : 'Bounded static coverage completed.'}
             </CardDescription>
           </div>
@@ -81,7 +81,7 @@ export function ProjectInsights({ report }) {
 
         {project.repository && (
           <p className="break-all rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
-            {project.repository.url} · Commit {project.repository.commit}
+            {project.repository.url} Â· Commit {project.repository.commit}
           </p>
         )}
       </CardHeader>
@@ -140,17 +140,17 @@ export function ProjectInsights({ report }) {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <strong className="font-mono text-sm text-[var(--text-primary)]">
-                          {candidate.original} → {candidate.name}
+                          {candidate.original} â†’ {candidate.name}
                         </strong>
                         <Badge tone="exists">{candidate.registry_state}</Badge>
                       </div>
                       <p className="text-[var(--text-secondary)] leading-relaxed">{candidate.explanation}</p>
                       <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                        Verified {candidate.verified_at} · edit distance {candidate.damerau_levenshtein} · Jaro-Winkler{' '}
+                        Verified {candidate.verified_at} Â· edit distance {candidate.damerau_levenshtein} Â· Jaro-Winkler{' '}
                         {candidate.jaro_winkler.toFixed(3)}
                       </p>
                       <details className="pt-1">
-                        <summary className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400">
+                        <summary className="cursor-pointer font-medium text-[var(--accent-primary)]">
                           Reference provenance
                         </summary>
                         <p className="mt-2 text-[11px] text-[var(--text-secondary)]">{candidate.provenance}</p>
@@ -194,7 +194,7 @@ export function ProjectInsights({ report }) {
                 </div>
                 <Button disabled={pending || !report.results.length} onClick={explain}>
                   <Sparkles className="h-3.5 w-3.5" />
-                  {pending ? 'Explaining…' : 'Explain selected package'}
+                  {pending ? 'Explainingâ€¦' : 'Explain selected package'}
                 </Button>
               </div>
               {explanation ? (
@@ -211,7 +211,7 @@ export function ProjectInsights({ report }) {
             <div className="space-y-5">
               <div className="space-y-3">
                 <h3 className="font-display text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                  <ShieldAlert className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                   Verified upgrade boundary checks
                 </h3>
                 {intelligence.upgrades.length ? (
@@ -223,7 +223,7 @@ export function ProjectInsights({ report }) {
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <strong className="font-mono text-sm text-[var(--text-primary)]">
-                            {upgrade.package}: {upgrade.from_version} → {upgrade.candidate_version}
+                            {upgrade.package}: {upgrade.from_version} â†’ {upgrade.candidate_version}
                           </strong>
                           <Badge tone={upgrade.verified_no_matching_advisories ? 'exists' : 'vuln'}>
                             {upgrade.verified_no_matching_advisories
@@ -263,7 +263,7 @@ export function ProjectInsights({ report }) {
 
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                           <details>
-                            <summary className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400">
+                            <summary className="cursor-pointer font-medium text-[var(--accent-primary)]">
                               Evidence and dependency paths
                             </summary>
                             <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 font-mono text-[11px]">
@@ -306,7 +306,7 @@ export function ProjectInsights({ report }) {
 
               <div className="space-y-2">
                 <h3 className="font-display text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                  <Layers className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
                   Version compatibility observations
                 </h3>
                 {project.conflicts.length ? (
@@ -340,8 +340,8 @@ export function ProjectInsights({ report }) {
                   </p>
                 )}
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                  Raw source retained: {coverage.source_retained ? 'yes' : 'no'} • Unresolved imports:{' '}
-                  {coverage.unresolved_imports} • Components beyond verification cap:{' '}
+                  Raw source retained: {coverage.source_retained ? 'yes' : 'no'} â€¢ Unresolved imports:{' '}
+                  {coverage.unresolved_imports} â€¢ Components beyond verification cap:{' '}
                   {coverage.unverified_components}
                 </p>
                 <p className="text-[11px] text-[var(--text-muted)]">
@@ -360,7 +360,7 @@ export function ProjectInsights({ report }) {
                 <ul className="mt-3 space-y-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {graph.files.map((file) => (
                     <li key={file.path} className="break-all">
-                      {file.path} · {file.status} · {file.bytes} bytes · SHA256 {file.sha256}
+                      {file.path} Â· {file.status} Â· {file.bytes} bytes Â· SHA256 {file.sha256}
                     </li>
                   ))}
                 </ul>
@@ -406,7 +406,7 @@ export function ProjectInsights({ report }) {
                           <NeutralPill>{observation.classification}</NeutralPill>
                         </td>
                         <td className="font-mono">
-                          {observation.provider_candidates?.join(', ') || '—'}
+                          {observation.provider_candidates?.join(', ') || 'â€”'}
                         </td>
                       </tr>
                     ))}

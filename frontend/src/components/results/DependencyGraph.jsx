@@ -65,29 +65,39 @@ export default function DependencyGraph({ graph, onSelect }) {
         rows[layer] = row + 1;
         const isDanger = ['vulnerable', 'reported_malicious'].includes(n.security_state);
         const isMissing = ['missing', 'version_missing'].includes(n.security_state);
+        const isSafe = n.security_state === 'no_known_matches';
         const isSelectedNode = selected?.id === n.id;
 
-        const borderColor = isSelectedNode
-          ? '#06b6d4'
+        const accentStripe = isSelectedNode
+          ? '#a78bfa'
           : isDanger
-          ? '#e11d48'
+          ? '#f43f5e'
           : isMissing
           ? '#f97316'
-          : 'var(--border-strong)';
+          : isSafe
+          ? '#10b981'
+          : '#818cf8';
 
         return {
           id: n.id,
           type: n.kind === 'project' ? 'input' : 'default',
           sourcePosition: Position.Right,
           targetPosition: Position.Left,
-          position: { x: Math.min(layer, 10) * 245, y: row * 116 },
+          position: { x: Math.min(layer, 10) * 255, y: row * 124 },
           data: {
             label: (
-              <div className="space-y-1 text-left text-xs">
-                <div className="flex items-center justify-between gap-1">
-                  <strong className="block break-all font-mono text-[11px]">{n.name}</strong>
+              <div className="space-y-1.5 text-left text-xs">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: accentStripe }}
+                      aria-hidden="true"
+                    />
+                    <strong className="block break-all font-mono text-[11px]">{n.name}</strong>
+                  </div>
                   {n.depth != null && n.kind === 'package' && (
-                    <span className="shrink-0 rounded bg-[var(--bg-surface-elevated)] px-1 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
+                    <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
                       {n.depth === 1 ? 'direct' : `d${n.depth}`}
                     </span>
                   )}
@@ -102,30 +112,35 @@ export default function DependencyGraph({ graph, onSelect }) {
             ),
           },
           style: {
-            width: 215,
+            width: 224,
             background: 'var(--bg-surface)',
             color: 'var(--text-primary)',
-            borderRadius: '12px',
-            border: `2px solid ${borderColor}`,
+            borderRadius: '14px',
+            border: `1.5px solid ${isSelectedNode ? '#a78bfa' : 'var(--border-strong)'}`,
+            borderTop: `3px solid ${accentStripe}`,
             boxShadow: isSelectedNode ? '0 0 0 3px var(--accent-ring)' : 'var(--shadow-card)',
           },
         };
       }),
       edges: graph.edges
         .filter((e) => ids.has(e.source) && ids.has(e.target))
-        .map((e, i) => ({
-          id: `edge-${i}`,
-          source: e.source,
-          target: e.target,
-          label: e.relation.replaceAll('_', ' '),
-          style: {
-            stroke: path.has(`${e.source}:${e.target}`) ? '#e11d48' : 'var(--text-muted)',
-            strokeWidth: path.has(`${e.source}:${e.target}`) ? 2.5 : 1.15,
-            strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined,
-          },
-          labelStyle: { fill: 'var(--text-primary)', fontSize: 10 },
-          labelBgStyle: { fill: 'var(--bg-surface)' },
-        })),
+        .map((e, i) => {
+          const onSelectedPath = path.has(`${e.source}:${e.target}`);
+          return {
+            id: `edge-${i}`,
+            source: e.source,
+            target: e.target,
+            animated: onSelectedPath,
+            label: e.relation.replaceAll('_', ' '),
+            style: {
+              stroke: onSelectedPath ? '#a78bfa' : 'var(--text-muted)',
+              strokeWidth: onSelectedPath ? 2.5 : 1.15,
+              strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined,
+            },
+            labelStyle: { fill: 'var(--text-primary)', fontSize: 10 },
+            labelBgStyle: { fill: 'var(--bg-surface)' },
+          };
+        }),
     };
   }, [visible, limit, selected, graph.edges]);
 
@@ -226,10 +241,10 @@ export default function DependencyGraph({ graph, onSelect }) {
       </div>
 
       {/* Interactive Legend & Fullscreen Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/50 px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)]">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 px-4 py-2.5 text-[11px] text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-3.5">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-rose-600" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-500" aria-hidden="true" />
             Vulnerable / Malicious
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -237,7 +252,7 @@ export default function DependencyGraph({ graph, onSelect }) {
             Missing name / version
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-cyan-500" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-violet-400" aria-hidden="true" />
             Selected path
           </span>
           <span>Dashed edge: source import • Showing up to 250 nodes</span>
@@ -265,8 +280,8 @@ export default function DependencyGraph({ graph, onSelect }) {
 
       <div
         className={cn(
-          'relative min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]',
-          fullscreen ? 'fixed inset-4 z-50 h-auto shadow-2xl' : 'h-[440px]'
+          'relative min-w-0 overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-inner',
+          fullscreen ? 'fixed inset-4 z-50 h-auto shadow-2xl' : 'h-[450px]'
         )}
         aria-label="Interactive dependency graph"
       >
@@ -289,7 +304,7 @@ export default function DependencyGraph({ graph, onSelect }) {
           colorMode={resolvedTheme}
           minZoom={0.1}
         >
-          <Background />
+          <Background gap={22} size={1} />
           <Controls />
         </ReactFlow>
       </div>
@@ -326,7 +341,7 @@ export default function DependencyGraph({ graph, onSelect }) {
 
       {selected && (
         <div
-          className="surface-card rounded-xl p-4 text-xs space-y-2"
+          className="surface-card rounded-2xl p-4 text-xs space-y-2"
           role="region"
           aria-label="Graph node details"
         >
@@ -384,7 +399,7 @@ export default function DependencyGraph({ graph, onSelect }) {
                 <td>
                   <button
                     type="button"
-                    className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400 underline"
+                    className="cursor-pointer font-medium text-[var(--accent-primary)] underline"
                     onClick={() => choose(n.id)}
                   >
                     Inspect {n.name}

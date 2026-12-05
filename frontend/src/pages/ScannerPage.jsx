@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Clock, FileCode2, FileText, HelpCircle, PackagePlus, ShieldCheck, Upload } from 'lucide-react';
+import { Clock, FileCode2, FileText, HelpCircle, PackagePlus, ShieldCheck, Terminal, Upload } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
@@ -44,9 +44,9 @@ export function ScannerPage() {
 
   return (
     <div className="space-y-6 max-w-6xl">
-      {/* Studio Header */}
+      {/* IDE Studio Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="exists">
               <ShieldCheck className="h-3 w-3" aria-hidden="true" />
@@ -56,14 +56,14 @@ export function ScannerPage() {
               npm • PyPI • OSV • CycloneDX
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
             New Dependency Scan
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
             Verify package lists, manifests, lockfiles, source imports, ZIP archives, or public GitHub
             repositories. Checks use public registry records, exact-version advisories, and explainable
             rules; hybrid mode includes the separately scoped experimental naming-pattern model.{' '}
-            <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+            <Link to="/research" className="font-medium text-[var(--accent-primary)] underline">
               See the research results
             </Link>
             .
@@ -72,25 +72,25 @@ export function ScannerPage() {
 
         <Link
           to="/help"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-cyan-800 dark:text-cyan-400 hover:border-[var(--border-strong)] transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--accent-primary)] hover:border-[var(--border-strong)] transition-colors shrink-0"
         >
           <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
           New to dependency scanning? Read the guide
         </Link>
       </div>
 
-      {/* Unified Background Processing Control */}
+      {/* Unified Background Processing Control Bar */}
       <SpotlightCard glass className="p-4">
         <label className="flex items-start gap-3.5 cursor-pointer text-sm">
           <input
             type="checkbox"
             checked={background}
             onChange={(event) => setBackground(event.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-cyan-600 cursor-pointer"
+            className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
           />
           <div className="space-y-0.5">
             <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
-              <Clock className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
+              <Clock className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
               Run this scan in the background
             </span>
             <span className="block text-xs text-[var(--text-secondary)]">
@@ -100,18 +100,21 @@ export function ScannerPage() {
         </label>
       </SpotlightCard>
 
-      {/* Primary Quick-Input Studio */}
-      <Card className="overflow-hidden">
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
-              Package Lists & Direct Manifests
-            </h2>
-            <p className="text-[11px] text-[var(--text-secondary)]">
-              Fastest check for manual package entries, <code className="font-mono">package.json</code>, or <code className="font-mono">requirements.txt</code>.
-            </p>
+      {/* IDE Quick-Input Workbench */}
+      <Card beam className="overflow-hidden">
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <Terminal className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            <div>
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                Package Lists & Direct Manifests
+              </h2>
+              <p className="text-[11px] text-[var(--text-secondary)]">
+                Fastest check for manual package entries, <code className="font-mono">package.json</code>, or <code className="font-mono">requirements.txt</code>.
+              </p>
+            </div>
           </div>
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">
             {background ? 'Mode: Durable Background Queue' : 'Mode: Instant Synchronous'}
           </span>
         </div>
@@ -172,7 +175,7 @@ export function ScannerPage() {
         </CardContent>
       </Card>
 
-      {/* Project, Source Code, Lockfile, ZIP & GitHub Studio */}
+      {/* Project, Source Code, Lockfile, ZIP & GitHub IDE Studio */}
       <AdvancedScanner background={background} onSuccessReport={handleScanSuccess} />
     </div>
   );

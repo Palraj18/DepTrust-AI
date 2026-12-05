@@ -55,12 +55,12 @@ export function RuleContributionsChart({ contributions = {} }) {
               contentStyle={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 fontSize: '12px',
                 color: 'var(--text-primary)',
               }}
             />
-            <Bar dataKey="points" name="Points" radius={[6, 6, 0, 0]} maxBarSize={38}>
+            <Bar dataKey="points" name="Points" radius={[8, 8, 0, 0]} maxBarSize={38}>
               {rows.map((row) => (
                 <Cell
                   key={row.key}
@@ -69,7 +69,7 @@ export function RuleContributionsChart({ contributions = {} }) {
                       ? '#64748b'
                       : row.points > 0
                       ? '#f59e0b'
-                      : '#06b6d4'
+                      : '#8b5cf6'
                   }
                 />
               ))}

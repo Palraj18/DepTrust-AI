@@ -63,12 +63,12 @@ export function VerificationPipelineDemo() {
   const scenario = SCENARIOS.find((s) => s.id === selectedId) || SCENARIOS[0];
 
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+    <div className="surface-card border-beam rounded-3xl p-5 sm:p-7 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
           Interactive Verification Pipeline
         </span>
-        <span className="font-mono text-[11px] text-cyan-800 dark:text-cyan-400">
+        <span className="font-mono text-[11px] text-[var(--accent-primary)]">
           Non-binary evidence trace
         </span>
       </div>
@@ -82,9 +82,9 @@ export function VerificationPipelineDemo() {
             aria-selected={item.id === selectedId}
             onClick={() => setSelectedId(item.id)}
             className={cn(
-              'rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-all cursor-pointer border',
+              'rounded-xl px-3 py-1.5 font-mono text-[11px] transition-all cursor-pointer border',
               item.id === selectedId
-                ? 'border-cyan-500/45 bg-cyan-500/12 text-cyan-800 dark:text-cyan-300 font-semibold shadow-xs'
+                ? 'border-[var(--accent-primary)]/50 bg-[var(--accent-soft)] text-[var(--text-primary)] font-semibold shadow-xs'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             )}
           >
@@ -93,7 +93,7 @@ export function VerificationPipelineDemo() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)]">
+      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-obsidian)]/90 px-4 py-3 font-mono text-xs text-[var(--text-primary)]">
         <span className="text-[var(--text-muted)]">Declaration: </span>
         {scenario.spec}
       </div>
@@ -110,25 +110,27 @@ export function VerificationPipelineDemo() {
           return (
             <div
               key={stage.title}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/65 p-3.5 space-y-2"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/65 p-4 space-y-2"
             >
               <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
-                  <Icon className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
+                  <Icon className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
                   {idx + 1}. {stage.title}
                 </span>
                 {idx < 3 && <ArrowRight className="h-3 w-3 hidden sm:inline" aria-hidden="true" />}
               </div>
-              <Badge tone={stage.tone} className="font-mono text-[11px]">
-                {stage.value}
-              </Badge>
+              <div>
+                <Badge tone={stage.tone} className="font-mono">
+                  {stage.value}
+                </Badge>
+              </div>
             </div>
           );
         })}
       </MotionDiv>
 
-      <div className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
-        <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="flex items-start gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-3.5 text-xs text-[var(--text-secondary)]">
+        <CheckCircle2 className="h-4 w-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
         <span>{scenario.note}</span>
       </div>
     </div>

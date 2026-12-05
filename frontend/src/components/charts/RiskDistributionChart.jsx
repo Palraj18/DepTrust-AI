@@ -10,12 +10,12 @@ import {
 } from 'recharts';
 
 const BAR_COLORS = [
-  '#06b6d4',
+  '#8b5cf6',
   '#10b981',
   '#f59e0b',
   '#f97316',
   '#f43f5e',
-  '#818cf8',
+  '#38bdf8',
   '#64748b',
 ];
 
@@ -51,12 +51,12 @@ export function RiskDistributionChart({ data = [] }) {
               contentStyle={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 fontSize: '12px',
                 color: 'var(--text-primary)',
               }}
             />
-            <Bar dataKey="value" name="Dependencies" radius={[6, 6, 0, 0]} maxBarSize={42}>
+            <Bar dataKey="value" name="Dependencies" radius={[8, 8, 0, 0]} maxBarSize={42}>
               {data.map((entry, idx) => (
                 <Cell key={entry.name} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
               ))}

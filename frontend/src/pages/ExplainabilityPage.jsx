@@ -56,7 +56,7 @@ export function ExplainabilityPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">
             Explainability & Rule Engine Audit
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -74,7 +74,7 @@ export function ExplainabilityPage() {
         </div>
       </div>
 
-      <Alert variant="info" title="Rule-Based Explanations Only — No Trained ML Model">
+      <Alert variant="info" title="Rule-Based Explanations Only â€” No Trained ML Model">
         All findings and heuristic contributions shown here are produced deterministically from
         public registry metadata, OSV advisories, and <code className="font-mono">metadata-rules-1</code>.
         Actual naming-model SHAP values, when stored, appear separately below. They explain a synthetic naming target, not security or maliciousness.
@@ -96,7 +96,7 @@ export function ExplainabilityPage() {
                   className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-2 text-xs"
                 >
                   <span className="font-mono text-[var(--text-primary)]">{r.ruleId}</span>
-                  <span className="font-mono font-semibold text-cyan-800 dark:text-cyan-400">
+                  <span className="font-mono font-semibold text-[var(--accent-primary)]">
                     {r.count}
                   </span>
                 </div>
@@ -123,7 +123,7 @@ export function ExplainabilityPage() {
               See the stored package assessment for the actual naming-model version and SHAP contributions, if present.
             </p>
             <p>
-              <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+              <Link to="/research" className="font-medium text-[var(--accent-primary)] underline">
                 Review the dataset audits and recorded research results.
               </Link>{' '}
               Registry facts, advisory matches and rule contributions remain separate.
@@ -216,7 +216,7 @@ export function ExplainabilityPage() {
                               href={ev.source_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-cyan-800 dark:text-cyan-400 hover:underline"
+                              className="inline-flex items-center gap-1 text-[var(--accent-primary)] hover:underline"
                             >
                               Source
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -244,7 +244,7 @@ export function ExplainabilityPage() {
                 </div>
 
                 <p className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
-                  <Info className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" aria-hidden="true" />
+                  <Info className="h-4 w-4 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{pkgResult.risk_score?.interpretation}</span>
                 </p>
 
@@ -258,7 +258,7 @@ export function ExplainabilityPage() {
                   <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5">
                     <p className="text-[11px] text-[var(--text-muted)]">Review Threshold</p>
                     <p className="font-mono font-semibold">
-                      {pkgResult.risk_score?.review_threshold ?? '—'} (
+                      {pkgResult.risk_score?.review_threshold ?? 'â€”'} (
                       {pkgResult.risk_score?.review_recommended === null
                         ? 'Unavailable'
                         : pkgResult.risk_score?.review_recommended

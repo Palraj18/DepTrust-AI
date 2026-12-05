@@ -54,7 +54,7 @@ function ProfileForm({ profile }) {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+        <div className="flex items-center gap-2 text-[var(--accent-primary)]">
           <UserRound className="h-4 w-4" aria-hidden="true" />
           <CardTitle>Your profile</CardTitle>
         </div>
@@ -92,7 +92,7 @@ function ProfileForm({ profile }) {
           )}
           <div className="flex flex-wrap gap-2">
             <Button disabled={pending} type="submit">
-              {pending ? 'Saving…' : 'Save profile & preferences'}
+              {pending ? 'Savingâ€¦' : 'Save profile & preferences'}
             </Button>
             <Button variant="outline" type="button" onClick={restore}>
               Use saved preferences
@@ -147,7 +147,7 @@ export function AccountPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">My account</h1>
+        <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">My account</h1>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           Manage your profile, display preferences and password.
         </p>
@@ -169,7 +169,7 @@ export function AccountPage() {
 
       <Card>
         <CardHeader>
-          <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+          <div className="flex items-center gap-2 text-[var(--accent-primary)]">
             <KeyRound className="h-4 w-4" aria-hidden="true" />
             <CardTitle>Change password</CardTitle>
           </div>
@@ -231,7 +231,7 @@ export function AccountPage() {
               </Alert>
             )}
             <Button type="submit" disabled={pending}>
-              {pending ? 'Updating…' : 'Change password'}
+              {pending ? 'Updatingâ€¦' : 'Change password'}
             </Button>
           </form>
         </CardContent>

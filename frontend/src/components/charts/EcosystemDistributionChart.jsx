@@ -11,8 +11,8 @@ import {
 
 export function EcosystemDistributionChart({ ecosystemCounts = { npm: 0, PyPI: 0 } }) {
   const data = [
-    { ecosystem: 'npm', units: ecosystemCounts.npm || 0, color: '#06b6d4' },
-    { ecosystem: 'PyPI', units: ecosystemCounts.PyPI || 0, color: '#10b981' },
+    { ecosystem: 'npm', units: ecosystemCounts.npm || 0, color: '#8b5cf6' },
+    { ecosystem: 'PyPI', units: ecosystemCounts.PyPI || 0, color: '#38bdf8' },
   ];
   const total = data[0].units + data[1].units;
 
@@ -50,12 +50,12 @@ export function EcosystemDistributionChart({ ecosystemCounts = { npm: 0, PyPI: 0
               contentStyle={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 fontSize: '12px',
                 color: 'var(--text-primary)',
               }}
             />
-            <Bar dataKey="units" name="Assessment Units" radius={[0, 6, 6, 0]} maxBarSize={28}>
+            <Bar dataKey="units" name="Assessment Units" radius={[0, 8, 8, 0]} maxBarSize={28}>
               {data.map((entry) => (
                 <Cell key={entry.ecosystem} fill={entry.color} />
               ))}
@@ -67,7 +67,7 @@ export function EcosystemDistributionChart({ ecosystemCounts = { npm: 0, PyPI: 0
         {data.map((item) => (
           <div
             key={item.ecosystem}
-            className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-2"
+            className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3 py-2"
           >
             <span className="font-mono font-medium text-[var(--text-primary)]">{item.ecosystem}</span>
             <span className="font-mono text-[var(--text-secondary)]">

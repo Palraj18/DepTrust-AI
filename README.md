@@ -8,6 +8,8 @@ Phase 10 completion, verification results and the Phase 11 handoff are recorded 
 
 Phase 11 + 12 UI/UX redesign, accessibility/responsive verification and the Phase 13 handoff are recorded in [the Phase 11 + 12 report](docs/PHASE_11_12_REPORT.md) and [Phase 13 handoff](docs/PHASE_13_HANDOFF.md).
 
+Phase 11.1 award-quality creative UI/UX overhaul, OKLCH design system, WebGL/scroll storytelling, visual quality gate captures and WCAG 2.1 AA verification are recorded in [the Phase 11.1 report](docs/PHASE_11_1_REPORT.md).
+
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 
 Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.

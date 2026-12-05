@@ -26,7 +26,7 @@ export function ScanProgressNotice({ isPending, sourceLabel }) {
       className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-cyan-500/35 bg-cyan-500/10 p-4 text-xs"
     >
       <div className="flex items-center gap-3">
-        <Loader2 className="h-4 w-4 animate-spin text-cyan-500 shrink-0" aria-hidden="true" />
+        <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
         <div>
           <p className="font-semibold text-[var(--text-primary)]">
             Verifying {sourceLabel} against FastAPI scanner...
@@ -36,7 +36,7 @@ export function ScanProgressNotice({ isPending, sourceLabel }) {
           </p>
         </div>
       </div>
-      <span className="font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-300 shrink-0">
+      <span className="font-mono text-xs font-semibold text-[var(--accent-primary)] shrink-0">
         Elapsed: {(elapsedMs / 1000).toFixed(1)}s
       </span>
     </div>

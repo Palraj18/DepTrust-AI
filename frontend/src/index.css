@@ -2,6 +2,12 @@
 @import "./styles/tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -18,6 +24,10 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
   }
 
   code,
@@ -58,7 +68,7 @@
   }
 }
 
-/* Precision Surface System */
+/* Tactile Architectural Surfaces */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -67,21 +77,79 @@
 
 .surface-glass {
   background-color: var(--bg-glass);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   border: 1px solid var(--border-subtle);
   box-shadow: inset 0 1px 0 0 var(--surface-highlight);
 }
 
 .surface-liquid {
-  background: linear-gradient(145deg, var(--bg-glass), var(--bg-subtle-tint));
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  background: linear-gradient(155deg, var(--bg-glass), var(--bg-subtle-tint));
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--surface-highlight);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 0 var(--surface-highlight);
 }
 
-/* Cursor-aware subtle radial lighting (no layout reflow) */
+/* Spectral Mesh & Masked Coordinate Grid */
+.bg-spectral-mesh {
+  background-image:
+    radial-gradient(ellipse 68% 54% at 74% 12%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 52% 45% at 18% 82%, var(--accent-ice-soft), transparent 70%);
+}
+
+.bg-spatial-grid {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 72% 10%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 52% 42% at 18% 84%, var(--accent-ice-soft), transparent 70%),
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.mask-radial-fade {
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 55%, transparent 100%);
+}
+
+/* Subtle SVG fractal noise overlay for tactile depth */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Animated Conic Border Beam (selective hero/highlight frames only) */
+@keyframes deptrust-beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam {
+  position: relative;
+}
+.border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 280deg,
+    var(--accent-primary) 315deg,
+    var(--accent-secondary) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+  animation: deptrust-beam 7s linear infinite;
+}
+
+/* Cursor-aware subtle radial lighting */
 .spotlight-card {
   position: relative;
   overflow: hidden;
@@ -94,9 +162,9 @@
   opacity: 0;
   transition: opacity 0.25s ease;
   background: radial-gradient(
-    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
     var(--accent-soft),
-    transparent 70%
+    transparent 68%
   );
 }
 @media (hover: hover) and (pointer: fine) {
@@ -105,17 +173,7 @@
   }
 }
 
-/* Subtle spatial coordinate grid for hero & observatory sections */
-.bg-spatial-grid {
-  background-image:
-    radial-gradient(ellipse 72% 52% at 72% 8%, var(--accent-soft), transparent 72%),
-    radial-gradient(ellipse 48% 40% at 15% 85%, rgba(16, 185, 129, 0.055), transparent 70%),
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-}
-
-/* Subtle shimmer for skeletons */
+/* Shimmer for skeletons */
 @keyframes deptrust-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
@@ -131,19 +189,12 @@
   animation: deptrust-shimmer 1.75s ease-in-out infinite;
 }
 
-/* Density helper classes consumed by workspace sections & tables */
-.density-stack {
-  gap: var(--density-section-gap);
-}
-.density-card-pad {
-  padding: var(--density-card-p);
-}
-.density-row-py {
-  padding-top: var(--density-row-py);
-  padding-bottom: var(--density-row-py);
+/* Container-query ready Bento cards */
+.bento-container {
+  container-type: inline-size;
 }
 
-/* Unified precision data table styling */
+/* Precision Data Tables */
 .dt-table-wrap {
   overflow-x: auto;
   border-radius: 0.875rem;
@@ -160,13 +211,13 @@
   background-color: var(--bg-surface-elevated);
   color: var(--text-muted);
   font-weight: 600;
-  padding: 0.65rem 0.875rem;
+  padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
 .dt-table tbody td,
 .dt-table tbody th {
-  padding: var(--density-row-py) 0.875rem;
+  padding: var(--density-row-py) 0.9rem;
   border-top: 1px solid var(--border-subtle);
   vertical-align: top;
 }
@@ -196,7 +247,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .spotlight-card::before {
+  .spotlight-card::before,
+  .border-beam::after {
     display: none;
   }
 }
@@ -209,6 +261,6 @@
   }
   body {
     background: #ffffff !important;
-    color: #0b1220 !important;
+    color: #0f172a !important;
   }
 }

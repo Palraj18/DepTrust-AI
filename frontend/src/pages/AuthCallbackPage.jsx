@@ -41,17 +41,18 @@ export function AuthCallbackPage() {
   }, [navigate, params]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg-canvas)] bg-spatial-grid px-4 py-16 text-[var(--text-primary)]">
-      <div className="mx-auto max-w-md space-y-6">
+    <main className="relative min-h-screen overflow-hidden bg-[var(--bg-canvas)] bg-spectral-mesh px-4 py-16 text-[var(--text-primary)]">
+      <div className="noise-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-md space-y-6">
         <Link to="/" className="inline-flex">
           <DepTrustLogo size={32} />
         </Link>
-        <Card liquid>
+        <Card liquid beam>
           <CardHeader>
-            <div className="mb-2 inline-flex w-fit rounded-xl border border-cyan-500/25 bg-cyan-500/10 p-2.5 text-cyan-600 dark:text-cyan-400">
+            <div className="mb-2 inline-flex w-fit rounded-xl border border-[var(--accent-primary)]/30 bg-[var(--accent-soft)] p-2.5 text-[var(--accent-primary)]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
-            <CardTitle className="font-display text-xl">Account Verification</CardTitle>
+            <CardTitle className="font-editorial text-xl">Account Verification</CardTitle>
           </CardHeader>
           <CardContent>
             {error ? (
@@ -64,8 +65,8 @@ export function AuthCallbackPage() {
                 </p>
               </Alert>
             ) : (
-              <div role="status" className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)]">
-                <Loader2 className="h-4 w-4 animate-spin text-cyan-500 shrink-0" aria-hidden="true" />
+              <div role="status" className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)]">
+                <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
                 <span>Verifying your email link…</span>
               </div>
             )}

@@ -19,7 +19,7 @@ import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Button } from '@/components/ui/Button';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
+import { AnimatedNumber, StaggerGrid, StaggerItem } from '@/components/ui/MotionPrimitives';
 import { useScanSession } from '@/hooks/useScanSession';
 import { STRATEGY_META } from '@/utils/classification';
 import { useDashboard } from '@/hooks/useAccountQueries';
@@ -57,7 +57,7 @@ export function DashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Overview</h1>
+            <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               Check AI-generated package lists for missing names, security vulnerabilities, and warning signs.
             </p>
@@ -70,12 +70,12 @@ export function DashboardPage() {
           </Button>
         </div>
 
-        {/* Bento Welcome Empty State (No empty zero-filled KPI cards) */}
-        <div className="grid gap-5 lg:grid-cols-12">
-          <SpotlightCard liquid className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-3">
+        {/* Architectural Onboarding Hero (No zero-filled placeholder metrics) */}
+        <div className="grid gap-5 lg:grid-cols-12 bento-container">
+          <SpotlightCard liquid beam className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
               <Badge tone="uncertain">Ready for Your First Scan</Badge>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              <h2 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.06]">
                 Verify dependencies before you install them.
               </h2>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
@@ -103,47 +103,50 @@ export function DashboardPage() {
 
           <div className="lg:col-span-5 grid gap-3">
             <Link to="/scanner?mode=manual" className="group block">
-              <SpotlightCard className="p-4 flex items-center justify-between gap-3 group-hover:border-cyan-500/45">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-cyan-500/12 border border-cyan-500/20 p-2.5 text-cyan-800 dark:text-cyan-400">
+              <SpotlightCard className="p-4.5 flex items-center justify-between gap-3 group-hover:border-[var(--accent-primary)]/45">
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-primary)]/25 p-2.5 text-[var(--accent-primary)]">
                     <PackagePlus className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">01 / Direct</span>
                     <p className="text-sm font-semibold text-[var(--text-primary)]">Enter Package Names</p>
                     <p className="text-xs text-[var(--text-secondary)]">Quickly check one or more npm/PyPI packages</p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-cyan-500 transition-colors" />
+                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
               </SpotlightCard>
             </Link>
 
             <Link to="/scanner?mode=package.json" className="group block">
-              <SpotlightCard className="p-4 flex items-center justify-between gap-3 group-hover:border-cyan-500/45">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/20 p-2.5 text-emerald-600 dark:text-emerald-400">
+              <SpotlightCard className="p-4.5 flex items-center justify-between gap-3 group-hover:border-[var(--accent-primary)]/45">
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/25 p-2.5 text-emerald-400">
                     <FileCode2 className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">02 / Editor</span>
                     <p className="text-sm font-semibold text-[var(--text-primary)]">Paste Manifest Text</p>
                     <p className="text-xs text-[var(--text-secondary)]">Check package.json or requirements.txt</p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-cyan-500 transition-colors" />
+                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
               </SpotlightCard>
             </Link>
 
             <Link to="/scanner?mode=upload" className="group block">
-              <SpotlightCard className="p-4 flex items-center justify-between gap-3 group-hover:border-cyan-500/45">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-indigo-500/12 border border-indigo-500/20 p-2.5 text-indigo-600 dark:text-indigo-400">
+              <SpotlightCard className="p-4.5 flex items-center justify-between gap-3 group-hover:border-[var(--accent-primary)]/45">
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-xl bg-sky-500/12 border border-sky-500/25 p-2.5 text-sky-400">
                     <Upload className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">03 / Archive</span>
                     <p className="text-sm font-semibold text-[var(--text-primary)]">Upload a Dependency File</p>
                     <p className="text-xs text-[var(--text-secondary)]">Drop manifests, source, or ZIP safely</p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-cyan-500 transition-colors" />
+                <ArrowRight className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
               </SpotlightCard>
             </Link>
           </div>
@@ -154,11 +157,17 @@ export function DashboardPage() {
     );
   }
 
+  const denom = Math.max(metrics.totalDependencies || 0, 1);
+  const pctVuln = Math.min(100, Math.round((metrics.vulnerableDeps / denom) * 100));
+  const pctAbsent = Math.min(100, Math.round((metrics.confirmedAbsent / denom) * 100));
+  const pctReview = Math.min(100, Math.round((metrics.needsReviewPackages / denom) * 100));
+  const pctClear = Math.max(0, 100 - pctVuln - pctAbsent - pctReview);
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Overview</h1>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Overview</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Security command summary across {metrics.totalScans} saved scan{metrics.totalScans > 1 ? 's' : ''} in your account.
           </p>
@@ -176,22 +185,45 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Asymmetric Bento Command Grid */}
-      <StaggerGrid className="grid gap-4 lg:grid-cols-12">
+      {/* Asymmetric Command Telemetry Bento */}
+      <StaggerGrid className="grid gap-4 lg:grid-cols-12 bento-container">
         <StaggerItem className="lg:col-span-5">
-          <SpotlightCard liquid className="h-full p-6 flex flex-col justify-between space-y-4">
+          <SpotlightCard liquid beam className="h-full p-6 flex flex-col justify-between space-y-5">
             <div className="space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Account Total
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                Account Total Telemetry
               </span>
-              <p className="font-display text-4xl font-bold tracking-tight font-mono tabular-nums">
-                {metrics.totalDependencies}
+              <p className="font-editorial text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">
+                <AnimatedNumber value={metrics.totalDependencies} />
               </p>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Packages Scanned</p>
               <p className="text-xs text-[var(--text-secondary)]">
                 From {metrics.totalDeclarations} total declarations across npm and PyPI.
               </p>
             </div>
+
+            {/* Proportional Posture Bar */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+                <span>Aggregate Verification Posture</span>
+                <span>{pctClear}% No Advisories Matched</span>
+              </div>
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
+                {pctClear > 0 && (
+                  <div style={{ width: `${pctClear}%` }} className="bg-emerald-500 transition-all duration-500" />
+                )}
+                {pctReview > 0 && (
+                  <div style={{ width: `${pctReview}%` }} className="bg-indigo-400 transition-all duration-500" />
+                )}
+                {pctAbsent > 0 && (
+                  <div style={{ width: `${pctAbsent}%` }} className="bg-orange-500 transition-all duration-500" />
+                )}
+                {pctVuln > 0 && (
+                  <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" />
+                )}
+              </div>
+            </div>
+
             <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
               {metrics.vulnerableDeps > 0 && (
                 <Badge tone="vuln">{metrics.vulnerableDeps} with vulnerabilities</Badge>
@@ -211,12 +243,14 @@ export function DashboardPage() {
 
         <div className="lg:col-span-7 grid grid-cols-2 gap-4">
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-1.5">
+            <SpotlightCard className="h-full p-5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Found</span>
-                <PackageCheck className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                <PackageCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums">{metrics.registryExists}</p>
+              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+                <AnimatedNumber value={metrics.registryExists} />
+              </p>
               <p className="text-[11px] text-[var(--text-muted)]">
                 Listed on public npm/PyPI (existence ≠ safety)
               </p>
@@ -224,12 +258,14 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-1.5">
+            <SpotlightCard className="h-full p-5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Not Found</span>
-                <AlertTriangle className="h-4 w-4 text-orange-500" aria-hidden="true" />
+                <AlertTriangle className="h-4 w-4 text-orange-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums">{metrics.confirmedAbsent}</p>
+              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+                <AnimatedNumber value={metrics.confirmedAbsent} />
+              </p>
               <p className="text-[11px] text-[var(--text-muted)]">
                 Not found in the selected public directory
               </p>
@@ -237,12 +273,14 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-1.5">
+            <SpotlightCard className="h-full p-5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">With Vulnerabilities</span>
-                <ShieldAlert className="h-4 w-4 text-rose-500" aria-hidden="true" />
+                <ShieldAlert className="h-4 w-4 text-rose-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums">{metrics.vulnerableDeps}</p>
+              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+                <AnimatedNumber value={metrics.vulnerableDeps} />
+              </p>
               <p className="text-[11px] text-[var(--text-muted)]">
                 {metrics.uniqueAdvisoriesCount} unique known security issues
               </p>
@@ -250,12 +288,14 @@ export function DashboardPage() {
           </StaggerItem>
 
           <StaggerItem>
-            <SpotlightCard className="h-full p-5 space-y-1.5">
+            <SpotlightCard className="h-full p-5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">Packages Needing Review</span>
                 <HelpCircle className="h-4 w-4 text-indigo-400" aria-hidden="true" />
               </div>
-              <p className="font-display text-3xl font-bold font-mono tabular-nums">{metrics.needsReviewPackages}</p>
+              <p className="font-editorial text-3xl font-bold font-mono tabular-nums">
+                <AnimatedNumber value={metrics.needsReviewPackages} />
+              </p>
               <p className="text-[11px] text-[var(--text-muted)]">
                 Version ranges, unsupported sources, or incomplete checks
               </p>
@@ -271,7 +311,7 @@ export function DashboardPage() {
         </SpotlightCard>
         <SpotlightCard className="p-4 sm:p-5 flex items-center justify-between">
           <span className="text-xs font-medium text-[var(--text-secondary)]">Reported malicious packages</span>
-          <span className="font-mono text-2xl font-bold tabular-nums text-rose-600 dark:text-rose-400">
+          <span className="font-mono text-2xl font-bold tabular-nums text-rose-500">
             {metrics.reportedMaliciousDeps}
           </span>
         </SpotlightCard>
@@ -312,7 +352,7 @@ export function DashboardPage() {
         </Card>
       </div>
 
-      {/* Recent Scans */}
+      {/* Chronological Recent Scans Timeline */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
@@ -323,48 +363,54 @@ export function DashboardPage() {
             <Link to="/history">View History</Link>
           </Button>
         </CardHeader>
-        <CardContent className="divide-y divide-[var(--border-subtle)]">
-          {scans.slice(0, 5).map((scan) => (
-            <div
-              key={scan.scan_id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-[var(--density-row-py)] first:pt-0 last:pb-0"
-            >
-              <div className="space-y-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  {scan.scan_name && (
-                    <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                      {scan.scan_name}
+        <CardContent>
+          <div className="relative pl-5 space-y-4 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-[var(--border-strong)]">
+            {scans.slice(0, 5).map((scan) => (
+              <div
+                key={scan.scan_id}
+                className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-3.5 sm:p-4"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[22px] top-5 h-2.5 w-2.5 rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-canvas)]"
+                />
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {scan.scan_name && (
+                      <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                        {scan.scan_name}
+                      </span>
+                    )}
+                    <span className="font-mono text-xs font-semibold text-[var(--text-secondary)]">
+                      #{scan.scan_id.slice(0, 8)}
                     </span>
-                  )}
-                  <span className="font-mono text-xs font-semibold text-[var(--text-secondary)]">
-                    #{scan.scan_id.slice(0, 8)}
-                  </span>
-                  <NeutralPill>{scan.source_type}</NeutralPill>
-                  <NeutralPill>
-                    {STRATEGY_META[scan.strategy]?.shortLabel || scan.strategy}
-                  </NeutralPill>
+                    <NeutralPill>{scan.source_type}</NeutralPill>
+                    <NeutralPill>
+                      {STRATEGY_META[scan.strategy]?.shortLabel || scan.strategy}
+                    </NeutralPill>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      {formatRelativeTime(scan.scanned_at)}
+                    </span>
+                    <span>{scan.summary?.total_dependencies ?? 0} packages</span>
+                    <span>{scan.summary?.vulnerable_dependencies ?? 0} vulnerable</span>
+                    <span>{formatDurationMs(scan.processing_duration_ms)}</span>
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3 w-3" aria-hidden="true" />
-                    {formatRelativeTime(scan.scanned_at)}
-                  </span>
-                  <span>{scan.summary?.total_dependencies ?? 0} packages</span>
-                  <span>{scan.summary?.vulnerable_dependencies ?? 0} vulnerable</span>
-                  <span>{formatDurationMs(scan.processing_duration_ms)}</span>
-                </div>
-              </div>
 
-              <Button asChild variant="outline" size="sm" className="shrink-0">
-                <Link
-                  to={`/results/${scan.scan_id}`}
-                  onClick={() => setActiveScanId(scan.scan_id)}
-                >
-                  Open Report
-                </Link>
-              </Button>
-            </div>
-          ))}
+                <Button asChild variant="outline" size="sm" className="shrink-0">
+                  <Link
+                    to={`/results/${scan.scan_id}`}
+                    onClick={() => setActiveScanId(scan.scan_id)}
+                  >
+                    Open Report
+                  </Link>
+                </Button>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
 

@@ -49,7 +49,7 @@ export function HistoryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Scan History</h1>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Scan History</h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Your saved scans, available when you return. Evidence retains its original verification time.
           </p>
@@ -182,7 +182,7 @@ export function HistoryPage() {
                   <label className="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 rounded border-[var(--border-strong)] accent-cyan-600 cursor-pointer"
+                      className="h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent-primary)] cursor-pointer"
                       aria-label={`Compare scan ${scan.scan_id.slice(0, 8)}`}
                       checked={compareIds.includes(scan.scan_id)}
                       disabled={!compareIds.includes(scan.scan_id) && compareIds.length >= 2}
@@ -215,12 +215,12 @@ export function HistoryPage() {
                   </div>
 
                   <p className="text-xs text-[var(--text-secondary)]">
-                    {formatUtcTimestamp(scan.scanned_at)} · {scan.summary.total_dependencies} packages ·{' '}
+                    {formatUtcTimestamp(scan.scanned_at)} Â· {scan.summary.total_dependencies} packages Â·{' '}
                     {scan.summary.vulnerable_dependencies} with known issues
                   </p>
 
                   <p className="text-[11px] text-[var(--text-muted)]">
-                    Historical snapshot ·{' '}
+                    Historical snapshot Â·{' '}
                     {scan.partial_failure ? 'Some checks were incomplete' : 'Original evidence preserved'}
                   </p>
                 </div>
@@ -308,7 +308,7 @@ export function HistoryPage() {
               disabled={mutation.isPending}
               onClick={() => mutation.mutate(deleting)}
             >
-              {mutation.isPending ? 'Deleting…' : 'Delete scan'}
+              {mutation.isPending ? 'Deletingâ€¦' : 'Delete scan'}
             </Button>
             <Button
               variant="outline"

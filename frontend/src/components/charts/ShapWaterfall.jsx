@@ -37,22 +37,22 @@ export default function ShapWaterfall({
   const basePct = ((explanation.base_value - low) / (high - low)) * 100;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-          <span className="text-[11px] text-[var(--text-muted)]">Base value</span>
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Base value</span>
           <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
             {formatOutput(explanation.base_value)}
           </p>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-          <span className="text-[11px] text-[var(--text-muted)]">Explained output</span>
-          <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Explained output</span>
+          <p className="mt-0.5 font-mono font-semibold text-[var(--accent-primary)]">
             {formatOutput(explanation.model_output)}
           </p>
         </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
-          <span className="text-[11px] text-[var(--text-muted)]">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
             {logOdds ? 'Calibrated probability' : 'Range span'}
           </span>
           <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
@@ -64,13 +64,13 @@ export default function ShapWaterfall({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+        <div className="flex items-center gap-3.5 text-[11px] text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-rose-700 dark:bg-rose-400" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-rose-500" aria-hidden="true" />
             Increases score
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-teal-700 dark:bg-teal-400" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-teal-500" aria-hidden="true" />
             Decreases score
           </span>
         </div>
@@ -93,7 +93,7 @@ export default function ShapWaterfall({
       </div>
 
       <div
-        className="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
+        className="space-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
         aria-label="SHAP waterfall contributions"
       >
         {rows.map((row) => {
@@ -104,9 +104,9 @@ export default function ShapWaterfall({
               key={row.feature}
               type="button"
               onClick={() => setSelected(row)}
-              className={`grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_4.25rem] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+              className={`grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_4.5rem] items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-cyan-500/12 ring-1 ring-cyan-500/40'
+                  ? 'bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]/45'
                   : 'hover:bg-[var(--bg-surface-elevated)]'
               }`}
             >
@@ -121,12 +121,12 @@ export default function ShapWaterfall({
                 aria-hidden="true"
               >
                 <span
-                  className="absolute inset-y-0 w-px bg-[var(--border-strong)]"
+                  className="absolute inset-y-0 w-px border-l border-dashed border-[var(--text-muted)]"
                   style={{ left: `${basePct}%` }}
                 />
                 <span
-                  className={`absolute inset-y-0.5 rounded-sm transition-all ${
-                    isPositive ? 'bg-rose-700 dark:bg-rose-400' : 'bg-teal-700 dark:bg-teal-400'
+                  className={`absolute inset-y-0.5 rounded-sm transition-all duration-300 ${
+                    isPositive ? 'bg-rose-500' : 'bg-teal-500'
                   }`}
                   style={{
                     left: `${((Math.min(row.start, row.end) - low) / (high - low)) * 100}%`,
@@ -158,7 +158,7 @@ export default function ShapWaterfall({
       {selected && (
         <p
           role="status"
-          className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]/70 p-3 font-mono text-xs text-[var(--text-primary)]"
+          className="rounded-xl border border-[var(--accent-primary)]/35 bg-[var(--bg-surface-elevated)]/80 p-3 font-mono text-xs text-[var(--text-primary)]"
         >
           {selected.feature.replaceAll('_', ' ')}: value{' '}
           {selected.value == null

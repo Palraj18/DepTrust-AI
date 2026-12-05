@@ -194,7 +194,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Scan Results</h1>
+          <h1 className="font-editorial text-2xl sm:text-4xl font-extrabold tracking-tight">Scan Results</h1>
           {report.scan_name && <p className="mt-1 break-words font-semibold text-[var(--text-primary)]">{report.scan_name}</p>}
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Clear, evidence-backed summary for your scan. Click <strong>View Details</strong> on any package for full explanations.
@@ -240,13 +240,13 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
         {report.results.some((r) => r.ml?.available)
           ? 'Stored experimental naming-model assessments are available in package details.'
           : 'This snapshot has no available stored naming-model assessment.'}{' '}
-        <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+        <Link to="/research" className="font-medium text-[var(--accent-primary)] underline">
           Validation status and research results
         </Link>
       </p>
 
       {report.retrieved_from_history && (
-        <Alert title="Saved report · original evidence">
+        <Alert title="Saved report Â· original evidence">
           This is a historical snapshot from {formatUtcTimestamp(report.scanned_at)}. Opening it does not recheck the packages. Start a new scan for fresh verification.
         </Alert>
       )}
@@ -275,7 +275,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 }
               }}
             >
-              {saving ? 'Saving…' : 'Retry saving'}
+              {saving ? 'Savingâ€¦' : 'Retry saving'}
             </Button>
           }
         >
@@ -401,7 +401,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                             href={refUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-cyan-800 dark:text-cyan-400 hover:underline"
+                            className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] text-[var(--accent-primary)] hover:underline"
                           >
                             {formatSourceLinkLabel(refUrl)}
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -448,9 +448,9 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 </CardHeader>
                 <CardContent className="space-y-1.5 text-xs text-[var(--text-secondary)]">
                   {report.limitations.map((lim, idx) => (
-                    <p key={idx}>• {lim}</p>
+                    <p key={idx}>â€¢ {lim}</p>
                   ))}
-                  <p>• {report.origin_limitations}</p>
+                  <p>â€¢ {report.origin_limitations}</p>
                 </CardContent>
               </Card>
             )}
@@ -480,7 +480,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
                   <p className="text-[var(--text-muted)]">Scan Mode & Duration</p>
                   <p className="font-mono font-semibold">
-                    {STRATEGY_META[report.strategy]?.shortLabel || report.strategy} •{' '}
+                    {STRATEGY_META[report.strategy]?.shortLabel || report.strategy} â€¢{' '}
                     {formatDurationMs(report.processing_duration_ms)}
                   </p>
                 </div>
@@ -542,7 +542,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 </div>
               ) : (
                 <details>
-                  <summary className="cursor-pointer text-xs font-medium text-cyan-800 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+                  <summary className="cursor-pointer text-xs font-medium text-[var(--accent-primary)] hover:underline inline-flex items-center gap-1.5">
                     <FileJson className="h-3.5 w-3.5" aria-hidden="true" />
                     Preview Canonical JSON Payload
                   </summary>

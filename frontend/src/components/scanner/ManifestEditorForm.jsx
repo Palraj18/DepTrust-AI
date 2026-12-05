@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Play, Sparkles, Eraser } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Input, Textarea } from '@/components/ui/Input';
+import { CodeEditorSurface, Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
@@ -89,9 +89,10 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
             {lineCount} lines • {formatBytes(byteCount)} / {formatBytes(BACKEND_LIMITS.maxManifestBytes)}
           </span>
         </div>
-        <Textarea
+        <CodeEditorSurface
           id={`manifest-editor-${manifestType}`}
-          rows={9}
+          rows={10}
+          languageLabel={manifestType === 'package.json' ? 'JSON' : 'PIP'}
           value={content}
           onChange={(e) => {
             setContent(e.target.value);
@@ -102,8 +103,7 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
               ? '{\n  "dependencies": {\n    "lodash": "4.17.20"\n  }\n}'
               : 'requests==2.19.1\nnumpy>=1.26'
           }
-          className="font-mono text-xs leading-relaxed"
-          spellCheck={false}
+          className="min-h-[210px]"
         />
       </div>
 
