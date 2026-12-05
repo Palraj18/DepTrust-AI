@@ -116,19 +116,22 @@ export const FINDING_TYPE_LABELS = {
 
 export const STRATEGY_META = {
   hybrid: {
-    label: 'Standard Hybrid Scan (Recommended)',
-    shortLabel: 'Standard Hybrid',
-    description: 'Checks npm/PyPI package existence, exact-version security advisories, and metadata warning signs.',
+    label: 'Hybrid AI Analysis — Registry, advisories, rules and experimental naming ML',
+    shortLabel: 'Hybrid AI Analysis',
+    description:
+      'Checks public npm/PyPI registries, exact-version OSV advisories, explainable rules, and experimental naming ML. Naming scores never prove malware or safety.',
   },
   registry_osv: {
-    label: 'Registry + Security Advisories (B0+)',
-    shortLabel: 'Registry + Advisories',
-    description: 'Checks package existence and exact-version OSV advisories without metadata suspicion scoring.',
+    label: 'Security Verification — Registry and exact-version advisories',
+    shortLabel: 'Security Verification',
+    description:
+      'Checks package/version existence in public registries paired with exact-version OSV advisories without experimental naming ML.',
   },
   registry_only: {
-    label: 'Registry Existence Only (B0)',
-    shortLabel: 'Registry Only',
-    description: 'Checks only whether packages and versions exist on npm or PyPI.',
+    label: 'Registry Verification — Package and version existence',
+    shortLabel: 'Registry Verification',
+    description:
+      'Checks only whether packages and exact versions exist on public npm or PyPI. Registry listing alone never proves safety.',
   },
 };
 

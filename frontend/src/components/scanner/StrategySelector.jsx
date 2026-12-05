@@ -57,10 +57,14 @@ export function StrategySelector({
                     htmlFor={`${idPrefix}-strategy`}
                     className="block text-xs font-semibold text-[var(--text-primary)]"
                   >
-                    Scan Mode
+                    Verification Strategy
                   </label>
-                  <InfoTooltip label="Hybrid runs live npm/PyPI registry lookups, exact-version OSV advisories, rules, and naming-pattern scoring.">
-                    <button type="button" aria-label="About Scan Mode" className="text-[var(--text-muted)] hover:text-[var(--accent-primary)]">
+                  <InfoTooltip label="Choose between Hybrid AI Analysis (full registries, advisories, rules & naming ML), Security Verification (registries + OSV advisories), or Registry Verification (existence only).">
+                    <button
+                      type="button"
+                      aria-label="About Verification Strategy"
+                      className="text-[var(--text-muted)] hover:text-[var(--accent-primary)] cursor-help"
+                    >
                       <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </InfoTooltip>
@@ -70,10 +74,13 @@ export function StrategySelector({
                   value={strategy}
                   onChange={(e) => onStrategyChange(e.target.value)}
                 >
-                  <option value="hybrid">Standard Hybrid Scan (Recommended)</option>
-                  <option value="registry_osv">Registry + Security Advisories (B0+)</option>
-                  <option value="registry_only">Registry Existence Only (B0)</option>
+                  <option value="hybrid">Hybrid AI Analysis (Recommended)</option>
+                  <option value="registry_osv">Security Verification</option>
+                  <option value="registry_only">Registry Verification</option>
                 </NativeSelect>
+                <p className="text-[11px] font-medium text-[var(--text-primary)]">
+                  {currentMeta.label}
+                </p>
                 <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
                   {currentMeta.description}
                 </p>

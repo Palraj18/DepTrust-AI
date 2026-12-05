@@ -5,6 +5,7 @@ import { CodeEditorSurface, Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
+import { DemoReplacePrompt, DemoStatusBar } from '@/components/scanner/DemoBanner';
 import {
   BACKEND_LIMITS,
   EXAMPLE_PACKAGE_JSON,
@@ -19,13 +20,38 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
   const [strategy, setStrategy] = useState('hybrid');
   const [aiOrigin, setAiOrigin] = useState(false);
   const [localError, setLocalError] = useState(null);
+  const [demoActive, setDemoActive] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
 
   const byteCount = new TextEncoder().encode(content).length;
   const lineCount = content ? content.split(/\r\n|\r|\n/).length : 0;
 
-  const handleLoadExample = () => {
+  const applyDemo = () => {
     setLocalError(null);
     setContent(manifestType === 'package.json' ? EXAMPLE_PACKAGE_JSON : EXAMPLE_REQUIREMENTS_TXT);
+    setScanName(
+      manifestType === 'package.json'
+        ? 'DepTrust package.json Demo'
+        : 'DepTrust requirements.txt Demo'
+    );
+    setDemoActive(true);
+    setConfirmReplace(false);
+  };
+
+  const handleLoadExample = () => {
+    if (!demoActive && content.trim().length > 0) {
+      setConfirmReplace(true);
+      return;
+    }
+    applyDemo();
+  };
+
+  const handleClear = () => {
+    setContent('');
+    setScanName('');
+    setLocalError(null);
+    setDemoActive(false);
+    setConfirmReplace(false);
   };
 
   const handleSubmit = async (e) => {
@@ -60,25 +86,20 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
         </p>
         <div className="flex items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={handleLoadExample}>
-            <Sparkles className="h-3.5 w-3.5" />
-            Try Example {manifestType}
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Load Demo {manifestType}
           </Button>
-          {content && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setContent('');
-                setLocalError(null);
-              }}
-            >
-              <Eraser className="h-3.5 w-3.5" />
+          {content && !demoActive && (
+            <Button type="button" variant="ghost" size="sm" onClick={handleClear}>
+              <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
               Clear
             </Button>
           )}
         </div>
       </div>
+
+      <DemoReplacePrompt open={confirmReplace} onConfirm={applyDemo} onCancel={() => setConfirmReplace(false)} />
+      <DemoStatusBar demoActive={demoActive} onClear={handleClear} label={`Demo ${manifestType} Loaded`} />
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">

@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
-import { FileUp, FileText, Play, X } from 'lucide-react';
+import { FileUp, FileText, Play, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input, NativeSelect } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
+import { DemoReplacePrompt, DemoStatusBar } from '@/components/scanner/DemoBanner';
 import {
   BACKEND_LIMITS,
+  EXAMPLE_PACKAGE_JSON,
+  EXAMPLE_REQUIREMENTS_TXT,
   inferManifestTypeFromFilename,
   validateManifestFile,
 } from '@/utils/validation';
@@ -22,19 +25,50 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
   const [aiOrigin, setAiOrigin] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [localError, setLocalError] = useState(null);
+  const [demoActive, setDemoActive] = useState(false);
+  const [pendingDemoType, setPendingDemoType] = useState(null);
 
-  const handleSelectedFile = async (selected) => {
+  const handleSelectedFile = async (selected, isDemo = false) => {
     if (!selected) return;
     const err = await validateManifestFile(selected);
     if (err) {
       setLocalError(err);
       setFile(null);
+      setDemoActive(false);
       return;
     }
     setLocalError(null);
     setFile(selected);
+    setDemoActive(isDemo);
     const inferred = inferManifestTypeFromFilename(selected.name);
     if (inferred) setManifestType(inferred);
+  };
+
+  const applyDemoFile = async (targetType) => {
+    const isJson = targetType === 'package.json';
+    const content = isJson ? EXAMPLE_PACKAGE_JSON : EXAMPLE_REQUIREMENTS_TXT;
+    const demoFile = new File([content], targetType, {
+      type: isJson ? 'application/json' : 'text/plain',
+    });
+    setScanName(isJson ? 'Demo Uploaded package.json' : 'Demo Uploaded requirements.txt');
+    setPendingDemoType(null);
+    await handleSelectedFile(demoFile, true);
+  };
+
+  const requestDemoFile = async (targetType) => {
+    if (file && !demoActive) {
+      setPendingDemoType(targetType);
+      return;
+    }
+    await applyDemoFile(targetType);
+  };
+
+  const clearSelectedFile = () => {
+    setFile(null);
+    setScanName('');
+    setDemoActive(false);
+    setPendingDemoType(null);
+    if (inputRef.current) inputRef.current.value = '';
   };
 
   const handleDrop = async (e) => {
@@ -106,16 +140,42 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
         <p className="mt-1 text-xs text-[var(--text-muted)]">
           Up to {formatBytes(BACKEND_LIMITS.maxManifestBytes)} & {BACKEND_LIMITS.maxDependencies} dependencies • Read in memory only, never executed
         </p>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="mt-4"
-          onClick={() => inputRef.current?.click()}
-        >
-          Choose File from Computer
-        </Button>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => inputRef.current?.click()}
+          >
+            Choose File from Computer
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => requestDemoFile('package.json')}
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Load Demo package.json
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => requestDemoFile('requirements.txt')}
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Load Demo requirements.txt
+          </Button>
+        </div>
       </div>
+
+      <DemoReplacePrompt
+        open={Boolean(pendingDemoType)}
+        onConfirm={() => pendingDemoType && applyDemoFile(pendingDemoType)}
+        onCancel={() => setPendingDemoType(null)}
+      />
+      <DemoStatusBar demoActive={demoActive} onClear={clearSelectedFile} label="Demo Manifest File Loaded" />
 
       {file && (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
@@ -123,17 +183,16 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
             <FileText className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <p className="font-mono font-medium text-[var(--text-primary)] truncate">{file.name}</p>
-              <p className="text-[11px] text-[var(--text-muted)]">{formatBytes(file.size)} • Ready to scan</p>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {formatBytes(file.size)} • {demoActive ? 'Demonstration sample' : 'Uploaded file'} • Ready to scan
+              </p>
             </div>
           </div>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            onClick={() => {
-              setFile(null);
-              if (inputRef.current) inputRef.current.value = '';
-            }}
+            onClick={clearSelectedFile}
             aria-label="Remove selected file"
           >
             <X className="h-4 w-4" />

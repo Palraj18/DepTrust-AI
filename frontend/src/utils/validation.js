@@ -1,3 +1,9 @@
+import {
+  DEMO_MANUAL_PACKAGES,
+  DEMO_PACKAGE_JSON,
+  DEMO_REQUIREMENTS_TXT,
+} from '@/utils/demoFixtures';
+
 export const BACKEND_LIMITS = {
   maxRequestBytes: 1_048_576,
   maxManifestBytes: 262_144,
@@ -9,37 +15,9 @@ export const BACKEND_LIMITS = {
   scansPerMinute: 30,
 };
 
-export const EXAMPLE_PACKAGE_JSON = `{
-  "name": "deptrust-scan-example-do-not-install",
-  "private": true,
-  "description": "Input for the scanner only. Contains an intentionally outdated dependency.",
-  "dependencies": {
-    "lodash": "4.17.20",
-    "@types/is-number": "3.0.0"
-  },
-  "devDependencies": {
-    "lodash": "4.17.20"
-  },
-  "optionalDependencies": {
-    "local-example": "file:../not-fetched"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0"
-  }
-}`;
-
-export const EXAMPLE_REQUIREMENTS_TXT = `# Scanner input only. Do NOT install this intentionally outdated example.
-requests[socks]==2.19.1; python_version < "3.12"
-numpy>=1.26
-# Unsupported includes are recorded, never read:
--r other-requirements.txt`;
-
-export const EXAMPLE_MANUAL_PACKAGES = [
-  { ecosystem: 'npm', name: 'lodash', version: '4.17.20' },
-  { ecosystem: 'PyPI', name: 'requests', version: '==2.19.1' },
-  { ecosystem: 'npm', name: '@types/is-number', version: '3.0.0' },
-  { ecosystem: 'PyPI', name: 'numpy', version: '>=1.26' },
-];
+export const EXAMPLE_PACKAGE_JSON = DEMO_PACKAGE_JSON;
+export const EXAMPLE_REQUIREMENTS_TXT = DEMO_REQUIREMENTS_TXT;
+export const EXAMPLE_MANUAL_PACKAGES = DEMO_MANUAL_PACKAGES;
 
 export function validateManifestText(manifestType, content) {
   if (!content || !content.trim()) {

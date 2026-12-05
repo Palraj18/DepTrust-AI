@@ -1,22 +1,26 @@
 import { useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
-import { Plus, Trash2, Sparkles, Play } from 'lucide-react';
+import { Eraser, Plus, Trash2, Sparkles, Play } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input, NativeSelect } from '@/components/ui/Input';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
+import { DemoReplacePrompt, DemoStatusBar } from '@/components/scanner/DemoBanner';
 import { EXAMPLE_MANUAL_PACKAGES } from '@/utils/validation';
 
 export function ManualScannerForm({ mutation, onSuccessReport }) {
   const [scanName, setScanName] = useState('');
   const [strategy, setStrategy] = useState('hybrid');
   const [aiOrigin, setAiOrigin] = useState(false);
+  const [demoActive, setDemoActive] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
 
   const {
     register,
     control,
     handleSubmit,
     reset,
+    getValues,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -48,10 +52,31 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
     }
   };
 
-  const loadExample = () => {
+  const applyDemo = () => {
     reset({
       packages: EXAMPLE_MANUAL_PACKAGES.map((item) => ({ ...item })),
     });
+    setScanName('DepTrust Manual Package Demo');
+    setDemoActive(true);
+    setConfirmReplace(false);
+  };
+
+  const loadExample = () => {
+    const hasCustomRows = getValues('packages').some(
+      (p) => (p.name && p.name.trim()) || (p.version && p.version.trim())
+    );
+    if (!demoActive && (hasCustomRows || scanName.trim())) {
+      setConfirmReplace(true);
+      return;
+    }
+    applyDemo();
+  };
+
+  const clearExample = () => {
+    reset({ packages: [{ ecosystem: 'npm', name: '', version: '' }] });
+    setScanName('');
+    setDemoActive(false);
+    setConfirmReplace(false);
   };
 
   return (
@@ -61,11 +86,22 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
           Add one or more packages. Include an exact version (like <code className="font-mono">4.17.20</code> or{' '}
           <code className="font-mono">==2.19.1</code>) to check for known security issues.
         </p>
-        <Button type="button" variant="outline" size="sm" onClick={loadExample}>
-          <Sparkles className="h-3.5 w-3.5" />
-          Try Example Scan
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={loadExample}>
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Load Demo Example
+          </Button>
+          {!demoActive && fields.length > 1 && (
+            <Button type="button" variant="ghost" size="sm" onClick={clearExample}>
+              <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
+              Clear Rows
+            </Button>
+          )}
+        </div>
       </div>
+
+      <DemoReplacePrompt open={confirmReplace} onConfirm={applyDemo} onCancel={() => setConfirmReplace(false)} />
+      <DemoStatusBar demoActive={demoActive} onClear={clearExample} label="Demo Packages Loaded" />
 
       <div className="space-y-2.5">
         {fields.map((field, index) => (
