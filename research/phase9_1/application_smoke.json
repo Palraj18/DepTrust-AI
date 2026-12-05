@@ -1,0 +1,16 @@
+{
+  "application_code_changed": false,
+  "database_writes": false,
+  "temporary_accounts_created": 0,
+  "infrastructure_modified": false,
+  "/api/v1/ml/status": {
+    "http_status": 200,
+    "active": "synthetic-naming-v1",
+    "available": true
+  },
+  "/api/v1/ml/phase9": {
+    "http_status": 200,
+    "active": "synthetic-naming-v1",
+    "available": true
+  }
+}

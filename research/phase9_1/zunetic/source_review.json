@@ -1,0 +1,8 @@
+{
+  "repository": "zunetic/PyPiGuard",
+  "README_sha256": "709f1024d875173cfd02465312894f4b0b27e3ecc68c41ea847d5dbc1a7608ca",
+  "reported_rows": 6669,
+  "reported_columns": 11,
+  "feature_scope": "Package structure, size and API-call metadata; benign/malicious labels",
+  "license_decision": "No explicit license verified at pinned revision; not used. Do not redistribute full unlicensed README."
+}
