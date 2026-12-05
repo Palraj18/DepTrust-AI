@@ -84,7 +84,7 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-[var(--text-secondary)]">
           Add one or more packages. Include an exact version (like <code className="font-mono">4.17.20</code> or{' '}
-          <code className="font-mono">==2.19.1</code>) to check for known security issues.
+          <code className="font-mono">==2.19.1</code>) to check for confirmed security issues.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={loadExample}>

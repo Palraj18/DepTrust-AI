@@ -13,6 +13,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
+import { VersionExamplesCallout } from '@/components/results/VersionGuidance';
 
 const CONCEPTS = [
   {
@@ -37,13 +39,13 @@ const CONCEPTS = [
   },
   {
     icon: HelpCircle,
-    title: 'What does "Needs Review" mean?',
-    body: 'DepTrust AI could not complete a full exact-version security check—for example, because a version range (like ^18.0.0) was used instead of an exact version, or because a local file/URL was referenced.',
+    title: 'What does "Needs Review — Version Unknown" mean?',
+    body: 'The dependency was identified, but its exact installed version is unknown (such as a version range or unpinned name). Provide an exact package version or supported lockfile to complete vulnerability verification. Network limits or incomplete checks remain marked Needs Review.',
   },
   {
     icon: CheckCircle2,
-    title: 'Why doesn’t "Found" mean "100% Safe"?',
-    body: 'A package can exist on npm or PyPI and have zero known advisories today, yet still contain an unreported issue or be the wrong package for your project. Always verify names and publishers.',
+    title: 'Why doesn’t "No Matched Advisories" mean "100% Safe"?',
+    body: 'No Matched Advisories means the verified exact version had no matching advisories in the consulted vulnerability database at the time of verification. It does not guarantee complete safety or cover unpinned dependencies.',
   },
 ];
 
@@ -140,9 +142,9 @@ export function HelpGuidePage() {
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 text-xs">
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="vuln" className="shrink-0 whitespace-nowrap">Vulnerable</Badge>
+            <Badge tone="vuln" className="shrink-0 whitespace-nowrap">Confirmed Security Issues</Badge>
             <p className="text-[var(--text-secondary)]">
-              Known security advisories match this exact version. Update or avoid installing it.
+              Security advisories confirmed for this exact version. Update or avoid installing it.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
@@ -158,19 +160,27 @@ export function HelpGuidePage() {
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="uncertain" className="shrink-0 whitespace-nowrap">Needs Review</Badge>
-            <p className="text-[var(--text-secondary)]">
-              Version range, unsupported source, or incomplete check—pin an exact version or check manually.
+            <Badge tone="uncertain" className="shrink-0 whitespace-nowrap">Needs Review — Version Unknown</Badge>
+            <p className="text-[var(--text-secondary)] inline-flex items-start gap-1">
+              <span>
+                Exact version unknown. Provide an exact version or supported lockfile to complete verification. Other incomplete checks stay marked Needs Review.
+              </span>
+              <ConceptTooltip concept="needs_review_version_unknown" />
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5 sm:col-span-2">
-            <Badge tone="exists" className="shrink-0 whitespace-nowrap">Found • No Known Issues</Badge>
-            <p className="text-[var(--text-secondary)]">
-              Listed in npm or PyPI with no matching known advisories right now. Always verify it is the exact package you meant to use.
+            <Badge tone="exists" className="shrink-0 whitespace-nowrap">Found • No Matched Advisories</Badge>
+            <p className="text-[var(--text-secondary)] inline-flex items-start gap-1">
+              <span>
+                Listed in npm or PyPI with no matched advisories at verification time. This does not guarantee complete safety.
+              </span>
+              <ConceptTooltip concept="no_matched_advisories" />
             </p>
           </div>
         </CardContent>
       </Card>
+
+      <VersionExamplesCallout />
 
       {/* Key Concepts Grid */}
       <div className="grid gap-4 md:grid-cols-2">

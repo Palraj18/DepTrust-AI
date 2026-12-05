@@ -315,10 +315,52 @@
 }
 
 @media (pointer: coarse) {
-  button:not([data-node-chip]), input, select, [role="menuitem"], [role="tab"] {
+  button:not([data-node-chip]):not([data-tooltip-trigger]), input, select, [role="menuitem"], [role="tab"] {
     min-height: 44px;
   }
   input, select, textarea { font-size: 16px; }
+}
+
+/* Cinematic glassmorphism tooltips (Radix Portal) */
+@keyframes deptrust-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes deptrust-tooltip-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.97);
+  }
+}
+
+.dt-tooltip-content[data-state="delayed-open"],
+.dt-tooltip-content[data-state="instant-open"] {
+  animation: deptrust-tooltip-in 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dt-tooltip-content[data-state="closed"] {
+  animation: deptrust-tooltip-out 110ms ease-in forwards;
+}
+
+.dt-tooltip-glass {
+  background: color-mix(in srgb, var(--bg-surface) 97%, transparent);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    0 16px 38px -10px rgba(2, 6, 23, 0.58),
+    0 0 0 1px color-mix(in srgb, var(--accent-primary) 24%, transparent),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

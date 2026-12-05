@@ -16,12 +16,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/Button';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
-import { InfoTooltip } from '@/components/ui/Tooltip';
+import { ConceptTooltip, InfoTooltip } from '@/components/ui/Tooltip';
+import {
+  IncompleteAssessmentBanner,
+  ScanOutcomeBreakdown,
+} from '@/components/results/VersionGuidance';
 import { Alert, EmptyState } from '@/components/ui/Alert';
 import { NativeSelect } from '@/components/ui/Input';
 import { useScanSession } from '@/hooks/useScanSession';
 import { fetchReportCsv, fetchReportJson } from '@/api/scans';
-import { deriveAggregateMetrics, getPlainSummaryForPackage, getPrimaryObservationCategory, STRATEGY_META } from '@/utils/classification';
+import {
+  deriveAggregateMetrics,
+  deriveScanBreakdown,
+  getPlainSummaryForPackage,
+  getPrimaryObservationCategory,
+  STRATEGY_META,
+} from '@/utils/classification';
 import { formatDurationMs, formatUtcTimestamp, parseCsvRows } from '@/utils/formatters';
 
 function triggerTextDownload(filename, content, mimeType) {
@@ -90,6 +100,7 @@ export function ReportsPage() {
   const jsonPreviewText = backendJson || JSON.stringify(activeReport, null, 2);
   const parsedCsv = backendCsv ? parseCsvRows(backendCsv) : null;
   const metrics = deriveAggregateMetrics([activeReport]);
+  const breakdown = deriveScanBreakdown(activeReport);
   const summary = activeReport.summary || {};
   const results = activeReport.results || [];
   const strategyLabel = STRATEGY_META[activeReport.strategy]?.shortLabel || activeReport.strategy;
@@ -260,12 +271,19 @@ export function ReportsPage() {
                     </dd>
                   </div>
                   <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-                    <dt className="text-[11px] text-[var(--text-muted)]">Advisories / Not Found</dt>
+                    <dt className="text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1">
+                      <span>Confirmed Issues / Not Found</span>
+                      <ConceptTooltip concept="confirmed_security_issues" />
+                    </dt>
                     <dd className="mt-1 font-mono text-lg font-bold text-[var(--text-primary)]">
-                      {vulnCount} vuln / {notFoundCount} absent
+                      {vulnCount} confirmed / {notFoundCount} absent
                     </dd>
                   </div>
                 </dl>
+
+                <IncompleteAssessmentBanner breakdown={breakdown} />
+
+                <ScanOutcomeBreakdown breakdown={breakdown} />
 
                 {/* Findings Matrix Table */}
                 <div className="space-y-2.5">
@@ -274,7 +292,10 @@ export function ReportsPage() {
                       Verified Dependency Findings ({results.length})
                     </h3>
                     <span className="text-[11px] text-[var(--text-muted)]">
-                      {metrics.needsReviewPackages} needing manual review • Static evidence only
+                      {breakdown.unknownExactVersions > 0
+                        ? `${breakdown.unknownExactVersions} exact version unknown • `
+                        : ''}
+                      {metrics.needsReviewPackages} needing review • Static evidence only
                     </span>
                   </div>
                   <div role="region" aria-label="Visual report findings matrix" tabIndex={0} className="dt-table-wrap">
@@ -283,9 +304,19 @@ export function ReportsPage() {
                         <tr>
                           <th>Package</th>
                           <th>Ecosystem</th>
-                          <th>Pin / Specifier</th>
+                          <th>
+                            <span className="inline-flex items-center gap-1">
+                              <span>Pin / Specifier</span>
+                              <ConceptTooltip concept="exact_version_unknown" />
+                            </span>
+                          </th>
                           <th>Finding Summary</th>
-                          <th>Advisories</th>
+                          <th>
+                            <span className="inline-flex items-center gap-1">
+                              <span>Confirmed Issues</span>
+                              <ConceptTooltip concept="confirmed_security_issues" />
+                            </span>
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -301,7 +332,7 @@ export function ReportsPage() {
                               </th>
                               <td className="font-mono text-xs">{dep.ecosystem}</td>
                               <td className="font-mono text-xs text-[var(--text-secondary)]">
-                                {dep.exact_version || dep.requested || 'Unspecified'}
+                                {dep.exact_version || dep.requested || 'No exact version specified'}
                               </td>
                               <td>
                                 <div className="flex flex-wrap items-center gap-2">
@@ -312,7 +343,7 @@ export function ReportsPage() {
                                 </div>
                               </td>
                               <td className="font-mono text-xs">
-                                {advCount > 0 ? `${advCount} matched` : '0 matched'}
+                                {advCount > 0 ? `${advCount} confirmed` : '0 confirmed'}
                               </td>
                             </tr>
                           );

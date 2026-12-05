@@ -6,6 +6,9 @@ import '@xyflow/react/dist/style.css';
 import { Button } from '@/components/ui/Button';
 import { Input, NativeSelect } from '@/components/ui/Input';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
+import { formatDepthDescription, formatGraphSecurityState } from '@/utils/classification';
+import { UNKNOWN_VERSION_RECOMMENDED_ACTION } from '@/utils/terminology';
 import { cn } from '@/utils/cn';
 
 const fitOptions = { padding: 0.18, maxZoom: 1.15 };
@@ -108,7 +111,7 @@ export default function DependencyGraph({ graph, onSelect }) {
           data: {
             label: (
               <div
-                title={`${n.name}${n.version ? `@${n.version}` : ''} (${n.security_state?.replaceAll('_', ' ') || 'root'})`}
+                title={`${n.name}@${n.version || (n.kind === 'project' ? 'Not specified' : 'Exact version unknown')} (${formatGraphSecurityState(n)})`}
                 className="space-y-1.5 text-left text-xs"
               >
                 <div className="flex items-center justify-between gap-1.5">
@@ -134,10 +137,10 @@ export default function DependencyGraph({ graph, onSelect }) {
                   </div>
                 </div>
                 <span className="block font-mono text-[10px] text-[var(--text-secondary)]">
-                  {n.version || (n.kind === 'project' ? 'Project root' : 'Version unresolved')}
+                  {n.version || (n.kind === 'project' ? 'Not specified' : 'Exact version unknown')}
                 </span>
-                <span className="block text-[10px] capitalize text-[var(--text-muted)]">
-                  {n.security_state?.replaceAll('_', ' ') || 'Declaration root'}
+                <span className="block text-[10px] text-[var(--text-muted)]">
+                  {formatGraphSecurityState(n)}
                 </span>
               </div>
             ),
@@ -228,12 +231,13 @@ export default function DependencyGraph({ graph, onSelect }) {
           >
             {[
               ['all', 'All dependencies'],
-              ['vulnerable', 'Known vulnerable'],
+              ['vulnerable', 'Confirmed security issues'],
+              ['version_unresolved', 'Exact version unknown'],
               ['missing', 'Missing registry names'],
               ['reported_malicious', 'Reported malicious'],
               ['ml', 'Experimental naming indicator'],
-              ['direct', 'Direct depth 1'],
-              ['transitive', 'Transitive depth 2+'],
+              ['direct', 'Direct dependency (Depth 1)'],
+              ['transitive', 'Transitive dependency (Depth 2+)'],
             ].map(([v, text]) => (
               <option key={v} value={v}>
                 {text}
@@ -361,11 +365,11 @@ export default function DependencyGraph({ graph, onSelect }) {
               )}
             </div>
             <p className="font-mono text-[10.5px] text-[var(--text-secondary)]">
-              {hovered.version || (hovered.kind === 'project' ? 'Project root' : 'Version unresolved')} ·{' '}
-              {hovered.depth === 0 ? 'root' : hovered.depth === 1 ? 'direct dependency' : `depth ${hovered.depth ?? '?'}`}
+              {hovered.version || (hovered.kind === 'project' ? 'Not specified' : 'Exact version unknown')} ·{' '}
+              {formatDepthDescription(hovered.depth)}
             </p>
-            <p className="text-[10.5px] capitalize text-[var(--text-muted)]">
-              Status: {hovered.security_state?.replaceAll('_', ' ') || 'Declaration root'}
+            <p className="text-[10.5px] text-[var(--text-muted)]">
+              Status: {formatGraphSecurityState(hovered)}
             </p>
           </div>
         )}
@@ -444,16 +448,32 @@ export default function DependencyGraph({ graph, onSelect }) {
             <div className="flex flex-wrap items-center gap-2">
               <strong className="font-mono text-sm text-[var(--text-primary)]">{selected.name}</strong>
               {selected.security_state && (
-                <Badge tone={nodeTone(selected.security_state)}>
-                  {selected.security_state.replaceAll('_', ' ')}
-                </Badge>
+                <span className="inline-flex items-center gap-1">
+                  <Badge tone={nodeTone(selected.security_state)}>
+                    {formatGraphSecurityState(selected)}
+                  </Badge>
+                  {selected.security_state === 'version_unresolved' && (
+                    <ConceptTooltip concept="needs_review_version_unknown" />
+                  )}
+                  {selected.security_state === 'no_known_matches' && (
+                    <ConceptTooltip concept="no_matched_advisories" />
+                  )}
+                </span>
               )}
-              <NeutralPill>Depth: {selected.depth ?? 'unknown'}</NeutralPill>
+              <span className="inline-flex items-center gap-1">
+                <NeutralPill>{formatDepthDescription(selected.depth)}</NeutralPill>
+                <ConceptTooltip concept="dependency_depth" />
+              </span>
             </div>
             <Button variant="outline" size="sm" onClick={() => onSelect?.(selected)}>
               Inspect package evidence
             </Button>
           </div>
+          {!selected.version && selected.kind !== 'project' && (
+            <p className="text-violet-700 dark:text-violet-300 font-medium">
+              Exact version unknown. {UNKNOWN_VERSION_RECOMMENDED_ACTION}
+            </p>
+          )}
           <p className="break-all font-mono text-[11px] text-[var(--text-muted)]">
             {selected.purl || selected.file}
           </p>
@@ -475,9 +495,26 @@ export default function DependencyGraph({ graph, onSelect }) {
           </caption>
           <thead>
             <tr>
-              {['Package / project', 'Version', 'Depth', 'Observation', 'Action'].map((x) => (
-                <th key={x}>{x}</th>
-              ))}
+              <th>Package / project</th>
+              <th>
+                <span className="inline-flex items-center gap-1">
+                  <span>Version</span>
+                  <ConceptTooltip concept="exact_version_unknown" />
+                </span>
+              </th>
+              <th>
+                <span className="inline-flex items-center gap-1">
+                  <span>Depth</span>
+                  <ConceptTooltip concept="dependency_depth" />
+                </span>
+              </th>
+              <th>
+                <span className="inline-flex items-center gap-1">
+                  <span>Observation</span>
+                  <ConceptTooltip concept="confirmed_security_issues" />
+                </span>
+              </th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -487,10 +524,20 @@ export default function DependencyGraph({ graph, onSelect }) {
                   {n.name}
                 </th>
                 <td className="font-mono text-[var(--text-secondary)]">
-                  {n.version || 'Unresolved'}
+                  {n.version || (n.kind === 'project' ? 'Not specified' : 'Exact version unknown')}
                 </td>
-                <td className="font-mono">{n.depth ?? 'Unknown'}</td>
-                <td>{n.security_state?.replaceAll('_', ' ') || 'Project'}</td>
+                <td className="font-mono">{formatDepthDescription(n.depth)}</td>
+                <td>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{formatGraphSecurityState(n)}</span>
+                    {n.security_state === 'version_unresolved' && (
+                      <ConceptTooltip concept="needs_review_version_unknown" />
+                    )}
+                    {n.security_state === 'no_known_matches' && (
+                      <ConceptTooltip concept="no_matched_advisories" />
+                    )}
+                  </span>
+                </td>
                 <td>
                   <button
                     type="button"

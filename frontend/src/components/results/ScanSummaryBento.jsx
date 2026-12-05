@@ -4,13 +4,19 @@ import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
-import { deriveAggregateMetrics, STRATEGY_META } from '@/utils/classification';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
+import {
+  IncompleteAssessmentBanner,
+  ScanOutcomeBreakdown,
+} from '@/components/results/VersionGuidance';
+import { deriveAggregateMetrics, deriveScanBreakdown, STRATEGY_META } from '@/utils/classification';
 import { formatDurationMs, formatUtcTimestamp } from '@/utils/formatters';
 
 export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downloadingFormat }) {
   if (!report) return null;
   const s = report.summary || {};
   const singleMetrics = deriveAggregateMetrics([report]);
+  const breakdown = deriveScanBreakdown(report);
   const strategyMeta = STRATEGY_META[report.strategy] || { shortLabel: report.strategy };
 
   const totalPackages = s.total_dependencies ?? 0;
@@ -28,14 +34,21 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
 
   const actionParts = [];
   if (maliciousCount > 0) actionParts.push(`${maliciousCount} reported malicious`);
-  if (vulnCount > 0) actionParts.push(`${vulnCount} with known vulnerabilities`);
+  if (vulnCount > 0) actionParts.push(`${vulnCount} with confirmed security issues`);
   if (notFoundCount > 0) actionParts.push(`${notFoundCount} not found in public registries`);
-  if (reviewCount > 0) actionParts.push(`${reviewCount} needing manual review`);
+  if (breakdown.unknownExactVersions > 0) {
+    actionParts.push(
+      `${breakdown.unknownExactVersions} with exact version unknown`
+    );
+  }
+  if (reviewCount > breakdown.unknownExactVersions) {
+    actionParts.push(`${reviewCount - breakdown.unknownExactVersions} needing general review`);
+  }
 
   const summarySentence =
     actionParts.length > 0
       ? `Checked ${totalPackages} package${totalPackages === 1 ? '' : 's'}: ${actionParts.join(', ')}.`
-      : `Checked ${totalPackages} package${totalPackages === 1 ? '' : 's'}: all found in public registries with no matching known advisories.`;
+      : `Checked ${totalPackages} package${totalPackages === 1 ? '' : 's'}: all found in public registries with no matched advisories.`;
 
   const cards = [
     {
@@ -57,15 +70,21 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
       accent: notFoundCount > 0 ? 'text-amber-400' : 'text-[var(--text-primary)]',
     },
     {
-      label: 'With Vulnerabilities',
+      label: 'Confirmed Security Issues',
+      concept: 'confirmed_security_issues',
       value: vulnCount,
-      sub: `${s.unique_advisories ?? 0} known security issues`,
+      sub: `${s.unique_advisories ?? 0} confirmed advisories`,
       accent: vulnCount > 0 ? 'text-rose-400' : 'text-[var(--text-primary)]',
     },
     {
-      label: 'Needs Review',
+      label: breakdown.unknownExactVersions > 0 && reviewCount === breakdown.unknownExactVersions
+        ? 'Needs Review — Version Unknown'
+        : 'Needs Review',
+      concept: breakdown.unknownExactVersions > 0 ? 'needs_review_version_unknown' : undefined,
       value: reviewCount,
-      sub: 'Ranges, unsupported, or partial',
+      sub: breakdown.unknownExactVersions > 0
+        ? `${breakdown.unknownExactVersions} exact version unknown`
+        : 'Unsupported sources or partial checks',
       accent: reviewCount > 0 ? 'text-violet-300' : 'text-[var(--text-primary)]',
     },
   ];
@@ -85,13 +104,18 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
                 ) : notFoundCount > 0 || reviewCount > 0 ? (
                   <Badge tone="uncertain">
                     <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                    Review Suggested
+                    {breakdown.unknownExactVersions > 0 && notFoundCount === 0 && reviewCount === breakdown.unknownExactVersions
+                      ? 'Needs Review — Version Unknown'
+                      : 'Review Suggested'}
                   </Badge>
                 ) : (
-                  <Badge tone="exists">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    No Known Issues Matched
-                  </Badge>
+                  <span className="inline-flex items-center gap-1">
+                    <Badge tone="exists">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      No Matched Advisories
+                    </Badge>
+                    <ConceptTooltip concept="no_matched_advisories" />
+                  </span>
                 )}
                 <NeutralPill>{strategyMeta.shortLabel}</NeutralPill>
                 <NeutralPill>{report.source_type}</NeutralPill>
@@ -170,10 +194,17 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
         </Alert>
       )}
 
+      <IncompleteAssessmentBanner breakdown={breakdown} />
+
+      <ScanOutcomeBreakdown breakdown={breakdown} />
+
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {cards.map((card) => (
           <SpotlightCard key={card.label} className="p-4 space-y-1">
-            <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
+            <div className="flex items-center justify-between gap-1">
+              <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
+              {card.concept && <ConceptTooltip concept={card.concept} />}
+            </div>
             <p className={`font-display text-2xl sm:text-3xl font-extrabold tracking-tight font-mono tabular-nums ${card.accent}`}>
               {card.value}
             </p>

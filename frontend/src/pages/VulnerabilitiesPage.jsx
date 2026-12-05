@@ -7,8 +7,16 @@ import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Alert, EmptyState } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
+import {
+  IncompleteAssessmentBanner,
+  ScanOutcomeBreakdown,
+  VersionExamplesCallout,
+} from '@/components/results/VersionGuidance';
 import { useScanSession } from '@/hooks/useScanSession';
+import { deriveScanBreakdown } from '@/utils/classification';
 import { formatSourceLinkLabel, formatUtcTimestamp, isSafeHttpUrl } from '@/utils/formatters';
+import { UNKNOWN_VERSION_RECOMMENDED_ACTION } from '@/utils/terminology';
 import { cn } from '@/utils/cn';
 
 export function VulnerabilitiesPage() {
@@ -76,6 +84,7 @@ export function VulnerabilitiesPage() {
   });
 
   const affectedPackages = new Set(exactMatches.map((m) => `${m.ecosystem}:${m.packageName}`)).size;
+  const breakdown = deriveScanBreakdown(activeReport);
 
   return (
     <div className="space-y-6">
@@ -107,13 +116,32 @@ export function VulnerabilitiesPage() {
         </Alert>
       )}
 
+      <IncompleteAssessmentBanner breakdown={breakdown} />
+
+      <ScanOutcomeBreakdown breakdown={breakdown} />
+
       {unresolvedPackages.length > 0 && (
-        <Alert variant="info" title={`${unresolvedPackages.length} Dependency Unit(s) Have Unresolved Versions`}>
-          Exact-version OSV queries were intentionally skipped for{' '}
-          <span className="font-mono">
-            {unresolvedPackages.map((u) => `${u.dependency.name} (${u.dependency.requested || '*'})`).join(', ')}
-          </span>
-          . Ranges and unversioned specs are never silently resolved to latest or reported as package-wide CVE matches.
+        <Alert
+          variant="info"
+          title={
+            <span className="inline-flex flex-wrap items-center gap-1.5">
+              <span>
+                {unresolvedPackages.length} {unresolvedPackages.length === 1 ? 'Dependency Has Exact Version Unknown' : 'Dependencies Have Exact Versions Unknown'}
+              </span>
+              <ConceptTooltip concept="exact_version_unknown" />
+            </span>
+          }
+        >
+          <div className="space-y-2.5">
+            <p>
+              Exact-version OSV queries were skipped for{' '}
+              <span className="font-mono font-semibold">
+                {unresolvedPackages.map((u) => `${u.dependency.name} (${u.dependency.requested || 'No exact version specified'})`).join(', ')}
+              </span>
+              . {UNKNOWN_VERSION_RECOMMENDED_ACTION}
+            </p>
+            <VersionExamplesCallout compact />
+          </div>
         </Alert>
       )}
 
@@ -130,7 +158,10 @@ export function VulnerabilitiesPage() {
       {/* Compact Threat Summary Strip */}
       <div className="grid gap-3 sm:grid-cols-3">
         <SpotlightCard className="p-4 border-l-2 border-l-rose-500/80">
-          <p className="text-[11px] font-medium text-[var(--text-muted)]">Exact-Version Advisories</p>
+          <div className="flex items-center justify-between gap-1">
+            <p className="text-[11px] font-medium text-[var(--text-muted)]">Confirmed Security Issues</p>
+            <ConceptTooltip concept="confirmed_security_issues" />
+          </div>
           <p className="mt-1 font-display text-2xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">
             {exactMatches.length}
           </p>
@@ -142,7 +173,10 @@ export function VulnerabilitiesPage() {
           </p>
         </SpotlightCard>
         <SpotlightCard className="p-4 border-l-2 border-l-violet-500/75">
-          <p className="text-[11px] font-medium text-[var(--text-muted)]">Skipped Ranges / Incomplete</p>
+          <div className="flex items-center justify-between gap-1">
+            <p className="text-[11px] font-medium text-[var(--text-muted)]">Exact Version Unknown / Incomplete</p>
+            <ConceptTooltip concept="needs_review_version_unknown" />
+          </div>
           <p className="mt-1 font-display text-2xl font-bold font-mono tabular-nums text-violet-600 dark:text-violet-300">
             {unresolvedPackages.length + incompletePackages.length}
           </p>

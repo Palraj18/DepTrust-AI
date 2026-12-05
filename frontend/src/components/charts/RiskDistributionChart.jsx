@@ -14,7 +14,7 @@ import {
 function getSemanticCategoryColor(name = '') {
   const lower = String(name).toLowerCase();
   if (lower.includes('malicious')) return '#e11d48';
-  if (lower.includes('vuln')) return '#f43f5e';
+  if (lower.includes('vuln') || lower.includes('confirmed security')) return '#f43f5e';
   if (lower.includes('not found') || lower.includes('missing')) return '#f59e0b';
   if (
     lower.includes('review') ||

@@ -13,6 +13,8 @@ import { DrawerContent } from '@/components/ui/Dialog';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Alert } from '@/components/ui/Alert';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
+import { VersionExamplesCallout } from '@/components/results/VersionGuidance';
 import {
   AdvisoryBadge,
   PrimaryCategoryBadge,
@@ -58,8 +60,8 @@ function VerificationPipeline({ dependency, registry, vulnerabilities, pkgResult
         registry?.version_state === 'exists'
           ? `Exact ${dependency.exact_version}`
           : registry?.version_state === 'not_found'
-          ? 'Missing Version'
-          : 'Not Exact',
+          ? 'Version Not Found'
+          : 'Exact version unknown',
       tone:
         registry?.version_state === 'exists'
           ? 'exists'
@@ -71,9 +73,11 @@ function VerificationPipeline({ dependency, registry, vulnerabilities, pkgResult
       label: '4. Advisories',
       value:
         vulnerabilities?.state === 'matched'
-          ? `${vulnerabilities.advisories?.length || 0} Matched`
+          ? `${vulnerabilities.advisories?.length || 0} Confirmed`
           : vulnerabilities?.state === 'no_known_advisories'
-          ? 'None Matched'
+          ? 'No Matched Advisories'
+          : vulnerabilities?.state === 'version_unresolved'
+          ? 'Skipped (Version Unknown)'
           : 'Skipped / Incomplete',
       tone:
         vulnerabilities?.state === 'matched'
@@ -123,7 +127,7 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
       open={open}
       onOpenChange={onOpenChange}
       title={`${dependency.ecosystem}: ${dependency.name}`}
-      description={`Requested: ${dependency.requested || 'any version'} • Checked exact version: ${dependency.exact_version || 'not pinned'}`}
+      description={`Requested: ${dependency.requested || 'No exact version specified'} • Checked exact version: ${dependency.exact_version || 'Exact version unknown'}`}
     >
       <div className="space-y-6">
         {/* 1. WHAT WAS FOUND */}
@@ -133,12 +137,21 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
             <RegistryBadge state={registry?.state} />
             <VersionBadge state={registry?.version_state} />
             <AdvisoryBadge state={vulnerabilities?.state} count={advisories.length} />
+            {plainSummary.isVersionUnknown && <ConceptTooltip concept="exact_version_unknown" />}
+            {vulnerabilities?.state === 'no_known_advisories' && (
+              <ConceptTooltip concept="no_matched_advisories" />
+            )}
           </div>
 
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 p-4 space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              1. What Was Found
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                1. What Was Found
+              </p>
+              {plainSummary.isVersionUnknown && (
+                <ConceptTooltip concept="why_exact_version_required" />
+              )}
+            </div>
             <p className="text-sm font-semibold text-[var(--text-primary)]">{plainSummary.headline}</p>
             {partial_failure && (
               <p className="text-xs text-amber-600 dark:text-amber-300">
@@ -221,10 +234,15 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
         </section>
 
         {/* 3. WHAT YOU SHOULD DO */}
-        <section className="space-y-2">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-            3. What You Should Do Next
-          </h4>
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              3. What You Should Do Next
+            </h4>
+            {plainSummary.isVersionUnknown && (
+              <ConceptTooltip concept="needs_review_version_unknown" />
+            )}
+          </div>
           <Alert
             variant={advisories.length > 0 || registry?.state === 'not_found_public' ? 'warning' : 'info'}
             title={plainSummary.nextStep}
@@ -234,12 +252,17 @@ export function PackageDetailDrawer({ pkgResult, open, onOpenChange }) {
                 Compare the reported fixed versions (<code className="font-mono">{fixedVersions.join(', ')}</code>)
                 against your project requirements before upgrading; fixed boundaries are advisory evidence, not guaranteed drop-in compatibility.
               </span>
+            ) : plainSummary.isVersionUnknown ? (
+              <span>
+                Add an exact pin or upload a supported lockfile (such as <code className="font-mono">package-lock.json</code>, <code className="font-mono">pnpm-lock.yaml</code>, <code className="font-mono">Pipfile.lock</code>, or <code className="font-mono">poetry.lock</code>) so DepTrust AI can check the installed release against known advisories.
+              </span>
             ) : (
               <span>
                 {sortedFindings[0]?.recommended_action || 'Verify the package name, version pin, and publisher on the official registry.'}
               </span>
             )}
           </Alert>
+          {plainSummary.isVersionUnknown && <VersionExamplesCallout compact />}
         </section>
 
         {/* 4. SUPPORTING EVIDENCE PIPELINE */}

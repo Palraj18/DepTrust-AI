@@ -25,7 +25,7 @@ import { STRATEGY_META } from '@/utils/classification';
 import { useDashboard } from '@/hooks/useAccountQueries';
 import { useAuth } from '@/hooks/useAuth';
 import { Alert } from '@/components/ui/Alert';
-import { InfoTooltip } from '@/components/ui/Tooltip';
+import { ConceptTooltip, InfoTooltip } from '@/components/ui/Tooltip';
 import { formatDurationMs, formatRelativeTime } from '@/utils/formatters';
 
 const LazyRiskDistributionChart = lazy(() =>
@@ -231,11 +231,11 @@ export function DashboardPage() {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
                 <span>Aggregate Verification Posture</span>
-                <span>{pctClear}% No Advisories Matched</span>
+                <span>{pctClear}% No Matched Advisories</span>
               </div>
               <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
                 {pctClear > 0 && (
-                  <div style={{ width: `${pctClear}%` }} className="bg-teal-500 transition-all duration-500" title={`No Advisories Matched: ${pctClear}%`} />
+                  <div style={{ width: `${pctClear}%` }} className="bg-teal-500 transition-all duration-500" title={`No Matched Advisories: ${pctClear}%`} />
                 )}
                 {pctReview > 0 && (
                   <div style={{ width: `${pctReview}%` }} className="bg-violet-500 transition-all duration-500" title={`Needs Review: ${pctReview}%`} />
@@ -244,29 +244,42 @@ export function DashboardPage() {
                   <div style={{ width: `${pctAbsent}%` }} className="bg-amber-500 transition-all duration-500" title={`Not Found: ${pctAbsent}%`} />
                 )}
                 {pctVuln > 0 && (
-                  <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" title={`With Vulnerabilities: ${pctVuln}%`} />
+                  <div style={{ width: `${pctVuln}%` }} className="bg-rose-500 transition-all duration-500" title={`Confirmed Security Issues: ${pctVuln}%`} />
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-[var(--text-muted)]">
-                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden="true" />Clear {pctClear}%</span>
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden="true" />No Matched {pctClear}%</span>
                 <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-violet-500" aria-hidden="true" />Review {pctReview}%</span>
                 <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />Absent {pctAbsent}%</span>
-                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true" />Vuln {pctVuln}%</span>
+                <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true" />Issues {pctVuln}%</span>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
               {metrics.vulnerableDeps > 0 && (
-                <Badge tone="vuln">{metrics.vulnerableDeps} with vulnerabilities</Badge>
+                <Badge tone="vuln">{metrics.vulnerableDeps} confirmed security issues</Badge>
+              )}
+              {metrics.unknownExactVersions > 0 && (
+                <span className="inline-flex items-center gap-1">
+                  <Badge tone="uncertain">
+                    {metrics.unknownExactVersions} exact version{metrics.unknownExactVersions === 1 ? '' : 's'} unknown
+                  </Badge>
+                  <ConceptTooltip concept="exact_version_unknown" />
+                </span>
               )}
               {metrics.confirmedAbsent > 0 && (
                 <Badge tone="absent">{metrics.confirmedAbsent} not found</Badge>
               )}
-              {metrics.needsReviewPackages > 0 && (
-                <Badge tone="uncertain">{metrics.needsReviewPackages} needing review</Badge>
+              {metrics.needsReviewPackages > metrics.unknownExactVersions && (
+                <Badge tone="uncertain">
+                  {metrics.needsReviewPackages - metrics.unknownExactVersions} needing general review
+                </Badge>
               )}
               {metrics.vulnerableDeps === 0 && metrics.confirmedAbsent === 0 && metrics.needsReviewPackages === 0 && (
-                <Badge tone="exists">All scanned units listed without advisory matches</Badge>
+                <span className="inline-flex items-center gap-1">
+                  <Badge tone="exists">All scanned units listed with no matched advisories</Badge>
+                  <ConceptTooltip concept="no_matched_advisories" />
+                </span>
               )}
             </div>
           </SpotlightCard>
@@ -314,18 +327,19 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-rose-500/80">
               <div className="flex items-center justify-between">
-                <InfoTooltip label="Exact pinned version matched one or more nonwithdrawn OSV security advisories.">
-                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
-                    With Vulnerabilities
+                <span className="inline-flex items-center gap-1">
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
+                    Confirmed Security Issues
                   </span>
-                </InfoTooltip>
+                  <ConceptTooltip concept="confirmed_security_issues" />
+                </span>
                 <ShieldAlert className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
               </div>
               <p className="font-display text-3xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">
                 <AnimatedNumber value={metrics.vulnerableDeps} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
-                {metrics.uniqueAdvisoriesCount} unique known security issues
+                {metrics.uniqueAdvisoriesCount} confirmed security advisories
               </p>
             </SpotlightCard>
           </StaggerItem>
@@ -333,18 +347,19 @@ export function DashboardPage() {
           <StaggerItem>
             <SpotlightCard className="h-full p-5 space-y-2 border-l-2 border-l-violet-500/75">
               <div className="flex items-center justify-between">
-                <InfoTooltip label="Unresolved version ranges (^1.x), local/git specs, or incomplete upstream queries requiring human inspection.">
-                  <span className="text-xs font-medium text-[var(--text-secondary)] underline decoration-dotted underline-offset-2 cursor-help">
+                <span className="inline-flex items-center gap-1">
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
                     Packages Needing Review
                   </span>
-                </InfoTooltip>
+                  <ConceptTooltip concept="needs_review_version_unknown" />
+                </span>
                 <HelpCircle className="h-4 w-4 text-violet-600 dark:text-violet-400" aria-hidden="true" />
               </div>
               <p className="font-display text-3xl font-bold font-mono tabular-nums text-violet-600 dark:text-violet-300">
                 <AnimatedNumber value={metrics.needsReviewPackages} />
               </p>
               <p className="text-[11px] text-[var(--text-muted)]">
-                Version ranges, unsupported sources, or incomplete checks
+                Unknown exact versions, unsupported sources, or incomplete checks
               </p>
             </SpotlightCard>
           </StaggerItem>

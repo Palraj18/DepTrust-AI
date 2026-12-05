@@ -119,7 +119,7 @@ export function HistoryPage() {
                 onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value, offset: 0 }))}
               >
                 <option value="">All findings</option>
-                <option value="vulnerable">Known vulnerabilities</option>
+                <option value="vulnerable">Confirmed security issues</option>
                 <option value="malicious">Reported malicious</option>
                 <option value="missing">Missing packages</option>
                 <option value="partial">Incomplete checks</option>
@@ -227,16 +227,22 @@ export function HistoryPage() {
                       <td>
                         <div className="flex flex-wrap gap-1.5">
                           {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
-                            <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+                            <Badge tone="vuln">{scan.summary.vulnerable_dependencies} confirmed issue{scan.summary.vulnerable_dependencies === 1 ? '' : 's'}</Badge>
+                          )}
+                          {(scan.summary?.versions?.unresolved ?? 0) > 0 && (
+                            <Badge tone="uncertain">
+                              {scan.summary.versions.unresolved} version unknown
+                            </Badge>
                           )}
                           {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
                             <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>
                           )}
                           {scan.partial_failure && <Badge tone="suspicious">Partial checks</Badge>}
                           {(scan.summary?.vulnerable_dependencies ?? 0) === 0 &&
+                            (scan.summary?.versions?.unresolved ?? 0) === 0 &&
                             (scan.summary?.registry?.not_found_public ?? 0) === 0 &&
                             !scan.partial_failure && (
-                              <Badge tone="exists">No advisories matched</Badge>
+                              <Badge tone="exists">No Matched Advisories</Badge>
                             )}
                         </div>
                       </td>
@@ -322,7 +328,10 @@ export function HistoryPage() {
                       </span>
                       <NeutralPill>{scan.source_type}</NeutralPill>
                       {(scan.summary?.vulnerable_dependencies ?? 0) > 0 && (
-                        <Badge tone="vuln">{scan.summary.vulnerable_dependencies} vulnerable</Badge>
+                        <Badge tone="vuln">{scan.summary.vulnerable_dependencies} confirmed</Badge>
+                      )}
+                      {(scan.summary?.versions?.unresolved ?? 0) > 0 && (
+                        <Badge tone="uncertain">{scan.summary.versions.unresolved} version unknown</Badge>
                       )}
                       {(scan.summary?.registry?.not_found_public ?? 0) > 0 && (
                         <Badge tone="absent">{scan.summary.registry.not_found_public} not found</Badge>

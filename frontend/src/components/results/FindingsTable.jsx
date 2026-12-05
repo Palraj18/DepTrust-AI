@@ -3,7 +3,7 @@ import { ArrowUpDown, ChevronDown, ChevronRight, Eye, HelpCircle, Search } from 
 import { Input, NativeSelect } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { NeutralPill } from '@/components/ui/Badge';
-import { InfoTooltip } from '@/components/ui/Tooltip';
+import { ConceptTooltip, InfoTooltip } from '@/components/ui/Tooltip';
 import { PrimaryCategoryBadge, SeverityBadge } from '@/components/results/StatusBadges';
 import { PackageDetailDrawer } from '@/components/results/PackageDetailDrawer';
 import {
@@ -114,10 +114,10 @@ export function FindingsTable({ results = [] }) {
         >
           <option value="all">All Statuses</option>
           <option value="action_needed">Action / Review Needed</option>
-          <option value="vulnerable">Vulnerable or Malicious</option>
+          <option value="vulnerable">Confirmed Security Issues or Malicious</option>
           <option value="not_found">Not Found</option>
           <option value="needs_review">Needs Review</option>
-          <option value="found_clean">Found • No Known Issues</option>
+          <option value="found_clean">Found • No Matched Advisories</option>
         </NativeSelect>
       </div>
 
@@ -144,8 +144,9 @@ export function FindingsTable({ results = [] }) {
                         {dep.name}
                       </span>
                     </div>
-                    <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                      Requested: {dep.requested || 'any'}
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1 flex-wrap">
+                      <span>Requested: {dep.requested || 'No exact version specified'}</span>
+                      {!dep.requested && <ConceptTooltip concept="no_exact_version_specified" />}
                     </p>
                     {item.ml && (
                       <p className="text-[11px] text-[var(--text-secondary)]">
@@ -202,7 +203,7 @@ export function FindingsTable({ results = [] }) {
                     Status
                     <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
                   </button>
-                  <InfoTooltip label="Sorted by priority: Reported Malicious > Vulnerable > Not Found > Needs Review > Found without known advisories.">
+                  <InfoTooltip label="Sorted by priority: Reported Malicious > Confirmed Security Issues > Not Found > Needs Review — Version Unknown / Needs Review > Found • No Matched Advisories.">
                     <span tabIndex={0} aria-label="Status sort explanation" className="text-[var(--text-muted)] hover:text-[var(--accent-primary)] cursor-help">
                       <HelpCircle className="h-3 w-3" aria-hidden="true" />
                     </span>
@@ -256,8 +257,9 @@ export function FindingsTable({ results = [] }) {
                               {dep.name}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                            {dep.requested || 'any version'}
+                          <span className="font-mono text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1">
+                            <span>{dep.requested || 'No exact version specified'}</span>
+                            {!dep.requested && <ConceptTooltip concept="no_exact_version_specified" />}
                           </span>
                           {item.ml && (
                             <span className="text-[11px] text-[var(--text-secondary)]">
@@ -268,7 +270,12 @@ export function FindingsTable({ results = [] }) {
                       </td>
 
                       <td>
-                        <PrimaryCategoryBadge pkgResult={item} />
+                        <div className="inline-flex items-center gap-1.5">
+                          <PrimaryCategoryBadge pkgResult={item} />
+                          {summary.isVersionUnknown && (
+                            <ConceptTooltip concept="needs_review_version_unknown" />
+                          )}
+                        </div>
                       </td>
 
                       <td className="max-w-sm">

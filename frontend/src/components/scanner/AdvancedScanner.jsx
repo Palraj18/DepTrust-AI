@@ -727,7 +727,7 @@ export function AdvancedScanner({ onSuccessReport, background = false }) {
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 p-3 text-[11px] leading-relaxed text-[var(--text-secondary)] space-y-1">
               <p className="font-semibold text-[var(--text-primary)]">Static Verification Guarantees</p>
               <p>• Files stay in bounded memory and are never executed.</p>
-              <p>• Unresolved ranges remain marked Needs Review.</p>
+              <p>• Declarations with unknown exact versions remain marked Needs Review — Version Unknown.</p>
             </div>
 
             <Button type="submit" size="lg" className="w-full" disabled={pending}>

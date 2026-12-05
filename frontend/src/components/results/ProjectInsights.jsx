@@ -187,7 +187,7 @@ export function ProjectInsights({ report }) {
                     {report.results.map((item, i) => (
                       <option value={i} key={i}>
                         {item.dependency.ecosystem}: {item.dependency.name}{' '}
-                        {item.dependency.exact_version || '(unresolved version)'}
+                        {item.dependency.exact_version || '(Exact version unknown)'}
                       </option>
                     ))}
                   </NativeSelect>
@@ -340,7 +340,7 @@ export function ProjectInsights({ report }) {
                   </p>
                 )}
                 <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                  Raw source retained: {coverage.source_retained ? 'yes' : 'no'} • Unresolved imports:{' '}
+                  Raw source retained: {coverage.source_retained ? 'yes' : 'no'} • Unidentified imports:{' '}
                   {coverage.unresolved_imports} • Components beyond verification cap:{' '}
                   {coverage.unverified_components}
                 </p>

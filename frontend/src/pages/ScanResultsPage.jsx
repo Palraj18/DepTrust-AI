@@ -23,13 +23,19 @@ import { Alert, EmptyState } from '@/components/ui/Alert';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { ConceptTooltip } from '@/components/ui/Tooltip';
 import { ScanSummaryBento } from '@/components/results/ScanSummaryBento';
 import { FindingsTable } from '@/components/results/FindingsTable';
+import {
+  IncompleteAssessmentBanner,
+  ScanOutcomeBreakdown,
+  VersionExamplesCallout,
+} from '@/components/results/VersionGuidance';
 import { useScanSession } from '@/hooks/useScanSession';
 import { useFetchReportMutation } from '@/hooks/useScanMutations';
 import { fetchReportCsv, fetchReportJson } from '@/api/scans';
 import { retrySaveScan } from '@/api/account';
-import { deriveAggregateMetrics, STRATEGY_META } from '@/utils/classification';
+import { deriveAggregateMetrics, deriveScanBreakdown, STRATEGY_META } from '@/utils/classification';
 import {
   formatDurationMs,
   formatSourceLinkLabel,
@@ -177,7 +183,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
       <EmptyState
         icon={ScanSearch}
         title="No Scan Results Yet"
-        description="Run a scan first to see which packages were found, which have known security issues, and what actions to take next."
+        description="Run a scan first to see which packages were found, which have confirmed security issues, and what actions to take next."
         action={
           <Button asChild>
             <Link to="/scanner">Start a New Scan</Link>
@@ -188,6 +194,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
   }
 
   const singleMetrics = deriveAggregateMetrics([report]);
+  const breakdown = deriveScanBreakdown(report);
   const parsedCsv = backendCsv ? parseCsvRows(backendCsv) : null;
 
   return (
@@ -301,7 +308,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
           </TabsTrigger>
           <TabsTrigger value="issues">
             <ShieldAlert className="h-4 w-4" />
-            Known Security Issues ({advisoriesList.length})
+            Confirmed Security Issues ({advisoriesList.length})
           </TabsTrigger>
           <TabsTrigger value="charts">
             <Lightbulb className="h-4 w-4" />
@@ -331,7 +338,10 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
           <Card>
             <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <CardTitle>Known Security Issues ({advisoriesList.length})</CardTitle>
+                <div className="flex items-center gap-1.5">
+                  <CardTitle>Confirmed Security Issues ({advisoriesList.length})</CardTitle>
+                  <ConceptTooltip concept="confirmed_security_issues" />
+                </div>
                 <CardDescription>
                   Exact-version advisories matched in OSV for this scan.
                 </CardDescription>
@@ -418,6 +428,21 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
 
         <TabsContent value="charts">
           <div className="space-y-5">
+            <IncompleteAssessmentBanner breakdown={breakdown} />
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Verification Distinction Breakdown</CardTitle>
+                <CardDescription>
+                  Confirmed security issues, unknown exact versions, clean advisory checks, verification failures, missing names, and experimental ML outputs are tracked separately.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <ScanOutcomeBreakdown breakdown={breakdown} />
+                {breakdown.unknownExactVersions > 0 && <VersionExamplesCallout />}
+              </CardContent>
+            </Card>
+
             <div className="grid gap-5 lg:grid-cols-12">
               <Card className="lg:col-span-7">
                 <CardHeader>

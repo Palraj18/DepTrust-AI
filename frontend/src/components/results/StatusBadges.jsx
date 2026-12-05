@@ -54,7 +54,7 @@ export function AdvisoryBadge({ state, count = 0 }) {
   const meta = ADVISORY_STATE_META[state] || ADVISORY_STATE_META.unknown;
   const label =
     state === 'matched' && count > 0
-      ? `${count} Security Issue${count > 1 ? 's' : ''}`
+      ? `${count} Confirmed Security Issue${count > 1 ? 's' : ''}`
       : meta.label;
   return (
     <Badge tone={meta.tone} title={meta.description}>
