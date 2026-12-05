@@ -13,6 +13,11 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('heading', { name: 'Research & evidence' })).toBeVisible();
     await expect(page.getByText('Historical hallucination classifier remains unavailable', { exact: true })).toBeVisible();
     await expect(page.getByText(`${recorded.controls.passed} of ${recorded.controls.checks} controlled checks passed`, { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Phase 9.1: ecosystem-specific research previews' })).toBeVisible();
+    await expect(page.getByText(/Active scan-time model: synthetic-naming-v1/)).toBeVisible();
+    await expect(page.getByRole('region', { name: 'PyPI: same 201-row eligible holdout' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'npm: same 452-row eligible holdout' })).toBeVisible();
+    await expect(page.getByText(/Genuine SHAP for the selected PyPI Extra Trees preview/)).toBeVisible();
     await expect(page.getByRole('img', { name: /^Candidate names:/ })).toBeVisible();
     await page.screenshot({ path: `../docs/test-results/${process.env.DEPTRUST_SCREENSHOT_PREFIX || ""}phase5-research-${width}-${theme}.png`, fullPage: true });
     await page.getByText('Additional metrics and 1 / 10 / 50-name performance study', { exact: true }).click();

@@ -1,6 +1,6 @@
 # Frontend API contract
 
-Backend version **0.7.0**, API prefix **`/api/v1`**. The unchanged scanner core identifies its rule/report format as 0.2.0. Local base URL: `http://127.0.0.1:8000`. The generated [OpenAPI schema](openapi.json) is the authoritative field/type contract; the running schema is `/openapi.json`, Swagger `/docs`, ReDoc `/redoc`.
+Backend version **0.8.1**, API prefix **`/api/v1`**. The unchanged scanner core identifies its rule/report format as 0.2.0. Local base URL: `http://127.0.0.1:8000`. The generated [OpenAPI schema](openapi.json) is the authoritative field/type contract; the running schema is `/openapi.json`, Swagger `/docs`, ReDoc `/redoc`.
 
 ## Integration boundary
 
@@ -34,6 +34,8 @@ History `source` accepts `manual`, `package.json`, `requirements.txt`; `category
 ### Public research aggregates
 
 `GET /api/v1/research` requires no token within the existing loopback boundary. It returns `schema_version`, `scope`, `availability`, dataset/provenance/supplementary audits, model decision, registry study, advisory study, scaling latency summaries, controlled checks and limitations. It does not return private scan data, per-name observation rows, raw prediction ledgers or raw timing samples. Artifact filenames are internal allowlisted constants, not request parameters. Invalid/missing JSON produces unavailable panels. No pickle/joblib/model upload or inference endpoint exists. The three scanner strategies remain unchanged; no ML-assisted strategy is advertised.
+
+`GET /api/v1/ml/phase9-1` exposes fixed Phase 9.1 dataset, model-comparison, ecosystem, selected SHAP and artifact-provenance aggregates. It never accepts a path or loads research model binaries. The active scan-time model status is reported separately. Candidates remain research previews and do not participate in scans; no training or activation endpoint is available. If a required artifact is absent, malformed, oversized, or inconsistent, the route returns `available:false` rather than fabricated values. Dataset names and raw prediction rows are not returned.
 
 Research artifacts are reproducible public-data aggregates, separate from authenticated operational metrics. UI values must retain the study's task, sample size, evidence time, applicability and caveats. Null metrics must remain unavailable, not converted to zero. See [evaluation](MODEL_EVALUATION.md).
 

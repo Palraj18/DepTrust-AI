@@ -26,6 +26,18 @@ it('submits source, manual language and aliases through the shared authenticated
   expect(JSON.parse(options.body)).toMatchObject({ mode: 'source', aliases: ['@/', '~/'], files: [{ path: 'app.py', language: 'python', content: expect.stringContaining('from PIL') }] });
 });
 
+it.each([
+  ['python', 'app.py', 'from PIL'],
+  ['javascript', 'app.js', "from 'axios'"],
+  ['typescript', 'app.ts', "import type { AxiosResponse }"],
+])('loads a matching %s source example', async (language, path, source) => {
+  scanner();
+  await userEvent.selectOptions(screen.getByLabelText('Language'), language);
+  await userEvent.click(screen.getByRole('button', { name: 'Load source example' }));
+  expect(screen.getByLabelText('File path')).toHaveValue(path);
+  expect(screen.getByLabelText('Source code').value).toContain(source);
+});
+
 it('retains the source and displays a failed upstream request without inventing a report', async () => {
   const done=scanner();apiRequest.mockRejectedValue(new Error('Bounded parser deadline reached'));
   await userEvent.click(screen.getByText('Load source example'));await userEvent.click(screen.getByText('Scan project'));

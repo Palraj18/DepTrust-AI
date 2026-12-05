@@ -76,7 +76,7 @@ export function HelpGuidePage() {
             <p className="text-sm font-semibold text-[var(--text-primary)]">Add packages or upload a file</p>
             <p className="text-[var(--text-secondary)] leading-relaxed">
               Type package names directly, paste your <code className="font-mono">package.json</code> or{' '}
-              <code className="font-mono">requirements.txt</code>, or upload a file.
+              <code className="font-mono">requirements.txt</code>, paste Python/JavaScript/TypeScript source, or choose project files.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-4 space-y-1.5">
@@ -92,6 +92,25 @@ export function HelpGuidePage() {
             <p className="text-[var(--text-secondary)] leading-relaxed">
               Open <strong>View Details</strong> on any package to see why it was flagged, what fixed versions exist, and how to export your report.
             </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Choose the right input</CardTitle>
+          <CardDescription>Start with a manifest or lockfile when you have one; source imports cannot prove installed versions.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-2 text-xs">
+          <div className="space-y-2">
+            <h3 className="font-semibold text-[var(--text-primary)]">Manifests and lockfiles</h3>
+            <p><code>package.json</code> and Python requirements describe requested dependencies. Lockfile scans support npm package-lock v1–3, Yarn Classic/Berry, pnpm 6/9, Pipfile.lock, Poetry and uv subsets.</p>
+            <p>Lockfiles may omit directness or resolvable edges; conditional, private, workspace and unsupported entries can remain unresolved. Check the report’s coverage and partial warnings.</p>
+          </div>
+          <div className="space-y-2">
+            <h3 className="font-semibold text-[var(--text-primary)]">Pasted code and repositories</h3>
+            <p>Choose Python, JavaScript or TypeScript before loading the matching source example. Imports are hints: built-ins, local modules, dynamic imports and ambiguous import-to-package mappings may not identify a PyPI/npm dependency.</p>
+            <p>Public GitHub scans fetch a bounded commit-pinned snapshot. Uploaded or fetched source is parsed only; it is never run, installed, or sent to an AI service. Dependency names and known versions are sent to public registries/advisory sources for verification.</p>
           </div>
         </CardContent>
       </Card>

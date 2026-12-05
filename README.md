@@ -2,6 +2,10 @@
 
 Current application: **0.8.1**. Phase 8.1 runs the existing durable-job framework on actual Docker, Redis and Celery infrastructure, with protected Prometheus and Grafana monitoring. See the [Phase 8.1 report](docs/PHASE_8_1_REPORT.md), [infrastructure verification](docs/PHASE_8_1_INFRASTRUCTURE_TESTING.md), [measured performance](docs/PHASE_8_1_PERFORMANCE_REPORT.md) and [startup/handoff](docs/PHASE_8_1_HANDOFF.md). The native Windows workflow, existing Supabase project, private history, scanning modes and all 25 frozen model/dataset files are preserved. Historical Phase 8 results remain in the [Phase 8 report](docs/PHASE_8_REPORT.md).
 
+The research dashboard also presents Phase 9.1 ecosystem-specific previews, source provenance, recorded algorithm comparisons and verified SHAP summaries. These models remain separate from inference; the active scan-time Random Forest is unchanged. See the [Phase 9.1 report](docs/PHASE_9_1_REPORT.md) and [consolidated source audit](docs/RESEARCH_SOURCE_AUDIT.md).
+
+Phase 10 completion, verification results and the Phase 11 handoff are recorded in [the Phase 10 report](docs/PHASE_10_REPORT.md) and [handoff](docs/PHASE_11_HANDOFF.md).
+
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 
 Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.

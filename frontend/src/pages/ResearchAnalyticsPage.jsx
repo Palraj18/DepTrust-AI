@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { AdvancedModelDashboard } from '@/components/results/AdvancedModelDashboard';
 import { ModelDashboard } from '@/components/results/ModelDashboard';
 import { Phase9Research } from '@/components/results/Phase9Research';
+import { Phase91Research } from '@/components/results/Phase91Research';
 import { useQuery } from '@tanstack/react-query';
 import { fetchResearchSummary } from '@/api/research';
 import { Alert, EmptyState } from '@/components/ui/Alert';
@@ -25,7 +26,7 @@ export function ResearchAnalyticsPage() {
   const { dataset: audit, registry_study: registry, advisory_study: study, controls, supplementary: extra, scaling_latency: scaling } = query.data;
   return <div className="space-y-7">
     <div><h1 className="font-display text-2xl font-bold sm:text-3xl">Research & evidence</h1><p className="mt-2 max-w-3xl text-sm text-[var(--text-secondary)]">Recorded pilot experiments, their scope, and what remains unproven. These results are separate from your private scan statistics.</p></div>
-    <Phase9Research /><AdvancedModelDashboard /><h2 className="text-xl font-semibold">Preserved Phase 6 benchmark and earlier evidence</h2><ModelDashboard /><Alert title="Historical hallucination classifier remains unavailable">The historical corpora still do not support the planned independent split. Phase 6 uses a separately scoped synthetic naming experiment above. Heuristic scores and synthetic-class probabilities are not overall security probabilities.</Alert>
+    <Phase9Research /><Phase91Research /><AdvancedModelDashboard /><h2 className="text-xl font-semibold">Preserved Phase 6 benchmark and earlier evidence</h2><ModelDashboard /><Alert title="Historical hallucination classifier remains unavailable">The historical corpora still do not support the planned independent split. Phase 6 uses a separately scoped synthetic naming experiment above. Heuristic scores and synthetic-class probabilities are not overall security probabilities.</Alert>
     <section aria-labelledby="dataset-title" className="space-y-4"><h2 id="dataset-title" className="text-lg font-semibold">Dataset audit</h2><p className="text-xs text-[var(--text-secondary)]">Trend Micro Slopsquatting · MIT · revision {audit.source_revision.slice(0, 12)} · audited {formatUtcTimestamp(audit.audited_at)}.</p>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[['Source records', audit.source_records], ['Package mentions', audit.module_occurrences], ['Distinct name candidates', audit.unique_canonical_candidates], ['Empty package lists', audit.empty_module_records]].map(([label, value]) => <div key={label} className="rounded-xl border border-[var(--border-subtle)] p-4"><dt className="text-xs text-[var(--text-secondary)]">{label}</dt><dd className="mt-2 font-mono text-2xl font-semibold">{value.toLocaleString()}</dd></div>)}</dl>
       <div className="grid gap-5 lg:grid-cols-2"><Panel title="Historical name labels"><Plot label="Distinct candidate names" data={[{ name: 'Reported missing', value: audit.class_distribution_unique.source_reported_missing }, { name: 'Not flagged missing', value: audit.class_distribution_unique.source_not_reported_missing }]} /><p>Historical source labels are not maliciousness or safety labels. No explicit ecosystem labels were supplied; these are Python-context candidates.</p></Panel>

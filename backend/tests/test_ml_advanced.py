@@ -153,6 +153,34 @@ def test_candidate_api_is_authenticated_and_never_changes_active_model(client_fa
     )
 
 
+def test_phase9_1_public_summary_preserves_preview_boundary_and_active_model(client_factory):
+    client = client_factory()
+    response = client.get("/api/v1/ml/phase9-1")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["available"] is True
+    assert data["active_model"]["model_version"] == "synthetic-naming-v1"
+    assert data["status"] == "research_preview_only"
+    assert data["pypi"]["selected"]["model"] == "Static Extra Trees"
+    assert data["pypi"]["eligible_rows"] == 201
+    assert data["npm"]["eligible_rows"] == 452
+    assert data["shap"]["features"] == 30
+    assert data["shap"]["max_additivity_residual"] < 1e-5
+    assert "predictions" not in data and "package_names" not in data
+
+
+def test_phase9_1_public_summary_fails_closed_for_incomplete_artifacts(
+    client_factory, monkeypatch
+):
+    monkeypatch.setattr(
+        "backend.app.ml.routes.phase9_1_artifact",
+        lambda filename: [] if filename == "acquisition.json" else {},
+    )
+    response = client_factory().get("/api/v1/ml/phase9-1")
+    assert response.status_code == 200
+    assert response.json() == {"schema_version": 1, "available": False}
+
+
 def test_project_name_is_saved_with_original_evidence_and_escaped_in_export(
     client_factory,
 ):
