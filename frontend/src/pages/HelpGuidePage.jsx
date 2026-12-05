@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 
@@ -48,15 +49,17 @@ const CONCEPTS = [
 
 export function HelpGuidePage() {
   return (
-    <div className="space-y-8 max-w-5xl">
+    <div className="space-y-7 max-w-5xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Help & Beginner’s Guide</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            Help & Beginner’s Guide
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Plain-English explanations for scanning packages and understanding your security report.
           </p>
         </div>
-        <Button asChild>
+        <Button asChild size="sm">
           <Link to="/scanner">
             <ScanSearch className="h-4 w-4" />
             Try a Scan Now
@@ -99,18 +102,32 @@ export function HelpGuidePage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Choose the right input</CardTitle>
-          <CardDescription>Start with a manifest or lockfile when you have one; source imports cannot prove installed versions.</CardDescription>
+          <CardDescription>
+            Start with a manifest or lockfile when you have one; source imports cannot prove installed versions.
+          </CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4 md:grid-cols-2 text-xs">
-          <div className="space-y-2">
-            <h3 className="font-semibold text-[var(--text-primary)]">Manifests and lockfiles</h3>
-            <p><code>package.json</code> and Python requirements describe requested dependencies. Lockfile scans support npm package-lock v1–3, Yarn Classic/Berry, pnpm 6/9, Pipfile.lock, Poetry and uv subsets.</p>
-            <p>Lockfiles may omit directness or resolvable edges; conditional, private, workspace and unsupported entries can remain unresolved. Check the report’s coverage and partial warnings.</p>
+        <CardContent className="grid gap-4 md:grid-cols-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 space-y-2">
+            <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+              Manifests and lockfiles
+            </h3>
+            <p>
+              <code className="font-mono">package.json</code> and Python requirements describe requested dependencies. Lockfile scans support npm package-lock v1–3, Yarn Classic/Berry, pnpm 6/9, Pipfile.lock, Poetry and uv subsets.
+            </p>
+            <p>
+              Lockfiles may omit directness or resolvable edges; conditional, private, workspace and unsupported entries can remain unresolved. Check the report’s coverage and partial warnings.
+            </p>
           </div>
-          <div className="space-y-2">
-            <h3 className="font-semibold text-[var(--text-primary)]">Pasted code and repositories</h3>
-            <p>Choose Python, JavaScript or TypeScript before loading the matching source example. Imports are hints: built-ins, local modules, dynamic imports and ambiguous import-to-package mappings may not identify a PyPI/npm dependency.</p>
-            <p>Public GitHub scans fetch a bounded commit-pinned snapshot. Uploaded or fetched source is parsed only; it is never run, installed, or sent to an AI service. Dependency names and known versions are sent to public registries/advisory sources for verification.</p>
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 space-y-2">
+            <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+              Pasted code and repositories
+            </h3>
+            <p>
+              Choose Python, JavaScript or TypeScript before loading the matching source example. Imports are hints: built-ins, local modules, dynamic imports and ambiguous import-to-package mappings may not identify a PyPI/npm dependency.
+            </p>
+            <p>
+              Public GitHub scans fetch a bounded commit-pinned snapshot. Uploaded or fetched source is parsed only; it is never run, installed, or sent to an AI service. Dependency names and known versions are sent to public registries/advisory sources for verification.
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -123,31 +140,31 @@ export function HelpGuidePage() {
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2 text-xs">
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="vuln">Vulnerable</Badge>
+            <Badge tone="vuln" className="shrink-0 whitespace-nowrap">Vulnerable</Badge>
             <p className="text-[var(--text-secondary)]">
               Known security advisories match this exact version. Update or avoid installing it.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="malicious">Reported Malicious</Badge>
+            <Badge tone="malicious" className="shrink-0 whitespace-nowrap">Reported Malicious</Badge>
             <p className="text-[var(--text-secondary)]">
               Upstream security feeds flagged this package/version as malicious. Do not install.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="absent">Not Found</Badge>
+            <Badge tone="absent" className="shrink-0 whitespace-nowrap">Not Found</Badge>
             <p className="text-[var(--text-secondary)]">
               Not found in the public registry. Double-check spelling or whether an AI invented the name.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5">
-            <Badge tone="uncertain">Needs Review</Badge>
+            <Badge tone="uncertain" className="shrink-0 whitespace-nowrap">Needs Review</Badge>
             <p className="text-[var(--text-secondary)]">
               Version range, unsupported source, or incomplete check—pin an exact version or check manually.
             </p>
           </div>
           <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-3.5 sm:col-span-2">
-            <Badge tone="exists">Found • No Known Issues</Badge>
+            <Badge tone="exists" className="shrink-0 whitespace-nowrap">Found • No Known Issues</Badge>
             <p className="text-[var(--text-secondary)]">
               Listed in npm or PyPI with no matching known advisories right now. Always verify it is the exact package you meant to use.
             </p>
@@ -160,17 +177,15 @@ export function HelpGuidePage() {
         {CONCEPTS.map((item) => {
           const Icon = item.icon;
           return (
-            <Card key={item.title}>
-              <CardHeader className="pb-2">
-                <div className="flex items-center gap-2 text-cyan-800 dark:text-cyan-400">
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <CardTitle className="text-sm">{item.title}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
-              </CardContent>
-            </Card>
+            <SpotlightCard key={item.title} className="p-5 space-y-2">
+              <div className="flex items-center gap-2 text-cyan-800 dark:text-cyan-400">
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                  {item.title}
+                </h3>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
+            </SpotlightCard>
           );
         })}
       </div>

@@ -1,11 +1,11 @@
 import { cn } from '@/utils/cn';
 
-export function Card({ className, glass = false, children, ...props }) {
+export function Card({ className, glass = false, liquid = false, children, ...props }) {
   return (
     <div
       className={cn(
-        'min-w-0 rounded-xl transition-colors',
-        glass ? 'surface-glass' : 'surface-card',
+        'min-w-0 rounded-xl transition-colors duration-150',
+        liquid ? 'surface-liquid' : glass ? 'surface-glass' : 'surface-card',
         className
       )}
       {...props}
@@ -17,7 +17,10 @@ export function Card({ className, glass = false, children, ...props }) {
 
 export function CardHeader({ className, children, ...props }) {
   return (
-    <div className={cn('flex flex-col space-y-1 p-5 pb-3', className)} {...props}>
+    <div
+      className={cn('flex flex-col space-y-1 p-[var(--density-card-p)] pb-3', className)}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -26,7 +29,10 @@ export function CardHeader({ className, children, ...props }) {
 export function CardTitle({ className, children, ...props }) {
   return (
     <h3
-      className={cn('text-sm font-semibold tracking-tight text-[var(--text-primary)]', className)}
+      className={cn(
+        'font-display text-sm sm:text-[15px] font-semibold tracking-tight text-[var(--text-primary)]',
+        className
+      )}
       {...props}
     >
       {children}
@@ -44,7 +50,7 @@ export function CardDescription({ className, children, ...props }) {
 
 export function CardContent({ className, children, ...props }) {
   return (
-    <div className={cn('p-5 pt-2', className)} {...props}>
+    <div className={cn('p-[var(--density-card-p)] pt-2', className)} {...props}>
       {children}
     </div>
   );

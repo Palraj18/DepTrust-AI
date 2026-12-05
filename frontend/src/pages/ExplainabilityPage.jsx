@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { MLAssessment } from '@/components/results/MLAssessment';
 import { Link } from 'react-router-dom';
-import { Clock, ExternalLink, Info, Lightbulb, Lock, ScanSearch } from 'lucide-react';
+import { ArrowLeft, Clock, ExternalLink, Info, Lightbulb, Lock, ScanSearch } from 'lucide-react';
+import { MLAssessment } from '@/components/results/MLAssessment';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Alert, EmptyState } from '@/components/ui/Alert';
@@ -56,12 +56,22 @@ export function ExplainabilityPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Explainability & Rule Engine Audit</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Explainability & Rule Engine Audit
+          </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Transparent evidence provenance for scan <code className="font-mono">{activeReport.scan_id}</code>.
           </p>
         </div>
-        <Badge tone="uncertain">Engine: Evidence-Based & Rule-Based (metadata-rules-1)</Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone="uncertain">Engine: Evidence-Based & Rule-Based (metadata-rules-1)</Badge>
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/results/${activeReport.scan_id}`}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Scan Results
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <Alert variant="info" title="Rule-Based Explanations Only — No Trained ML Model">
@@ -70,7 +80,6 @@ export function ExplainabilityPage() {
         Actual naming-model SHAP values, when stored, appear separately below. They explain a synthetic naming target, not security or maliciousness.
       </Alert>
 
-      {/* Rule Firing Summary + Future ML Boundary */}
       <div className="grid gap-5 lg:grid-cols-12">
         <Card className="lg:col-span-7">
           <CardHeader>
@@ -103,7 +112,7 @@ export function ExplainabilityPage() {
                 <Lock className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
                 ML Validation Status
               </CardTitle>
-              <NeutralPill>Unavailable</NeutralPill>
+              <NeutralPill>Separate Target</NeutralPill>
             </div>
             <CardDescription>
               Historical hallucination labels did not support that task; the Phase 6 naming model uses separately generated family-heldout examples.
@@ -114,14 +123,17 @@ export function ExplainabilityPage() {
               See the stored package assessment for the actual naming-model version and SHAP contributions, if present.
             </p>
             <p>
-              <Link to="/research" className="underline">Review the dataset audits and recorded research results.</Link> Registry facts, advisory matches and rule contributions remain separate.
+              <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+                Review the dataset audits and recorded research results.
+              </Link>{' '}
+              Registry facts, advisory matches and rule contributions remain separate.
             </p>
           </CardContent>
         </Card>
       </div>
 
       <MLAssessment assessment={pkgResult?.ml} />
-      {/* Per-Dependency Explanation Inspector */}
+
       {pkgResult && (
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -147,7 +159,6 @@ export function ExplainabilityPage() {
           </CardHeader>
 
           <CardContent className="grid gap-6 lg:grid-cols-12">
-            {/* Left: Findings & Evidence */}
             <div className="lg:col-span-7 space-y-3">
               {(pkgResult.findings || []).map((finding, fIdx) => (
                 <div
@@ -219,7 +230,6 @@ export function ExplainabilityPage() {
               ))}
             </div>
 
-            {/* Right: Metadata Rule Index */}
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 space-y-3">
                 <div className="flex items-center justify-between">

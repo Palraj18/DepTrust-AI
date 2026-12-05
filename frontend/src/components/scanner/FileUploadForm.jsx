@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { FileUp, FileText, Play, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { NativeSelect } from '@/components/ui/Input';
+import { Input, NativeSelect } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
@@ -81,7 +81,7 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
         onDragLeave={() => setDragActive(false)}
         onDrop={handleDrop}
         className={cn(
-          'flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 sm:p-8 text-center transition-colors',
+          'flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 sm:p-8 text-center transition-all duration-150',
           dragActive
             ? 'border-cyan-500 bg-cyan-500/10'
             : 'border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]/40 hover:border-cyan-500/50'
@@ -96,7 +96,7 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
           onChange={(e) => handleSelectedFile(e.target.files?.[0])}
         />
 
-        <div className="mb-3 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-cyan-500">
+        <div className="mb-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-cyan-600 dark:text-cyan-400 shadow-xs">
           <FileUp className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="text-sm font-medium text-[var(--text-primary)]">
@@ -141,8 +141,8 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
         </div>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div className="space-y-1.5 flex-1 max-w-xs">
+      <div className="grid gap-4 sm:grid-cols-3 items-end">
+        <div className="space-y-1.5">
           <label htmlFor="upload-manifest-type" className="block text-xs font-semibold text-[var(--text-primary)]">
             File Format
           </label>
@@ -156,10 +156,25 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
           </NativeSelect>
         </div>
 
-        <Button type="submit" size="lg" disabled={mutation.isPending || !file}>
-          <Play className="h-4 w-4" />
-          {mutation.isPending ? 'Uploading & Scanning...' : 'Upload & Scan File'}
-        </Button>
+        <div className="space-y-1.5">
+          <label htmlFor="upload-scan-name" className="block text-xs font-semibold text-[var(--text-primary)]">
+            Project or scan name (optional)
+          </label>
+          <Input
+            id="upload-scan-name"
+            maxLength={80}
+            value={scanName}
+            onChange={(e) => setScanName(e.target.value)}
+            placeholder="For example, Checkout service"
+          />
+        </div>
+
+        <div className="flex sm:justify-end">
+          <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={mutation.isPending || !file}>
+            <Play className="h-4 w-4" />
+            {mutation.isPending ? 'Uploading & Scanning...' : 'Upload & Scan File'}
+          </Button>
+        </div>
       </div>
 
       {localError && (
@@ -168,7 +183,6 @@ export function FileUploadForm({ mutation, onSuccessReport }) {
         </Alert>
       )}
 
-      <label className="block space-y-2 text-sm">Project or scan name (optional)<input className="flex h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm" maxLength={80} value={scanName} onChange={(e) => setScanName(e.target.value)} placeholder="For example, Checkout service" /></label>
       <StrategySelector
         strategy={strategy}
         onStrategyChange={setStrategy}

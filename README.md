@@ -6,6 +6,8 @@ The research dashboard also presents Phase 9.1 ecosystem-specific previews, sour
 
 Phase 10 completion, verification results and the Phase 11 handoff are recorded in [the Phase 10 report](docs/PHASE_10_REPORT.md) and [handoff](docs/PHASE_11_HANDOFF.md).
 
+Phase 11 + 12 UI/UX redesign, accessibility/responsive verification and the Phase 13 handoff are recorded in [the Phase 11 + 12 report](docs/PHASE_11_12_REPORT.md) and [Phase 13 handoff](docs/PHASE_13_HANDOFF.md).
+
 **An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
 
 Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.

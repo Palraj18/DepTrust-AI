@@ -15,7 +15,7 @@ const SCENARIOS = [
       { title: 'Exact OSV Query', value: 'matched (4 advisories)', tone: 'vuln' },
       { title: 'Rule Engine', value: 'high triage • rules 0/30', tone: 'vuln' },
     ],
-    note: 'Recorded in live integration check: registry existence does not imply safety when OSV matches exact-version advisories.',
+    note: 'Registry existence does not imply safety when OSV matches exact-version advisories.',
   },
   {
     id: 'requests',
@@ -39,7 +39,7 @@ const SCENARIOS = [
       { title: 'Exact OSV Query', value: 'skipped (version_unresolved)', tone: 'uncertain' },
       { title: 'Rule Engine', value: 'score: Unavailable (null)', tone: 'unsupported' },
     ],
-    note: 'Ranges are never silently resolved to latest. Incomplete large-document fallback keeps missing heuristic inputs null.',
+    note: 'Ranges are never silently resolved to latest; missing exact pins stay honestly marked as unresolved.',
   },
   {
     id: 'absent',
@@ -51,7 +51,7 @@ const SCENARIOS = [
       { title: 'Exact OSV Query', value: 'queried if historical pin', tone: 'unsupported' },
       { title: 'Rule Engine', value: 'high triage: package_not_found', tone: 'absent' },
     ],
-    note: 'Requires two public-registry 404s plus a fresh control check; absence does not independently prove AI hallucination.',
+    note: 'Requires corroborated 404 checks plus a fresh control lookup; absence never claims proven AI origin on its own.',
   },
 ];
 
@@ -63,17 +63,16 @@ export function VerificationPipelineDemo() {
   const scenario = SCENARIOS.find((s) => s.id === selectedId) || SCENARIOS[0];
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-lg space-y-4">
+    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          Interactive Evidence Pipeline Preview
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Interactive Verification Pipeline
         </span>
         <span className="font-mono text-[11px] text-cyan-800 dark:text-cyan-400">
-          Based on docs/examples/live_scan.json
+          Non-binary evidence trace
         </span>
       </div>
 
-      {/* Scenario Pills */}
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Verification scenarios">
         {SCENARIOS.map((item) => (
           <button
@@ -83,9 +82,9 @@ export function VerificationPipelineDemo() {
             aria-selected={item.id === selectedId}
             onClick={() => setSelectedId(item.id)}
             className={cn(
-              'rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors cursor-pointer border',
+              'rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-all cursor-pointer border',
               item.id === selectedId
-                ? 'border-cyan-500/40 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 font-semibold'
+                ? 'border-cyan-500/45 bg-cyan-500/12 text-cyan-800 dark:text-cyan-300 font-semibold shadow-xs'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             )}
           >
@@ -94,26 +93,24 @@ export function VerificationPipelineDemo() {
         ))}
       </div>
 
-      {/* Declaration Snippet */}
-      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)]">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)]">
         <span className="text-[var(--text-muted)]">Declaration: </span>
         {scenario.spec}
       </div>
 
-      {/* 4 Stage Cards */}
       <MotionDiv
         key={scenario.id}
-        initial={{ opacity: 0.4, y: 4 }}
+        initial={{ opacity: 0.45, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="grid gap-2.5 sm:grid-cols-2"
+        className="grid gap-3 sm:grid-cols-2"
       >
         {scenario.stages.map((stage, idx) => {
           const Icon = STAGE_ICONS[idx];
           return (
             <div
               key={stage.title}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3 space-y-2"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/65 p-3.5 space-y-2"
             >
               <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-secondary)]">
@@ -130,7 +127,7 @@ export function VerificationPipelineDemo() {
         })}
       </MotionDiv>
 
-      <div className="flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-3.5 py-2.5 text-xs text-[var(--text-secondary)]">
         <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" aria-hidden="true" />
         <span>{scenario.note}</span>
       </div>

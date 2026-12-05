@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { AdvancedScanner } from '@/components/scanner/AdvancedScanner';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { FileCode2, FileText, HelpCircle, PackagePlus, Upload } from 'lucide-react';
+import { Clock, FileCode2, FileText, HelpCircle, PackagePlus, ShieldCheck, Upload } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { Badge } from '@/components/ui/Badge';
 import { ManualScannerForm } from '@/components/scanner/ManualScannerForm';
 import { ManifestEditorForm } from '@/components/scanner/ManifestEditorForm';
 import { FileUploadForm } from '@/components/scanner/FileUploadForm';
+import { AdvancedScanner } from '@/components/scanner/AdvancedScanner';
 import {
   useManifestScanMutation,
   useManualScanMutation,
@@ -31,33 +33,89 @@ export function ScannerPage() {
   };
 
   const handleScanSuccess = (report) => {
-    if (report?.job_id) { navigate(`/dashboard?job=${report.job_id}`); return; }
+    if (report?.job_id) {
+      navigate(`/dashboard?job=${report.job_id}`);
+      return;
+    }
     if (report?.scan_id) {
       navigate(`/results/${report.scan_id}`);
     }
   };
 
   return (
-    <div className="space-y-5 max-w-5xl">
-      <p className="text-xs text-[var(--text-secondary)]">Checks use public registry records, exact-version security advisories and explainable rules. Hybrid mode also includes a separately scoped experimental naming-pattern model when available; it cannot establish overall security. <Link to="/research" className="underline">See the research results</Link>.</p>
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">New Dependency Scan</h1>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            Choose how you want to enter your packages. No files are installed or executed.
+    <div className="space-y-6 max-w-6xl">
+      {/* Studio Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="exists">
+              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+              Static Analysis Only
+            </Badge>
+            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              npm • PyPI • OSV • CycloneDX
+            </span>
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            New Dependency Scan
+          </h1>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
+            Verify package lists, manifests, lockfiles, source imports, ZIP archives, or public GitHub
+            repositories. Checks use public registry records, exact-version advisories, and explainable
+            rules; hybrid mode includes the separately scoped experimental naming-pattern model.{' '}
+            <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+              See the research results
+            </Link>
+            .
           </p>
         </div>
+
         <Link
           to="/help"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-800 dark:text-cyan-400 hover:underline"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-cyan-800 dark:text-cyan-400 hover:border-[var(--border-strong)] transition-colors shrink-0"
         >
           <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
           New to dependency scanning? Read the guide
         </Link>
       </div>
 
-      <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] p-4 text-sm"><input type="checkbox" checked={background} onChange={(event) => setBackground(event.target.checked)} className="mt-1" /><span>Run this scan in the background<span className="mt-1 block text-xs text-[var(--text-secondary)]">Track real progress, return after refresh, or request cancellation from Overview. Your report stays private.</span></span></label>
+      {/* Unified Background Processing Control */}
+      <SpotlightCard glass className="p-4">
+        <label className="flex items-start gap-3.5 cursor-pointer text-sm">
+          <input
+            type="checkbox"
+            checked={background}
+            onChange={(event) => setBackground(event.target.checked)}
+            className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-cyan-600 cursor-pointer"
+          />
+          <div className="space-y-0.5">
+            <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+              <Clock className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
+              Run this scan in the background
+            </span>
+            <span className="block text-xs text-[var(--text-secondary)]">
+              Track real progress, return after refresh, or request cancellation from Overview. Your report stays private.
+            </span>
+          </div>
+        </label>
+      </SpotlightCard>
+
+      {/* Primary Quick-Input Studio */}
       <Card className="overflow-hidden">
+        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+              Package Lists & Direct Manifests
+            </h2>
+            <p className="text-[11px] text-[var(--text-secondary)]">
+              Fastest check for manual package entries, <code className="font-mono">package.json</code>, or <code className="font-mono">requirements.txt</code>.
+            </p>
+          </div>
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+            {background ? 'Mode: Durable Background Queue' : 'Mode: Instant Synchronous'}
+          </span>
+        </div>
+
         <CardContent className="p-4 sm:p-6">
           <Tabs value={mode} onValueChange={handleModeChange}>
             <TabsList className="w-full justify-start">
@@ -113,6 +171,8 @@ export function ScannerPage() {
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* Project, Source Code, Lockfile, ZIP & GitHub Studio */}
       <AdvancedScanner background={background} onSuccessReport={handleScanSuccess} />
     </div>
   );

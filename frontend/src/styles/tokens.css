@@ -1,5 +1,5 @@
-/* DepTrust AI Phase 3.5 Design System Tokens
- * Intentionally crafted Warm Alabaster Light Theme + Deep Obsidian Dark Theme.
+/* DepTrust AI Phase 11 Design System Tokens
+ * Dual-calibrated: Alabaster Precision (Light) & Obsidian Observatory (Dark).
  * Non-binary semantic status palette: existence ("found") never claims "completely safe".
  */
 
@@ -8,26 +8,36 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Light Theme: Warm Alabaster & Deep Ink (Intentional daylight composition) */
-  --bg-canvas: #f5f6f8;
+  /* Density-driven spacing & sizing (Comfortable default) */
+  --density-card-p: 1.25rem;
+  --density-card-px: 1.25rem;
+  --density-card-py: 1rem;
+  --density-row-py: 0.875rem;
+  --density-section-gap: 1.5rem;
+  --density-control-h: 2.375rem;
+
+  /* Light Theme: Alabaster Precision */
+  --bg-canvas: #f5f7fa;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #eef1f5;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --bg-subtle-tint: rgba(14, 116, 144, 0.04);
+  --bg-surface-elevated: #eef2f7;
+  --bg-surface-subtle: #f8fafc;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-subtle-tint: rgba(8, 145, 178, 0.045);
 
-  --border-subtle: #e2e6ed;
-  --border-strong: #c8d0dc;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --surface-highlight: rgba(255, 255, 255, 0.9);
 
-  --text-primary: #0d1321;
-  --text-secondary: #435066;
-  --text-muted: #5d6a7d;
+  --text-primary: #0b1220;
+  --text-secondary: #374459;
+  --text-muted: #4a566b;
 
-  /* Brand & Tactile Pop Accents */
+  /* Brand & Tactile Accents */
   --accent-primary: #0891b2;
   --accent-primary-hover: #0e7490;
   --accent-pop: #059669;
   --accent-soft: rgba(8, 145, 178, 0.09);
-  --accent-ring: rgba(8, 145, 178, 0.35);
+  --accent-ring: rgba(8, 145, 178, 0.32);
 
   /* Semantic Verification States (WCAG AA tuned for light surface) */
   --status-exists-bg: #ecfdf5;
@@ -59,35 +69,37 @@
   --status-unsupported-border: #cbd5e1;
 
   /* Elevation & Depth */
-  --shadow-card: 0 1px 2px rgba(13, 19, 33, 0.04), 0 6px 20px -6px rgba(13, 19, 33, 0.07);
-  --shadow-elevated: 0 12px 32px -8px rgba(13, 19, 33, 0.12), 0 2px 6px rgba(13, 19, 33, 0.04);
-  --glow-accent: 0 0 0 1px rgba(8, 145, 178, 0.2), 0 8px 24px -8px rgba(8, 145, 178, 0.18);
+  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.04), 0 8px 24px -8px rgba(11, 18, 32, 0.07);
+  --shadow-elevated: 0 16px 40px -12px rgba(11, 18, 32, 0.14), 0 2px 6px rgba(11, 18, 32, 0.05);
+  --glow-accent: 0 0 0 1px rgba(8, 145, 178, 0.22), 0 10px 28px -10px rgba(8, 145, 178, 0.22);
 
-  --scrollbar-track: #eef1f5;
+  --scrollbar-track: #eef2f7;
   --scrollbar-thumb: #cbd5e1;
   --scrollbar-thumb-hover: #94a3b8;
 }
 
 .dark {
   /* Dark Theme: Deep Obsidian Observatory */
-  --bg-canvas: #060911;
-  --bg-surface: #0c121e;
-  --bg-surface-elevated: #131c2e;
-  --bg-glass: rgba(12, 18, 30, 0.8);
-  --bg-subtle-tint: rgba(34, 211, 238, 0.05);
+  --bg-canvas: #050810;
+  --bg-surface: #0b111e;
+  --bg-surface-elevated: #111a2d;
+  --bg-surface-subtle: #0e1626;
+  --bg-glass: rgba(11, 17, 30, 0.78);
+  --bg-subtle-tint: rgba(34, 211, 238, 0.055);
 
   --border-subtle: rgba(148, 163, 184, 0.13);
-  --border-strong: rgba(148, 163, 184, 0.25);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --surface-highlight: rgba(255, 255, 255, 0.04);
 
   --text-primary: #f1f5f9;
-  --text-secondary: #9aa8be;
-  --text-muted: #8a9bb4;
+  --text-secondary: #9aa9c1;
+  --text-muted: #8da0bc;
 
-  /* Brand & Tactile Pop Accents */
+  /* Brand & Tactile Accents */
   --accent-primary: #22d3ee;
   --accent-primary-hover: #06b6d4;
   --accent-pop: #34d399;
-  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-soft: rgba(34, 211, 238, 0.11);
   --accent-ring: rgba(34, 211, 238, 0.38);
 
   /* Semantic Verification States (WCAG AA tuned for dark surface) */
@@ -119,11 +131,21 @@
   --status-unsupported-fg: #cbd5e1;
   --status-unsupported-border: rgba(148, 163, 184, 0.28);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -10px rgba(0, 0, 0, 0.55);
-  --shadow-elevated: 0 20px 48px -12px rgba(0, 0, 0, 0.72);
-  --glow-accent: 0 0 0 1px rgba(34, 211, 238, 0.22), 0 12px 32px -12px rgba(34, 211, 238, 0.25);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-elevated: 0 24px 56px -14px rgba(0, 0, 0, 0.78);
+  --glow-accent: 0 0 0 1px rgba(34, 211, 238, 0.24), 0 12px 32px -12px rgba(34, 211, 238, 0.26);
 
-  --scrollbar-track: #0c121e;
-  --scrollbar-thumb: #24324b;
-  --scrollbar-thumb-hover: #364a6e;
+  --scrollbar-track: #0b111e;
+  --scrollbar-thumb: #22304a;
+  --scrollbar-thumb-hover: #354a6f;
+}
+
+/* Functional Compact Density Mode (toggled via Settings / Account preferences) */
+html[data-density="compact"] {
+  --density-card-p: 0.9rem;
+  --density-card-px: 1rem;
+  --density-card-py: 0.72rem;
+  --density-row-py: 0.52rem;
+  --density-section-gap: 1rem;
+  --density-control-h: 2.1rem;
 }

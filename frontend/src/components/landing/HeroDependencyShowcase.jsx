@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { ArrowUpRight, Radio } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/utils/cn';
@@ -15,7 +16,7 @@ const NETWORK_NODES = [
     colorHex: 0xf43f5e,
     pos: [-2.35, 1.05, 0.4],
     svgPos: { x: 88, y: 66 },
-    summary: 'Package exists on npm, but version 4.17.20 has 4 known security issues in OSV.',
+    summary: 'Package exists on npm, but exact version 4.17.20 matches 4 known security advisories in OSV.',
     action: 'Review the advisories and upgrade past source-supplied fixed boundaries (e.g. 4.17.21 / 4.17.23 / 4.18.0).',
   },
   {
@@ -81,10 +82,11 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
   return (
     <svg
       viewBox="0 0 520 270"
-      className="h-[250px] sm:h-[290px] w-full"
+      className="h-[250px] sm:h-[295px] w-full"
       role="img"
       aria-label="Interactive dependency verification diagram"
     >
+      <circle cx="260" cy="142" r="95" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeDasharray="4 4" className="text-cyan-500" />
       {nodes.map((node) => {
         const isSelected = node.id === selectedId;
         return (
@@ -95,18 +97,30 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
               x2={node.svgPos.x}
               y2={node.svgPos.y}
               stroke="currentColor"
-              strokeOpacity={isSelected ? 0.7 : 0.25}
-              strokeWidth={isSelected ? 2 : 1.25}
+              strokeOpacity={isSelected ? 0.85 : 0.24}
+              strokeWidth={isSelected ? 2.2 : 1.25}
+              strokeDasharray={node.tone === 'absent' ? '4 3' : undefined}
               className="text-cyan-500"
             />
             <g
               onClick={() => onSelectNode(node.id)}
               className="cursor-pointer"
             >
+              {isSelected && (
+                <circle
+                  cx={node.svgPos.x}
+                  cy={node.svgPos.y}
+                  r="23"
+                  fill="none"
+                  stroke={`#${node.colorHex.toString(16).padStart(6, '0')}`}
+                  strokeOpacity="0.45"
+                  strokeWidth="1.5"
+                />
+              )}
               <circle
                 cx={node.svgPos.x}
                 cy={node.svgPos.y}
-                r={isSelected ? 18 : 13}
+                r={isSelected ? 17 : 13}
                 fill={`#${node.colorHex.toString(16).padStart(6, '0')}`}
                 fillOpacity={isSelected ? 0.95 : 0.72}
               />
@@ -114,7 +128,7 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
                 x={node.svgPos.x}
                 y={node.svgPos.y + 30}
                 textAnchor="middle"
-                className="fill-[var(--text-primary)] font-mono text-[10px]"
+                className="fill-[var(--text-primary)] font-mono text-[10px] font-medium"
               >
                 {node.label}
               </text>
@@ -122,7 +136,7 @@ function FallbackNetworkSVG({ nodes, selectedId, onSelectNode }) {
           </g>
         );
       })}
-      <circle cx="260" cy="142" r="24" fill="#0891b2" fillOpacity="0.2" stroke="#22d3ee" strokeWidth="2" />
+      <circle cx="260" cy="142" r="25" fill="#0891b2" fillOpacity="0.18" stroke="#22d3ee" strokeWidth="2" />
       <text x="260" y="146" textAnchor="middle" className="fill-[var(--text-primary)] font-sans text-[11px] font-semibold">
         Your App
       </text>
@@ -150,17 +164,18 @@ export function HeroDependencyShowcase() {
   const activeNode = NETWORK_NODES.find((n) => n.id === selectedId) || NETWORK_NODES[0];
 
   return (
-    <div className="surface-liquid rounded-3xl p-4 sm:p-5 space-y-3.5">
+    <div className="surface-liquid rounded-2xl p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          Interactive Dependency Map
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <Radio className="h-3.5 w-3.5 text-cyan-500" aria-hidden="true" />
+          Interactive Dependency Topology
         </span>
-        <span className="text-[11px] text-[var(--text-secondary)]">
-          Click a node below to inspect how DepTrust checks packages
+        <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+          Select a node to inspect verification
         </span>
       </div>
 
-      <div className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 overflow-hidden">
+      <div className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/75 overflow-hidden">
         {use3D && !sceneUnavailable ? (
           <Suspense
             fallback={
@@ -188,7 +203,6 @@ export function HeroDependencyShowcase() {
         )}
       </div>
 
-      {/* Accessible Keyboard & Touch Node Selector */}
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Sample dependency nodes">
         {NETWORK_NODES.map((node) => {
           const active = node.id === selectedId;
@@ -201,8 +215,8 @@ export function HeroDependencyShowcase() {
               className={cn(
                 'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-all cursor-pointer',
                 active
-                  ? 'border-cyan-500/45 bg-cyan-500/12 text-[var(--text-primary)] font-semibold shadow-xs'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'border-cyan-500/50 bg-cyan-500/12 text-[var(--text-primary)] font-semibold shadow-xs'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               )}
             >
               {node.label}
@@ -211,8 +225,7 @@ export function HeroDependencyShowcase() {
         })}
       </div>
 
-      {/* Educational Readout */}
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-1.5">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
             {activeNode.ecosystem}: {activeNode.label}
@@ -220,8 +233,11 @@ export function HeroDependencyShowcase() {
           <Badge tone={activeNode.tone}>{activeNode.statusLabel}</Badge>
         </div>
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{activeNode.summary}</p>
-        <p className="text-xs text-[var(--text-primary)]">
-          <strong className="text-cyan-800 dark:text-cyan-400">Next step:</strong> {activeNode.action}
+        <p className="flex items-start gap-1.5 text-xs text-[var(--text-primary)] pt-0.5 border-t border-[var(--border-subtle)]">
+          <ArrowUpRight className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>
+            <strong className="text-cyan-800 dark:text-cyan-400">Next step:</strong> {activeNode.action}
+          </span>
         </p>
       </div>
     </div>

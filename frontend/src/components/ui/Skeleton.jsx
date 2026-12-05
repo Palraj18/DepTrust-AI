@@ -5,7 +5,7 @@ export function Skeleton({ className }) {
     <div
       aria-hidden="true"
       className={cn(
-        'max-w-full animate-pulse rounded-lg bg-[var(--bg-surface-elevated)]',
+        'max-w-full rounded-xl border border-[var(--border-subtle)]/60 skeleton-shimmer',
         className
       )}
     />
@@ -14,10 +14,12 @@ export function Skeleton({ className }) {
 
 export function PageLoader({ label = 'Loading view...' }) {
   return (
-    <div className="space-y-4 py-6" role="status" aria-label={label}>
-      <Skeleton className="h-8 w-56" />
-      <Skeleton className="h-4 w-80" />
-      <div className="grid gap-4 sm:grid-cols-3 pt-2">
+    <div className="space-y-5 py-6" role="status" aria-label={label}>
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-56" />
+        <Skeleton className="h-4 w-80" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3 pt-1">
         <Skeleton className="h-28" />
         <Skeleton className="h-28" />
         <Skeleton className="h-28" />

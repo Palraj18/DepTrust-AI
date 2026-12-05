@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, ScanSearch, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ScanSearch, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Alert, EmptyState } from '@/components/ui/Alert';
@@ -75,12 +75,22 @@ export function VulnerabilitiesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">OSV Vulnerability Analysis</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            OSV Vulnerability Analysis
+          </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Exact-version OSV matches for scan <code className="font-mono">{activeReport.scan_id}</code>.
           </p>
         </div>
-        <NeutralPill>Strategy: {activeReport.strategy}</NeutralPill>
+        <div className="flex flex-wrap items-center gap-2">
+          <NeutralPill>Strategy: {activeReport.strategy}</NeutralPill>
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/results/${activeReport.scan_id}`}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Scan Results
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {activeReport.strategy === 'registry_only' && (
@@ -112,14 +122,20 @@ export function VulnerabilitiesPage() {
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search advisory ID, CVE alias, package name, or summary..."
-          aria-label="Filter advisories"
-          className="max-w-md"
-        />
-        <span className="text-xs text-[var(--text-muted)]">
+        <div className="relative flex-1 max-w-md">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search advisory ID, CVE alias, package name, or summary..."
+            aria-label="Filter advisories"
+            className="pl-9"
+          />
+        </div>
+        <span className="font-mono text-xs text-[var(--text-muted)]">
           Showing {filteredMatches.length} of {exactMatches.length} exact-version advisory match(es)
         </span>
       </div>
@@ -157,7 +173,7 @@ export function VulnerabilitiesPage() {
                       <NeutralPill>scope: {scope}</NeutralPill>
                     </div>
                     {firstEv && (
-                      <span className="text-[11px] text-[var(--text-muted)]">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
                         Verified {formatUtcTimestamp(firstEv.verified_at)}
                       </span>
                     )}

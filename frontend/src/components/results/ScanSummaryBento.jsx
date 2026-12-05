@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock, Cpu, Download, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/Card';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Badge, NeutralPill } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
@@ -35,35 +36,39 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
       label: 'Packages Scanned',
       value: totalPackages,
       sub: `${s.total_declarations ?? 0} declarations checked`,
+      accent: 'text-[var(--text-primary)]',
     },
     {
       label: 'Packages Found',
       value: foundCount,
       sub: 'Listed on npm or PyPI',
+      accent: 'text-emerald-700 dark:text-emerald-400',
     },
     {
       label: 'Packages Not Found',
       value: notFoundCount,
       sub: `${s.versions?.not_found ?? 0} missing exact version`,
+      accent: notFoundCount > 0 ? 'text-orange-700 dark:text-orange-400' : 'text-[var(--text-primary)]',
     },
     {
       label: 'With Vulnerabilities',
       value: vulnCount,
       sub: `${s.unique_advisories ?? 0} known security issues`,
+      accent: vulnCount > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-[var(--text-primary)]',
     },
     {
       label: 'Needs Review',
       value: reviewCount,
       sub: 'Ranges, unsupported, or partial',
+      accent: reviewCount > 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-[var(--text-primary)]',
     },
   ];
 
   return (
     <div className="space-y-4">
-      {/* Actionable Security Summary Banner */}
-      <Card glass>
+      <Card liquid>
         <CardContent className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               {maliciousCount > 0 || vulnCount > 0 ? (
                 <Badge tone="vuln">
@@ -88,7 +93,7 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
               )}
             </div>
 
-            <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
+            <p className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)]">
               {summarySentence}
             </p>
 
@@ -130,7 +135,6 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
         </CardContent>
       </Card>
 
-      {/* Partial Failure / Informational Notice */}
       {(report.partial_failure || (report.warnings && report.warnings.length > 0)) && (
         <Alert
           variant={report.partial_failure ? 'warning' : 'info'}
@@ -149,18 +153,15 @@ export function ScanSummaryBento({ report, onDownloadJson, onDownloadCsv, downlo
         </Alert>
       )}
 
-      {/* Clean 5-Tile Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {cards.map((card) => (
-          <Card key={card.label}>
-            <CardContent className="p-4 space-y-1">
-              <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
-              <p className="font-display text-2xl font-bold tracking-tight font-mono text-[var(--text-primary)]">
-                {card.value}
-              </p>
-              <p className="text-[11px] text-[var(--text-muted)]">{card.sub}</p>
-            </CardContent>
-          </Card>
+          <SpotlightCard key={card.label} className="p-4 space-y-1">
+            <p className="text-[11px] font-medium text-[var(--text-secondary)]">{card.label}</p>
+            <p className={`font-display text-2xl font-bold tracking-tight font-mono tabular-nums ${card.accent}`}>
+              {card.value}
+            </p>
+            <p className="text-[11px] text-[var(--text-muted)]">{card.sub}</p>
+          </SpotlightCard>
         ))}
       </div>
     </div>

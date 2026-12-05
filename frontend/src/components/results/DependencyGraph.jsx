@@ -1,28 +1,414 @@
 import { useMemo, useState } from 'react';
+import { Maximize2, Minimize2, Search } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import { Background, Controls, Position, ReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { Button } from '@/components/ui/Button';
+import { Input, NativeSelect } from '@/components/ui/Input';
+import { Badge, NeutralPill } from '@/components/ui/Badge';
+import { cn } from '@/utils/cn';
 
 const fitOptions = { padding: 0.18, maxZoom: 1.15 };
+
+function nodeTone(state) {
+  if (state === 'reported_malicious') return 'malicious';
+  if (state === 'vulnerable') return 'vuln';
+  if (state === 'missing' || state === 'version_missing') return 'absent';
+  if (state === 'no_known_matches') return 'exists';
+  return 'uncertain';
+}
+
 export default function DependencyGraph({ graph, onSelect }) {
   const { resolvedTheme } = useTheme();
-  const [search, setSearch] = useState(''); const [filter, setFilter] = useState('all'); const [ecosystem, setEcosystem] = useState('all'); const [depth, setDepth] = useState(32); const [limit, setLimit] = useState(80); const [selected, setSelected] = useState(null); const [collapsed, setCollapsed] = useState([]); const [page, setPage] = useState(0);
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [ecosystem, setEcosystem] = useState('all');
+  const [depth, setDepth] = useState(32);
+  const [limit, setLimit] = useState(80);
+  const [selected, setSelected] = useState(null);
+  const [collapsed, setCollapsed] = useState([]);
+  const [page, setPage] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+
   const visible = useMemo(() => {
-    const matches = graph.nodes.filter((n) => n.kind === 'package' && `${n.name} ${n.version || ''} ${n.file}`.toLowerCase().includes(search.toLowerCase()) && (ecosystem === 'all' || n.ecosystem === ecosystem) && (n.depth == null || n.depth <= depth) && (filter === 'all' || filter === 'direct' && n.depth === 1 || filter === 'transitive' && n.depth > 1 || filter === 'ml' && n.ml_state === 'naming_indicator' || filter === 'missing' && ['missing', 'version_missing'].includes(n.security_state) || n.security_state === filter));
+    const matches = graph.nodes.filter(
+      (n) =>
+        n.kind === 'package' &&
+        `${n.name} ${n.version || ''} ${n.file}`.toLowerCase().includes(search.toLowerCase()) &&
+        (ecosystem === 'all' || n.ecosystem === ecosystem) &&
+        (n.depth == null || n.depth <= depth) &&
+        (filter === 'all' ||
+          (filter === 'direct' && n.depth === 1) ||
+          (filter === 'transitive' && n.depth > 1) ||
+          (filter === 'ml' && n.ml_state === 'naming_indicator') ||
+          (filter === 'missing' && ['missing', 'version_missing'].includes(n.security_state)) ||
+          n.security_state === filter)
+    );
     const ids = new Set(matches.flatMap((n) => [n.id, ...(n.path || [])]));
-    return graph.nodes.filter((n) => ids.has(n.id) && !collapsed.some((id) => n.id !== id && (n.path || []).includes(id)));
+    return graph.nodes.filter(
+      (n) => ids.has(n.id) && !collapsed.some((id) => n.id !== id && (n.path || []).includes(id))
+    );
   }, [graph, search, filter, ecosystem, depth, collapsed]);
+
   const model = useMemo(() => {
-    const rows = {}; const shown = visible.slice(0, Math.min(limit, 250)); const ids = new Set(shown.map((n) => n.id)); const path = new Set((selected?.path || []).map((id, i, list) => i ? `${list[i - 1]}:${id}` : ''));
-    return { nodes: shown.map((n) => { const layer = n.depth ?? 1; const row = rows[layer] || 0; rows[layer] = row + 1; return { id: n.id, type: n.kind === 'project' ? 'input' : 'default', sourcePosition: Position.Right, targetPosition: Position.Left, position: { x: Math.min(layer, 10) * 240, y: row * 110 }, data: { label: <div className="space-y-1 text-left text-xs"><strong className="block break-all">{n.name}</strong><span className="block">{n.version || (n.kind === 'project' ? 'Project' : 'Version unresolved')}</span><span className="block">{n.security_state?.replaceAll('_', ' ') || 'Declaration root'}</span></div> }, style: { width: 210, background: 'var(--bg-surface)', color: 'var(--text-primary)', border: `2px solid ${['vulnerable', 'reported_malicious'].includes(n.security_state) ? '#e11d48' : 'var(--border-strong)'}` } }; }), edges: graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target)).map((e, i) => ({ id: `edge-${i}`, source: e.source, target: e.target, label: e.relation.replaceAll('_', ' '), style: { stroke: path.has(`${e.source}:${e.target}`) ? '#e11d48' : 'var(--text-muted)', strokeWidth: path.has(`${e.source}:${e.target}`) ? 3 : 1, strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined }, labelStyle: { fill: 'var(--text-primary)', fontSize: 10 }, labelBgStyle: { fill: 'var(--bg-surface)' } })) };
+    const rows = {};
+    const shown = visible.slice(0, Math.min(limit, 250));
+    const ids = new Set(shown.map((n) => n.id));
+    const path = new Set(
+      (selected?.path || []).map((id, i, list) => (i ? `${list[i - 1]}:${id}` : ''))
+    );
+
+    return {
+      nodes: shown.map((n) => {
+        const layer = n.depth ?? 1;
+        const row = rows[layer] || 0;
+        rows[layer] = row + 1;
+        const isDanger = ['vulnerable', 'reported_malicious'].includes(n.security_state);
+        const isMissing = ['missing', 'version_missing'].includes(n.security_state);
+        const isSelectedNode = selected?.id === n.id;
+
+        const borderColor = isSelectedNode
+          ? '#06b6d4'
+          : isDanger
+          ? '#e11d48'
+          : isMissing
+          ? '#f97316'
+          : 'var(--border-strong)';
+
+        return {
+          id: n.id,
+          type: n.kind === 'project' ? 'input' : 'default',
+          sourcePosition: Position.Right,
+          targetPosition: Position.Left,
+          position: { x: Math.min(layer, 10) * 245, y: row * 116 },
+          data: {
+            label: (
+              <div className="space-y-1 text-left text-xs">
+                <div className="flex items-center justify-between gap-1">
+                  <strong className="block break-all font-mono text-[11px]">{n.name}</strong>
+                  {n.depth != null && n.kind === 'package' && (
+                    <span className="shrink-0 rounded bg-[var(--bg-surface-elevated)] px-1 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
+                      {n.depth === 1 ? 'direct' : `d${n.depth}`}
+                    </span>
+                  )}
+                </div>
+                <span className="block font-mono text-[10px] text-[var(--text-secondary)]">
+                  {n.version || (n.kind === 'project' ? 'Project root' : 'Version unresolved')}
+                </span>
+                <span className="block text-[10px] capitalize text-[var(--text-muted)]">
+                  {n.security_state?.replaceAll('_', ' ') || 'Declaration root'}
+                </span>
+              </div>
+            ),
+          },
+          style: {
+            width: 215,
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
+            borderRadius: '12px',
+            border: `2px solid ${borderColor}`,
+            boxShadow: isSelectedNode ? '0 0 0 3px var(--accent-ring)' : 'var(--shadow-card)',
+          },
+        };
+      }),
+      edges: graph.edges
+        .filter((e) => ids.has(e.source) && ids.has(e.target))
+        .map((e, i) => ({
+          id: `edge-${i}`,
+          source: e.source,
+          target: e.target,
+          label: e.relation.replaceAll('_', ' '),
+          style: {
+            stroke: path.has(`${e.source}:${e.target}`) ? '#e11d48' : 'var(--text-muted)',
+            strokeWidth: path.has(`${e.source}:${e.target}`) ? 2.5 : 1.15,
+            strokeDasharray: e.relation === 'source_import' ? '4 4' : undefined,
+          },
+          labelStyle: { fill: 'var(--text-primary)', fontSize: 10 },
+          labelBgStyle: { fill: 'var(--bg-surface)' },
+        })),
+    };
   }, [visible, limit, selected, graph.edges]);
-  const choose = (id) => { const node = graph.nodes.find((n) => n.id === id); setSelected(node); onSelect?.(node); };
-  return <div className="min-w-0 space-y-4"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><label className="text-xs">Search graph<input aria-label="Search graph" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} className="mt-1 block w-full rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2" /></label><label className="text-xs">Graph filter<select className="mt-1 block w-full rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(0); }}>{[['all', 'All dependencies'], ['vulnerable', 'Known vulnerable'], ['missing', 'Missing registry names'], ['reported_malicious', 'Reported malicious'], ['ml', 'Experimental naming indicator'], ['direct', 'Direct depth1'], ['transitive', 'Transitive depth2+']].map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label><label className="text-xs">Ecosystem<select className="mt-1 block w-full rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2" value={ecosystem} onChange={(e) => { setEcosystem(e.target.value); setPage(0); }}><option value="all">All ecosystems</option><option>npm</option><option>PyPI</option></select></label><label className="text-xs">Maximum depth<input className="mt-1 block w-full rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2" type="number" min={0} max={32} value={depth} onChange={(e) => { setDepth(Math.max(0, Math.min(32, Number(e.target.value)))); setPage(0); }} /></label></div>
-    <p className="text-xs text-[var(--text-secondary)]">Red: known advisory evidence. Dashed edges: source imports. Ancestors are retained for path context. Unknown depth means no evidenced root path. Showing up to250 graph nodes; the table searches the full stored inventory.</p>
-    <div className="relative h-[430px] min-w-0 overflow-hidden rounded-xl border border-[var(--border-subtle)]" aria-label="Interactive dependency graph"><ReactFlow nodes={model.nodes} edges={model.edges} fitView fitViewOptions={fitOptions} nodesDraggable={false} nodesConnectable={false} onNodeClick={(_, node) => choose(node.id)} colorMode={resolvedTheme} minZoom={0.1}><Background /><Controls /></ReactFlow></div>
-    <div className="flex flex-wrap gap-2">{limit < Math.min(visible.length, 250) && <Button variant="outline" size="sm" onClick={() => setLimit((n) => Math.min(250, n + 80))}>Expand graph</Button>}{selected && <Button variant="outline" size="sm" onClick={() => setCollapsed((old) => old.includes(selected.id) ? old.filter((x) => x !== selected.id) : [...old, selected.id])}>{collapsed.includes(selected.id) ? 'Expand selected branch' : 'Collapse selected branch'}</Button>}<Button variant="outline" size="sm" onClick={() => setCollapsed([])}>Expand all evidenced branches</Button></div>
-    {selected && <div className="rounded-xl border border-[var(--border-subtle)] p-4 text-sm" role="region" aria-label="Graph node details"><strong>{selected.name}</strong><p className="break-all">{selected.purl || selected.file}</p><p>Depth: {selected.depth ?? 'unknown'} · {selected.security_state || 'project root'}</p><p className="break-words">Evidenced path: {(selected.path || []).map((id) => graph.nodes.find((n) => n.id === id)?.name).join(' → ') || 'Unknown'}</p><Button variant="outline" size="sm" className="mt-3" onClick={() => onSelect?.(selected)}>Inspect package evidence</Button></div>}
-    <div className="overflow-x-auto" role="region" aria-label="Dependency graph table" tabIndex={0}><table className="w-full min-w-[620px] text-left text-xs"><caption className="p-2 text-left">Searchable table alternative — {visible.length} matching/context components</caption><thead><tr>{['Package /project', 'Version', 'Depth', 'Observation', 'Action'].map((x) => <th className="p-2" key={x}>{x}</th>)}</tr></thead><tbody>{visible.slice(page * 100, page * 100 + 100).map((n) => <tr className="border-t border-[var(--border-subtle)]" key={n.id}><th className="break-all p-2">{n.name}</th><td className="p-2">{n.version || 'Unresolved'}</td><td className="p-2">{n.depth ?? 'Unknown'}</td><td className="p-2">{n.security_state || 'Project'}</td><td className="p-2"><button className="cursor-pointer underline" onClick={() => choose(n.id)}>Inspect {n.name}</button></td></tr>)}</tbody></table></div><div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!page} onClick={() => setPage((n) => n - 1)}>Previous components</Button><Button variant="outline" size="sm" disabled={(page + 1) * 100 >= visible.length} onClick={() => setPage((n) => n + 1)}>Next components</Button></div>
-  </div>;
+
+  const choose = (id) => {
+    const node = graph.nodes.find((n) => n.id === id);
+    setSelected(node);
+    onSelect?.(node);
+  };
+
+  return (
+    <div className="min-w-0 space-y-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="space-y-1">
+          <label htmlFor="graph-search" className="block text-xs font-medium text-[var(--text-secondary)]">
+            Search graph
+          </label>
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+            <Input
+              id="graph-search"
+              aria-label="Search graph"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(0);
+              }}
+              placeholder="Package, version, file..."
+              className="pl-8"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="graph-filter" className="block text-xs font-medium text-[var(--text-secondary)]">
+            Graph filter
+          </label>
+          <NativeSelect
+            id="graph-filter"
+            value={filter}
+            onChange={(e) => {
+              setFilter(e.target.value);
+              setPage(0);
+            }}
+          >
+            {[
+              ['all', 'All dependencies'],
+              ['vulnerable', 'Known vulnerable'],
+              ['missing', 'Missing registry names'],
+              ['reported_malicious', 'Reported malicious'],
+              ['ml', 'Experimental naming indicator'],
+              ['direct', 'Direct depth 1'],
+              ['transitive', 'Transitive depth 2+'],
+            ].map(([v, text]) => (
+              <option key={v} value={v}>
+                {text}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="graph-eco" className="block text-xs font-medium text-[var(--text-secondary)]">
+            Ecosystem
+          </label>
+          <NativeSelect
+            id="graph-eco"
+            value={ecosystem}
+            onChange={(e) => {
+              setEcosystem(e.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="all">All ecosystems</option>
+            <option>npm</option>
+            <option>PyPI</option>
+          </NativeSelect>
+        </div>
+
+        <div className="space-y-1">
+          <label htmlFor="graph-depth" className="block text-xs font-medium text-[var(--text-secondary)]">
+            Maximum depth
+          </label>
+          <Input
+            id="graph-depth"
+            type="number"
+            min={0}
+            max={32}
+            value={depth}
+            onChange={(e) => {
+              setDepth(Math.max(0, Math.min(32, Number(e.target.value))));
+              setPage(0);
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Interactive Legend & Fullscreen Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/50 px-3.5 py-2.5 text-[11px] text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-600" aria-hidden="true" />
+            Vulnerable / Malicious
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-orange-500" aria-hidden="true" />
+            Missing name / version
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-cyan-500" aria-hidden="true" />
+            Selected path
+          </span>
+          <span>Dashed edge: source import • Showing up to 250 nodes</span>
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setFullscreen((f) => !f)}
+        >
+          {fullscreen ? (
+            <>
+              <Minimize2 className="h-3.5 w-3.5" />
+              Exit full screen
+            </>
+          ) : (
+            <>
+              <Maximize2 className="h-3.5 w-3.5" />
+              Expand view
+            </>
+          )}
+        </Button>
+      </div>
+
+      <div
+        className={cn(
+          'relative min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]',
+          fullscreen ? 'fixed inset-4 z-50 h-auto shadow-2xl' : 'h-[440px]'
+        )}
+        aria-label="Interactive dependency graph"
+      >
+        {fullscreen && (
+          <div className="absolute right-3 top-3 z-10">
+            <Button size="sm" variant="secondary" onClick={() => setFullscreen(false)}>
+              <Minimize2 className="h-3.5 w-3.5" />
+              Exit full screen
+            </Button>
+          </div>
+        )}
+        <ReactFlow
+          nodes={model.nodes}
+          edges={model.edges}
+          fitView
+          fitViewOptions={fitOptions}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          onNodeClick={(_, node) => choose(node.id)}
+          colorMode={resolvedTheme}
+          minZoom={0.1}
+        >
+          <Background />
+          <Controls />
+        </ReactFlow>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {limit < Math.min(visible.length, 250) && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setLimit((n) => Math.min(250, n + 80))}
+          >
+            Expand graph
+          </Button>
+        )}
+        {selected && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              setCollapsed((old) =>
+                old.includes(selected.id)
+                  ? old.filter((x) => x !== selected.id)
+                  : [...old, selected.id]
+              )
+            }
+          >
+            {collapsed.includes(selected.id) ? 'Expand selected branch' : 'Collapse selected branch'}
+          </Button>
+        )}
+        <Button variant="outline" size="sm" onClick={() => setCollapsed([])}>
+          Expand all evidenced branches
+        </Button>
+      </div>
+
+      {selected && (
+        <div
+          className="surface-card rounded-xl p-4 text-xs space-y-2"
+          role="region"
+          aria-label="Graph node details"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong className="font-mono text-sm text-[var(--text-primary)]">{selected.name}</strong>
+              {selected.security_state && (
+                <Badge tone={nodeTone(selected.security_state)}>
+                  {selected.security_state.replaceAll('_', ' ')}
+                </Badge>
+              )}
+              <NeutralPill>Depth: {selected.depth ?? 'unknown'}</NeutralPill>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => onSelect?.(selected)}>
+              Inspect package evidence
+            </Button>
+          </div>
+          <p className="break-all font-mono text-[11px] text-[var(--text-muted)]">
+            {selected.purl || selected.file}
+          </p>
+          <p className="break-words text-[var(--text-secondary)]">
+            Evidenced path:{' '}
+            <span className="font-mono text-[var(--text-primary)]">
+              {(selected.path || [])
+                .map((id) => graph.nodes.find((n) => n.id === id)?.name)
+                .join(' → ') || 'Unknown'}
+            </span>
+          </p>
+        </div>
+      )}
+
+      <div className="dt-table-wrap" role="region" aria-label="Dependency graph table" tabIndex={0}>
+        <table className="dt-table min-w-[620px]">
+          <caption className="px-3.5 py-2.5 text-left font-medium text-[var(--text-secondary)]">
+            Searchable inventory table — {visible.length} matching/context components
+          </caption>
+          <thead>
+            <tr>
+              {['Package / project', 'Version', 'Depth', 'Observation', 'Action'].map((x) => (
+                <th key={x}>{x}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {visible.slice(page * 100, page * 100 + 100).map((n) => (
+              <tr key={n.id}>
+                <th className="break-all font-mono font-medium text-[var(--text-primary)]">
+                  {n.name}
+                </th>
+                <td className="font-mono text-[var(--text-secondary)]">
+                  {n.version || 'Unresolved'}
+                </td>
+                <td className="font-mono">{n.depth ?? 'Unknown'}</td>
+                <td>{n.security_state?.replaceAll('_', ' ') || 'Project'}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="cursor-pointer font-medium text-cyan-800 dark:text-cyan-400 underline"
+                    onClick={() => choose(n.id)}
+                  >
+                    Inspect {n.name}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" disabled={!page} onClick={() => setPage((n) => n - 1)}>
+          Previous components
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={(page + 1) * 100 >= visible.length}
+          onClick={() => setPage((n) => n + 1)}
+        >
+          Next components
+        </Button>
+      </div>
+    </div>
+  );
 }

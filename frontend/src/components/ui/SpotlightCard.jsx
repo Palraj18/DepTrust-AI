@@ -15,7 +15,7 @@ export function SpotlightCard({ className, glass = false, liquid = false, childr
     <div
       onPointerMove={handlePointerMove}
       className={cn(
-        'spotlight-card rounded-2xl transition-all duration-200',
+        'spotlight-card min-w-0 rounded-2xl transition-all duration-200 hover:border-[var(--border-strong)]',
         liquid ? 'surface-liquid' : glass ? 'surface-glass' : 'surface-card',
         className
       )}

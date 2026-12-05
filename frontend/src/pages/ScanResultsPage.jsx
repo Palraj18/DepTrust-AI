@@ -192,21 +192,41 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Scan Results</h1>
-          {report.scan_name && <p className="mt-1 break-words font-medium">{report.scan_name}</p>}
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Scan Results</h1>
+          {report.scan_name && <p className="mt-1 break-words font-semibold text-[var(--text-primary)]">{report.scan_name}</p>}
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
             Clear, evidence-backed summary for your scan. Click <strong>View Details</strong> on any package for full explanations.
           </p>
         </div>
 
-        <Button asChild variant="outline" size="sm">
-          <Link to="/scanner">
-            <RefreshCw className="h-4 w-4" />
-            Scan Another Project
-          </Link>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link to="/vulnerabilities">
+              <ShieldAlert className="h-3.5 w-3.5" />
+              OSV Analysis
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/explainability">
+              <Lightbulb className="h-3.5 w-3.5" />
+              Rule & ML Audit
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/reports">
+              <FileJson className="h-3.5 w-3.5" />
+              Export View
+            </Link>
+          </Button>
+          <Button asChild size="sm">
+            <Link to="/scanner">
+              <RefreshCw className="h-3.5 w-3.5" />
+              Scan Another Project
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {exportError && (
@@ -215,22 +235,54 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
         </Alert>
       )}
 
-      {/* Actionable Top Summary */}
-      <p className="text-xs text-[var(--text-secondary)]">Assessment uses registry evidence{report.strategy !== 'registry_only' ? ', exact-version advisories' : ''}{report.strategy === 'hybrid' ? ' and explainable rules' : ''}. {report.results.some((r) => r.ml?.available) ? 'Stored experimental naming-model assessments are available in package details.' : 'This snapshot has no available stored naming-model assessment.'} <Link to="/research" className="underline">Validation status and research results</Link></p>
-      {report.retrieved_from_history && <Alert title="Saved report · original evidence">This is a historical snapshot from {formatUtcTimestamp(report.scanned_at)}. Opening it does not recheck the packages. Start a new scan for fresh verification.</Alert>}
-      {report.persistence?.status === 'failed' && <Alert variant="warning" title="Scan completed, but not saved" action={<Button disabled={saving} onClick={async () => {
-        setSaving(true); setExportError(null);
-        try {
-          const saved = await retrySaveScan(report.scan_id);
-          addScanReport(saved);
-          if (saved.persistence?.status === 'saved') {
-            queryClient.invalidateQueries({ queryKey: ['history', user?.id] });
-            queryClient.invalidateQueries({ queryKey: ['dashboard', user?.id] });
+      <p className="text-xs text-[var(--text-secondary)]">
+        Assessment uses registry evidence{report.strategy !== 'registry_only' ? ', exact-version advisories' : ''}{report.strategy === 'hybrid' ? ' and explainable rules' : ''}.{' '}
+        {report.results.some((r) => r.ml?.available)
+          ? 'Stored experimental naming-model assessments are available in package details.'
+          : 'This snapshot has no available stored naming-model assessment.'}{' '}
+        <Link to="/research" className="font-medium text-cyan-800 dark:text-cyan-400 underline">
+          Validation status and research results
+        </Link>
+      </p>
+
+      {report.retrieved_from_history && (
+        <Alert title="Saved report · original evidence">
+          This is a historical snapshot from {formatUtcTimestamp(report.scanned_at)}. Opening it does not recheck the packages. Start a new scan for fresh verification.
+        </Alert>
+      )}
+
+      {report.persistence?.status === 'failed' && (
+        <Alert
+          variant="warning"
+          title="Scan completed, but not saved"
+          action={
+            <Button
+              disabled={saving}
+              onClick={async () => {
+                setSaving(true);
+                setExportError(null);
+                try {
+                  const saved = await retrySaveScan(report.scan_id);
+                  addScanReport(saved);
+                  if (saved.persistence?.status === 'saved') {
+                    queryClient.invalidateQueries({ queryKey: ['history', user?.id] });
+                    queryClient.invalidateQueries({ queryKey: ['dashboard', user?.id] });
+                  }
+                } catch (err) {
+                  setExportError(err.message);
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            >
+              {saving ? 'Saving…' : 'Retry saving'}
+            </Button>
           }
-        }
-        catch (err) { setExportError(err.message); }
-        finally { setSaving(false); }
-      }}>{saving ? 'Saving…' : 'Retry saving'}</Button>}>Your results are available now, but saving could not be confirmed. Download a copy or retry saving before the recovery window ends.</Alert>}
+        >
+          Your results are available now, but saving could not be confirmed. Download a copy or retry saving before the recovery window ends.
+        </Alert>
+      )}
+
       <ScanSummaryBento
         report={report}
         onDownloadJson={() => handleExport('json', true)}
@@ -240,7 +292,7 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
 
       <ArtifactJobs key={report.scan_id} report={report} />
       {report.project && <ProjectInsights report={report} />}
-      {/* Unified Scan Tabs — Everything in One Place */}
+
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="w-full justify-start">
           <TabsTrigger value="packages">
@@ -435,7 +487,11 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                 <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/60 p-3">
                   <p className="text-[var(--text-muted)]">Temporary Cache Expires</p>
                   <p className="font-mono font-semibold">
-                    {report.report_expires_at ? formatUtcTimestamp(report.report_expires_at) : report.persistence?.status === 'saved' ? 'Saved to your account' : 'Temporary recovery only'}
+                    {report.report_expires_at
+                      ? formatUtcTimestamp(report.report_expires_at)
+                      : report.persistence?.status === 'saved'
+                      ? 'Saved to your account'
+                      : 'Temporary recovery only'}
                   </p>
                 </div>
               </div>
@@ -460,12 +516,12 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
               </div>
 
               {parsedCsv ? (
-                <div className="overflow-x-auto max-h-96 rounded-xl border border-[var(--border-subtle)]">
-                  <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 bg-[var(--bg-surface-elevated)] border-b border-[var(--border-subtle)]">
+                <div role="region" aria-label="CSV findings preview" tabIndex={0} className="dt-table-wrap max-h-96">
+                  <table className="dt-table">
+                    <thead className="sticky top-0">
                       <tr>
                         {parsedCsv.headers.map((h, i) => (
-                          <th key={i} className="px-3 py-2 font-mono font-semibold whitespace-nowrap">
+                          <th key={i} className="font-mono">
                             {h}
                           </th>
                         ))}
@@ -473,9 +529,9 @@ export function ScanResultsPage({ initialTab = 'packages' }) {
                     </thead>
                     <tbody>
                       {parsedCsv.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="border-b border-[var(--border-subtle)]/60">
+                        <tr key={rIdx}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="px-3 py-2 font-mono text-[11px] max-w-xs truncate" title={cell}>
+                            <td key={cIdx} className="font-mono text-[11px] max-w-xs truncate" title={cell}>
                               {cell}
                             </td>
                           ))}

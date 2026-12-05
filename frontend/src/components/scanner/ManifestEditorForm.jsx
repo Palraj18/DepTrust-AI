@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Play, Sparkles, Eraser } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Textarea } from '@/components/ui/Input';
+import { Input, Textarea } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { StrategySelector } from '@/components/scanner/StrategySelector';
 import { ScanErrorBanner, ScanProgressNotice } from '@/components/scanner/ScanProgressNotice';
@@ -82,7 +82,7 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-          <label htmlFor={`manifest-editor-${manifestType}`} className="font-medium text-[var(--text-secondary)]">
+          <label htmlFor={`manifest-editor-${manifestType}`} className="font-semibold text-[var(--text-secondary)]">
             {manifestType} Contents
           </label>
           <span className="font-mono">
@@ -113,17 +113,31 @@ export function ManifestEditorForm({ manifestType, mutation, onSuccessReport }) 
         </Alert>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span className="text-[11px] text-[var(--text-muted)]">
-          Only package names & versions are sent to public npm/PyPI/OSV lookups.
-        </span>
-        <Button type="submit" size="lg" disabled={mutation.isPending}>
-          <Play className="h-4 w-4" />
-          {mutation.isPending ? 'Scanning...' : `Scan ${manifestType}`}
-        </Button>
+      <div className="grid gap-4 sm:grid-cols-2 items-end">
+        <div className="space-y-1.5">
+          <label htmlFor={`manifest-name-${manifestType}`} className="block text-xs font-semibold text-[var(--text-primary)]">
+            Project or scan name (optional)
+          </label>
+          <Input
+            id={`manifest-name-${manifestType}`}
+            maxLength={80}
+            value={scanName}
+            onChange={(e) => setScanName(e.target.value)}
+            placeholder="For example, Checkout service"
+          />
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3">
+          <span className="text-[11px] text-[var(--text-muted)]">
+            Only package names & versions are sent to public lookups.
+          </span>
+          <Button type="submit" size="lg" disabled={mutation.isPending}>
+            <Play className="h-4 w-4" />
+            {mutation.isPending ? 'Scanning...' : `Scan ${manifestType}`}
+          </Button>
+        </div>
       </div>
 
-      <label className="block space-y-2 text-sm">Project or scan name (optional)<input className="flex h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm" maxLength={80} value={scanName} onChange={(e) => setScanName(e.target.value)} placeholder="For example, Checkout service" /></label>
       <StrategySelector
         strategy={strategy}
         onStrategyChange={setStrategy}

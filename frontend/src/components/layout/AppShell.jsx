@@ -8,13 +8,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  FileJson,
   FlaskConical,
   LayoutDashboard,
+  Lightbulb,
   Menu,
   Moon,
   PlusCircle,
   ScanSearch,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Sun,
   X,
@@ -22,6 +25,7 @@ import {
 import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 import { Button } from '@/components/ui/Button';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
+import { PageTransition } from '@/components/ui/MotionPrimitives';
 import { useTheme } from '@/hooks/useTheme';
 import { useBackendHealth } from '@/hooks/useBackendHealth';
 import { useScanSession } from '@/hooks/useScanSession';
@@ -33,6 +37,9 @@ const NAV_ITEMS = [
   { to: '/scanner', label: 'New Scan', icon: ScanSearch, group: 'Workspace' },
   { to: '/results', label: 'Scan Results', icon: ShieldCheck, group: 'Workspace' },
   { to: '/history', label: 'Scan History', icon: Clock, group: 'Workspace' },
+  { to: '/vulnerabilities', label: 'Vulnerabilities', icon: ShieldAlert, group: 'Analysis' },
+  { to: '/explainability', label: 'Explainability', icon: Lightbulb, group: 'Analysis' },
+  { to: '/reports', label: 'Reports & Export', icon: FileJson, group: 'Analysis' },
   { to: '/research', label: 'Research & Analytics', icon: FlaskConical, group: 'Explore' },
   { to: '/help', label: 'Help & Guide', icon: BookOpen, group: 'Explore' },
   { to: '/settings', label: 'Settings', icon: Settings, group: 'Explore' },
@@ -40,15 +47,16 @@ const NAV_ITEMS = [
 
 const ROUTE_TITLES = {
   '/dashboard': 'Overview',
-  '/scanner': 'New Scan',
+  '/scanner': 'Scan Studio',
   '/results': 'Scan Results',
-  '/explainability': 'Scan Results & Evidence',
-  '/vulnerabilities': 'Scan Results & Security Issues',
-  '/reports': 'Scan Results & Export',
+  '/explainability': 'Explainability & Rule Engine',
+  '/vulnerabilities': 'Vulnerability Analysis',
+  '/reports': 'Reports & Exports',
   '/history': 'Scan History',
-  '/research': 'Research & Analytics',
+  '/research': 'Research Observatory',
   '/help': 'Help & Guide',
   '/settings': 'Settings',
+  '/admin': 'Administration',
   '/auth': 'Account Setup',
   '/account': 'My Account',
 };
@@ -77,25 +85,21 @@ export function AppShell() {
       location.pathname === '/reports');
 
   const renderNavList = (isMobile = false) => {
-    const groups = ['Workspace', 'Explore'];
+    const groups = ['Workspace', 'Analysis', 'Explore'];
     return (
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {groups.map((group) => (
           <div key={group}>
             {(!collapsed || isMobile) && (
-              <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 {group}
               </p>
             )}
-            <nav aria-label={group} className="space-y-1">
+            <nav aria-label={group} className="space-y-0.5">
               {NAV_ITEMS.filter((item) => item.group === group).map((item) => {
                 const Icon = item.icon;
                 const matchesResults =
-                  item.to === '/results' &&
-                  (location.pathname.startsWith('/results') ||
-                    location.pathname === '/explainability' ||
-                    location.pathname === '/vulnerabilities' ||
-                    location.pathname === '/reports');
+                  item.to === '/results' && location.pathname.startsWith('/results/');
 
                 return (
                   <NavLink
@@ -106,9 +110,9 @@ export function AppShell() {
                     className={({ isActive }) => {
                       const active = isActive || matchesResults;
                       return cn(
-                        'relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+                        'relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors',
                         active
-                          ? 'text-cyan-700 dark:text-cyan-300'
+                          ? 'text-cyan-800 dark:text-cyan-300'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)]'
                       );
                     }}
@@ -121,7 +125,7 @@ export function AppShell() {
                             <MotionSpan
                               layoutId={isMobile ? 'mobileActiveNav' : 'desktopActiveNav'}
                               transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                              className="absolute inset-0 rounded-xl bg-cyan-500/12 border border-cyan-500/25"
+                              className="absolute inset-0 rounded-xl bg-cyan-500/12 border border-cyan-500/25 shadow-xs"
                               aria-hidden="true"
                             />
                           )}
@@ -147,7 +151,7 @@ export function AppShell() {
       {/* Desktop Persistent Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-200',
+          'hidden lg:flex flex-col shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 transition-[width] duration-200',
           collapsed ? 'w-[72px]' : 'w-64'
         )}
       >
@@ -169,14 +173,14 @@ export function AppShell() {
         {renderNavList(false)}
 
         {!collapsed && (
-          <div className="border-t border-[var(--border-subtle)] p-4 text-[11px] text-[var(--text-muted)] space-y-1.5">
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-4 text-[11px] text-[var(--text-muted)] space-y-1.5">
             <div className="flex items-center justify-between">
-              <span>Open reports</span>
-              <span className="font-mono font-medium text-[var(--text-primary)]">{scans.length}</span>
+              <span>Session reports</span>
+              <span className="font-mono font-semibold text-[var(--text-primary)]">{scans.length}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span>Storage</span>
-              <span>Private account</span>
+              <span>Isolation</span>
+              <span className="font-medium text-[var(--text-secondary)]">Private account</span>
             </div>
           </div>
         )}
@@ -185,8 +189,15 @@ export function AppShell() {
       {/* Mobile Navigation Overlay */}
       <DialogPrimitive.Root open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs lg:hidden" />
-          <DialogPrimitive.Content aria-describedby={undefined} onCloseAutoFocus={(event) => { event.preventDefault(); navigationTrigger.current?.focus(); }} className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:hidden">
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm lg:hidden" />
+          <DialogPrimitive.Content
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              navigationTrigger.current?.focus();
+            }}
+            className="fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl lg:hidden"
+          >
             <DialogPrimitive.Title className="sr-only">Workspace navigation</DialogPrimitive.Title>
             <div className="flex h-16 items-center justify-between border-b border-[var(--border-subtle)] px-4">
               <Link to="/" onClick={() => setMobileOpen(false)}>
@@ -213,7 +224,7 @@ export function AppShell() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="lg:hidden shrink-0"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               ref={navigationTrigger}
@@ -221,14 +232,22 @@ export function AppShell() {
               <Menu className="h-5 w-5" />
             </Button>
 
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0">
               <span className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)] truncate">
                 {currentTitle}
               </span>
               {showBreadcrumbScanId && (
-                <span className="hidden md:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                  #{activeReport.scan_id.slice(0, 8)}
-                </span>
+                <Link
+                  to={`/results/${activeReport.scan_id}`}
+                  className="hidden md:inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--accent-primary)]/40 hover:text-[var(--text-primary)] transition-colors"
+                >
+                  <span>#{activeReport.scan_id.slice(0, 8)}</span>
+                  {activeReport.scan_name && (
+                    <span className="max-w-[160px] truncate font-sans text-[11px] text-[var(--text-muted)]">
+                      · {activeReport.scan_name}
+                    </span>
+                  )}
+                </Link>
               )}
             </div>
           </div>
@@ -257,7 +276,7 @@ export function AppShell() {
               />
               <span className="hidden sm:inline text-[var(--text-secondary)]">
                 {health.isSuccess
-                  ? `Scanner Ready`
+                  ? 'Scanner Ready'
                   : health.isLoading
                   ? 'Connecting...'
                   : 'Scanner Offline'}
@@ -275,16 +294,16 @@ export function AppShell() {
 
             {!isOnScanner && (
               <Button asChild size="sm">
-                <Link to="/scanner">
-                  <PlusCircle className="h-3.5 w-3.5" />
-                  New Scan
+                <Link to="/scanner" aria-label="New Scan">
+                  <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden min-[420px]:inline">New Scan</span>
                 </Link>
               </Button>
             )}
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-[1400px] [overflow-wrap:anywhere]">
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8 mx-auto w-full max-w-[1440px] [overflow-wrap:anywhere]">
           {health.isError && (
             <div
               role="alert"
@@ -299,8 +318,7 @@ export function AppShell() {
                   Scanner Backend Unavailable
                 </p>
                 <p className="text-[var(--text-secondary)]">
-                  Unable to reach the local DepTrust AI service at{' '}
-                  <code className="font-mono">http://127.0.0.1:8000</code>. Make sure the backend server is running before starting a scan.
+                  Unable to reach the local DepTrust AI service. Verify the backend server is running before starting a scan.
                 </p>
               </div>
               <Button variant="outline" size="sm" onClick={() => health.refetch()}>
@@ -309,7 +327,9 @@ export function AppShell() {
             </div>
           )}
           <ErrorBoundary>
-            <Outlet />
+            <PageTransition key={location.pathname}>
+              <Outlet />
+            </PageTransition>
           </ErrorBoundary>
         </main>
       </div>

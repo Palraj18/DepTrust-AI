@@ -71,7 +71,7 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
         {fields.map((field, index) => (
           <div
             key={field.id}
-            className="grid gap-2 sm:grid-cols-12 items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/40 p-3"
+            className="grid gap-2.5 sm:grid-cols-12 items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45 p-3"
           >
             <div className="sm:col-span-3">
               <label
@@ -146,25 +146,39 @@ export function ManualScannerForm({ mutation, onSuccessReport }) {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          disabled={fields.length >= 100}
-          onClick={() => append({ ecosystem: 'npm', name: '', version: '' })}
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Another Package ({fields.length}/100)
-        </Button>
+      <div className="grid gap-4 sm:grid-cols-2 items-end">
+        <div className="space-y-1.5">
+          <label htmlFor="manual-scan-name" className="block text-xs font-semibold text-[var(--text-primary)]">
+            Project or scan name (optional)
+          </label>
+          <Input
+            id="manual-scan-name"
+            maxLength={80}
+            value={scanName}
+            onChange={(e) => setScanName(e.target.value)}
+            placeholder="For example, Checkout service"
+          />
+        </div>
 
-        <Button type="submit" size="lg" disabled={mutation.isPending}>
-          <Play className="h-4 w-4" />
-          {mutation.isPending ? 'Scanning...' : 'Scan Packages'}
-        </Button>
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled={fields.length >= 100}
+            onClick={() => append({ ecosystem: 'npm', name: '', version: '' })}
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Another Package ({fields.length}/100)
+          </Button>
+
+          <Button type="submit" size="lg" disabled={mutation.isPending}>
+            <Play className="h-4 w-4" />
+            {mutation.isPending ? 'Scanning...' : 'Scan Packages'}
+          </Button>
+        </div>
       </div>
 
-      <label className="block space-y-2 text-sm">Project or scan name (optional)<input className="flex h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm" maxLength={80} value={scanName} onChange={(e) => setScanName(e.target.value)} placeholder="For example, Checkout service" /></label>
       <StrategySelector
         strategy={strategy}
         onStrategyChange={setStrategy}

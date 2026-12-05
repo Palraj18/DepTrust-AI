@@ -1,25 +1,175 @@
 import { useState } from 'react';
+import { NativeSelect } from '@/components/ui/Input';
 
-export default function ShapWaterfall({ explanation, outputLabel = 'generated-variant model output' }) {
+export default function ShapWaterfall({
+  explanation,
+  outputLabel = 'generated-variant model output',
+}) {
   const logOdds = explanation.scale?.includes('log-odds');
-  const formatOutput = (x) => logOdds ? x.toFixed(3) : `${(x * 100).toFixed(2)}%`;
+  const formatOutput = (x) => (logOdds ? x.toFixed(3) : `${(x * 100).toFixed(2)}%`);
   const [limit, setLimit] = useState(6);
   const [selected, setSelected] = useState(null);
-  const all = [...explanation.contributions].sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution));
+
+  const all = [...explanation.contributions].sort(
+    (a, b) => Math.abs(b.contribution) - Math.abs(a.contribution)
+  );
   const visible = all.slice(0, limit);
-  if (all.length > limit) visible.push({ feature: 'Other features combined', contribution: all.slice(limit).reduce((sum, row) => sum + row.contribution, 0), value: null, combined: true });
-  const rows = visible.map((row, index) => { const start = explanation.base_value + visible.slice(0, index).reduce((sum, item) => sum + item.contribution, 0); return { ...row, start, end: start + row.contribution }; });
+  if (all.length > limit) {
+    visible.push({
+      feature: 'Other features combined',
+      contribution: all.slice(limit).reduce((sum, row) => sum + row.contribution, 0),
+      value: null,
+      combined: true,
+    });
+  }
+
+  const rows = visible.map((row, index) => {
+    const start =
+      explanation.base_value +
+      visible.slice(0, index).reduce((sum, item) => sum + item.contribution, 0);
+    return { ...row, start, end: start + row.contribution };
+  });
+
   const points = [explanation.base_value, ...rows.flatMap((r) => [r.start, r.end])];
   const padding = Math.max((Math.max(...points) - Math.min(...points)) * 0.1, 0.01);
   const low = Math.min(...points) - padding;
   const high = Math.max(...points) + padding;
-  return <div className="space-y-3">
-    <p className="text-xs text-[var(--text-secondary)]">Base {formatOutput(explanation.base_value)} + signed contributions = {formatOutput(explanation.model_output)} {outputLabel}{logOdds ? ` in log-odds; applying sigmoid gives ${(explanation.final_probability * 100).toFixed(2)}% final naming probability` : ''}.</p>
-    <label className="flex flex-wrap items-center gap-2 text-xs">Visible factors<select aria-label="Visible SHAP factors" className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1" value={limit} onChange={(e) => setLimit(Number(e.target.value))}><option value={3}>Top 3</option><option value={6}>Top 6</option><option value={10}>Top 10</option><option value={all.length}>All</option></select></label>
-    <div className="space-y-2" aria-label="SHAP waterfall contributions">{rows.map((row) => <button key={row.feature} type="button" onClick={() => setSelected(row)} className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)_4rem] items-center gap-2 rounded p-1 text-left text-xs hover:bg-[var(--bg-surface-elevated)]">
-      <span className="break-words">{row.feature.startsWith('characters__') ? `Character pattern: ${row.feature.slice(12)}` : row.feature.replace('lexical__', '').replaceAll('_', ' ')}</span><span className="relative block h-5 rounded bg-[var(--bg-surface-elevated)]" aria-hidden="true"><span className={`absolute inset-y-0 rounded ${row.contribution >= 0 ? 'bg-rose-700 dark:bg-rose-400' : 'bg-teal-700 dark:bg-teal-400'}`} style={{ left: `${(Math.min(row.start, row.end) - low) / (high - low) * 100}%`, width: `${Math.abs(row.contribution) / (high - low) * 100}%` }} /></span><span className="text-right font-mono">{row.contribution >= 0 ? '+' : ''}{(row.contribution * (logOdds ? 1 : 100)).toFixed(2)}</span>
-    </button>)}</div>
-    <p className="text-xs text-[var(--text-secondary)]">Bar positions span {formatOutput(low)} to {formatOutput(high)}. Rose indicates positive and teal negative contributions to the {outputLabel}; signed values are {logOdds ? 'log-odds units before sigmoid' : 'percentage points'}. Select a factor to inspect it. “Other” preserves the full sum.</p>
-    {selected && <p role="status" className="rounded border border-[var(--border-subtle)] p-3 text-xs">{selected.feature.replaceAll('_', ' ')}: value {selected.value == null ? (selected.combined ? 'combined' : 'not recorded') : selected.value.toFixed(4)}, contribution {selected.contribution.toFixed(6)} {logOdds ? 'log-odds units' : 'probability units'}. This explains model behavior, not malicious intent.</p>}
-  </div>;
+  const basePct = ((explanation.base_value - low) / (high - low)) * 100;
+
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+          <span className="text-[11px] text-[var(--text-muted)]">Base value</span>
+          <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
+            {formatOutput(explanation.base_value)}
+          </p>
+        </div>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+          <span className="text-[11px] text-[var(--text-muted)]">Explained output</span>
+          <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
+            {formatOutput(explanation.model_output)}
+          </p>
+        </div>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+          <span className="text-[11px] text-[var(--text-muted)]">
+            {logOdds ? 'Calibrated probability' : 'Range span'}
+          </span>
+          <p className="mt-0.5 font-mono font-semibold text-[var(--text-primary)]">
+            {logOdds
+              ? `applying sigmoid gives ${(explanation.final_probability * 100).toFixed(2)}% final naming probability`
+              : `${formatOutput(low)} → ${formatOutput(high)}`}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-rose-700 dark:bg-rose-400" aria-hidden="true" />
+            Increases score
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-teal-700 dark:bg-teal-400" aria-hidden="true" />
+            Decreases score
+          </span>
+        </div>
+
+        <label className="flex items-center gap-2 text-xs">
+          <span className="font-medium text-[var(--text-secondary)]">Visible factors</span>
+          <div className="w-28">
+            <NativeSelect
+              aria-label="Visible SHAP factors"
+              value={limit}
+              onChange={(e) => setLimit(Number(e.target.value))}
+            >
+              <option value={3}>Top 3</option>
+              <option value={6}>Top 6</option>
+              <option value={10}>Top 10</option>
+              <option value={all.length}>All</option>
+            </NativeSelect>
+          </div>
+        </label>
+      </div>
+
+      <div
+        className="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
+        aria-label="SHAP waterfall contributions"
+      >
+        {rows.map((row) => {
+          const isPositive = row.contribution >= 0;
+          const isSelected = selected?.feature === row.feature;
+          return (
+            <button
+              key={row.feature}
+              type="button"
+              onClick={() => setSelected(row)}
+              className={`grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_4.25rem] items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                isSelected
+                  ? 'bg-cyan-500/12 ring-1 ring-cyan-500/40'
+                  : 'hover:bg-[var(--bg-surface-elevated)]'
+              }`}
+            >
+              <span className="break-words font-medium text-[var(--text-primary)]">
+                {row.feature.startsWith('characters__')
+                  ? `Character pattern: ${row.feature.slice(12)}`
+                  : row.feature.replace('lexical__', '').replaceAll('_', ' ')}
+              </span>
+
+              <span
+                className="relative block h-5 rounded-md bg-[var(--bg-surface-elevated)] overflow-hidden"
+                aria-hidden="true"
+              >
+                <span
+                  className="absolute inset-y-0 w-px bg-[var(--border-strong)]"
+                  style={{ left: `${basePct}%` }}
+                />
+                <span
+                  className={`absolute inset-y-0.5 rounded-sm transition-all ${
+                    isPositive ? 'bg-rose-700 dark:bg-rose-400' : 'bg-teal-700 dark:bg-teal-400'
+                  }`}
+                  style={{
+                    left: `${((Math.min(row.start, row.end) - low) / (high - low)) * 100}%`,
+                    width: `${Math.max((Math.abs(row.contribution) / (high - low)) * 100, 0.75)}%`,
+                  }}
+                />
+              </span>
+
+              <span
+                className={`text-right font-mono font-semibold tabular-nums ${
+                  isPositive
+                    ? 'text-rose-700 dark:text-rose-300'
+                    : 'text-teal-700 dark:text-teal-300'
+                }`}
+              >
+                {isPositive ? '+' : ''}
+                {(row.contribution * (logOdds ? 1 : 100)).toFixed(2)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="text-xs text-[var(--text-secondary)]">
+        Bar positions span {formatOutput(low)} to {formatOutput(high)}. Rose indicates positive and teal negative contributions to the {outputLabel}; signed values are{' '}
+        {logOdds ? 'log-odds units before sigmoid' : 'percentage points'}. Select a factor to inspect it. “Other” preserves the full sum.
+      </p>
+
+      {selected && (
+        <p
+          role="status"
+          className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]/70 p-3 font-mono text-xs text-[var(--text-primary)]"
+        >
+          {selected.feature.replaceAll('_', ' ')}: value{' '}
+          {selected.value == null
+            ? selected.combined
+              ? 'combined'
+              : 'not recorded'
+            : selected.value.toFixed(4)}
+          , contribution {selected.contribution.toFixed(6)}{' '}
+          {logOdds ? 'log-odds units' : 'probability units'}. This explains model behavior, not malicious intent.
+        </p>
+      )}
+    </div>
+  );
 }

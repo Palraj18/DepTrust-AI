@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Eye, FileJson, FileSpreadsheet, Printer, ScanSearch } from 'lucide-react';
+import { ArrowLeft, Download, Eye, FileJson, FileSpreadsheet, Printer, ScanSearch } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
@@ -80,35 +80,45 @@ export function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Reports & Exports</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Reports & Exports
+          </h1>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            Canonical JSON and formula-escaped CSV exports served by <code className="font-mono">/api/v1/scans/{'{scan_id}'}/report.*</code>.
+            Canonical JSON and formula-escaped CSV exports served by{' '}
+            <code className="font-mono">/api/v1/scans/{'{scan_id}'}/report.*</code>.
           </p>
         </div>
 
-        {scans.length > 1 && (
-          <div className="w-full lg:w-80">
-            <NativeSelect
-              aria-label="Select session scan report"
-              value={activeReport.scan_id}
-              onChange={(e) => {
-                setActiveScanId(e.target.value);
-                setBackendJson(null);
-                setBackendCsv(null);
-                setErrorMsg(null);
-              }}
-            >
-              {scans.map((s) => (
-                <option key={s.scan_id} value={s.scan_id}>
-                  {s.source_type} • {s.scan_id.slice(0, 8)}… ({formatUtcTimestamp(s.scanned_at)})
-                </option>
-              ))}
-            </NativeSelect>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {scans.length > 1 && (
+            <div className="w-full sm:w-80">
+              <NativeSelect
+                aria-label="Select session scan report"
+                value={activeReport.scan_id}
+                onChange={(e) => {
+                  setActiveScanId(e.target.value);
+                  setBackendJson(null);
+                  setBackendCsv(null);
+                  setErrorMsg(null);
+                }}
+              >
+                {scans.map((s) => (
+                  <option key={s.scan_id} value={s.scan_id}>
+                    {s.source_type} • {s.scan_id.slice(0, 8)}… ({formatUtcTimestamp(s.scanned_at)})
+                  </option>
+                ))}
+              </NativeSelect>
+            </div>
+          )}
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/results/${activeReport.scan_id}`}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Scan Results
+            </Link>
+          </Button>
+        </div>
       </div>
 
-      {/* Export Actions Card */}
       <Card>
         <CardHeader>
           <CardTitle>Export Scan {activeReport.scan_id}</CardTitle>
@@ -121,26 +131,15 @@ export function ReportsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3">
-          <Button
-            onClick={() => handleLoadAndDownload('json', true)}
-            disabled={loadingFormat !== null}
-          >
+          <Button onClick={() => handleLoadAndDownload('json', true)} disabled={loadingFormat !== null}>
             <Download className="h-4 w-4" />
             {loadingFormat === 'json' ? 'Downloading JSON...' : 'Download report.json'}
           </Button>
-          <Button
-            variant="secondary"
-            onClick={() => handleLoadAndDownload('csv', true)}
-            disabled={loadingFormat !== null}
-          >
+          <Button variant="secondary" onClick={() => handleLoadAndDownload('csv', true)} disabled={loadingFormat !== null}>
             <Download className="h-4 w-4" />
             {loadingFormat === 'csv' ? 'Downloading CSV...' : 'Download report.csv'}
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => handleLoadAndDownload('csv', false)}
-            disabled={loadingFormat !== null}
-          >
+          <Button variant="outline" onClick={() => handleLoadAndDownload('csv', false)} disabled={loadingFormat !== null}>
             <Eye className="h-4 w-4" />
             Preview CSV from Backend
           </Button>
@@ -161,7 +160,6 @@ export function ReportsPage() {
         </Alert>
       )}
 
-      {/* Preview Tabs */}
       <Card>
         <CardHeader>
           <CardTitle>Report Preview</CardTitle>
@@ -201,12 +199,12 @@ export function ReportsPage() {
                   </Button>
                 </div>
               ) : (
-                <div className="overflow-x-auto max-h-[480px] rounded-xl border border-[var(--border-subtle)]">
-                  <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 bg-[var(--bg-surface-elevated)] border-b border-[var(--border-subtle)]">
+                <div role="region" aria-label="CSV findings preview" tabIndex={0} className="dt-table-wrap max-h-[480px]">
+                  <table className="dt-table">
+                    <thead className="sticky top-0">
                       <tr>
                         {parsedCsv.headers.map((h, i) => (
-                          <th key={i} className="px-3 py-2 font-mono font-semibold text-[var(--text-primary)] whitespace-nowrap">
+                          <th key={i} className="font-mono">
                             {h}
                           </th>
                         ))}
@@ -214,9 +212,9 @@ export function ReportsPage() {
                     </thead>
                     <tbody>
                       {parsedCsv.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="border-b border-[var(--border-subtle)]/60">
+                        <tr key={rIdx}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)] max-w-xs truncate" title={cell}>
+                            <td key={cIdx} className="font-mono text-[11px] max-w-xs truncate" title={cell}>
                               {cell}
                             </td>
                           ))}

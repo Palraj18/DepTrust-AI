@@ -9,6 +9,7 @@
     color: var(--text-primary);
     scroll-behavior: smooth;
     color-scheme: light;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   html.dark {
@@ -27,12 +28,15 @@
     font-family: var(--font-mono);
   }
 
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
   *:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
 
-  /* Custom theme-aware scrollbars (removes jarring white bars in dark mode) */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -54,25 +58,27 @@
   }
 }
 
+/* Precision Surface System */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--surface-highlight);
 }
 
 .surface-glass {
   background-color: var(--bg-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
   border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 var(--surface-highlight);
 }
 
 .surface-liquid {
-  background: linear-gradient(135deg, var(--bg-glass), var(--bg-subtle-tint));
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  background: linear-gradient(145deg, var(--bg-glass), var(--bg-subtle-tint));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 var(--surface-highlight);
 }
 
 /* Cursor-aware subtle radial lighting (no layout reflow) */
@@ -99,12 +105,77 @@
   }
 }
 
+/* Subtle spatial coordinate grid for hero & observatory sections */
 .bg-spatial-grid {
   background-image:
-    radial-gradient(ellipse 75% 55% at 70% 10%, var(--accent-soft), transparent 70%),
+    radial-gradient(ellipse 72% 52% at 72% 8%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 15% 85%, rgba(16, 185, 129, 0.055), transparent 70%),
     linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Subtle shimmer for skeletons */
+@keyframes deptrust-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-elevated) 25%,
+    var(--bg-subtle-tint) 50%,
+    var(--bg-surface-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: deptrust-shimmer 1.75s ease-in-out infinite;
+}
+
+/* Density helper classes consumed by workspace sections & tables */
+.density-stack {
+  gap: var(--density-section-gap);
+}
+.density-card-pad {
+  padding: var(--density-card-p);
+}
+.density-row-py {
+  padding-top: var(--density-row-py);
+  padding-bottom: var(--density-row-py);
+}
+
+/* Unified precision data table styling */
+.dt-table-wrap {
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+.dt-table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.75rem;
+  border-collapse: collapse;
+}
+.dt-table thead th {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.65rem 0.875rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.dt-table tbody td,
+.dt-table tbody th {
+  padding: var(--density-row-py) 0.875rem;
+  border-top: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+.dt-table tbody tr:first-child td,
+.dt-table tbody tr:first-child th {
+  border-top: none;
+}
+.dt-table tbody tr:hover {
+  background-color: var(--bg-surface-elevated);
 }
 
 @media (pointer: coarse) {
@@ -138,6 +209,6 @@
   }
   body {
     background: #ffffff !important;
-    color: #0d1321 !important;
+    color: #0b1220 !important;
   }
 }

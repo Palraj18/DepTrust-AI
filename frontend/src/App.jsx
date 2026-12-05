@@ -11,9 +11,10 @@ import { useTheme } from '@/hooks/useTheme';
 import { AppShell } from '@/components/layout/AppShell';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { PageLoader } from '@/components/ui/Skeleton';
+import { TooltipProvider } from '@/components/ui/Tooltip';
+import { ToastProvider } from '@/components/ui/Toast';
 
 const AdminPage = lazy(() => import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage })));
-// Route-based code splitting for fast initial load
 const LandingPage = lazy(() =>
   import('@/pages/LandingPage').then((m) => ({ default: m.LandingPage }))
 );
@@ -50,8 +51,12 @@ const SettingsPage = lazy(() =>
 const AuthPage = lazy(() =>
   import('@/pages/AuthPage').then((m) => ({ default: m.AuthPage }))
 );
-const AuthCallbackPage = lazy(() => import('@/pages/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage })));
-const AccountPage = lazy(() => import('@/pages/AccountPage').then((m) => ({ default: m.AccountPage })));
+const AuthCallbackPage = lazy(() =>
+  import('@/pages/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage }))
+);
+const AccountPage = lazy(() =>
+  import('@/pages/AccountPage').then((m) => ({ default: m.AccountPage }))
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,19 +83,19 @@ function AppRoutes() {
             <Route path="/reset-password" element={<AuthPage key="reset" mode="reset" />} />
             <Route path="/auth/callback" element={<AuthCallbackPage />} />
             <Route element={<ProtectedRoute />}>
-            <Route element={<AppShell />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/scanner" element={<ScannerPage />} />
-              <Route path="/results" element={<ScanResultsPage />} />
-              <Route path="/results/:scanId" element={<ScanResultsPage />} />
-              <Route path="/explainability" element={<ExplainabilityPage />} />
-              <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
-              <Route path="/history" element={<HistoryPage />} />
-              <Route path="/reports" element={<ReportsPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/account" element={<AccountPage />} />
-            </Route>
+              <Route element={<AppShell />}>
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/scanner" element={<ScannerPage />} />
+                <Route path="/results" element={<ScanResultsPage />} />
+                <Route path="/results/:scanId" element={<ScanResultsPage />} />
+                <Route path="/explainability" element={<ExplainabilityPage />} />
+                <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
+                <Route path="/history" element={<HistoryPage />} />
+                <Route path="/reports" element={<ReportsPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/account" element={<AccountPage />} />
+              </Route>
             </Route>
             <Route element={<AppShell />}>
               <Route path="/help" element={<HelpGuidePage />} />
@@ -108,7 +113,15 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AuthProvider><AccountScanSession><AppRoutes /></AccountScanSession></AuthProvider>
+        <TooltipProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <AccountScanSession>
+                <AppRoutes />
+              </AccountScanSession>
+            </AuthProvider>
+          </ToastProvider>
+        </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

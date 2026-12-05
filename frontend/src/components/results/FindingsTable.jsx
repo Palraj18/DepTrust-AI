@@ -81,7 +81,6 @@ export function FindingsTable({ results = [] }) {
 
   return (
     <div className="space-y-4">
-      {/* Search & Filters */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative lg:col-span-2">
           <Search
@@ -147,7 +146,11 @@ export function FindingsTable({ results = [] }) {
                     <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                       Requested: {dep.requested || 'any'}
                     </p>
-                    {item.ml && <p className="text-xs text-[var(--text-secondary)]">Naming-pattern explanation in View Details</p>}
+                    {item.ml && (
+                      <p className="text-[11px] text-[var(--text-secondary)]">
+                        Naming-pattern explanation in View Details
+                      </p>
+                    )}
                   </div>
                   <PrimaryCategoryBadge pkgResult={item} />
                 </div>
@@ -172,13 +175,13 @@ export function FindingsTable({ results = [] }) {
         )}
       </div>
 
-      {/* Desktop 5-Column Responsive Table (Fits 1024px+ with zero horizontal scroll) */}
-      <div className="hidden md:block rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
-        <table className="w-full text-left text-xs">
+      {/* Desktop Table */}
+      <div role="region" aria-label="Package findings table" tabIndex={0} className="hidden md:block dt-table-wrap">
+        <table className="dt-table">
           <thead>
-            <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70 text-[var(--text-muted)]">
-              <th className="w-10 px-3 py-3" aria-label="Expand details" />
-              <th className="px-3 py-3 font-medium">
+            <tr>
+              <th className="w-10" aria-label="Expand details" />
+              <th>
                 <button
                   type="button"
                   onClick={() => handleSort('name')}
@@ -188,7 +191,7 @@ export function FindingsTable({ results = [] }) {
                   <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="px-3 py-3 font-medium">
+              <th>
                 <button
                   type="button"
                   onClick={() => handleSort('priority')}
@@ -198,9 +201,9 @@ export function FindingsTable({ results = [] }) {
                   <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="px-3 py-3 font-medium">What Was Found</th>
-              <th className="px-3 py-3 font-medium hidden xl:table-cell">Recommended Next Step</th>
-              <th className="px-4 py-3 text-right font-medium">Details</th>
+              <th>What Was Found</th>
+              <th className="hidden xl:table-cell">Recommended Next Step</th>
+              <th className="text-right">Details</th>
             </tr>
           </thead>
           <tbody>
@@ -220,8 +223,8 @@ export function FindingsTable({ results = [] }) {
 
                 return (
                   <Fragment key={rowKey}>
-                    <tr className="border-b border-[var(--border-subtle)] hover:bg-[var(--bg-surface-elevated)]/40 transition-colors">
-                      <td className="px-3 py-3.5 align-top">
+                    <tr className="transition-colors">
+                      <td>
                         <button
                           type="button"
                           onClick={() => toggleExpand(rowKey)}
@@ -237,7 +240,7 @@ export function FindingsTable({ results = [] }) {
                         </button>
                       </td>
 
-                      <td className="px-3 py-3.5 align-top">
+                      <td>
                         <div className="flex flex-col gap-0.5">
                           <div className="flex items-center gap-2">
                             <NeutralPill className="font-mono text-[10px]">{dep.ecosystem}</NeutralPill>
@@ -248,26 +251,30 @@ export function FindingsTable({ results = [] }) {
                           <span className="font-mono text-[11px] text-[var(--text-muted)]">
                             {dep.requested || 'any version'}
                           </span>
-                          {item.ml && <span className="text-xs text-[var(--text-secondary)]">Naming-pattern explanation in View Details</span>}
+                          {item.ml && (
+                            <span className="text-[11px] text-[var(--text-secondary)]">
+                              Naming-pattern explanation in View Details
+                            </span>
+                          )}
                         </div>
                       </td>
 
-                      <td className="px-3 py-3.5 align-top">
+                      <td>
                         <PrimaryCategoryBadge pkgResult={item} />
                       </td>
 
-                      <td className="px-3 py-3.5 align-top max-w-sm">
+                      <td className="max-w-sm">
                         <p className="text-[var(--text-primary)] leading-snug">{summary.headline}</p>
                         <p className="mt-1 text-[11px] text-[var(--text-secondary)] xl:hidden">
                           {summary.nextStep}
                         </p>
                       </td>
 
-                      <td className="px-3 py-3.5 align-top max-w-sm hidden xl:table-cell">
+                      <td className="max-w-sm hidden xl:table-cell">
                         <p className="text-[var(--text-secondary)] leading-snug">{summary.nextStep}</p>
                       </td>
 
-                      <td className="px-4 py-3.5 align-top text-right">
+                      <td className="text-right">
                         <Button variant="outline" size="sm" onClick={() => setSelectedPkg(item)}>
                           <Eye className="h-3.5 w-3.5" />
                           View Details
@@ -276,7 +283,7 @@ export function FindingsTable({ results = [] }) {
                     </tr>
 
                     {expanded && (
-                      <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/30">
+                      <tr className="bg-[var(--bg-surface-elevated)]/35">
                         <td colSpan={6} className="px-6 py-4">
                           <div className="space-y-2.5">
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">

@@ -61,58 +61,69 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
     container.appendChild(renderer.domElement);
 
     const scene = new Scene();
-    const camera = new PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0.4, 7.6);
+    const camera = new PerspectiveCamera(40, width / height, 0.1, 100);
+    camera.position.set(0, 0.35, 7.6);
 
-    const ambient = new AmbientLight(0xffffff, isDark ? 0.85 : 1.1);
+    const ambient = new AmbientLight(0xffffff, isDark ? 0.9 : 1.15);
     scene.add(ambient);
 
-    const keyLight = new DirectionalLight(0x22d3ee, 1.4);
+    const keyLight = new DirectionalLight(0x22d3ee, 1.45);
     keyLight.position.set(4, 6, 5);
     scene.add(keyLight);
 
-    const rimLight = new PointLight(0x10b981, 1.1, 18);
+    const rimLight = new PointLight(0x10b981, 1.15, 18);
     rimLight.position.set(-4, -3, 3);
     scene.add(rimLight);
 
     const rootGroup = new Group();
     scene.add(rootGroup);
 
-    // Central "Your Project" core node
-    const coreGeo = new IcosahedronGeometry(0.74, 1);
+    // Central "Your Project" core node + dual telemetry rings
+    const coreGeo = new IcosahedronGeometry(0.72, 1);
     const coreMat = new MeshStandardMaterial({
       color: isDark ? 0x0ea5e9 : 0x0284c7,
-      roughness: 0.25,
-      metalness: 0.35,
+      roughness: 0.22,
+      metalness: 0.38,
       emissive: isDark ? 0x082f49 : 0x075985,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.5,
     });
     const coreMesh = new Mesh(coreGeo, coreMat);
     rootGroup.add(coreMesh);
 
-    const ringGeo = new TorusGeometry(1.06, 0.018, 12, 48);
+    const ringGeo = new TorusGeometry(1.08, 0.018, 12, 56);
     const ringMat = new MeshBasicMaterial({
       color: isDark ? 0x22d3ee : 0x0891b2,
       transparent: true,
       opacity: 0.45,
     });
     const ringMesh = new Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI / 2.4;
+    ringMesh.rotation.x = Math.PI / 2.35;
     rootGroup.add(ringMesh);
 
-    // Package satellites
-    const disposableGeos = [coreGeo, ringGeo];
-    const disposableMats = [coreMat, ringMat];
+    const outerOrbitGeo = new TorusGeometry(2.45, 0.01, 8, 72);
+    const outerOrbitMat = new MeshBasicMaterial({
+      color: isDark ? 0x38bdf8 : 0x0891b2,
+      transparent: true,
+      opacity: isDark ? 0.14 : 0.2,
+    });
+    const outerOrbitMesh = new Mesh(outerOrbitGeo, outerOrbitMat);
+    outerOrbitMesh.rotation.x = Math.PI / 2.6;
+    outerOrbitMesh.rotation.y = 0.22;
+    rootGroup.add(outerOrbitMesh);
+
+    const disposableGeos = [coreGeo, ringGeo, outerOrbitGeo];
+    const disposableMats = [coreMat, ringMat, outerOrbitMat];
     const clickableMeshes = [];
+    const edgeLines = [];
 
     nodes.forEach((node) => {
-      const geo = new SphereGeometry(0.36, 18, 14);
+      const geo = new SphereGeometry(0.35, 20, 16);
       const mat = new MeshStandardMaterial({
         color: node.colorHex,
-        roughness: 0.3,
+        roughness: 0.28,
         metalness: 0.25,
         emissive: node.colorHex,
-        emissiveIntensity: 0.25,
+        emissiveIntensity: 0.26,
       });
       const mesh = new Mesh(geo, mat);
       mesh.position.set(node.pos[0], node.pos[1], node.pos[2]);
@@ -120,12 +131,12 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
       rootGroup.add(mesh);
       clickableMeshes.push(mesh);
 
-      const haloGeo = new RingGeometry(0.46, 0.51, 28);
+      const haloGeo = new RingGeometry(0.45, 0.52, 32);
       const haloMat = new MeshBasicMaterial({
         color: node.colorHex,
         side: DoubleSide,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.4,
       });
       const halo = new Mesh(haloGeo, haloMat);
       mesh.add(halo);
@@ -138,10 +149,12 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
       const lineMat = new LineBasicMaterial({
         color: node.colorHex,
         transparent: true,
-        opacity: isDark ? 0.45 : 0.6,
+        opacity: isDark ? 0.42 : 0.56,
       });
       const line = new Line(lineGeo, lineMat);
+      line.userData = { nodeId: node.id };
       rootGroup.add(line);
+      edgeLines.push(line);
 
       disposableGeos.push(geo, haloGeo, lineGeo);
       disposableMats.push(mat, haloMat, lineMat);
@@ -159,8 +172,8 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       pointer.set(nx, ny);
-      targetRotY = nx * 0.28;
-      targetRotX = -ny * 0.18;
+      targetRotY = nx * 0.26;
+      targetRotX = -ny * 0.16;
 
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickableMeshes, false);
@@ -195,6 +208,9 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
     };
     window.addEventListener('resize', onResize);
 
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
+
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
@@ -204,28 +220,37 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
     observer.observe(container);
 
     const clock = new Clock();
+    const scaleTarget = new Vector3();
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
       if (!isVisible || document.hidden) return;
       const elapsed = clock.getElapsedTime();
 
-      rootGroup.rotation.y += (targetRotY + Math.sin(elapsed * 0.25) * 0.16 - rootGroup.rotation.y) * 0.05;
+      rootGroup.rotation.y += (targetRotY + Math.sin(elapsed * 0.25) * 0.15 - rootGroup.rotation.y) * 0.05;
       rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.05;
-      coreMesh.rotation.y = elapsed * 0.3;
+      coreMesh.rotation.y = elapsed * 0.28;
       ringMesh.rotation.z = elapsed * 0.22;
+      outerOrbitMesh.rotation.z = -elapsed * 0.08;
 
       clickableMeshes.forEach((mesh, idx) => {
         const [bx, by, bz] = mesh.userData.basePos;
-        mesh.position.y = by + Math.sin(elapsed * 1.1 + idx * 1.3) * 0.09;
+        mesh.position.y = by + Math.sin(elapsed * 1.1 + idx * 1.3) * 0.08;
         mesh.position.x = bx;
         mesh.position.z = bz;
         const isSelected = mesh.userData.nodeId === selectedIdRef.current;
-        const targetScale = isSelected ? 1.28 : 1.0;
-        mesh.scale.lerp(new Vector3(targetScale, targetScale, targetScale), 0.12);
+        const targetScale = isSelected ? 1.3 : 1.0;
+        scaleTarget.set(targetScale, targetScale, targetScale);
+        mesh.scale.lerp(scaleTarget, 0.14);
+        mesh.material.emissiveIntensity = isSelected ? 0.55 + Math.sin(elapsed * 4) * 0.12 : 0.22;
         if (mesh.userData.halo) {
           mesh.userData.halo.lookAt(camera.position);
-          mesh.userData.halo.material.opacity = isSelected ? 0.95 : 0.35;
+          mesh.userData.halo.material.opacity = isSelected ? 0.95 : 0.28;
         }
+      });
+
+      edgeLines.forEach((line) => {
+        const isSelected = line.userData.nodeId === selectedIdRef.current;
+        line.material.opacity = isSelected ? 0.9 : isDark ? 0.28 : 0.38;
       });
 
       renderer.render(scene, camera);
@@ -235,6 +260,7 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
     return () => {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('click', onClick);
@@ -248,7 +274,8 @@ export default function HeroDependencyScene3D({ nodes, selectedId, onSelectNode,
   return (
     <div
       ref={mountRef}
-      className="h-[270px] sm:h-[310px] w-full select-none"
+      role="img"
+      className="h-[270px] sm:h-[315px] w-full select-none"
       aria-label="Interactive 3D dependency network visualization"
     />
   );

@@ -1,46 +1,66 @@
 import { Link } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
 import { DepTrustLogo } from '@/components/brand/DepTrustLogo';
 
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2 space-y-3">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-3">
             <DepTrustLogo size={28} showTagline />
             <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)]">
-              DepTrust AI checks whether packages actually exist in public registries and whether
-              exact versions have known security advisories. It never runs uploaded code or claims
-              that any package is 100% safe.
+              DepTrust AI verifies whether dependencies exist in public registries and whether exact
+              pinned versions match known OSV security advisories—without installing packages or executing
+              submitted code.
             </p>
+            <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-1.5 text-[11px] text-[var(--text-secondary)]">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
+              <span>Static analysis only • Registry existence never implies 100% safety</span>
+            </div>
           </div>
-          <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-              Scanner
+
+          <div className="md:col-span-2 space-y-2.5">
+            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+              Workspace
             </h4>
             <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
-              <li><Link to="/dashboard" className="hover:text-[var(--text-primary)]">Overview</Link></li>
-              <li><Link to="/scanner" className="hover:text-[var(--text-primary)]">New Scan</Link></li>
-              <li><Link to="/results" className="hover:text-[var(--text-primary)]">Scan Results</Link></li>
-              <li><Link to="/history" className="hover:text-[var(--text-primary)]">Scan History</Link></li>
+              <li><Link to="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">Overview</Link></li>
+              <li><Link to="/scanner" className="hover:text-[var(--text-primary)] transition-colors">Scan Studio</Link></li>
+              <li><Link to="/results" className="hover:text-[var(--text-primary)] transition-colors">Scan Results</Link></li>
+              <li><Link to="/history" className="hover:text-[var(--text-primary)] transition-colors">Scan History</Link></li>
             </ul>
           </div>
-          <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-              Learn & Configure
+
+          <div className="md:col-span-2 space-y-2.5">
+            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+              Analysis
             </h4>
             <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
-              <li><Link to="/help" className="hover:text-[var(--text-primary)]">Help & Guide</Link></li>
-              <li><Link to="/research" className="hover:text-[var(--text-primary)]">Research & Analytics</Link></li>
-              <li><Link to="/settings" className="hover:text-[var(--text-primary)]">Settings</Link></li>
+              <li><Link to="/vulnerabilities" className="hover:text-[var(--text-primary)] transition-colors">Vulnerabilities</Link></li>
+              <li><Link to="/explainability" className="hover:text-[var(--text-primary)] transition-colors">Explainability</Link></li>
+              <li><Link to="/reports" className="hover:text-[var(--text-primary)] transition-colors">Reports & Export</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-2.5">
+            <h4 className="font-display text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+              Research & Setup
+            </h4>
+            <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+              <li><Link to="/research" className="hover:text-[var(--text-primary)] transition-colors">Research Observatory</Link></li>
+              <li><Link to="/help" className="hover:text-[var(--text-primary)] transition-colors">Help & Beginner’s Guide</Link></li>
+              <li><Link to="/settings" className="hover:text-[var(--text-primary)] transition-colors">Settings & Diagnostics</Link></li>
+              <li><Link to="/account" className="hover:text-[var(--text-primary)] transition-colors">My Account</Link></li>
             </ul>
           </div>
         </div>
-        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
+
+        <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
           <span>
             DepTrust AI — An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.
           </span>
-          <span>Local-only verification workbench</span>
+          <span className="font-mono text-[11px]">Local verification workbench • v0.8.1</span>
         </div>
       </div>
     </footer>
