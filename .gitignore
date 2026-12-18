@@ -88,3 +88,13 @@ Desktop.ini
 /.load-venv/
 /infra/local-secrets/
 /infra/.env
+/deployment/secrets/
+/.env.production
+/.env.production.*
+!/deployment/.env.production.example
+!/deployment/models/phase6-naming-v1/model.joblib
+!/deployment/models/phase6-naming-v1/background.npz
+!/deployment/models/phase6-naming-v1/metadata.json
+!/deployment/models/phase6_1-naming-v2/model.joblib
+!/deployment/models/phase6_1-naming-v2/background.json
+!/deployment/models/phase6_1-naming-v2/metadata.json

@@ -1,0 +1,6 @@
+# Optional operator-only overlay. Keep Grafana reachable only on host loopback,
+# then reach it through an SSH tunnel. Prometheus remains unpublished.
+services:
+  grafana:
+    ports:
+      - "127.0.0.1:13000:3000"

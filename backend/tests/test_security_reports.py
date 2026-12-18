@@ -141,10 +141,64 @@ def test_cors_origin_host_and_loopback_boundaries(client_factory):
         assert remote.get("/api/v1/health").status_code == 403
 
 
-def test_configuration_forbids_wildcard_and_remote_origins():
-    for origins in [["*"], ["https://frontend.example"], ["http://user:secret@localhost:5173"]]:
+def test_configuration_allows_explicit_https_domains_but_forbids_unsafe_origins():
+    settings = Settings(_env_file=None, cors_origins=["https://app.example.com"])
+    assert settings.cors_origins == ["https://app.example.com"]
+    for origins in [["*"], ["http://frontend.example"], ["http://user:secret@localhost:5173"]]:
         with pytest.raises(ValidationError):
             Settings(_env_file=None, cors_origins=origins)
+
+
+def test_production_trusted_host_and_proxy_origin():
+    settings = Settings(
+        _env_file=None,
+        cors_origins=["https://app.example.com"],
+        trusted_hosts=["app.example.com"],
+        trusted_proxy_networks=["10.20.0.0/24"],
+    )
+    app = create_app(settings, transport=httpx.MockTransport(default_handler))
+    with ASGIClient(app, peer="10.20.0.5") as client:
+        response = client.get(
+            "/api/v1/health",
+            headers={"Host": "app.example.com", "Origin": "https://app.example.com"},
+        )
+        assert response.status_code == 200
+        assert response.headers["access-control-allow-origin"] == "https://app.example.com"
+        assert client.get("/api/v1/health", headers={"Host": "evil.example"}).status_code == 403
+
+
+def test_public_host_mode_requires_render_hostname_and_exact_cors(monkeypatch):
+    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "deptrust-api.onrender.com")
+    settings = Settings(
+        _env_file=None,
+        deployment_mode="public",
+        cors_origins=["https://deptrust-ui.vercel.app"],
+    )
+    app = create_app(settings, transport=httpx.MockTransport(default_handler))
+    with ASGIClient(app, peer="192.0.2.8") as client:
+        headers = {
+            "Host": "deptrust-api.onrender.com",
+            "Origin": "https://deptrust-ui.vercel.app",
+        }
+        response = client.get("/api/v1/health", headers=headers)
+        assert response.status_code == 200
+        assert response.headers["access-control-allow-origin"] == headers["Origin"]
+        assert client.get(
+            "/api/v1/health",
+            headers={**headers, "Origin": "https://attacker.example"},
+        ).status_code == 403
+        assert client.get(
+            "/api/v1/health",
+            headers={**headers, "Host": "attacker.onrender.com"},
+        ).status_code == 403
+        assert client.get(
+            "/api/v1/health",
+            headers={**headers, "Host": "deptrust-api.onrender.com:443"},
+        ).status_code == 403
+        assert client.get(
+            "/api/v1/health",
+            headers={"Host": "attacker.example", "X-Forwarded-Host": "deptrust-api.onrender.com"},
+        ).status_code == 403
 
 
 def test_validation_and_error_bodies_do_not_echo_input(client_factory):

@@ -1,5 +1,6 @@
 """Actual local artifacts, synthetic split integrity, inference and SHAP tests."""
 
+import hashlib
 import json
 
 import numpy as np
@@ -23,6 +24,20 @@ from backend.app.models import (
 )
 from backend.app.parsers import parse_manual
 from backend.researchlab.phase6.prepare import mutations
+
+
+def test_production_model_package_matches_trusted_hashes_and_active_model():
+    active = json.loads((ROOT / "backend/app/ml/active_model.json").read_text())
+    assert active["active"] == "synthetic-naming-v1"
+    packages = [
+        ("phase6-naming-v1", "trusted_artifacts.json", ["model.joblib", "background.npz", "metadata.json"]),
+        ("phase6_1-naming-v2", "trusted_advanced.json", ["model.joblib", "background.json", "metadata.json"]),
+    ]
+    for folder, manifest_name, names in packages:
+        manifest = json.loads((ROOT / "backend/app/ml" / manifest_name).read_text())
+        for name in names:
+            packaged = ROOT / "deployment/models" / folder / name
+            assert hashlib.sha256(packaged.read_bytes()).hexdigest() == manifest["files"][name]
 
 
 def test_synthetic_split_has_no_family_name_or_anchor_leakage():

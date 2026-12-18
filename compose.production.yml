@@ -1,0 +1,303 @@
+name: deptrust-production
+services:
+  backend:
+    image: deptrust-backend:production
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: infra/backend.production.Dockerfile
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 210s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: &json-log
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+    environment:
+      DEPTRUST_SERVICE: backend
+      DEPTRUST_JOBS_ENABLED: "true"
+      DEPTRUST_JOB_BACKEND: celery
+      DEPTRUST_JOB_INPUT_DIR: /app/.runtime/inputs
+      DEPTRUST_CORS_ORIGINS: '["https://${DEPTRUST_DOMAIN:?Set DEPTRUST_DOMAIN}"]'
+      DEPTRUST_TRUSTED_HOSTS: '["${DEPTRUST_DOMAIN}","localhost","127.0.0.1","backend","worker"]'
+      DEPTRUST_TRUSTED_PROXY_NETWORKS: '["${DEPTRUST_PROD_APP_SUBNET:-172.29.82.0/24}","${DEPTRUST_PROD_MONITORING_SUBNET:-172.29.83.0/24}"]'
+      DEPTRUST_INTERNAL_HOSTS: '["localhost","127.0.0.1","::1","backend","worker"]'
+      DEPTRUST_SUPABASE_URL: https://kwkyzvpiuqieoyxiinxe.supabase.co
+      DEPTRUST_SUPABASE_SECRET_KEY_FILE: /run/secrets/supabase_secret_key
+      DEPTRUST_SUPABASE_PUBLISHABLE_KEY_FILE: /run/secrets/supabase_publishable_key
+      DEPTRUST_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+      DEPTRUST_REDIS_CACHE_URL_FILE: /run/secrets/redis_cache_url
+      DEPTRUST_REDIS_BROKER_URL_FILE: /run/secrets/redis_broker_url
+    secrets: [supabase_secret_key, supabase_publishable_key, metrics_token, redis_cache_url, redis_broker_url]
+    volumes: [job-inputs:/app/.runtime/inputs]
+    networks: [app, intelligence, monitoring]
+    mem_limit: 1g
+    cpus: 1
+    depends_on:
+      redis-broker: {condition: service_healthy}
+      redis-cache: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, backend.scripts.phase8_health, api]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  worker:
+    image: deptrust-worker:production
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: infra/worker.production.Dockerfile
+      additional_contexts: {backend: service:backend}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 210s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    environment:
+      DEPTRUST_SERVICE: worker
+      DEPTRUST_JOBS_ENABLED: "true"
+      DEPTRUST_JOB_BACKEND: celery
+      DEPTRUST_JOB_INPUT_DIR: /app/.runtime/inputs
+      DEPTRUST_TRUSTED_PROXY_NETWORKS: '["${DEPTRUST_PROD_APP_SUBNET:-172.29.82.0/24}","${DEPTRUST_PROD_MONITORING_SUBNET:-172.29.83.0/24}"]'
+      DEPTRUST_TRUSTED_HOSTS: '["${DEPTRUST_DOMAIN}","localhost","127.0.0.1","backend","worker"]'
+      DEPTRUST_SUPABASE_SECRET_KEY_FILE: /run/secrets/supabase_secret_key
+      DEPTRUST_SUPABASE_PUBLISHABLE_KEY_FILE: /run/secrets/supabase_publishable_key
+      DEPTRUST_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+      DEPTRUST_REDIS_CACHE_URL_FILE: /run/secrets/redis_cache_url
+      DEPTRUST_REDIS_BROKER_URL_FILE: /run/secrets/redis_broker_url
+      DEPTRUST_WORKER_METRICS_HOST: 0.0.0.0
+    secrets: [supabase_secret_key, supabase_publishable_key, metrics_token, redis_cache_url, redis_broker_url]
+    volumes: [job-inputs:/app/.runtime/inputs]
+    networks: [app, intelligence, monitoring]
+    mem_limit: 1g
+    cpus: 1
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -m, backend.scripts.phase8_health, worker]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  frontend:
+    image: deptrust-frontend:production
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: infra/frontend.production.Dockerfile
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    read_only: true
+    tmpfs: [/tmp:size=32m,mode=1777]
+    networks: [edge, app]
+    mem_limit: 128m
+    cpus: 0.25
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1:8080/]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    logging: *json-log
+    environment:
+      DEPTRUST_DOMAIN: "${DEPTRUST_DOMAIN:?Set DEPTRUST_DOMAIN}"
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./infra/Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    mem_limit: 192m
+    cpus: 0.5
+    depends_on:
+      frontend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, caddy, validate, --config, /etc/caddy/Caddyfile]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis-cache:
+    image: redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    user: redis
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    command: [sh, -ec, "exec redis-server /etc/redis/redis.conf --requirepass \"$$(cat /run/secrets/redis_password)\""]
+    secrets: [redis_password]
+    volumes: [./infra/redis-cache.conf:/etc/redis/redis.conf:ro, redis-cache:/data]
+    networks: [intelligence]
+    mem_limit: 192m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD-SHELL, REDISCLI_AUTH="$$(cat /run/secrets/redis_password)" redis-cli ping]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  redis-broker:
+    image: redis:8.8.4@sha256:20ffc84326887d4d951e0d173c790f105a2daa836d1610ca126cbae27d617894
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    user: redis
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    command: [sh, -ec, "exec redis-server /etc/redis/redis.conf --requirepass \"$$(cat /run/secrets/redis_password)\""]
+    secrets: [redis_password]
+    volumes: [./infra/redis-broker.conf:/etc/redis/redis.conf:ro, redis-broker:/data]
+    networks: [intelligence]
+    mem_limit: 128m
+    cpus: 0.25
+    healthcheck:
+      test: [CMD-SHELL, REDISCLI_AUTH="$$(cat /run/secrets/redis_password)" redis-cli ping]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  monitoring-init:
+    image: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    profiles: [monitoring]
+    init: true
+    restart: "no"
+    user: 0:0
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 32
+    logging: *json-log
+    mem_limit: 64m
+    cpus: 0.25
+    entrypoint: [python3]
+    command: [-c, "import os; os.chown('/prometheus',65534,65534); os.chown('/grafana',472,472)"]
+    volumes:
+      - prometheus-data:/prometheus
+      - grafana-data:/grafana
+
+  prometheus:
+    image: prom/prometheus:v3.13.7-distroless@sha256:48b64edc324c1b4120066d9ebb27d9378568418efc2da198dfd121654756078c
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    profiles: [monitoring]
+    user: 65534:65534
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=7d, --storage.tsdb.retention.size=256MB, --storage.tsdb.path=/prometheus]
+    secrets: [metrics_token]
+    volumes: [./infra/prometheus.production.yml:/etc/prometheus/prometheus.yml:ro, prometheus-data:/prometheus]
+    networks: [monitoring]
+    mem_limit: 384m
+    cpus: 0.5
+    depends_on:
+      monitoring-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, /bin/promtool, check, ready, --url=http://localhost:9090]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  grafana:
+    image: grafana/grafana:13.0@sha256:5b9445edbd1a35e7a09a4c5688e03f2138d3f8a1b1b70619707d35dc4388a1bb
+    platform: ${DEPTRUST_PLATFORM:-linux/arm64}
+    profiles: [monitoring]
+    user: 472:472
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    logging: *json-log
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_USER: deptrust
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    secrets: [grafana_password]
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infra/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./infra/grafana/provisioning/datasources/deptrust.production.yml:/etc/grafana/provisioning/datasources/deptrust.yml:ro
+    networks: [monitoring]
+    mem_limit: 384m
+    cpus: 0.5
+    depends_on:
+      monitoring-init: {condition: service_completed_successfully}
+      prometheus: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --max-time, "3", http://localhost:3000/api/health]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+secrets:
+  supabase_secret_key:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/supabase_secret_key"
+  supabase_publishable_key:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/supabase_publishable_key"
+  metrics_token:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/metrics_token"
+  redis_cache_url:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/redis_cache_url"
+  redis_broker_url:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/redis_broker_url"
+  redis_password:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/redis_password"
+  grafana_password:
+    file: "${DEPTRUST_PROD_SECRET_DIR:-./deployment/secrets}/grafana_password"
+
+volumes:
+  job-inputs: {}
+  redis-cache: {}
+  redis-broker: {}
+  prometheus-data: {}
+  grafana-data: {}
+  caddy-data: {}
+  caddy-config: {}
+
+networks:
+  edge: {}
+  app:
+    ipam:
+      config:
+        - subnet: "${DEPTRUST_PROD_APP_SUBNET:-172.29.82.0/24}"
+  intelligence: {internal: true}
+  monitoring:
+    internal: true
+    ipam:
+      config:
+        - subnet: "${DEPTRUST_PROD_MONITORING_SUBNET:-172.29.83.0/24}"

@@ -18,6 +18,8 @@
 infra/local-secrets
 datasets
 models
+!deployment/models
+!deployment/models/**
 docs/test-results
 research/phase7/*-report.json
 **/*.zip

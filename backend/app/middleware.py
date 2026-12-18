@@ -2,6 +2,8 @@ import asyncio
 import ipaddress
 import json
 import logging
+import os
+import re
 from time import perf_counter
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -16,7 +18,7 @@ def error_body(code: str, message: str) -> dict:
 
 
 class LocalBoundary:
-    """Local development boundary, never an authentication substitute."""
+    """Request boundary for loopback development or explicitly configured hosting."""
 
     def __init__(self, app, settings):
         self.app = app
@@ -26,24 +28,53 @@ class LocalBoundary:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         headers = dict(scope["headers"])
-        peer = (scope.get("client") or ("", 0))[0]
-        try:
-            local = ipaddress.ip_address(peer).is_loopback or any(
-                ipaddress.ip_address(peer) in ipaddress.ip_network(net)
-                for net in self.settings.trusted_proxy_networks
-            )
-        except ValueError:
-            local = False
+        public = self.settings.deployment_mode == "public"
+        local = False
+        if not public:
+            peer = (scope.get("client") or ("", 0))[0]
+            try:
+                local = ipaddress.ip_address(peer).is_loopback or any(
+                    ipaddress.ip_address(peer) in ipaddress.ip_network(net)
+                    for net in self.settings.trusted_proxy_networks
+                )
+            except ValueError:
+                local = False
         try:
             host_header = headers.get(b"host", b"").decode("ascii")
             host = urlsplit("//" + host_header).hostname
         except (ValueError, UnicodeError):
             host = None
-        if not local or host not in self.settings.internal_hosts:
+        if public:
+            # Render supplies this hostname at runtime. Do not trust forwarded host or
+            # client-IP headers: Uvicorn runs with proxy-header parsing disabled.
+            render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").lower().rstrip(".")
+            render_host_valid = bool(
+                re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.onrender\.com", render_host)
+            )
+            local_aliases = {
+                "localhost", "127.0.0.1", "::1", "backend", "worker"
+            }
+            configured_public_hosts = {
+                candidate.lower()
+                for candidate in self.settings.trusted_hosts
+                if candidate.lower() not in local_aliases
+                and candidate.lower() not in self.settings.internal_hosts
+            }
+            allowed_hosts = configured_public_hosts | (
+                {render_host} if render_host_valid else set()
+            )
+            host_allowed = host in allowed_hosts and host_header.lower() == host
+        else:
+            allowed_hosts = {
+                candidate.lower()
+                for candidate in (*self.settings.internal_hosts, *self.settings.trusted_hosts)
+            }
+            host_allowed = host in allowed_hosts
+        if (not public and not local) or not host_allowed:
             return await JSONResponse(
                 error_body(
                     "local_only",
-                    "This scanner accepts loopback clients and hosts only.",
+                    "This scanner accepts only trusted network clients and hosts.",
                 ),
                 403,
             )(scope, receive, send)

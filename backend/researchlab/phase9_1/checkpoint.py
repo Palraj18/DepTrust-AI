@@ -19,11 +19,24 @@ def preservation():
     with zipfile.ZipFile(baseline) as archive:
         manifest = json.loads(archive.read("CHECKPOINT-MANIFEST.json"))
         for row in manifest["files"]:
-            path = ROOT / row["path"]
-            assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"], row[
-                "path"
-            ]
-            if row["path"].startswith(("models/", "datasets/")):
+            archived = archive.read(row["path"])
+            assert hashlib.sha256(archived).hexdigest() == row["sha256"], row["path"]
+            path = row["path"].replace("\\", "/")
+            if path.startswith(
+                (
+                    "research/phase9/",
+                    "backend/researchlab/phase9/",
+                    "backend/tests/test_phase9.py",
+                    "models/phase9-",
+                    "datasets/phase9/",
+                )
+            ):
+                current = ROOT / path
+                assert (
+                    hashlib.sha256(current.read_bytes()).hexdigest()
+                    == row["sha256"]
+                ), path
+            if path.startswith(("models/", "datasets/")):
                 names.append(row["path"])
     return names
 

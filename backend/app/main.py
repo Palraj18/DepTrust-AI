@@ -19,6 +19,7 @@ from .errors import InputError
 from .jobs.repository import JobRepository
 from .jobs.service import JobService
 from .jobs.storage import InputStore
+from .jobs.supabase_storage import SupabaseInputStore
 from .middleware import LocalBoundary, RequestLimits, configure_logging, error_body
 from .ml.routes import enrich_scan
 from .ml.routes import router as ml_router
@@ -51,6 +52,7 @@ def create_app(
     identity_transport: httpx.AsyncBaseTransport | None = None,
     history_repository: HistoryRepository | None = None,
     job_repository=None,
+    job_input_store=None,
 ) -> FastAPI:
     settings = settings or Settings()
     configure_logging()
@@ -109,10 +111,21 @@ def create_app(
                 else None
             )
             application.state.jobs = None
+            application.state.job_inputs = None
             if settings.jobs_enabled:
+                application.state.job_inputs = (
+                    job_input_store
+                    or (
+                        SupabaseInputStore(settings)
+                        if settings.job_input_backend == "supabase_storage"
+                        else InputStore(settings.job_input_dir)
+                    )
+                )
+                if isinstance(application.state.job_inputs, SupabaseInputStore):
+                    await asyncio.to_thread(application.state.job_inputs.validate)
                 application.state.jobs = JobService(
                     job_repository or JobRepository(identity_client, settings),
-                    InputStore(settings.job_input_dir),
+                    application.state.job_inputs,
                     settings,
                 )
                 application.state.jobs.cache = application.state.public_cache
@@ -120,6 +133,7 @@ def create_app(
                 application.state.scanner, application.state.private_scans, settings
             )
             maintenance = None
+            inline_worker = None
             if settings.jobs_enabled and settings.job_backend == "celery":
 
                 async def maintain():
@@ -134,12 +148,24 @@ def create_app(
                         await asyncio.sleep(10)
 
                 maintenance = asyncio.create_task(maintain())
+            elif settings.jobs_enabled and settings.inline_job_worker:
+                from .jobs.inline import serve
+
+                inline_worker = asyncio.create_task(serve(application))
             try:
                 yield
             finally:
-                if maintenance:
-                    maintenance.cancel()
-                    await asyncio.gather(maintenance, return_exceptions=True)
+                for task in (maintenance, inline_worker):
+                    if task:
+                        task.cancel()
+                await asyncio.gather(
+                    *(task for task in (maintenance, inline_worker) if task),
+                    return_exceptions=True,
+                )
+                if application.state.job_inputs is not None:
+                    close = getattr(application.state.job_inputs, "close", None)
+                    if close:
+                        close()
                 await application.state.public_cache.close()
 
     app = FastAPI(

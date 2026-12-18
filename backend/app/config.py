@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     worker_metrics_port: int = Field(9101, ge=1024, le=65535)
     jobs_enabled: bool = False
     job_backend: Literal["native", "celery"] = "native"
+    inline_job_worker: bool = False
+    job_input_backend: Literal["local", "supabase_storage"] = "local"
+    job_input_bucket: str = "deptrust-job-inputs"
+    deployment_mode: Literal["local", "public"] = "local"
     job_input_dir: Path = Field(
         default_factory=lambda: (
             Path(os.getenv("LOCALAPPDATA", str(ROOT / ".runtime")))
@@ -73,6 +77,7 @@ class Settings(BaseSettings):
     metrics_token: SecretStr = SecretStr("")
     trusted_proxy_networks: list[str] = []
     internal_hosts: list[str] = ["127.0.0.1", "localhost", "::1"]
+    trusted_hosts: list[str] = ["127.0.0.1", "localhost", "::1", "backend", "worker"]
     rules_enabled: bool = True
     recent_release_days: int = Field(30, ge=1, le=365)
     recent_release_weight: int = Field(10, ge=0, le=100)
@@ -138,15 +143,55 @@ class Settings(BaseSettings):
 
         for origin in origins:
             parsed = urlsplit(origin)
+            try:
+                port = parsed.port
+            except ValueError as exc:
+                raise ValueError("Origins must use valid ports") from exc
+            hostname = (parsed.hostname or "").lower().rstrip(".")
+            loopback = hostname in {"localhost", "127.0.0.1", "::1"}
             if (
-                parsed.scheme not in {"http", "https"}
-                or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
+                origin != origin.strip()
+                or parsed.scheme not in {"http", "https"}
+                or not hostname
+                or (port is not None and not 1 <= port <= 65535)
+                or (parsed.scheme == "http" and not loopback)
+                or (parsed.scheme == "https" and ("*" in hostname or hostname.startswith(".")))
                 or parsed.path
                 or parsed.query
                 or parsed.fragment
                 or parsed.username
+                or parsed.password
             ):
-                raise ValueError(
-                    "Phase 2 permits explicit loopback frontend origins only"
-                )
+                raise ValueError("Origins must be explicit HTTPS domains or HTTP loopback origins")
         return origins
+
+    @field_validator("trusted_hosts")
+    @classmethod
+    def explicit_trusted_hosts(cls, hosts: list[str]) -> list[str]:
+        normalized = [host.lower().rstrip(".") for host in hosts]
+        if not normalized or any(
+            not host or "*" in host or "/" in host or (":" in host and host != "::1")
+            for host in normalized
+        ):
+            raise ValueError("Trusted hosts must be explicit hostnames without ports or wildcards")
+        return normalized
+
+    @model_validator(mode="after")
+    def valid_deployment_job_profile(self):
+        if self.inline_job_worker and (
+            not self.jobs_enabled
+            or self.job_backend != "native"
+            or self.job_input_backend != "supabase_storage"
+        ):
+            raise ValueError(
+                "Inline jobs require enabled native jobs and Supabase Storage inputs"
+            )
+        if self.job_input_backend == "supabase_storage" and not self.supabase_secret_key.get_secret_value():
+            raise ValueError("Supabase Storage jobs require a server-only Supabase secret key")
+        if (
+            not self.job_input_bucket
+            or len(self.job_input_bucket) > 100
+            or not all(c.isalnum() or c in "-_" for c in self.job_input_bucket)
+        ):
+            raise ValueError("Job input bucket name is invalid")
+        return self

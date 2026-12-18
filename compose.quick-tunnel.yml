@@ -1,0 +1,13 @@
+# Temporary Cloudflare Quick Tunnel overlay. Do not apply until the exact
+# generated trycloudflare.com origin has been validated and allowlisted.
+# The base local Compose file and its other services remain unchanged.
+services:
+  backend:
+    environment:
+      DEPTRUST_CORS_ORIGINS: >-
+        ["http://localhost:${DEPTRUST_FRONTEND_PORT:-5173}","http://127.0.0.1:${DEPTRUST_FRONTEND_PORT:-5173}","${DEPTRUST_QUICK_TUNNEL_ORIGIN:?Set exact https://<name>.trycloudflare.com origin}"]
+      DEPTRUST_TRUSTED_HOSTS: '["localhost","127.0.0.1","backend","worker"]'
+      DEPTRUST_TRUSTED_PROXY_NETWORKS: '["172.29.80.0/24","172.29.81.0/24"]'
+  frontend:
+    ports: !override
+      - "127.0.0.1:${DEPTRUST_FRONTEND_PORT:-5173}:8080"

@@ -40,6 +40,7 @@ export function getApiBaseUrl() {
 
 export function getDisplayBackendTarget() {
   const base = getApiBaseUrl();
+  if (import.meta.env.PROD && !base) return 'Same-origin /api proxy';
   return base || `Vite Proxy -> ${import.meta.env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000'}`;
 }
 
@@ -62,7 +63,7 @@ function defaultStatusMessage(status, fallback) {
     case 400:
       return fallback || 'Invalid request format.';
     case 403:
-      return fallback || 'Request rejected by the backend local/origin boundary.';
+      return fallback || 'Request rejected by the configured host or origin boundary.';
     case 404:
       return fallback || 'This report was not found in your account.';
     case 503:
@@ -165,7 +166,7 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, tim
       );
     }
     throw new ApiClientError(
-      'Unable to reach the DepTrust AI backend at http://127.0.0.1:8000. Verify FastAPI/Uvicorn is running locally.',
+      'Unable to reach the DepTrust AI backend. Check the connection and try again.',
       { code: 'backend_unavailable', status: 0 }
     );
   } finally {

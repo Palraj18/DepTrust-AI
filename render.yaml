@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: deptrust-ai-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/backend.render.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DEPTRUST_DEPLOYMENT_MODE
+        value: public
+      - key: DEPTRUST_CORS_ORIGINS
+        value: '["https://replace-with-your-vercel-domain.vercel.app"]'
+      - key: DEPTRUST_JOBS_ENABLED
+        value: "true"
+      - key: DEPTRUST_JOB_BACKEND
+        value: native
+      - key: DEPTRUST_INLINE_JOB_WORKER
+        value: "true"
+      - key: DEPTRUST_JOB_INPUT_BACKEND
+        value: supabase_storage
+      - key: DEPTRUST_JOB_INPUT_BUCKET
+        value: deptrust-job-inputs
+      - key: DEPTRUST_MAX_CONCURRENCY
+        value: "2"
+      - key: DEPTRUST_MAX_ACTIVE_SCANS
+        value: "1"
+      - key: DEPTRUST_MAX_ACTIVE_REQUESTS
+        value: "4"
+      - key: DEPTRUST_PROJECT_MEMORY_BYTES
+        value: "100663296"
+      - key: DEPTRUST_PROJECT_ACTIVE_SCANS
+        value: "1"
+      - key: DEPTRUST_PROJECT_PARSE_SECONDS
+        value: "20"
+      - key: DEPTRUST_PROJECT_INTELLIGENCE_SECONDS
+        value: "40"
+      - key: DEPTRUST_JOB_POLL_SECONDS
+        value: "20"
+      - key: DEPTRUST_SUPABASE_URL
+        value: https://kwkyzvpiuqieoyxiinxe.supabase.co
+      - key: DEPTRUST_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: DEPTRUST_SUPABASE_SECRET_KEY
+        sync: false

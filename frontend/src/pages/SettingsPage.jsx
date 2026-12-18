@@ -17,6 +17,7 @@ import { BACKEND_LIMITS } from '@/utils/validation';
 import { formatBytes } from '@/utils/formatters';
 
 export function SettingsPage() {
+  const production = import.meta.env.PROD;
   const { theme, resolvedTheme, setTheme, density, setDensity, reducedMotion, setReducedMotion } =
     useTheme();
   const health = useBackendHealth();
@@ -131,7 +132,7 @@ export function SettingsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between gap-2">
-              <CardTitle>Local Scanner Connection</CardTitle>
+              <CardTitle>{production ? 'Scanner Connection' : 'Local Scanner Connection'}</CardTitle>
               {health.isSuccess ? (
                 <Badge tone="exists">Connected</Badge>
               ) : health.isLoading ? (
@@ -173,12 +174,14 @@ export function SettingsPage() {
                   Scanner backend unreachable
                 </p>
                 <p className="mt-1">
-                  Verify the FastAPI server is running at <code className="font-mono">http://127.0.0.1:8000</code>.
+                  {production
+                    ? 'The hosted scanner may be waking up. Wait briefly, then retry.'
+                    : <>Verify the FastAPI server is running at <code className="font-mono">http://127.0.0.1:8000</code>.</>}
                 </p>
               </div>
             )}
 
-            <form onSubmit={handleApplyEndpoint} className="space-y-2">
+            {!production && <form onSubmit={handleApplyEndpoint} className="space-y-2">
               <label htmlFor="api-base-override" className="block text-xs font-semibold">
                 Local Server Address Override (leave blank for default)
               </label>
@@ -210,7 +213,7 @@ export function SettingsPage() {
                 </p>
               )}
               {endpointErr && <p className="text-[11px] text-rose-500">{endpointErr}</p>}
-            </form>
+            </form>}
           </CardContent>
         </Card>
       </div>
