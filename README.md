@@ -108,6 +108,78 @@ npm run dev
 
 Open <http://localhost:5173>. The default app uses registry/OSV requests and requires network access. The API health route is <http://127.0.0.1:8000/api/v1/health>.
 
+### Linux and macOS Setup
+
+The following commands adapt the Windows installation steps for Bash or Zsh.
+
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/Palraj18/DepTrust-AI.git
+cd DepTrust-AI
+```
+
+#### 2. Create a Python virtual environment
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+#### 3. Install backend dependencies
+
+```bash
+python -m pip install --only-binary=:all: -r backend/requirements.lock.txt
+```
+
+Binary package availability may vary by operating system and processor architecture.
+
+#### 4. Configure environment files
+
+```bash
+cp -n .env.example .env
+cp -n frontend/.env.example frontend/.env.local
+```
+
+Follow the [Supabase setup guide](docs/SUPABASE_SETUP.md)
+for authorized configuration. Authenticated workflows require
+access to the configured Supabase project.
+
+#### 5. Start the backend
+
+```bash
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
+```
+
+#### 6. Start the frontend
+
+Open a second terminal from the repository root.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+#### 7. Run backend checks
+
+From the repository root with the virtual environment activated:
+
+```bash
+python -m pytest -q
+python -m pip check
+```
+
+#### Local Development URLs
+
+| Service | URL |
+|---------|-----|
+| Frontend | http://localhost:5173 |
+| Backend | http://127.0.0.1:8000 |
+
+These commands are adapted from the Windows setup instructions
+and have not been independently tested on Linux or macOS.
+
 ### Verify
 
 Run from the repository root:
