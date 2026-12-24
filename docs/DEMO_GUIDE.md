@@ -17,7 +17,7 @@ The user reports successful manual Google authentication, but this handoff does 
 
 Do not send passwords, tokens, callback codes or the full OAuth URL to the agent. Report only whether these steps worked, or the visible error text. Automated checks stop at the Google handoff; successful manual authentication was reported by the user, but the account type and subsequent steps were not recorded. See [Phase 12.1 verification status](PHASE_12_1_REPORT.md) for the distinction between reported authentication and unverified flows. Use an account you have personally verified for the timed demonstration; do not promise first-time registration or automatic linking has been separately tested.
 
-Required configuration stays in the dashboards: Google Cloud project `deptrust-ai`, Web client **DepTrust AI Web Client**, JavaScript origin `http://localhost:5173`, and Google **Authorized redirect URI** `https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback`. Supabase then returns to the existing app callback `http://localhost:5173/auth/callback`. These are two different callback destinations. Keep the Google Client Secret only in Supabase; no Google secret belongs in `.env.local` or the frontend.
+For a local demo, configure your own Google OAuth client and Supabase project. Allow the local frontend origin `http://localhost:5173` in the identity provider, set its authorized redirect URI to your Supabase Auth callback (`https://<your-project>.supabase.co/auth/v1/callback`), and configure Supabase to return to the app callback `http://localhost:5173/auth/callback`. These are two different callback destinations. Keep the Google Client Secret only in Supabase; no Google secret belongs in `.env.local` or the frontend.
 
 If Google reports `redirect_uri_mismatch`, check the Google redirect URI above. If the consent app is in Testing, the chosen account may need to be an allowed test user. Do not change nonce, JWT or RLS checks to get around an error. Use email login as the presentation fallback. Google login needs network access to Google and Supabase; a completed handoff alone does not prove code exchange or account linking worked.
 
@@ -26,7 +26,7 @@ If Google reports `redirect_uri_mismatch`, check the Google redirect URI above. 
 Open Docker Desktop and a PowerShell terminal in the existing checkout:
 
 ```powershell
-Set-Location 'C:\Users\Gautam\OneDrive\Desktop\MCA Practicals\Mini Project\DepTrust-AI'
+Set-Location 'C:\path\to\DepTrust-AI'
 docker compose --env-file infra/.env up -d
 docker compose --env-file infra/.env ps
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/ready

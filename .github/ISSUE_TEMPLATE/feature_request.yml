@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a focused improvement to DepTrust AI.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What user need or research question should this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the result without prescribing unnecessary implementation details.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Mention relevant workarounds or alternatives.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence, risks, and scope
+      description: Include evidence, data/licensing needs, privacy/security considerations, and any impact on scientific claims.

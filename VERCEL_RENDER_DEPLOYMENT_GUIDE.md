@@ -2,6 +2,8 @@
 
 This guide describes a personal/demo deployment with the Vercel Hobby frontend, a single Render Free FastAPI web service, and the existing Supabase project for Auth, database, scan history, and private temporary job inputs. The Vercel Hobby plan is limited to personal, non-commercial use. Render Free is for hobby/testing, not production: the web service has 0.1 CPU and 512 MB RAM, sleeps after 15 minutes without inbound traffic, has an ephemeral filesystem, and runs only one instance. The first request after sleep can take about a minute. Confirm current plan terms before proceeding: [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Render Free](https://render.com/docs/free), [Render compute plans](https://render.com/docs/compute-plans).
 
+> **Current availability observation (25 December 2026):** the Vercel frontend and proxied API process-health endpoint returned HTTP 200. The proxied readiness endpoint returned HTTP 503 (`ready: false`): database and worker checks were healthy, the model check was false, the optional cache was unavailable, and the broker check was null. The Vercel rewrite in `frontend/vercel.json` targets `https://deptrust-ai.onrender.com`; no hosting configuration was changed during this documentation review.
+
 ## Architecture
 
 - Vercel serves the existing React/Vite build from `frontend/`. Its `/api/*` rewrite proxies requests to the Render API, so the browser uses same-origin API URLs.
@@ -97,7 +99,7 @@ If GitHub CLI is not installed, run `git clone https://github.com/Palraj18/DepTr
 1. Sign in to Render and choose **New → Blueprint**. Connect `Palraj18/DepTrust-AI` and select branch `main`.
 2. Use the repository-root `render.yaml`. Review that the only resource is `deptrust-ai-api`, runtime Docker, plan Free. `autoDeployTrigger: off` prevents a Git push from silently redeploying it.
 3. Before the first deploy, create the private Storage bucket described in the Supabase section below and configure all required environment variables. The app checks the bucket during startup; it will not become healthy until that bucket exists and the server-only key works.
-4. Confirm the service URL is `https://deptrust-ai-api.onrender.com`. If Render assigns a different hostname, update the destination in `frontend/vercel.json` to that exact URL and commit the change before deploying Vercel.
+4. Confirm the service URL is `https://deptrust-ai.onrender.com`, matching the current Vercel rewrite. If Render assigns a different hostname, update the destination in `frontend/vercel.json` to that exact URL and commit the change before deploying Vercel.
 
 Dashboard settings if creating a Web Service manually:
 
@@ -135,7 +137,7 @@ Set these in **Render → deptrust-ai-api → Environment**. Do not commit their
 | --- | --- |
 | `DEPTRUST_DEPLOYMENT_MODE` | `public` |
 | `DEPTRUST_CORS_ORIGINS` | JSON array containing the exact production Vercel origin, e.g. `[` + `"https://<your-project>.vercel.app"` + `]`; no wildcard |
-| `DEPTRUST_SUPABASE_URL` | Existing project URL: `https://kwkyzvpiuqieoyxiinxe.supabase.co` |
+| `DEPTRUST_SUPABASE_URL` | Existing project URL: `https://<your-project>.supabase.co` |
 | `DEPTRUST_SUPABASE_PUBLISHABLE_KEY` | Existing modern `sb_publishable_...` key; used by the public-config endpoint and token verifier |
 | `DEPTRUST_SUPABASE_SECRET_KEY` | Existing modern `sb_secret_...` key; server-side only, never expose to Vercel or the browser |
 | `DEPTRUST_JOBS_ENABLED` | `true` |
@@ -171,7 +173,7 @@ Creating the bucket changes live Supabase Storage metadata. It has not been done
 
 Google Auth dashboard checklist:
 
-1. Keep the existing Google provider enabled and retain its Supabase callback URI (`https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback`) in the Google OAuth client.
+1. Keep the existing Google provider enabled and retain its Supabase callback URI (`https://<your-project>.supabase.co/auth/v1/callback`) in the Google OAuth client.
 2. In **Supabase → Authentication → URL Configuration**, set the Site URL to the production Vercel origin.
 3. Add the exact `https://<your-project>.vercel.app/auth/callback` URL to the allowed redirect URLs. Add an exact preview callback only if you deliberately permit Vercel previews; add the matching preview origin to Render's CORS list as well.
 4. Do not use a wildcard redirect URL. The app builds its callback from `window.location.origin` and validates `next` as a same-origin path.
@@ -190,7 +192,7 @@ RLS verification before public use (read-only until explicitly approved):
 2. Set **Root Directory** to `frontend`.
 3. Framework: **Vite**; Install command: `npm ci`; Build command: `npm run build`; Output directory: `dist`.
 4. Use `main` as the production branch. Leave `VITE_API_BASE_URL` unset. The browser uses same-origin `/api/...` requests; `frontend/vercel.json` proxies them to Render. Do not put the Supabase secret key in any Vercel variable. The public Supabase URL and publishable key are fetched at runtime from `/api/v1/operations/public-config`.
-5. If the Vercel project gets a different `*.vercel.app` name, set the matching exact origin in Render's `DEPTRUST_CORS_ORIGINS`. Commit the updated value to `render.yaml` only if it is not sensitive. Update `frontend/vercel.json` when the Render service hostname differs from `deptrust-ai-api.onrender.com`.
+5. If the Vercel project gets a different `*.vercel.app` name, set the matching exact origin in Render's `DEPTRUST_CORS_ORIGINS`. Commit the updated value to `render.yaml` only if it is not sensitive. Update `frontend/vercel.json` when the Render service hostname differs from `deptrust-ai.onrender.com`.
 
 Vercel environment variables: **none are required** for this same-origin setup. Do not set `VITE_API_BASE_URL` to localhost or to the Render URL. Vercel rewrites are documented at [Vercel rewrites](https://vercel.com/docs/routing/rewrites).
 
@@ -199,7 +201,7 @@ Vercel environment variables: **none are required** for this same-origin setup. 
 After the approved Supabase bucket and variables are configured and you choose to deploy:
 
 ```powershell
-$api = 'https://deptrust-ai-api.onrender.com'
+$api = 'https://deptrust-ai.onrender.com'
 $web = 'https://<your-project>.vercel.app'
 Invoke-RestMethod "$api/api/v1/health"
 Invoke-RestMethod "$web/api/v1/health"

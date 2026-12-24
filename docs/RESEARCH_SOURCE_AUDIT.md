@@ -2,6 +2,8 @@
 
 Audit scope: sources documented and investigated through the Phase 9.1 checkpoint (`d29e73a`). This is a consolidated provenance/licensing record, not a systematic literature review or independent re-adjudication. Counts are the values recorded by the upstream authors or existing DepTrust audits; they are not interchangeable. No Phase 10 data acquisition, package execution, or model training was performed.
 
+**Tracked-distribution note:** the repository-root `/datasets/` path is ignored, and no `datasets/**` files are tracked. References below to locally acquired training inputs describe research provenance, not files included in a clean clone. Tracked external snapshots outside that path (including the CC BY-NC-SA DepScope material under `research/phase9/`) retain their own separate terms.
+
 ## Research papers and scholarly leads
 
 Paper rights were not treated as software/data licenses. Papers below were cited or reviewed through publisher/abstract/method records only; no paper text or figures were copied into the application. DepTrust results are not replications of the cited results.

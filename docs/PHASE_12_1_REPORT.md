@@ -31,7 +31,7 @@ The user configured Google in the hosted Supabase dashboard. A read-only call to
 | --- | --- |
 | Google Cloud project / web client | `deptrust-ai` / DepTrust AI Web Client |
 | Google JavaScript origin | `http://localhost:5173` |
-| Google Authorized redirect URI | `https://kwkyzvpiuqieoyxiinxe.supabase.co/auth/v1/callback` |
+| Google Authorized redirect URI | `https://<your-project>.supabase.co/auth/v1/callback` |
 | Supabase Site URL | `http://localhost:5173` |
 | Supabase allowed app callback | `http://localhost:5173/auth/callback` and existing configured recovery callbacks |
 | Google secret | Managed only in Supabase; never requested, logged, copied or committed |

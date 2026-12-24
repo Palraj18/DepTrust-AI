@@ -8,7 +8,7 @@ The ignored root `.env` and `frontend/.env.local` already exist and were filled 
 
 | File | Variable | Value |
 |---|---|---|
-| `.env` | `DEPTRUST_SUPABASE_URL` | `https://kwkyzvpiuqieoyxiinxe.supabase.co` |
+| `.env` | `DEPTRUST_SUPABASE_URL` | `https://<your-project>.supabase.co` |
 | `.env` | `DEPTRUST_SUPABASE_PUBLISHABLE_KEY` | Modern `sb_publishable_…` key from the project's API Keys page |
 | `.env` | `DEPTRUST_SUPABASE_SECRET_KEY` | Modern `sb_secret_…` key, backend only |
 | `frontend/.env.local` | `VITE_SUPABASE_URL` | Same project URL |

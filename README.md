@@ -1,89 +1,160 @@
 # DepTrust AI
 
-Current application: **0.8.1**. Final Phase 12 functional verification continues checkpoint `7f5fc9742f20d4de8ec76be87267267387de9899`. Start with the [presentation demo guide](docs/DEMO_GUIDE.md), [verification report](docs/PHASE_12_REPORT.md), and [final project status](docs/FINAL_PROJECT_STATUS.md). The configured Docker frontend is http://localhost:5173; the API is http://127.0.0.1:8000. All seven services, genuine scan modes, saved exports, real Celery/SSE processing, and active-model SHAP were exercised. External-service and email-delivery limitations are documented. All **36 frozen ML artifacts**, research datasets, existing user reports, and the completed cinematic UI are preserved. No deployment or Phase 13 work was performed.
+<p align="center">
+  <strong>Evidence-first dependency risk analysis for AI-assisted software</strong><br>
+  Verify package identity and known advisories before a dependency reaches your build.
+</p>
 
-Phase 8.1 introduced the existing Docker, Redis and Celery framework, with protected Prometheus and Grafana monitoring. See the [Phase 8.1 report](docs/PHASE_8_1_REPORT.md), [infrastructure verification](docs/PHASE_8_1_INFRASTRUCTURE_TESTING.md), [measured performance](docs/PHASE_8_1_PERFORMANCE_REPORT.md) and [startup/handoff](docs/PHASE_8_1_HANDOFF.md). Historical Phase 8 results remain in the [Phase 8 report](docs/PHASE_8_REPORT.md).
+<p align="center">
+  <a href="https://deptrust-ai.vercel.app/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fdeptrust-ai.vercel.app&label=frontend%20demo" alt="Frontend demo status"></a>
+  <img src="https://img.shields.io/badge/version-0.8.1-7257ff" alt="Version 0.8.1">
+  <a href="https://github.com/Palraj18/DepTrust-AI/issues"><img src="https://img.shields.io/github/issues/Palraj18/DepTrust-AI" alt="GitHub issues"></a>
+  <a href="https://github.com/Palraj18/DepTrust-AI/stargazers"><img src="https://img.shields.io/github/stars/Palraj18/DepTrust-AI" alt="GitHub stars"></a>
+</p>
 
-The research dashboard also presents Phase 9.1 ecosystem-specific previews, source provenance, recorded algorithm comparisons and verified SHAP summaries. These models remain separate from inference; the active scan-time Random Forest is unchanged. See the [Phase 9.1 report](docs/PHASE_9_1_REPORT.md) and [consolidated source audit](docs/RESEARCH_SOURCE_AUDIT.md).
+> **Scope:** DepTrust AI is a research-oriented static analysis tool, not a package installer, malware scanner, or guarantee that a dependency is safe. Registry presence and an empty advisory result do not establish safety.
 
-Phase 10 completion, verification results and the Phase 11 handoff are recorded in [the Phase 10 report](docs/PHASE_10_REPORT.md) and [handoff](docs/PHASE_11_HANDOFF.md).
+## Overview
 
-The earlier document named [Phase 11 + 12 UI/UX report](docs/PHASE_11_12_REPORT.md) and its [Phase 13 handoff](docs/PHASE_13_HANDOFF.md) are historical design records. The final functional-verification Phase 12 is recorded separately in [PHASE_12_REPORT.md](docs/PHASE_12_REPORT.md); no further phase is started automatically.
+DepTrust AI checks npm and PyPI dependency declarations against public registry metadata and OSV advisories. It keeps observed facts, incomplete evidence, deterministic review rules, and an experimental naming model distinct in its reports. The application can analyze package lists and supported manifests, lockfiles, source files, ZIP uploads, and public GitHub repositories without installing or executing scanned packages.
 
-Phase 11.1 award-quality creative UI/UX overhaul, OKLCH design system, WebGL/scroll storytelling, visual quality gate captures and WCAG 2.1 AA verification are recorded in [the Phase 11.1 report](docs/PHASE_11_1_REPORT.md). Phase 11.2 landing hero geometry, crystalline WebGL security lattice, and zoom-level (`50%`–`150%`) visual corrections are recorded in [the Phase 11.2 report](docs/PHASE_11_2_REPORT.md). Phase 11.3 ultra-premium cinematic landing experience (`PMREM` titanium/glass dependency intelligence engine, 10-section storytelling flow, live `/api/v1/research` summary cards, and responsive/zoom verification) is recorded in [the Phase 11.3 report](docs/PHASE_11_3_REPORT.md). Phase 11.3.1 machined hardware cybersecurity core, NVMe-style dependency modules, dual-strand optical-fiber conduits, procedural PBR textures, and before/after visual verification are recorded in [the Phase 11.3.1 report](docs/PHASE_11_3_1_REPORT.md). Phase 11.3.2 obsidian-black motherboard with instanced micro-components, engraved `DepTrust AI` + shield central processor branding, cut-aperture sapphire observation window revealing internal GLSL circuitry, numbered `1`–`6` contextual tooltips, and `320px`–`1920px` mobile UX corrections are recorded in [the Phase 11.3.2 report](docs/PHASE_11_3_2_REPORT.md). Phase 11.4 internal cybersecurity SaaS workspace redesign (Space Grotesk typography, persistent collapsible rail sidebar with Radix tooltips, semantic status charts, dependency graph clarity, defensive severity rendering, UTF-8 mojibake cleanup, and `0`-violation WCAG 2.1 AA visual verification preserving the Phase 11.3.2 landing page and all 36 frozen ML files) is recorded in [the Phase 11.4 report](docs/PHASE_11_4_REPORT.md). Phase 11.4.1 final internal application polish (dedicated `/jobs/:jobId/explanation` SHAP Explanation Studio, Decision Boundary Gauge, accessible cumulative waterfall table, background processing timeline, `370px`-spaced connected-node Dependency Graph, sticky-header `scroll-padding-top` fix, light/dark `CodeEditorSurface` with synchronized gutter scroll and copy control, desktop History report table, and Vulnerability summary filters) is recorded in [the Phase 11.4.1 report](docs/PHASE_11_4_1_REPORT.md). Phase 11.4.2 final security-intelligence UI polish (fluid `clamp()` typography, `:has()` table row selection, floating Dependency Graph hover Evidence HUD, SHAP waterfall interactive hover tooltips explaining each lexical feature and signed shift, animated SVG pipeline connectors for active jobs, Bento skeleton loading states, and `320px`–`1920px` + `150%` zoom + `reduced-motion` WCAG 2.1 AA verification) is recorded in [the Phase 11.4.2 report](docs/PHASE_11_4_2_REPORT.md). Phase 11.4.3 presentation demonstration examples across all 13 scan modes (`demoFixtures.js`, pure-JS Store ZIP builder, accidental-overwrite confirmation, and beginner-friendly Strategy labels) are recorded in [the Phase 11.4.3 report](docs/PHASE_11_4_3_REPORT.md).
+- **Live frontend:** [deptrust-ai.vercel.app](https://deptrust-ai.vercel.app/)
+- **Source and issue tracker:** [Palraj18/DepTrust-AI](https://github.com/Palraj18/DepTrust-AI)
+- **Maintainer:** Palraj Thevar
+- **Current application package version:** `0.8.1` ([frontend/package.json](frontend/package.json))
+- **License:** MIT applies only to the original source code explicitly scoped in [LICENSE](LICENSE), with the notice `Copyright (c) 2026 Palraj Thevar`. Datasets, models, schemas, dependencies, assets, reports, and other repository contents have separate terms or are not licensed by that grant; see the [licensing review](docs/LICENSING.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-**An Explainable Hybrid Framework for Detecting Hallucinated and Risky Software Dependencies in AI-Generated Code.** Individual MCA research project; final evaluation: 12 December 2026.
+On 25 December 2026, the Vercel frontend and proxied API process-health endpoint returned **HTTP 200**. The API readiness endpoint returned **HTTP 503** (`ready: false`): the database and worker checks were healthy, but the model check was false; the optional cache was unavailable and the broker check was null. The API process is reachable, but model-backed and background features may be degraded. Recheck readiness before relying on those features. Hosting configuration is documented in [VERCEL_RENDER_DEPLOYMENT_GUIDE.md](VERCEL_RENDER_DEPLOYMENT_GUIDE.md); deployment settings have not been changed as part of this documentation work.
 
-Phase 6 (0.6.0) adds five actually trained naming classifiers, a validation-selected Random Forest, genuine SHAP and integrated hybrid scan explanations. The experiment distinguishes synthetic naming variants from registry-listed references; its 58.2% held-out balanced accuracy is not real-world hallucination or malware detection accuracy. Phase 4 authentication/private history, Phase 4.1 responsiveness and Phase 5 evidence analytics remain available. Scanned dependencies are never installed or executed.
+## What it does
 
-## Run on Windows PowerShell
+- Checks npm/PyPI package names and exact versions against their public registries.
+- Queries OSV for known advisories when an exact version can be assessed; version ranges and unresolved pins remain explicitly incomplete.
+- Supports manual names, `package.json`, `requirements.txt`, selected lockfiles, source-code imports, bounded project inputs, ZIP archives, and public GitHub repository snapshots.
+- Explains findings with source evidence, deterministic rules, and (when available) the active experimental naming model and SHAP.
+- Saves private, account-scoped reports and offers JSON, CSV, and CycloneDX exports.
+- Offers bounded background jobs; the hosted Render profile uses its configured native job path. Optional local/container profiles also document Celery/Redis.
+- Treats unknown registry, network, and advisory states as unknown instead of reporting a false clean result.
 
-The configured project is `kwkyzvpiuqieoyxiinxe`. The owner has filled the ignored root `.env` and `frontend/.env.local`. For a fresh checkout, follow [Supabase setup](docs/SUPABASE_SETUP.md), including migrations and modern API keys. Never overwrite configured files with blank examples.
+## Screenshot
 
-For the configured checkout, no reinstall is needed:
+![DepTrust AI landing page and illustrative dependency evidence panel](docs/test-results/phase11-3-1-after-desktop-1440-dark.png)
 
-```powershell
-.\scripts\deptrust.ps1 start -ApiPort 8010 -FrontendPort 5180
-.\scripts\deptrust.ps1 status
+The embedded screenshot is a checked-in browser capture, not a claim that the current hosted API is healthy. More screenshots and the complete historical verification records are indexed in [Project history](docs/PROJECT_HISTORY.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Developer browser] --> V[Vercel: React and Vite]
+    V -->|same-origin /api rewrite| R[Render: FastAPI]
+    R --> P[Bounded static parsers]
+    P --> N[npm and PyPI registries]
+    P --> O[OSV advisories]
+    R --> S[Supabase Auth, PostgreSQL and private job storage]
+    R --> J[Native background jobs]
+    R --> M[Active synthetic naming model and SHAP]
+    M -. separate experimental signal .-> R
+    C[Optional local/container profile] -. Celery and Redis .-> R
 ```
 
-The script starts frontend, API and native durable worker. Use `stop` for cooperative shutdown or `restart -Service worker` for an individual service. Keep `.env` and `frontend/.env.local` private. Manual equivalent commands follow; dependency installation is only needed for a fresh environment.
+The model signal does not override registry or advisory evidence. The hosted profile and optional local profiles are not identical; see the [deployment guide](VERCEL_RENDER_DEPLOYMENT_GUIDE.md) and [architecture notes](docs/PHASE_8_ARCHITECTURE.md).
 
-Terminal 1, repository root, using the existing Python 3.11 environment:
+## Technology
+
+| Area | Technologies |
+| --- | --- |
+| Web client | React 19, Vite, JavaScript, Tailwind CSS, Radix UI, React Router |
+| API and scanning | Python 3.11, FastAPI, Pydantic, HTTPX, bounded parsers |
+| Evidence sources | npm registry, PyPI, OSV |
+| Identity and persistence | Supabase Auth, PostgreSQL, row-level security, private storage |
+| Research ML | scikit-learn, SHAP, NumPy, SciPy, pandas; optional comparison libraries |
+| Hosting | Vercel frontend and Render API configuration; optional Docker/Compose profiles |
+
+## Run locally
+
+### Prerequisites
+
+- Windows PowerShell examples below; adapt paths and activation for your shell.
+- Python **3.11** and Node.js **22.13.0** (the version verified in the frontend setup guide).
+- Access to the maintainer-configured Supabase project and its appropriate modern publishable and backend-only secret keys for authenticated persistence. These are not included in the repository. The current backend intentionally restricts its Supabase project; independent Supabase provisioning is not yet a supported contributor workflow.
+
+### Install
 
 ```powershell
+git clone https://github.com/Palraj18/DepTrust-AI.git
+Set-Location DepTrust-AI
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r backend/requirements.lock.txt
+Copy-Item .env.example .env
+Copy-Item frontend\.env.example frontend\.env.local
+```
+
+Configure the copied local files using authorized project values and follow [Supabase setup](docs/SUPABASE_SETUP.md). Do not commit `.env`, `frontend/.env.local`, access tokens, or server-only keys. Never place a Supabase secret key in a `VITE_` variable. If you do not have authorized Supabase credentials, you can still run the unit suites; authenticated local workflows will not be available.
+
+Start the API from the repository root:
+
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
-Terminal 2, repository root:
+In a second terminal:
 
 ```powershell
-cd frontend
+Set-Location frontend
 npm ci
 npm run dev
 ```
 
-The configured script uses `http://localhost:5180` (API 8010), preserving another project on the default ports. Manual defaults below require free 8000/5173 ports. Open the matching frontend, register, verify your email and sign in. Existing confirmed accounts can sign in immediately. [Health](http://127.0.0.1:8000/api/v1/health) is public; scanner/history/report/profile/statistics endpoints require a real access token. Reports are saved to the account and survive refresh or backend restart. Historical evidence keeps its original timestamps; a new scan is needed for fresh verification. Database save failures are shown explicitly with an owner-only recovery/retry window.
+Open <http://localhost:5173>. The default app uses registry/OSV requests and requires network access. The API health route is <http://127.0.0.1:8000/api/v1/health>.
 
-The running backend remains restricted to loopback hosts, peers and frontend origins. No public deployment was performed. Review production and SMTP requirements in [setup](docs/SUPABASE_SETUP.md). The scanner remains a direct-dependency research prototype; registry presence does not establish safety, unknown evidence is not absence, and caller-declared AI origin is not independently proven.
+### Verify
 
-## Verify
+Run from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m pytest -m live backend/tests/test_live.py -q
 .\.venv\Scripts\python.exe -m pip check
-cd frontend
-npx vitest run --maxWorkers=2
+```
+
+Run frontend checks from `frontend/`:
+
+```powershell
 npm run lint
+npm test
 npm run build
 ```
 
-Default tests mock external systems. The live registry tests query npm/PyPI/OSV with test identity fixtures. Separate opt-in two-account live Supabase and Edge browser checks are documented in [Phase 4 report](docs/PHASE_4_REPORT.md). No operational statistics are presented as scientific evaluation results.
+Live integration tests are opt-in and use real external services; read the testing handoffs before running them. Do not point fixture-account tests at real users.
 
-## Phase 6.1 optimization
+## Research: measured results and limits
 
-Version0.6.1 adds a6,597-row expanded synthetic experiment,8 algorithms, grouped search, calibrated Linear SVM, actual complete-function SHAP, model comparison/curve analytics, named scans and guarded rollback. The candidate improves the new holdout but fails unseen-transformation generalization, so Phase6 remains active. See [technical report](docs/PHASE_6_1_ML_REPORT.md), [dataset audit](docs/PHASE_6_1_DATASET_AUDIT.md), [comparisons](docs/PHASE_6_1_MODEL_COMPARISON.md), [tests/screenshots](docs/PHASE_6_1_TESTING.md) and [commands/recovery](docs/PHASE_6_1_HANDOFF.md).
+The primary trained model is **not** a real-world hallucination or malware classifier. Phase 6 trained a Random Forest to distinguish **generator-created naming variants** from unaltered registry-listed references. Its frozen family-held-out test balanced accuracy was **58.16%** (147 test samples; 370 parents and 309 families overall). The labels describe the synthetic generation process, not maliciousness, AI authorship, or safety. A registered reference is not necessarily benign.
 
-## Phase 6 ML
+Phase 6.1 evaluated a larger, separate cohort. Its calibrated Linear SVM candidate reached **67.78%** balanced accuracy on the in-distribution holdout but only **47.33%** on the unseen-transformation challenge. It failed the predeclared promotion gate and is **not active**. The active scan-time model remains Phase 6 `synthetic-naming-v1`; Phase 6.1 is research-preview-only.
 
-See [technical report](docs/PHASE_6_ML_REPORT.md), [model card](docs/PHASE_6_MODEL_CARD.md), [feature definitions](docs/PHASE_6_FEATURES.md), [tests](docs/PHASE_6_TESTING.md) and [reproduction/startup handoff](docs/PHASE_6_HANDOFF.md). The trained artifacts are local and Git-ignored; missing artifacts produce explicit unavailable states.
+Both experiments have narrow cohorts, synthetic labels, heuristic family grouping, limited independent validation, and no prospective real-world validation. They must not be interpreted as security probabilities or automated package-install recommendations. Full metrics, methodology, source review, dataset caveats, SHAP validation, and reproduction commands are in [Research reproducibility](docs/RESEARCH_REPRODUCIBILITY.md), the [Phase 6 report](docs/PHASE_6_ML_REPORT.md), and the [Phase 6.1 report](docs/PHASE_6_1_ML_REPORT.md).
 
-## Project documents
+Historical Phase 1–12 reports and handoffs are preserved; use the [project history index](docs/PROJECT_HISTORY.md). No research report or result has been deleted for this README redesign.
 
-- [Phase 4.1 responsive audit and screenshots](docs/PHASE_4_1_RESPONSIVE_AUDIT.md)
-- [Consolidated Phase 5 report](docs/PHASE_5_REPORT.md), [dataset audits](docs/DATASET_AUDIT.md), [ML methodology](docs/ML_METHODOLOGY.md), [evaluation](docs/MODEL_EVALUATION.md), [research results](docs/RESEARCH_RESULTS.md), [testing](docs/PHASE_5_TESTING_REPORT.md), and [handoff](docs/PHASE_5_HANDOFF.md)
+## Security, contribution, and license
 
-- [Phase 4 implementation and test report](docs/PHASE_4_REPORT.md), [Supabase setup](docs/SUPABASE_SETUP.md), [database schema](docs/DATABASE_SCHEMA.md), [authentication flow](docs/AUTHENTICATION_FLOW.md), and [security policies](docs/SECURITY_POLICIES.md)
-- [Frontend setup and scripts](frontend/README.md)
-- [Phase 3.5 UI/UX report](docs/PHASE_3_5_REPORT.md), [UI/UX audit](docs/UI_UX_AUDIT.md), [design system](docs/DESIGN_SYSTEM.md), [performance report](docs/PERFORMANCE_REPORT.md), and [responsive testing](docs/RESPONSIVE_TESTING.md)
-- [Frontend implementation](docs/FRONTEND_IMPLEMENTATION.md), [frontend testing report](docs/FRONTEND_TESTING_REPORT.md), and [Phase 3 report](docs/PHASE_3_REPORT.md)
-- [Backend commands and examples](backend/README.md)
-- [Frontend API contract](docs/API_CONTRACT.md) and generated [OpenAPI](docs/openapi.json)
-- [Implementation and scoring rules](docs/BACKEND_IMPLEMENTATION.md)
-- [Security design and boundaries](docs/SECURITY_DESIGN.md)
-- [Actual test results](docs/TESTING_REPORT.md) and [Phase 2 report](docs/PHASE_2_REPORT.md)
-- [Phase 1 research report](docs/PHASE_1_REPORT.md), [research methodology](research/METHODOLOGY.md), and [dataset analysis](research/DATASET_ANALYSIS.md)
+- Read [SECURITY.md](SECURITY.md) before reporting a vulnerability. Do not post exploit details or credentials in a public issue.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for development and review expectations.
+- Follow the project [Code of Conduct](CODE_OF_CONDUCT.md).
+- **The root [LICENSE](LICENSE) grants MIT rights only to the original source-code files and paths it explicitly lists.** It is not a blanket license for the repository. Upstream licenses apply only to their covered material, not automatically to other files. Do not assume public availability grants reuse rights. Review the [approved scope and exclusions](docs/MIT_LICENSE_PROPOSAL.md), [licensing audit](docs/LICENSING.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Earlier phase documents are historical records. Phase 4 supersedes their unauthenticated and session-only storage descriptions. Phase 6 supersedes earlier blanket statements that no model is trained; historical hallucination classification remains unsupported.
+## Documentation
+
+- [Research reproduction, active models, datasets, and limitations](docs/RESEARCH_REPRODUCIBILITY.md)
+- [Project history and archived phase reports](docs/PROJECT_HISTORY.md)
+- [Local Supabase setup](docs/SUPABASE_SETUP.md)
+- [Vercel/Render deployment guide](VERCEL_RENDER_DEPLOYMENT_GUIDE.md)
+- [API contract](docs/API_CONTRACT.md)
+- [Testing and final project status](docs/FINAL_PROJECT_STATUS.md)
+- [MIT license scope and exclusions](docs/MIT_LICENSE_PROPOSAL.md)
+- [Changelog](CHANGELOG.md)
+
+---
+
+Maintained by **Palraj Thevar**. Stars, user counts, and contributor statistics are shown only by GitHub's live repository pages; this README makes no adoption or popularity claims.

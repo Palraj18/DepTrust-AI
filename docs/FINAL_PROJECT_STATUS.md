@@ -1,5 +1,7 @@
 # DepTrust AI — final project status
 
+> **Historical snapshot (6 December 2026):** the statements below describe the locally verified state on that date. Vercel/Render deployment configuration was added later; see the root [README](../README.md) for the 25 December 2026 live health and readiness observation.
+
 As of **6 December 2026**, application version **0.8.1** has completed Phase 12 functional verification and Phase 12.1 Google OAuth integration. Phase 12.1 implementation checkpoint: `d48b036`; final tag: `phase12-1-completed`. Presentation: **12 December**. Semester 4 research-paper preparation remains future work.
 
 **Ready for the documented local demonstration**, subject to Supabase and public registry/advisory availability. Two essential defects were corrected: null-SHAP project CSV export and inaccurate SHAP feature tooltips. The cinematic motherboard landing and Obsidian Observatory interface are preserved.
